@@ -18,6 +18,7 @@
 | review-round-5.md | Round 5: widgets, icon, launch, large text; Phase 1 status and what is left |
 | review-rounds-6-8.md | Rounds 6–8: motion, copy deck, sizes, states, accessibility passes, store frames, prototype; status |
 | review-round-9.md | Round 9: Live Activity, usable prototype, lane label fix, design-council and council findings |
+| review-round-10.md | Round 10: fixes for the round-9 findings; what is still open |
 | tools/ | Python generator (build_mockups.py + modules): every SVG and index.html from one token set |
 | tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
 | components/ | components-sheet.svg |

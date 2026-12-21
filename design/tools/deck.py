@@ -138,8 +138,10 @@ def deck_card(t, idx, note=""):
     out += hero_card(t, 16, cy, d.w - 32, ch, r, 72 if c else 88)
     ly = cy + ch + 16
     lh = 112 if c else 128
-    cue, _ = wall_cue(r)
-    lane_title, lane_note = ("One swim", cue) if r["reps"] == 1 else (cue, f'Showing rep 1 of {r["reps"]}')
+    # Round 10: the lane title always names the wall the whole set ends at; per-rep detail is the note.
+    cue, end = wall_cue(r)
+    lane_title = f"Ends at {end}" if r["reps"] == 1 else f"Set ends at {end}"
+    lane_note = cue if r["reps"] == 1 else f'Rep 1 of {r["reps"]}'
     out += lane_route(t, ly, lh, lane_title, lane_note, n=r["k"], reverse=r["start"] == "Far")
     ny = ly + lh + 16
     nb, nh = neighbour_panel(t, 16, ny, d.w - 32, idx, c)
@@ -148,8 +150,8 @@ def deck_card(t, idx, note=""):
     if note and ny + nh + 30 < by:
         out += text(d.w / 2, by - 18, note, 13, 600, th["textSecondary"], "middle")
     last = idx == len(ROWS) - 1
-    out += button(16, by, 120, "Back", t, "secondary", enabled=idx > 0)
-    out += button(148, by, d.w - 164, "Done" if last else "Next set", t, "primary")
+    out += button(16, by, 148, "Previous set", t, "secondary", enabled=idx > 0)
+    out += button(176, by, d.w - 192, "Done" if last else "Next set", t, "primary")
     out += home_indicator(t)
     return svg_doc(d.w, d.h, out, th["canvas"], f'Deck — set {idx + 1} of 5, {r["label"]}')
 
@@ -193,10 +195,10 @@ def deck_landscape(t):
     out += text(x0, 340, "Next  Easy · 5 lengths · starts at Far", 15, 700, th["text"])
     rx = x0 + lw + 20
     rw = x1 - rx
-    out += lane_route(t, 92, 150, "Reps alternate walls", f'Rep 1 of {r["reps"]}', n=1, x=rx, w=rw)
+    out += lane_route(t, 92, 150, f"Set ends at {end_wall(r)}", f'Rep 1 of {r["reps"]}', n=1, x=rx, w=rw)
     by = d.h - 21 - 56 - 8
-    out += button(rx, by, 120, "Back", t, "secondary")
-    out += button(rx + 132, by, rw - 132, "Next set", t, "primary")
+    out += button(rx, by, 148, "Previous set", t, "secondary")
+    out += button(rx + 160, by, rw - 160, "Next set", t, "primary")
     out += rect(d.w / 2 - 100, d.h - 10, 200, 5, 2.5, fill=th["statusInk"])
     return svg_doc(d.w, d.h, out, th["canvas"], "Deck — landscape, set 4 of 5, Sprint")
 

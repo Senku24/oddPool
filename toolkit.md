@@ -137,6 +137,13 @@ OddPool has **no server**. "Backend" here means `OddPoolCore` (conversion engine
 
 Councils advise. **The owner decides.** Record outcomes as ADRs.
 
+### Delegates for `/council` (owner rule, 2026-12-21)
+
+- **Never use Gemini** as a council delegate.
+- Seat 1: Claude Opus. Seats 2 and 3: two **different OpenAI/GPT models** (for example two GPT flagship variants via `codex-dispatch`).
+- If no OpenAI/GPT model is reachable (usage limit, outage), fill the empty seats with **separate Claude subagents** (fresh context each), and tell each one to be strictly critical: find problems, not praise.
+- Report a seat that could not run as `no score`; never invent one.
+
 ---
 
 ## 6 / Process: planning, execution, review (superpowers)

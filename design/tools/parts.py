@@ -73,13 +73,14 @@ def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", mar
         for i in range(ropes + 1):
             fx = left + 6 + i * ((right - left - 12) / ropes)
             out += f'<circle cx="{fx:.1f}" cy="{yy}" r="2.6" fill="{PAPER}" stroke="{INK}" stroke-width="1.3"/>'
-    out += rect(left - 10, top - 16, 10, bot - top + 24, 4, fill=INK)
-    out += rect(right, top - 16, 10, bot - top + 24, 4, fill=INK)
+    # Walls start below the title line so a long title never runs into them (round 10).
+    out += rect(left - 10, top - 12, 10, bot - top + 20, 4, fill=INK)
+    out += rect(right, top - 12, 10, bot - top + 20, 4, fill=INK)
     out += text(left - 5, y + h - 8, "Start", 13, 700, INK, "middle")
     out += text(right + 5, y + h - 8, "Far", 13, 700, INK, "middle")
-    out += text(x + 16, y + 30, title, 17, 800, INK)
+    out += text(x + 16, y + 26, title, 17, 800, INK)
     if note:
-        out += text(x + w - 16, y + 30, note, 13, 600, INK, "end")
+        out += text(x + w - 16, y + 26, note, 13, 600, INK, "end")
     Lx, Rx = left + 18, right - 18
     fsz = L["flip"]
     if empty:

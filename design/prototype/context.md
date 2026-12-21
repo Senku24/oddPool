@@ -1,7 +1,7 @@
 # design/prototype — context
 
 **Purpose:** Clickable HTML prototype of the whole app for owner review and usability testing, including a simulation of the workout Live Activity.
-**Status:** in progress (round 9)
+**Status:** in progress (round 10)
 **Owner phase:** P1-12 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| index.html | Self-contained page. Every control works: Quick (pool sheet, edit sheet, both strategies, return-after-each-rep, Save, Open in Deck), Workout (rows, Keep/Match, per-set override, reorder, duplicate, delete + undo, demo, summary), Saved (open, rename, pin with replace confirm, share, delete confirm), Pace, Settings, Deck. Side controls simulate Lock Screen, Home Screen (compact island), touch-and-hold (expanded), notch iPhone and Reduce Motion |
+| index.html | Self-contained page. Every control works: Quick (pool sheet, edit sheet, both strategies with whole-set finish wall, Match-impossible warning, return-after-each-rep, Save, Open in Deck), Workout (rows with difference, rest change and 10% flags; both results in each row sheet; reorder, duplicate, delete + undo, demo, summary with units), Undo when a draft is replaced, Saved (open, rename, duplicate, pin and share with changed-reps confirm, delete confirm), Pace, Settings, Deck (resume, undo Done). Side controls simulate Lock Screen, Home Screen (compact island), touch-and-hold (expanded), notch iPhone and Reduce Motion |
 
 ## Rules for this folder
 - Not production code. The conversion runs the app.md §05 rules in integer ticks and checks the §05 fixtures on load ("Fixtures pass" in the side notes).
@@ -19,7 +19,7 @@
 
 ## Depends on / used by
 - Depends on: design/motion/motion.json, design/tools/kit.py (Flip art), design/copy/strings.md
-- Used by: owner review, design-council and council reviews (design/review-round-9.md)
+- Used by: owner review, design-council and council reviews (design/review-round-9.md, design/review-round-10.md)
 
 ## Related docs
 - app.md §03–§05, ADR 0004, Apple_Guidelines.md §6A

@@ -41,6 +41,10 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | convert.lane.acrossPool | You'll finish across the pool |
 | convert.lane.oneSwim | One continuous swim |
 | convert.lane.showingRep | Showing 1 rep of %d |
+| convert.lane.setEnds | Set ends at %@ (one rep: "Ends at %@") |
+| convert.panel.endsAt | %d lengths each · ends at %@ |
+| convert.line.everyRep | Every rep ends at %@ |
+| convert.line.alternate | Reps alternate walls |
 | convert.pick.hint | Pick one to see where you finish. |
 | strategy.keep.title | Keep reps |
 | strategy.match.title | Match distance |
@@ -86,6 +90,15 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | workout.confirm.row | %@: %d → %d reps |
 | workout.confirm.rest | That adds %@ of rest. |
 | workout.confirm.review / pin | Review / Pin plan |
+| workout.row.delta | %@ (signed, e.g. "−80 m") |
+| workout.row.restDelta | %@ rest (signed seconds, e.g. "+30 s rest") |
+| workout.row.review | Review: over 10% |
+| workout.row.matchCantFit | Match can’t fit: kept reps |
+| workout.row.strategy | Strategy for this set |
+| workout.row.strategy.default | (workout setting) |
+| draft.replaced | %@ Your earlier draft was replaced. |
+| draft.undo | Undo |
+| draft.restored | Your earlier draft is back. |
 | workout.oneRow.hint | Add more sets to build a workout. |
 | workout.override.badge | Set to %@ |
 | workout.override.reset | Use workout setting |
@@ -132,6 +145,7 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | saved.copy.note | The original stays as it is. The copy is saved as “%@ (%@)”. |
 | saved.copy.action | Save copy |
 | saved.duplicate.name | %@ 2 |
+| saved.duplicated | Duplicated as “%@”. |
 | saved.recovery.title | Saved workouts couldn't be opened |
 | saved.recovery.body | The file is kept on this phone, unchanged. New saves start a fresh list for now. |
 | saved.recovery.retry / share | Try again / Share file |
@@ -169,11 +183,16 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | deck.lane.alternate | Reps alternate walls |
 | deck.lane.everyRep | Every rep ends at %@ |
 | deck.lane.startsAt | Starts at %@ |
-| deck.lane.showingRep | Showing rep 1 of %d |
+| deck.lane.showingRep | Rep 1 of %d |
+| deck.lane.setEnds | Set ends at %@ (one rep: "Ends at %@") |
 | deck.before / next | Before / Next |
 | deck.next.summary | Summary of the whole workout |
 | deck.firstNote | Check the plan on dry land first. |
-| deck.back / next / done | Back / Next set / Done |
+| deck.back / next / done | Previous set / Next set / Done |
+| deck.back.short | Previous (accessibility text sizes) |
+| deck.done.undo | Back to last set |
+| deck.done.stamp | DONE |
+| deck.done.pool | %d lengths · %d sets · %@ pool |
 | deck.resume.title | Pick up where you left off? |
 | deck.resume.body | You stopped at set %d of %d, %@. |
 | deck.resume.over / resume | Start over / Resume |
@@ -204,6 +223,8 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | Key | String |
 | --- | ------ |
 | share.title | Share |
+| share.confirm.title | Share with changed reps? |
+| share.confirm.body | %@ · … Rest per break stays as written. (rows as workout.confirm.row, with "(+30 s rest)") |
 | share.pages | %d page · PNG image (plural: pages) |
 | share.split | split between sets |
 | share.notes.title | Include notes |
@@ -257,8 +278,7 @@ No exclamation marks, no timers, no coaching. Labels hidden when "Hide set names
 | live.set | Set %d/%d |
 | live.lengthsThisSet | %d lengths this set |
 | live.progress | %d of %d lengths done |
-| live.each | %d lengths each (singular: length) |
-| live.alternate | alternate walls |
+| live.each | %d lengths each · %@ (singular: length; rest always shown, "no rest" at 0 s) |
 | live.endsAt | Ends at Start / Ends at Far |
 | live.next | Next: %@ |
 | live.lastSet | Last set |
@@ -267,10 +287,9 @@ No exclamation marks, no timers, no coaching. Labels hidden when "Hide set names
 | live.done.body | %d lengths in a %@ pool |
 | live.done.footer | Tap to see the summary. This clears in 15 minutes. |
 | settings.live | Show workout on Lock Screen |
-| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. |
+| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch. |
 | settings.live.hideNames | Hide set names there |
 | settings.live.hideNames.footer | Shows "Set 2" instead of your label. |
-| deck.live.hint | Also on the Lock Screen and Dynamic Island. |
 | a11y.live | Set %d of %d, %@. %@. %@. Ends at the %@ wall. |
 | a11y.live.compact | OddPool, set %d of %d |
 | a11y.live.button | Next set (last set: Done) |
@@ -290,7 +309,9 @@ All inline under the field, with a warning glyph. The field keeps the typed valu
 | error.time.zero | Enter a time longer than 0:00. |
 | error.number | Use digits, like 40 or 33.3. |
 | warning.matchImpossible.title | This pool is longer than the set |
-| warning.matchImpossible.body | One length is %@, %@ times the plan. Match distance needs reps of %@ to %@. |
+| warning.matchImpossible.body | One length is %@, %@ times the plan. Match distance needs reps of %@ to %@. Showing Keep reps. |
+| warning.matchImpossible.returnTitle | Match distance can’t fit this set |
+| warning.matchImpossible.returnBody | With Return after each rep, every rep is a multiple of %@. Match distance needs reps of %@ to %@. Showing Keep reps. |
 | warning.largeChange | Changes over 10% are flagged for review. |
 
 ## 14 / VoiceOver

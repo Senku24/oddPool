@@ -84,8 +84,8 @@ def mini_lane(x, y, w, h, frac, k, on_black, t="dark"):
 
 
 def each_line(s):
-    walls = "reps alternate walls" if s["k"] % 2 else s["rest"]
-    return f'{s["k"]} lengths each · {walls}'
+    # Rest stays visible on every set; the finish wall has its own cue (round 10).
+    return f'{s["k"]} lengths each · {s["rest"]}'
 
 
 def wall_cue(x, y, wall, color, size=13, anchor="end"):
@@ -213,7 +213,7 @@ def live_sheet():
     b += section(40, 400, "Expanded", "371 × 160 pt. Next set is the only control. Tinted key line in Water.")
     b += crop(40, 440, "Expanded · mid set", rect(0, 0, 393, 190, 0, fill=WALL["light"]) + expanded(11, 11, s),
               h=190)
-    b += crop(460, 440, "Expanded · next set (odd lengths: reps alternate walls)",
+    b += crop(460, 440, "Expanded · next set (odd lengths, rest still shown)",
               rect(0, 0, 393, 190, 0, fill=WALL["light"]) + expanded(11, 11, SET_CHANGE), h=190)
     b += text(880, 470, "Regions", 17, 800, INK)
     notes = ["Leading: goggles, set label, lengths in set", "Trailing: set of sets, lengths done",

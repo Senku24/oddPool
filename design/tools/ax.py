@@ -126,8 +126,8 @@ def deck_ax(t):
     b += nx
     by = d.h - d.bottom - 84
     b += fade_to(t, by - 14)
-    bw = 128
-    b += button(16, by, bw, "", t, "secondary").replace("</g>", text(16 + bw / 2, by + 41, "Back", 30, 800, th["text"], "middle") + "</g>", 1)
+    bw = 150
+    b += button(16, by, bw, "", t, "secondary").replace("</g>", text(16 + bw / 2, by + 41, "Previous", 30, 800, th["text"], "middle") + "</g>", 1)
     b += button(16 + bw + 12, by, W - bw - 12, "", t, "primary").replace(
         "</g>", text(16 + bw + 12 + (W - bw - 12) / 2, by + 41, "Next set", 30, 800, INK, "middle") + "</g>", 1)
     b += home_indicator(t)

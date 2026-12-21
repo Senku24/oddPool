@@ -112,6 +112,8 @@ display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;col
 .wsum{position:absolute;left:16px;right:16px;bottom:172px;z-index:5;padding:10px 14px;display:grid;
 grid-template-columns:repeat(4,1fr);gap:4px;font-size:12px;font-weight:600;background:var(--paper)}
 .wsum b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.wsum b small{font-size:12px;font-weight:700}
+.wrow .badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .wrow{margin:10px 16px 0;padding:12px 14px;width:calc(100% - 32px);text-align:left;display:block}
 .wrow .r1{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
 .wrow .r2{font-weight:900;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -145,6 +147,8 @@ animation:up 220ms cubic-bezier(.2,.9,.3,1)}
 .opt{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 14px;border-radius:12px;
 border:2px solid transparent;background:rgba(16,28,52,.05);margin:6px 0;font-weight:700;font-size:17px;cursor:pointer}
 .opt[aria-checked=true]{border-color:var(--ink);background:var(--water)}
+.opt{text-align:left}.opt small{font-size:13px;font-weight:600;color:var(--sec)}
+.opt[role=radio] span:first-child{padding:8px 0;line-height:1.3}
 .alert{position:absolute;inset:0;z-index:50;background:rgba(16,28,52,.35);display:grid;place-items:center}
 .alert .box{width:290px;border-radius:24px;background:#fff;padding:18px 16px 8px;text-align:center}
 .alert h2{font-size:17px;margin:4px 0}.alert p{font-size:14px;margin:4px 0 12px;color:var(--sec);font-weight:600}
@@ -299,8 +303,17 @@ function fresh() {
     pinned: 1, nextId: 2,
     settings: {units: 'm', haptics: true, live: true, hideNames: false},
     deck: null, live: null, view: 'app', device: 'island', simReduce: false,
-    sheet: null, alert: null, toast: null, anim: null,
+    sheet: null, alert: null, toast: null, anim: null, resume: {}, draftUndo: null, stampText: 'SAVED', touched: false,
   };
+}
+// Draft = everything on Convert. Replacing it is never silent: a changed draft gets an Undo.
+// A draft counts as the user's once they edit a set or load content into it (S.touched).
+const draftSnap = () => JSON.stringify({rows: S.rows, quick: S.quick, choice: S.choice, wmode: S.wmode, ret: S.ret, pool: S.pool, mode: S.mode, sample: S.sample, touched: S.touched});
+function replaceDraft(change, msg) {
+  const before = draftSnap(), dirty = S.touched;
+  change(); S.touched = true;
+  if (dirty && draftSnap() !== before) { S.draftUndo = before; toast(`${msg} Your earlier draft was replaced.`, 'undoDraft', 'Undo'); }
+  else toast(msg);
 }
 const reduce = () => mq.matches || S.simReduce;
 
@@ -354,6 +367,37 @@ function fmt(t, unit) {
 const fmtU = (t, unit) => `${fmt(t, unit)} ${unit}`;
 function poolTicks() { return S.pool.ticks; }
 function wallAfter(startWall, lengths) { return lengths % 2 ? (startWall === 'Start' ? 'Far' : 'Start') : startWall; }
+// The finish wall always describes the whole set (r × k lengths), never one rep.
+const setEnd = (res, from = 'Start') => wallAfter(from, res.r * res.k);
+const arrowWall = w => w === 'Start' ? '← Set ends at Start' : 'Set ends at Far →';
+function repDetail(r, k, from = 'Start') {
+  if (r === 1) return '';
+  return k % 2 ? 'Reps alternate walls' : `Every rep ends at ${from}`;
+}
+const restTxt = rest => rest ? `${rest} s rest` : 'no rest';
+const restDelta = (res, rest) => (res.r - res.R) * rest;
+const signed = (n, txt) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${txt}`;
+// app.md §05: Match distance found no rep between half and 1.5 × the plan, so Keep reps is shown.
+function impossibleWarn(v, pu) {
+  const P = poolTicks(), unitStep = (S.ret ? 2 : 1) * P;
+  const lo = fmtU(Math.ceil(v.D / 2), pu), hi = fmtU(Math.floor(v.D * 3 / 2), pu);
+  const title = P * 2 > v.D * 3 ? 'This pool is longer than the set' : 'Match distance can’t fit this set';
+  const why = P * 2 > v.D * 3
+    ? `One length is ${fmtU(P, pu)}, ${Math.round(P / v.D * 10) / 10} times the plan.`
+    : `With Return after each rep, every rep is a multiple of ${fmtU(unitStep, pu)}.`;
+  return `<div class="warn panel" role="note"><b>${esc(title)}</b><br>${esc(why)} Match distance needs reps of ${esc(lo)} to ${esc(hi)}. Showing Keep reps.</div>`;
+}
+function quickChoice() {
+  const v = validate(S.quick);
+  if (!v.ok) return S.choice;
+  const keep = solve(v.R, v.D, poolTicks(), 'keep', S.ret);
+  return keep.delta === 0 && keep.rep === v.D ? 'keep' : S.choice;
+}
+// Quick → Workout keeps the input and the chosen strategy (as a per-set override when it differs).
+function quickAsRow() {
+  const c = quickChoice();
+  return {...S.quick, label: S.quick.label || 'Set 1', override: c && c !== S.wmode ? c : null};
+}
 function selfTest() {
   const P20 = 20 * U.m, ok = [];
   const a = solve(8, 50 * U.m, P20, 'keep', false), b = solve(8, 50 * U.m, P20, 'match', false);
@@ -479,12 +523,12 @@ function quickView() {
   const fits = keep.delta === 0 && keep.rep === v.D;
   const whole = Math.floor(v.D / P), rem = v.D - whole * P;
   if (fits) {
-    S.choice = 'keep';
-    const wall = keep.k % 2 ? 'Far' : 'Start';
-    h += lanePanel({k: keep.k, id: 'ql', title: keep.k % 2 ? 'Reps alternate walls' : 'Back at start', note: `Showing 1 rep of ${keep.r}`, aria: `${keep.k} lengths per rep`});
+    const end = setEnd(keep);
+    h += lanePanel({k: keep.k, id: 'ql', title: `${keep.r > 1 ? 'Set ends' : 'Ends'} at ${end}`, note: keep.r > 1 ? `Showing 1 rep of ${keep.r}` : '',
+      aria: `${keep.k} lengths per rep. The set ends at ${end}`});
     h += `<div class="panel sel" role="group"><div class="top">Fits the pool<span class="check">✓</span></div>`
       + `<div class="big">${keep.r} × ${fmt(keep.rep, pu)}<small> ${pu}</small></div>`
-      + `<div class="line"><span>${keep.k} ${keep.k === 1 ? 'length' : 'lengths'} each</span><span>${keep.k % 2 ? 'Reps alternate walls' : '← Ends at Start'}</span></div>`
+      + `<div class="line"><span>${keep.k} ${keep.k === 1 ? 'length' : 'lengths'} each${repDetail(keep.r, keep.k) ? ' · ' + repDetail(keep.r, keep.k) : ''}</span><span>${arrowWall(end)}</span></div>`
       + `<div class="tot">${fmtU(keep.actual, pu)} total <span class="check">✓</span> Matches the plan</div></div>`;
     h += retToggle();
     return h + actions(true);
@@ -495,16 +539,17 @@ function quickView() {
       aria: `${q.dist} ${q.unit} is ${whole} lengths plus ${fmt(rem, pu)} ${pu}`});
     const same = match.r === keep.r && match.k === keep.k;
     h += '<div class="panels">' + strategyPanel('keep', keep, v, pu) + (same ? '' : strategyPanel('match', match, v, pu)) + '</div>';
-    h += `<div class="hint">${same ? 'Match distance gives the same result here.' : 'Pick one to see where you finish.'}</div>`;
+    if (match.fallback) h += impossibleWarn(v, pu);
+    else h += `<div class="hint">${same ? 'Match distance gives the same result here.' : 'Pick one to see where you finish.'}</div>`;
     h += retToggle();
     return h + actions(false);
   }
   const res = S.choice === 'keep' ? keep : match, other = S.choice === 'keep' ? match : keep;
-  const wall = res.k % 2 ? 'Far' : 'Start';
-  h += lanePanel({k: res.k, id: 'ql', title: res.k % 2 ? 'Ends at Far' : 'Back at start', note: `Showing 1 rep of ${res.r}`,
-    aria: `${res.k} lengths, ends at ${wall}`});
+  const end = setEnd(res);
+  h += lanePanel({k: res.k, id: 'ql', title: `${res.r > 1 ? 'Set ends' : 'Ends'} at ${end}`, note: res.r > 1 ? `Showing 1 rep of ${res.r}` : '',
+    aria: `${res.k} lengths per rep. The set ends at ${end}`});
   h += selectedPanel(res, v, pu);
-  if (res.fallback) h += `<div class="warn panel" role="note">No rep between half and 1.5 times ${q.dist} ${q.unit} fits this pool. Showing Keep reps.</div>`;
+  if (match.fallback) h += impossibleWarn(v, pu);
   if (!(other.r === res.r && other.k === res.k)) {
     h += `<button class="panel row press" data-act="choose" data-k="${S.choice === 'keep' ? 'match' : 'keep'}" aria-label="Switch to ${S.choice === 'keep' ? 'Match distance' : 'Keep reps'}, ${other.r} times ${fmt(other.rep, pu)} ${pu}">`
       + `<span>${S.choice === 'keep' ? 'Match distance' : 'Keep reps'}</span><span>${other.r} × ${fmt(other.rep, pu)} ${pu} · ${fmt(other.actual, pu)} ${pu} ⇄</span></button>`;
@@ -521,7 +566,7 @@ function badgesFor(res, v, pu) {
   const dRep = res.rep - v.D, dR = res.r - v.R;
   if (dRep) out.push(`Each rep ${fmt(Math.abs(dRep), pu)} ${pu} ${dRep < 0 ? 'shorter' : 'longer'}`);
   if (dR) out.push(`${Math.abs(dR)} ${dR > 0 ? 'extra' : 'fewer'} ${Math.abs(dR) === 1 ? 'rep' : 'reps'}`,
-    `${Math.abs(dR)} ${dR > 0 ? 'extra' : 'fewer'} rest ${Math.abs(dR) === 1 ? 'break' : 'breaks'}`);
+    `${Math.abs(dR)} ${dR > 0 ? 'extra' : 'fewer'} rest ${Math.abs(dR) === 1 ? 'break' : 'breaks'}${v.rest ? ` (${signed(dR * v.rest, Math.abs(dR * v.rest) + ' s')})` : ''}`);
   if (Math.abs(res.delta) * 10 > res.T) out.push('Review: over 10% change');
   return out;
 }
@@ -537,15 +582,15 @@ function strategyPanel(key, res, v, pu) {
   const spoken = `${name}. ${res.r} times ${fmt(res.rep, pu)} ${pu}, ${fmt(res.actual, pu)} ${pu} total${res.delta ? `, ${fmt(Math.abs(res.delta), pu)} ${pu} ${res.delta < 0 ? 'short' : 'over'}` : ', matches the plan'}.`;
   return `<button class="panel sq press" data-act="choose" data-k="${key}" aria-label="${esc(spoken)}"><h3>${name}</h3>`
     + `<div class="big">${rC ? `<span class="c">${res.r}</span>` : res.r} × ${dC ? `<span class="c">${fmt(res.rep, pu)}</span>` : fmt(res.rep, pu)}<small> ${pu}</small></div>`
-    + `<div class="each">${res.k} ${res.k === 1 ? 'length' : 'lengths'} each</div><div class="foot">${fmt(res.actual, pu)} ${pu} ${tail}</div></button>`;
+    + `<div class="each">${res.k} ${res.k === 1 ? 'length' : 'lengths'} each · ends at ${setEnd(res)}</div><div class="foot">${fmt(res.actual, pu)} ${pu} ${tail}</div></button>`;
 }
 function selectedPanel(res, v, pu) {
   const rC = res.r !== v.R, dC = res.rep !== v.D, roll = S.rollNext && !reduce() ? ' roll' : '';
   const name = res.mode === 'keep' || res.fallback ? 'Keep reps' : 'Match distance';
-  const wallTxt = res.k % 2 ? 'Reps alternate walls →' : '← Ends at Start';
+  const detail = repDetail(res.r, res.k);
   return `<div class="panel sel" role="group" aria-label="${esc(name)} selected"><div class="top">${name}<span class="check">✓</span></div>`
     + `<div class="big"><span class="${roll}">${rC ? `<span class="c">${res.r}</span>` : res.r} × ${dC ? `<span class="c">${fmt(res.rep, pu)}</span>` : fmt(res.rep, pu)}</span><small> ${pu}</small></div>`
-    + `<div class="line"><span>${res.k} ${res.k === 1 ? 'length' : 'lengths'} each · ${validate(S.quick).rest} s rest</span><span>${wallTxt}</span></div>`
+    + `<div class="line"><span>${res.k} ${res.k === 1 ? 'length' : 'lengths'} each${detail ? ' · ' + detail : ''}</span><span>${arrowWall(setEnd(res))}</span></div>`
     + `<div class="badges">${badgesFor(res, v, pu).map(b => `<span class="badge">${esc(b)}</span>`).join('')}</div>`
     + `<div class="tot">${fmtU(res.actual, pu)} total ${totalTail(res, pu)}</div></div>`;
 }
@@ -583,9 +628,15 @@ function workoutView() {
     }
     const r = x.res, rC = r.r !== r.R, dC = r.rep !== r.D;
     const changed = rC || dC;
-    h += `<button class="panel wrow press" data-act="editRow" data-i="${i}" aria-label="${esc(`${row.label || 'Set'}: ${row.reps} times ${row.dist} ${row.unit} becomes ${r.r} times ${fmt(r.rep, pu)} ${pu}. ${x.lengths} lengths. Ends at ${x.end}. Edit`)}">`
+    const flags = [];
+    if (r.delta) flags.push(signed(r.delta, fmtU(Math.abs(r.delta), pu)));
+    if (rC && x.v.rest) flags.push(`${signed(restDelta(r, x.v.rest), Math.abs(restDelta(r, x.v.rest)) + ' s')} rest`);
+    if (Math.abs(r.delta) * 10 > r.T) flags.push('Review: over 10%');
+    if (r.fallback) flags.push('Match can’t fit: kept reps');
+    h += `<button class="panel wrow press" data-act="editRow" data-i="${i}" aria-label="${esc(`${row.label || 'Set'}: ${row.reps} times ${row.dist} ${row.unit} becomes ${r.r} times ${fmt(r.rep, pu)} ${pu}. ${flags.join('. ')}. ${x.lengths} lengths. Ends at ${x.end}. Edit`)}">`
       + `<div class="r1"><span>${i + 1}. ${esc(row.label || 'Set')}</span><span>${row.override ? `<span class="badge ok">${row.override === 'keep' ? 'Keep reps' : 'Match distance'}</span> ` : ''}${changed ? '<span class="badge">Changed</span>' : ''}</span></div>`
       + `<div class="r2">${changed ? `<span class="from">${row.reps} × ${esc(row.dist)} ${row.unit} → </span>` : ''}${rC ? `<span class="c">${r.r}</span>` : r.r} × ${dC ? `<span class="c">${fmt(r.rep, pu)}</span>` : fmt(r.rep, pu)} ${pu}</div>`
+      + (flags.length ? `<div class="badges">${flags.map(f => `<span class="badge">${esc(f)}</span>`).join('')}</div>` : '')
       + `<div class="r3"><span>${x.lengths} lengths · ${x.v.rest} s rest</span><span>${x.end === 'Start' ? '← Ends at Start' : 'Ends at Far →'}</span></div></button>`;
   });
   h += `<div style="display:flex;justify-content:space-between;padding:4px 16px"><button class="textbtn" data-act="newRow">+ Add a set</button>`
@@ -594,8 +645,8 @@ function workoutView() {
   if (w.ok) {
     const diff = w.A - w.T;
     h += `<div class="panel wsum" role="status" aria-label="${esc(`Requested ${fmtU(w.T, pu)}, actual ${fmtU(w.A, pu)}, difference ${fmt(diff, pu)}, ${w.len} lengths, finishes at ${w.wall}`)}">`
-      + `<div>Requested<b>${fmt(w.T, pu)}</b></div><div>Actual<b>${fmt(w.A, pu)}</b></div>`
-      + `<div>Difference<b>${diff > 0 ? '+' : diff < 0 ? '−' : ''}${fmt(Math.abs(diff), pu)}</b></div><div>Finish<b>${w.wall === 'Start' ? '← Start' : 'Far →'}</b></div></div>`;
+      + `<div>Requested<b>${fmt(w.T, pu)}<small> ${pu}</small></b></div><div>Actual<b>${fmt(w.A, pu)}<small> ${pu}</small></b></div>`
+      + `<div>Difference<b>${diff > 0 ? '+' : diff < 0 ? '−' : ''}${fmt(Math.abs(diff), pu)}<small> ${pu}</small></b></div><div>Finish<b>${w.wall === 'Start' ? '← Start' : 'Far →'}</b></div></div>`;
   }
   return h + `<div class="actions"><button class="btn sec press" data-act="deckWorkout" ${w.ok ? '' : 'disabled'}>Open in Deck</button>`
     + `<button class="btn pri press" data-act="saveWorkout" ${w.ok ? '' : 'disabled'}>Save workout</button></div>`;
@@ -641,13 +692,23 @@ function cardsFrom(rows, mode, ret, pool) {
   S.pool = keep;
   return w.rows.map((x, i) => ({label: x.row.label || `Set ${i + 1}`, r: x.res.r, k: x.res.k, rep: x.res.rep, rest: x.v.rest,
     start: x.start, end: x.end, lengths: x.lengths, unit: pool.unit, before: w.rows.slice(0, i).reduce((a, y) => a + y.lengths, 0),
-    total: w.len, totalDist: w.A}));
+    total: w.len, totalDist: w.A, pool: pool.label}));
+}
+function startDeck(cards, name, i) {
+  S.deck = {cards, i, name, dir: 'slide'};
+  if (S.settings.live) S.live = {i};
+  S.view = 'app'; S.sheet = null; S.toast = null;
+  say(`Deck. Set ${i + 1} of ${cards.length}.${S.settings.live ? ' Your current set also shows on the Lock Screen while you swim, even with the phone locked.' : ''}`);
 }
 function openDeck(cards, name) {
-  S.deck = {cards, i: 0, name, dir: 'slide'};
-  if (S.settings.live) S.live = {i: 0};
-  S.view = 'app'; S.sheet = null; S.toast = null;
-  say(`Deck. Set 1 of ${cards.length}.${S.settings.live ? ' Your current set also shows on the Lock Screen.' : ''}`);
+  const at = S.resume[name];
+  S.sheet = null;
+  if (at != null && at > 0 && at < cards.length) {
+    ask('Pick up where you left off?', `You stopped at set ${at + 1} of ${cards.length}, ${cards[at].label}.`,
+      [{label: 'Resume', bold: true, fn: () => startDeck(cards, name, at)}, {label: 'Start over', fn: () => { delete S.resume[name]; startDeck(cards, name, 0); }}]);
+    return;
+  }
+  startDeck(cards, name, 0);
 }
 function deckView() {
   const d = S.deck, c = d.cards[d.i], n = d.cards.length;
@@ -655,19 +716,18 @@ function deckView() {
     const last = d.cards[n - 1];
     return `<div class="deck"><div class="top"><div><b>${esc(d.name)}</b><h2>Workout done</h2></div></div>`
       + `<div class="cardd"><div class="dbig">${fmt(last.totalDist, last.unit)}<small> ${last.unit}</small></div>`
-      + `<div class="dl">${last.total} lengths · ${n} sets</div><div class="dl m">${last.end === 'Start' ? '← Ended at Start' : 'Ended at Far →'}</div></div>`
-      + `<div class="dact"><button class="btn pri press" data-act="closeDeck">Close</button></div></div>`;
+      + `<div class="dl">${last.total} lengths · ${n} sets · ${esc(last.pool)} pool</div><div class="dl m">${last.end === 'Start' ? '← Ended at Start' : 'Ended at Far →'}</div></div>`
+      + `<div class="dact"><button class="btn sec press" data-act="undoDone">Back to last set</button><button class="btn pri press" data-act="closeDeck">Close</button></div></div>`;
   }
   const prev = d.cards[d.i - 1], next = d.cards[d.i + 1];
-  const name = c.label;
-  const lane = `<div class="panel lane"><div class="head"><span class="t">${c.r === 1 || c.k % 2 === 0 ? `Ends at ${c.end}` : 'Reps alternate walls'}</span><span class="n">Showing 1 rep of ${c.r}</span></div>${laneSVG({k: c.k, id: 'dl', reverse: c.start === 'Far', aria: `${c.k} lengths per rep`})}</div>`;
+  const name = c.label, detail = repDetail(c.r, c.k, c.start);
+  const lane = `<div class="panel lane"><div class="head"><span class="t">${c.r > 1 ? 'Set ends' : 'Ends'} at ${c.end}</span><span class="n">${c.r > 1 ? `Rep 1 of ${c.r}` : ''}</span></div>${laneSVG({k: c.k, id: 'dl', reverse: c.start === 'Far', aria: `${c.k} lengths per rep. ${detail}. The set ends at ${c.end}`})}</div>`;
   return `<div class="deck"><div class="top"><div><b>Set ${d.i + 1} of ${n}</b><h2>${esc(name)}</h2></div><button class="x" data-act="endDeck" aria-label="End workout">✕</button></div>`
     + `<div class="cardd ${d.dir}" aria-live="polite"><div class="dbig">${c.r} × ${c.k} <small>${c.k === 1 ? 'length' : 'lengths'}</small></div>`
-    + `<div class="dl">${fmtU(c.rep, c.unit)} each · ${c.rest} s rest</div><div class="dl m">${c.end === 'Start' ? '← Set ends at Start' : 'Set ends at Far →'}</div>${lane}</div>`
+    + `<div class="dl">${fmtU(c.rep, c.unit)} each · ${restTxt(c.rest)}</div><div class="dl m">${c.end === 'Start' ? '← Set ends at Start' : 'Set ends at Far →'}</div>${lane}</div>`
     + `<div class="pn"><div>Before<b>${prev ? `${esc(prev.label)} ${prev.r} × ${fmt(prev.rep, prev.unit)}` : '—'}</b></div><div style="text-align:right">Next<b>${next ? `${esc(next.label)} ${next.r} × ${fmt(next.rep, next.unit)}` : 'Done'}</b></div></div>`
     + (d.i === 0 ? '<div class="livehint">Check the plan on dry land first.</div>' : '')
-    + (S.live ? `<div class="livehint">${ICON.goggles('#56DFF4')} Also on the Lock Screen and Dynamic Island. Try the buttons beside the phone.</div>` : '')
-    + `<div class="dact"><button class="btn sec press" data-act="deckPrev" ${d.i ? '' : 'disabled'}>Back</button>`
+    + `<div class="dact"><button class="btn sec press" data-act="deckPrev" ${d.i ? '' : 'disabled'}>Previous set</button>`
     + `<button class="btn pri press" data-act="deckNext">${next ? 'Next set' : 'Done'}</button></div></div>`;
 }
 function deckStep(delta) {
@@ -676,8 +736,9 @@ function deckStep(delta) {
   if (delta > 0 && d.i === n - 1) {
     const last = d.cards[n - 1];
     d.done = true; S.view = S.view === 'expanded' ? 'home' : S.view;
-    S.live = S.live ? {done: true, dist: last.totalDist, unit: last.unit, len: last.total, pool: S.pool.label} : null;
-    stamp(); say('Workout done. The Lock Screen shows a summary for 15 minutes.');
+    delete S.resume[d.name];
+    S.live = S.live ? {done: true, dist: last.totalDist, unit: last.unit, len: last.total, pool: last.pool} : null;
+    stamp('DONE'); say('Workout done. The Lock Screen shows a summary for 15 minutes.');
     return;
   }
   d.i = Math.max(0, Math.min(n - 1, d.i + delta)); d.dir = delta > 0 ? 'slide' : 'fade';
@@ -703,7 +764,7 @@ function lockView() {
       + `<div class="l3"><span>Tap to see the summary. This clears in 15 minutes.</span></div></div>`;
   } else if (L) {
     const t = document.body.classList.contains('darkla') ? 'dark' : 'light';
-    const each = `${L.c.k} ${L.c.k === 1 ? 'length' : 'lengths'} each · ${L.c.k % 2 ? 'reps alternate walls' : L.c.rest + ' s rest'}`;
+    const each = `${L.c.k} ${L.c.k === 1 ? 'length' : 'lengths'} each · ${restTxt(L.c.rest)}`;
     h += `<div class="la ${t}" data-act="openFromLive" role="group" aria-label="${esc(`OddPool. Set ${L.setNo} of ${L.n}, ${L.label}. ${L.c.r} times ${fmt(L.c.rep, L.c.unit)} ${L.c.unit}. ${each}. Ends at ${L.c.end}. Tap to open Deck.`)}">`
       + `<div class="h"><span>${ICON.goggles(t === 'light' ? '#101C34' : '#FFF8E8')} ${esc(L.label)}</span><i>${L.c.before} of ${L.c.total} lengths done</i></div>`
       + `<div class="mid"><div class="lbig">${L.c.r} × ${fmt(L.c.rep, L.c.unit)}<small> ${L.c.unit}</small></div><button class="lbtn" data-act="liveNext">${L.next ? 'Next set' : 'Done'}</button></div>`
@@ -744,7 +805,7 @@ function homeView() {
       h += `<div class="island exp isx" role="group" aria-label="${esc(`OddPool expanded. Set ${L.setNo} of ${L.n}, ${L.label}`)}">`
         + `<div class="row1"><span>${ICON.goggles('#56DFF4')} ${esc(L.label)}<i>${L.c.lengths} lengths this set</i></span><span style="text-align:right"><i style="display:inline">Set</i> ${digits(L.setNo, L.n)}<i>${L.c.before} of ${L.c.total} lengths</i></span></div>`
         + `<div class="row2"><span class="ibig">${L.c.r} × ${fmt(L.c.rep, L.c.unit)}<small> ${L.c.unit}</small></span><button class="ibtn" data-act="liveNext">${L.next ? 'Next set' : 'Done'}</button></div>`
-        + `<div class="row3"><span>${L.c.k} ${L.c.k === 1 ? 'length' : 'lengths'} each · ${L.c.k % 2 ? 'alternate walls' : L.c.rest + ' s rest'}</span><b>${L.c.end === 'Start' ? '← Ends at Start' : 'Ends at Far →'}</b></div>`
+        + `<div class="row3"><span>${L.c.k} ${L.c.k === 1 ? 'length' : 'lengths'} each · ${restTxt(L.c.rest)}</span><b>${L.c.end === 'Start' ? '← Ends at Start' : 'Ends at Far →'}</b></div>`
         + `<div style="margin-top:4px">${miniLane(L.c, 'island')}</div></div>`;
       h += '<button class="sr" data-act="collapse">Close expanded view</button>';
     } else {
@@ -776,13 +837,21 @@ function sheetView() {
       + `<div class="pairs">${f('reps', 'Reps', 'numeric', r.reps)}${f('dist', 'Distance per rep', 'decimal', r.dist)}</div>`
       + `<div class="pairs"><label class="field"><span>Unit</span><select data-f="unit"><option value="m" ${r.unit === 'm' ? 'selected' : ''}>metres</option><option value="yd" ${r.unit === 'yd' ? 'selected' : ''}>yards</option></select></label>${f('rest', 'Rest (seconds)', 'numeric', r.rest)}</div>`;
     if (sh.i !== 'quick') {
-      body += `<label class="field"><span>Strategy for this set</span><select data-f="override"><option value="" ${!r.override ? 'selected' : ''}>Use workout setting</option><option value="keep" ${r.override === 'keep' ? 'selected' : ''}>Keep reps</option><option value="match" ${r.override === 'match' ? 'selected' : ''}>Match distance</option></select></label>`;
+      // app.md §04 "Expand a row for alternate choices": both results, tappable, inside the row's sheet.
+      const pu = S.pool.unit, alt = k => {
+        if (!v.ok) return '';
+        const res = solve(v.R, v.D, poolTicks(), k, S.ret), on = (r.override || S.wmode) === k;
+        const name = k === 'keep' ? 'Keep reps' : 'Match distance';
+        const tail = res.delta ? signed(res.delta, fmtU(Math.abs(res.delta), pu)) : 'matches the plan';
+        return `<button class="opt" role="radio" aria-checked="${on}" data-act="pickOverride" data-k="${k}"><span><b>${name}</b>${k === S.wmode ? ' <small>(workout setting)</small>' : ''}<br><small>${res.r} × ${fmt(res.rep, pu)} ${pu} · ${fmtU(res.actual, pu)} · ${tail}${res.fallback ? ' · Match can’t fit' : ''}</small></span>${on ? '<span class="check">✓</span>' : ''}</button>`;
+      };
+      body += v.ok ? `<div role="radiogroup" aria-label="Strategy for this set" style="margin:4px 0 8px"><div class="section" style="margin:6px 0;padding:8px 0 0">Strategy for this set</div>${alt('keep')}${alt('match')}</div>` : '';
       if (sh.i !== -1) body += `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn press" data-act="moveRow" data-d="-1" ${sh.i ? '' : 'disabled'}>Move up</button><button class="btn press" data-act="moveRow" data-d="1" ${sh.i < S.rows.length - 1 ? '' : 'disabled'}>Move down</button><button class="btn press" data-act="dupRow">Duplicate</button><button class="btn danger press" data-act="delRow" ${S.rows.length > 1 ? '' : 'disabled'}>Delete</button></div>`;
     }
   } else if (sh.type === 'settings') {
     title = 'Settings';
     const tg = (k, lab, note) => `<div class="toggleRow" style="margin:10px 0"><div><b id="st-${k}">${lab}</b><span>${note}</span></div><button class="sw" role="switch" aria-checked="${S.settings[k]}" aria-labelledby="st-${k}" data-act="setting" data-k="${k}"></button></div>`;
-    body = tg('live', 'Show workout on Lock Screen', 'While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch.')
+    body = tg('live', 'Show workout on Lock Screen', 'While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch.')
       + tg('hideNames', 'Hide set names there', 'Shows "Set 2" instead of your label.')
       + tg('haptics', 'Haptics', 'One tap when you save or pin. Never while typing.')
       + `<div class="toggleRow" style="margin:10px 0"><div><b id="st-reduced">Reduced effects</b><span>Calmer lane and stamp animations. OddPool also follows Reduce Motion in iOS.</span></div><button class="sw" role="switch" aria-checked="${S.simReduce}" aria-labelledby="st-reduced" data-act="simReduce"></button></div>`
@@ -797,6 +866,7 @@ function sheetView() {
       + cards.map((c, i) => `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;padding:6px 0;border-bottom:1px solid rgba(16,28,52,.1)"><span>${i + 1}. ${esc(c.label)} ${c.r} × ${fmt(c.rep, c.unit)} ${c.unit}</span><span>${c.end === 'Start' ? '← Start' : 'Far →'}</span></div>`).join('')
       + `<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="btn pri press" data-act="deckSaved" data-id="${x.id}">Open in Deck</button>`
       + `<button class="btn press" data-act="pin" data-id="${x.id}" ${S.pinned === x.id ? 'disabled' : ''}>${S.pinned === x.id ? 'Pinned to widget' : 'Pin to widget'}</button>`
+      + `<button class="btn press" data-act="dupSaved" data-id="${x.id}">Duplicate</button>`
       + `<button class="btn press" data-act="editSaved" data-id="${x.id}">Edit a copy</button>`
       + `<button class="btn press" data-act="share" data-id="${x.id}">Share image</button>`
       + `<button class="btn danger press" data-act="askDelete" data-id="${x.id}">Delete</button></div>`;
@@ -842,7 +912,7 @@ function render(focusSel) {
     + `<div class="screen${S.tab === 'convert' && S.mode === 'workout' ? ' tall' : ''}" ${inDeck || S.view !== 'app' ? 'aria-hidden="true"' : ''}>${screen}</div>`
     + tabsView()
     + (S.deck ? deckView() : '') + sys + sheetView() + alertView()
-    + `<div class="stamp" id="stamp" aria-hidden="true"><span class="check">✓</span>SAVED</div>`
+    + `<div class="stamp" id="stamp" aria-hidden="true"><span class="check">✓</span>${esc(S.stampText)}</div>`
     + (S.toast && S.view === 'app' && !S.deck ? `<div class="toast" role="status"><span>${esc(S.toast.msg)}</span>${S.toast.act ? `<button data-act="${S.toast.act}">${esc(S.toast.label)}</button>` : ''}</div>` : '')
     + `<div class="sr" aria-live="polite" id="live">${esc(S.say || '')}</div>`;
   phone.querySelector('.screen').scrollTop = keepScroll;
@@ -854,10 +924,21 @@ function render(focusSel) {
   syncNotes();
 }
 function say(msg) { S.say = msg; }
-function stamp() { S.stampNow = true; }
+function stamp(text = 'SAVED') { S.stampNow = true; S.stampText = text; }
+// app.md §04: confirm changed reps before pinning or exporting, with the rest change in seconds.
+function changedRepsMsg(x) {
+  const cards = cardsFrom(x.rows, x.mode, x.ret, x.pool);
+  const lines = cards.map((c, i) => {
+    const R = Number(x.rows[i].reps);
+    if (c.r === R) return null;
+    const dRest = (c.r - R) * c.rest;
+    return `${c.label}: ${R} → ${c.r} reps${dRest ? ` (${signed(dRest, Math.abs(dRest) + ' s')} rest)` : ''}`;
+  }).filter(Boolean);
+  return lines.length ? `${lines.join(' · ')}. Rest per break stays as written.` : '';
+}
 function toast(msg, act, label) {
   S.toast = {msg, act, label};
-  clearTimeout(S.toastT); S.toastT = setTimeout(() => { S.toast = null; render(); }, 3200);
+  clearTimeout(S.toastT); S.toastT = setTimeout(() => { S.toast = null; render(); }, act ? 6000 : 3200);
 }
 
 // ------------------------------------------------------------------ actions
@@ -865,7 +946,7 @@ const A = {
   tab(el) { S.tab = el.dataset.k; S.sheet = null; },
   mode(el) {
     if (el.dataset.k === S.mode) return;
-    if (el.dataset.k === 'workout' && S.rows.length === 1) S.rows = [{...S.quick, label: S.quick.label || 'Set 1'}];
+    if (el.dataset.k === 'workout' && S.rows.length === 1) S.rows = [quickAsRow()];
     S.mode = el.dataset.k;
   },
   settings() { S.sheet = {type: 'settings'}; },
@@ -885,16 +966,14 @@ const A = {
   },
   ret() { S.ret = !S.ret; S.savedQuick = false; say(S.ret ? 'Return after each rep on. Only even lengths.' : 'Return after each rep off.'); },
   save() {
-    const q = S.quick;
-    const v = validate(q), res = solve(v.R, v.D, poolTicks(), S.choice, S.ret);
-    const row = {...q, override: S.choice};
-    S.saved.unshift({id: S.nextId++, name: `${q.reps} × ${q.dist} ${q.unit} in ${S.pool.label}`, pool: S.pool, rows: [row], mode: S.choice, ret: S.ret});
+    const q = S.quick, choice = quickChoice();
+    if (!choice) return;
+    S.saved.unshift({id: S.nextId++, name: `${q.reps} × ${q.dist} ${q.unit} in ${S.pool.label}`, pool: S.pool, rows: [{...q, override: choice}], mode: choice, ret: S.ret});
     S.savedQuick = true; S.sample = false; stamp(); say('Saved. Find it in Saved.');
-    void res;
   },
   goSaved() { S.tab = 'saved'; S.toast = null; },
   addSet() {
-    if (S.mode === 'quick') { S.rows = [{...S.quick, label: S.quick.label || 'Set 1'}]; S.mode = 'workout'; }
+    if (S.mode === 'quick') { S.rows = [quickAsRow()]; S.mode = 'workout'; }
     S.sheet = {type: 'row', i: -1, draft: {label: '', reps: '', dist: '', unit: S.settings.units, rest: '15', override: null}};
   },
   newRow() { A.addSet(); },
@@ -905,19 +984,27 @@ const A = {
     if (sh.i === 'quick') { S.quick = {...sh.draft}; S.choice = null; S.sample = false; S.savedQuick = false; }
     else if (sh.i === -1) S.rows.push({...sh.draft});
     else S.rows[sh.i] = {...sh.draft};
-    S.sheet = null;
+    S.sheet = null; S.touched = true;
   },
   moveRow(el) {
     const i = S.sheet.i, j = i + Number(el.dataset.d);
-    [S.rows[i], S.rows[j]] = [S.rows[j], S.rows[i]]; S.sheet = null; say(`Moved to position ${j + 1}. Walls updated.`);
+    [S.rows[i], S.rows[j]] = [S.rows[j], S.rows[i]]; S.sheet = null; S.touched = true; say(`Moved to position ${j + 1}. Walls updated.`);
   },
-  dupRow() { S.rows.splice(S.sheet.i + 1, 0, {...S.rows[S.sheet.i]}); S.sheet = null; say('Set duplicated.'); },
+  dupRow() { S.rows.splice(S.sheet.i + 1, 0, {...S.rows[S.sheet.i]}); S.sheet = null; S.touched = true; say('Set duplicated.'); },
   delRow() {
-    const i = S.sheet.i, gone = S.rows.splice(i, 1)[0]; S.sheet = null;
+    const i = S.sheet.i, gone = S.rows.splice(i, 1)[0]; S.sheet = null; S.touched = true;
     S.undo = {i, gone}; toast(`Deleted ${gone.label || 'set'}.`, 'undoRow', 'Undo');
   },
   undoRow() { if (S.undo) { S.rows.splice(S.undo.i, 0, S.undo.gone); S.undo = null; S.toast = null; } },
-  demo() { S.rows = DEMO.map(r => ({...r})); S.wmode = 'match'; S.pool = POOLS[0]; say('Demo workout loaded. Match distance, 20 m pool.'); },
+  demo() {
+    replaceDraft(() => { S.rows = DEMO.map(r => ({...r})); S.wmode = 'match'; S.pool = POOLS[0]; }, 'Demo workout loaded.');
+    say('Demo workout loaded. Match distance, 20 m pool.');
+  },
+  undoDraft() {
+    if (!S.draftUndo) return;
+    Object.assign(S, JSON.parse(S.draftUndo)); S.draftUndo = null; S.toast = null; say('Your earlier draft is back.');
+  },
+  pickOverride(el) { const k = el.dataset.k; S.sheet.draft.override = k === S.wmode ? null : k; },
   wmode(el) { S.wmode = el.dataset.k; },
   saveWorkout() { S.sheet = {type: 'name', name: 'My workout'}; },
   saveNamed() {
@@ -926,18 +1013,17 @@ const A = {
     S.sheet = null; stamp(); say('Saved. Find it in Saved.');
   },
   deckWorkout() { openDeck(cardsFrom(S.rows, S.wmode, S.ret, S.pool), 'This workout'); },
-  deckQuick() { openDeck(cardsFrom([{...S.quick, override: S.choice}], S.choice, S.ret, S.pool), `${S.quick.reps} × ${S.quick.dist} ${S.quick.unit}`); },
+  deckQuick() { const c = quickChoice(); openDeck(cardsFrom([{...S.quick, override: c}], c, S.ret, S.pool), `${S.quick.reps} × ${S.quick.dist} ${S.quick.unit}`); },
   openSaved(el) { S.sheet = {type: 'saved', id: Number(el.dataset.id)}; },
   deckSaved(el) { const x = S.saved.find(y => y.id === Number(el.dataset.id)); openDeck(cardsFrom(x.rows, x.mode, x.ret, x.pool), x.name); },
   pin(el) {
     const id = Number(el.dataset.id), cur = S.saved.find(x => x.id === S.pinned), x = S.saved.find(y => y.id === id);
-    const doPin = () => { S.pinned = id; S.sheet = null; stamp(); toast(`Pinned. Add the OddPool widget to see it.`); };
+    const doPin = () => { S.pinned = id; S.sheet = null; stamp('PINNED'); toast(`Pinned. Add the OddPool widget to see it.`); };
     const askReplace = () => cur ? ask(`Replace “${cur.name}”?`, `The widget will show “${x.name}” instead. “${cur.name}” stays in Saved.`,
       [{label: 'Replace', bold: true, fn: doPin}, {label: 'Cancel', fn: () => {}}]) : doPin();
-    const changed = cardsFrom(x.rows, x.mode, x.ret, x.pool).map((c, i) => [c, x.rows[i]]).filter(([c, r]) => String(c.r) !== String(r.reps));
-    if (changed.length) {
-      ask('Pin with changed reps?', changed.map(([c, r]) => `${c.label}: ${r.reps} → ${c.r} reps`).join(' · ') + '. Rest breaks change with them.',
-        [{label: 'Pin', bold: true, fn: () => { if (cur) { S.alert = null; askReplace(); } else doPin(); }}, {label: 'Cancel', fn: () => {}}]);
+    const msg = changedRepsMsg(x);
+    if (msg) {
+      ask('Pin with changed reps?', msg, [{label: 'Pin', bold: true, fn: askReplace}, {label: 'Cancel', fn: () => {}}]);
       return;
     }
     if (cur) ask(`Replace “${cur.name}”?`, `The widget will show “${x.name}” instead. “${cur.name}” stays in Saved.`,
@@ -946,10 +1032,20 @@ const A = {
   },
   editSaved(el) {
     const x = S.saved.find(y => y.id === Number(el.dataset.id));
-    S.rows = x.rows.map(r => ({...r})); S.wmode = x.mode; S.ret = x.ret; S.pool = x.pool; S.mode = 'workout'; S.tab = 'convert'; S.sheet = null;
-    toast('Editing a copy. The saved one stays as it is.');
+    S.tab = 'convert'; S.sheet = null;
+    replaceDraft(() => { S.rows = x.rows.map(r => ({...r})); S.wmode = x.mode; S.ret = x.ret; S.pool = x.pool; S.mode = 'workout'; },
+      'Editing a copy. The saved one stays as it is.');
   },
-  share() { S.sheet = {type: 'share'}; },
+  dupSaved(el) {
+    const x = S.saved.find(y => y.id === Number(el.dataset.id)), name = `${x.name} 2`;
+    S.saved.unshift({...x, id: S.nextId++, name, rows: x.rows.map(r => ({...r}))});
+    S.sheet = null; toast(`Duplicated as “${name}”.`); say(`Duplicated as ${name}.`);
+  },
+  share(el) {
+    const x = S.saved.find(y => y.id === Number(el.dataset.id)), msg = changedRepsMsg(x);
+    if (msg) { ask('Share with changed reps?', msg, [{label: 'Share', bold: true, fn: () => { S.sheet = {type: 'share'}; }}, {label: 'Cancel', fn: () => {}}]); return; }
+    S.sheet = {type: 'share'};
+  },
   shareTo(el) { S.sheet = null; toast(`Shared with ${el.dataset.k}.`); },
   askDelete(el) {
     const id = Number(el.dataset.id), x = S.saved.find(y => y.id === id);
@@ -957,7 +1053,13 @@ const A = {
       S.saved = S.saved.filter(y => y.id !== id); if (S.pinned === id) S.pinned = null; S.sheet = null; say('Deleted.');
     }}, {label: 'Cancel', bold: true, fn: () => {}}]);
   },
-  loadSample() { const keep = {saved: S.saved, pinned: S.pinned, nextId: S.nextId, settings: S.settings}; S = {...fresh(), ...keep}; },
+  loadSample() {
+    const keep = {saved: S.saved, pinned: S.pinned, nextId: S.nextId, settings: S.settings, device: S.device, simReduce: S.simReduce, resume: S.resume};
+    const before = draftSnap(), dirty = S.touched;
+    clearTimeout(S.toastT);
+    S = {...fresh(), ...keep};
+    if (dirty) { S.draftUndo = before; toast('Sample loaded. Your earlier draft was replaced.', 'undoDraft', 'Undo'); }
+  },
   erase() {
     ask('Erase all data?', 'Saved workouts, pools and settings are removed from this iPhone. This cannot be undone.',
       [{label: 'Erase', destructive: true, fn: () => { const d = S.device; S = fresh(); S.saved = []; S.pinned = null; S.device = d; }}, {label: 'Cancel', bold: true, fn: () => {}}]);
@@ -974,7 +1076,13 @@ const A = {
   deckPrev() { deckStep(-1); },
   endDeck() {
     ask('End workout?', 'Deck keeps your place if you open this workout again. The Lock Screen activity ends now.',
-      [{label: 'End workout', destructive: true, fn: () => { S.deck = null; S.live = null; S.view = 'app'; }}, {label: 'Keep going', bold: true, fn: () => {}}]);
+      [{label: 'End workout', destructive: true, fn: () => { S.resume[S.deck.name] = S.deck.i; S.deck = null; S.live = null; S.view = 'app'; }}, {label: 'Keep going', bold: true, fn: () => {}}]);
+  },
+  undoDone() {
+    const d = S.deck, n = d.cards.length;
+    d.done = false; d.i = n - 1; d.dir = 'fade';
+    if (S.settings.live) S.live = {i: d.i};
+    say(`Back on set ${n} of ${n}. The Lock Screen shows it again.`);
   },
   closeDeck() { S.deck = null; if (S.live && !S.live.done) S.live = null; S.view = 'app'; },
   liveNext(el, ev) { ev.stopPropagation(); deckStep(1); if (S.deck && S.deck.done) S.view = S.view === 'lock' ? 'lock' : 'home'; },

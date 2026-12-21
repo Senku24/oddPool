@@ -125,6 +125,8 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 - Round 7 (2026-12-21): round 4 screens at 375 and 440 pt (SE fixes: Summary footer fade, pinned Share image action, pin sheet height); Workout one set, reorder, per-set override; Pools named pool and delete; Increase Contrast and Differentiate Without Color passes (`design/screens/a11y/`).
 - Round 8 (2026-12-21): P1-11 App Store frames (`design/store/`, layout with stand-in screens) and P1-12 clickable first-minute prototype (`design/prototype/index.html`). See `design/review-rounds-6-8.md`. Next: P1-13 `design.md`.
 - Round 9 (2026-12-21): workout Live Activity designs (`design/live-activity/`, ADR 0004, Apple_Guidelines.md §6A); prototype rebuilt so every control works with the real §05 solver, plus a Live Activity simulation; lane Start/Far labels moved clear of walls and corners; design-council and council reviews in `design/review-round-9.md`.
+- Round 10 (2026-12-21): round-9 findings fixed in the prototype and mockups (whole-set finish wall, Match-impossible warning, per-row differences and 10% flag, Undo for replaced drafts, changed-reps confirm before Share, Deck resume and undo Done, Live Activity copy); see `design/review-round-10.md`.
+- Round 10 (2026-12-21): round-9 findings fixed in the prototype and mockups (whole-set finish wall, Match-impossible warning, per-row differences and 10% flag, Undo for replaced drafts, changed-reps confirm before Share, Deck resume and undo Done, Live Activity copy); see `design/review-round-10.md`.
 
 ### 4.4 Phase 1 exit criteria
 
