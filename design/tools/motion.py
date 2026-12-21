@@ -23,6 +23,10 @@ MOTION = {
     "deckNext": dict(ms=180, curve="easeInOut", swiftui=".easeInOut(duration: 0.18) + .move(edge:)",
                      what="Card slides in the direction of travel (Next: from the right)",
                      fallback="Crossfade 180 ms"),
+    "liveActivity": dict(ms="180–600", curve="system content transitions (≤ 2 s per HIG)",
+                         swiftui=".contentTransition(.numericText()) on the set number; ActivityKit animates between states",
+                         what="Next set: number rolls, labels fade, mini lane redraws",
+                         fallback="Values swap in place; Flip sits at the end wall. Nothing animates on Always-On"),
 }
 LANE_MS = {"1 length": 450, "2 lengths": 600, "compressed route": 700}
 RULES = [
@@ -124,7 +128,7 @@ def storyboard_stamp():
 
 
 def motion_sheet():
-    W, H = 960, 900
+    W, H = 960, 964
     b = text(40, 60, "Motion", 34, 900, INK)
     b += text(40, 88, "Motion explains a change. It never carries the answer.", 15, 600, "rgba(16,28,52,0.72)")
     cols = [(40, "Trigger"), (190, "What moves"), (470, "Duration · curve"), (680, "Reduce Motion fallback")]
@@ -133,7 +137,8 @@ def motion_sheet():
         b += text(x, y, h, 13, 800, "rgba(16,28,52,0.72)")
     b += rect(40, y + 10, 880, 2, 1, fill=INK)
     names = {"press": "Press", "strategyChange": "Change strategy", "laneResolve": "Resolve distance",
-             "stamp": "Save or pin", "deckNext": "Deck next"}
+             "stamp": "Save or pin", "deckNext": "Deck next",
+             "liveActivity": "Live Activity"}
     for i, (k, m) in enumerate(MOTION.items()):
         ry = y + 46 + i * 64
         b += text(40, ry, names[k], 15, 800, INK)
@@ -145,7 +150,7 @@ def motion_sheet():
             b += text(680, ry + j * 18, ln, 13, 600, INK)
         b += rect(40, ry + 30, 880, 1, 0, fill="rgba(16,28,52,0.15)")
     # press demo
-    y = 490
+    y = 554
     b += text(40, y, "Press", 18, 800, INK)
     b += panel(40, y + 16, 160, 90, "light", fill=WATER)
     b += text(56, y + 52, "Rest", 15, 800, INK)
@@ -163,7 +168,7 @@ def motion_sheet():
     b += rect(774, y + 26, tw("10", 40, 900) + 12, 48, 8, fill="none", stroke=PUNCH, sw=3.5)
     b += text(600, y + 100, "Digits roll; the original stays reachable in the other panel.", 12, 600, "rgba(16,28,52,0.72)")
     # deck next
-    y = 660
+    y = 724
     b += text(40, y, "Deck next", 18, 800, INK)
     b += panel(40, y + 16, 150, 100, "light", fill=WATER)
     b += text(56, y + 52, "Set 3", 15, 800, INK)

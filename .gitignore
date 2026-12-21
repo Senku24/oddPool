@@ -26,3 +26,4 @@ Configs/Local.xcconfig
 # Python bytecode (design tooling)
 __pycache__/
 *.pyc
+.npm-cache/

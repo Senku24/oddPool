@@ -13,7 +13,7 @@
 | build_mockups.py | Entry point: writes every SVG plus tokens.json, contrast.md and design/index.html (gallery built from the same list) |
 | kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()`; `flip()` takes a `lens` colour, and draws pose extras in Paper on dark; `use_a11y()` draws Increase Contrast / Differentiate Without Color passes |
 | chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, large-title nav, tab bar, sheet, alert/dialog, context menu, segmented control, toast, keyboard, scroll-edge fade |
-| parts.py | Comic content parts: hero numbers with change marks, lane route (incl. starting at Far), square panel, field, error line, callout, toggle row, summary panel, wrapping badges, small widget preview |
+| parts.py | Comic content parts: hero numbers with change marks, lane route (incl. starting at Far; Start/Far labels sit in their own strip under the walls), square panel, field, error line, callout, toggle row, summary panel, wrapping badges, small widget preview |
 | convert.py | Convert tab, Quick mode: first-minute screens (any device) and §05 edge states |
 | workout.py | Convert tab, Workout mode: sample fixture, expanded set, set error, delete + undo, confirm, empty, summary states sheet |
 | pools.py | Pools sheet: presets + saved pools, custom pool (33.3 / 33,3 / invalid) |
@@ -28,7 +28,10 @@
 | motion.py | Motion tokens (motion.json), spec sheet, lane and stamp storyboards |
 | states.py | Round 7 states: Workout one set, reorder, per-set override; Pools named pool and delete |
 | store.py | App Store frames: caption + phone with a nested screen, review sheet |
-| prototype.py | Builds design/prototype/index.html (inline CSS/JS, Flip symbols from kit.flip) |
+| prototype.py | Builds design/prototype/index.html: inlines prototype_app.css and prototype_app.js, adds Flip symbols from kit.flip |
+| prototype_app.css | Prototype styles (tokens mirror kit.py) |
+| prototype_app.js | Prototype app: app.md §05 solver in integer ticks with a fixture self-check, every tab, sheet and Deck, and the Live Activity simulation |
+| live.py | Workout Live Activity (ADR 0004): compact, minimal, limited, expanded and Lock Screen views, reference sheet, next-set storyboard, Lock and Home Screen phones |
 | ax.py | Launch screen and accessibility XL (AX3) layouts for Convert, Deck and Saved |
 
 ## Rules for this folder
@@ -44,4 +47,5 @@
 - Used by: design/tokens, design/flip, design/components, design/screens
 
 ## Related docs
-- design/review-round-1.md, review-round-3.md, review-round-4.md, review-round-5.md
+- design/review-round-1.md, review-round-3.md, review-round-4.md, review-round-5.md, review-round-9.md
+- docs/decisions/0004-workout-live-activity.md, Apple_Guidelines.md §6A

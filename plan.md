@@ -124,6 +124,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 - Round 6 (2026-12-21): P1-09 motion spec (tokens in motion.json, spec sheet, lane and stamp storyboards with Reduce Motion endpoints), P1-10 copy deck (`design/copy/strings.md`). Strategy badges now use app.md wording ("2 extra reps", "2 extra rest breaks"). Owner confirmed the goggles motif for tinted and Lock Screen widgets.
 - Round 7 (2026-12-21): round 4 screens at 375 and 440 pt (SE fixes: Summary footer fade, pinned Share image action, pin sheet height); Workout one set, reorder, per-set override; Pools named pool and delete; Increase Contrast and Differentiate Without Color passes (`design/screens/a11y/`).
 - Round 8 (2026-12-21): P1-11 App Store frames (`design/store/`, layout with stand-in screens) and P1-12 clickable first-minute prototype (`design/prototype/index.html`). See `design/review-rounds-6-8.md`. Next: P1-13 `design.md`.
+- Round 9 (2026-12-21): workout Live Activity designs (`design/live-activity/`, ADR 0004, Apple_Guidelines.md §6A); prototype rebuilt so every control works with the real §05 solver, plus a Live Activity simulation; lane Start/Far labels moved clear of walls and corners; design-council and council reviews in `design/review-round-9.md`.
 
 ### 4.4 Phase 1 exit criteria
 
@@ -360,6 +361,7 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 | P6-02 | Save position on interruption; landscape layout |
 | P6-03 | Share card view; `ImageRenderer` → opaque PNG; pagination at row boundaries |
 | P6-04 | Preview sheet + `ShareLink`; omit pool names/notes by default; clean temp files |
+| P6-05 | Workout Live Activity (ADR 0004): `ActivityAttributes`, compact/minimal/expanded/Lock Screen views, `LiveActivityIntent` Next set, start on Deck open, end on Done with 15 min summary |
 
 ### Phase 7 — Widgets + deep links
 | ID    | Task |
@@ -370,12 +372,13 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 | P7-04 | Empty state, gallery previews (preview data only), VoiceOver labels |
 | P7-05 | `DeepLinkRouter`, cold/warm launch validation, stale-link fallback |
 | P7-06 | Physical-device verification (signing + App Group provisioned) |
+| P7-07 | Live Activity on a physical iPhone with and without a Dynamic Island; StandBy; Apple_Guidelines.md §6A checklist |
 
 ### Phase 8 — Pace + Settings
 | ID    | Task |
 | ----- | ---- |
 | P8-01 | Pace screen + validation |
-| P8-02 | Settings: units, haptics, reduced effects, reset sample, privacy/support links, erase data |
+| P8-02 | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), reset sample, privacy/support links, erase data |
 
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |
@@ -464,6 +467,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D1 | Design phase (Phase 1) runs **before** the core engine, whereas `app.md` §09 starts with core + 8 × 50 example | Owner instruction: finalize design and frontend first. After Phase 1, build order follows `app.md` §09 |
 | D2 | Build with Xcode 26 / iOS 26 SDK while keeping iOS 17 deployment target | App Store upload requirement since 2026-04-28 |
 | D3 | Share uses `UIActivityViewController` with Save Image (`.saveToCameraRoll`) excluded, not `ShareLink` | Save Image needs a Photos usage string, which agents.md §3 forbids; `ShareLink` can't exclude it. ADR 0003 |
+| D4 | Adds a workout **Live Activity** (Dynamic Island + Lock Screen) showing the current Deck set with one Next set button | Owner request 2026-12-21. Set-based, no timers, no permissions. ADR 0004, Apple_Guidelines.md §6A |
 
 ---
 

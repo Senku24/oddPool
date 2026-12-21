@@ -64,17 +64,19 @@ def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", mar
     d, L = dev(), layout()
     w = w or d.w - 2 * x
     out = panel(x, y, w, h, t, fill=WATER)
-    left, right = x + 34, x + w - 34
-    top, bot = y + 50, y + h - 24
+    # Walls sit inside the panel's corner radius; their labels get their own strip under the walls so the
+    # text never touches a wall, a rope or the rounded border.
+    left, right = x + 42, x + w - 42
+    top, bot = y + 48, y + h - 30
     ropes = int((right - left - 12) / 20)
-    for yy in (top - 8, bot + 6):
+    for yy in (top - 8, bot + 4):
         for i in range(ropes + 1):
             fx = left + 6 + i * ((right - left - 12) / ropes)
             out += f'<circle cx="{fx:.1f}" cy="{yy}" r="2.6" fill="{PAPER}" stroke="{INK}" stroke-width="1.3"/>'
-    out += rect(left - 10, top - 16, 10, bot - top + 30, 4, fill=INK)
-    out += rect(right, top - 16, 10, bot - top + 30, 4, fill=INK)
-    out += text(left - 5, y + h - 6, "Start", 13, 700, INK, "middle")
-    out += text(right + 5, y + h - 6, "Far", 13, 700, INK, "middle")
+    out += rect(left - 10, top - 16, 10, bot - top + 24, 4, fill=INK)
+    out += rect(right, top - 16, 10, bot - top + 24, 4, fill=INK)
+    out += text(left - 5, y + h - 8, "Start", 13, 700, INK, "middle")
+    out += text(right + 5, y + h - 8, "Far", 13, 700, INK, "middle")
     out += text(x + 16, y + 30, title, 17, 800, INK)
     if note:
         out += text(x + w - 16, y + 30, note, 13, 600, INK, "end")
@@ -107,7 +109,7 @@ def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", mar
             px = Lx + (Rx - Lx) * partial
             out += seg(Lx, px - 14, yy) + seg(px + 16, Rx, yy, dashed=True)
             out += flip(px + 2, yy - 4, fsz, "puzzled", "right", t, ghost=True)
-            out += text(px, y + h - 6, partial_label, 13, 700, INK, "middle", True)
+            out += text(px, y + h - 8, partial_label, 13, 700, INK, "middle", True)
         elif last:
             end = Rx - 46 if ltr else Lx + 46
             out += seg(a, end, yy)
@@ -130,7 +132,7 @@ def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", mar
         frac, lab = marker
         mx = Lx + (Rx - Lx) * frac
         out += f'<path d="M{mx:.1f},{ys[0] - 12:.1f} V{bot + 2:.1f}" stroke="{INK}" stroke-width="2" stroke-dasharray="3 3"/>'
-        out += text(mx, y + h - 6, lab, 13, 700, INK, "middle", True)
+        out += text(mx, y + h - 8, lab, 13, 700, INK, "middle", True)
     return out
 
 

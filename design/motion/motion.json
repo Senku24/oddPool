@@ -34,6 +34,13 @@
       "swiftui": ".easeInOut(duration: 0.18) + .move(edge:)",
       "what": "Card slides in the direction of travel (Next: from the right)",
       "fallback": "Crossfade 180 ms"
+    },
+    "liveActivity": {
+      "ms": "180–600",
+      "curve": "system content transitions (≤ 2 s per HIG)",
+      "swiftui": ".contentTransition(.numericText()) on the set number; ActivityKit animates between states",
+      "what": "Next set: number rolls, labels fade, mini lane redraws",
+      "fallback": "Values swap in place; Flip sits at the end wall. Nothing animates on Always-On"
     }
   },
   "laneDurationsMs": {

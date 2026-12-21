@@ -1,12 +1,14 @@
 # Apple_Guidelines.md — Apple rules OddPool must follow
 
-> Reference for every agent. Researched 2026-12-21 from Apple's App Review Guidelines, Human Interface Guidelines (Widgets) and App Store Connect upcoming-requirements notices.
+> Reference for every agent. Researched 2026-12-21 from Apple's App Review Guidelines, Human Interface Guidelines (Widgets, Live Activities), ActivityKit documentation and App Store Connect upcoming-requirements notices.
 > Apple changes these rules often. Items marked **[verify]** must be re-checked against developer.apple.com at the start of Phase 10 (release prep). When you re-check, update the date above.
 
 Primary sources:
 - App Review Guidelines — https://developer.apple.com/app-store/review/guidelines/
 - Human Interface Guidelines — https://developer.apple.com/design/human-interface-guidelines/
 - HIG Widgets — https://developer.apple.com/design/human-interface-guidelines/widgets
+- HIG Live Activities — https://developer.apple.com/design/human-interface-guidelines/live-activities
+- ActivityKit — https://developer.apple.com/documentation/activitykit
 - WidgetKit strategy — https://developer.apple.com/documentation/widgetkit/developing-a-widgetkit-strategy/
 - Privacy manifest files — https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
 - Upcoming requirements — https://developer.apple.com/news/upcoming-requirements/
@@ -45,7 +47,9 @@ Primary sources:
 | **2.5.4** Background | Background modes only for intended purposes | No background modes |
 | **2.5.9** System behavior | Don't alter standard switches/UI behaviors | Native controls; standard gestures |
 | **2.5.14** Recording user activity | Explicit consent for recording | We record nothing |
-| **2.5.16** Widgets | Widgets must relate to app content and functionality | Widgets show the pinned plan only |
+| **2.5.16** Widgets | Widgets must relate to app content and functionality | Widgets show the pinned plan only; the Live Activity shows the open Deck set only |
+| **4.5.3** No spam | Don't use Live Activities or notifications for marketing or spam | The Live Activity shows the workout only, with no promotions (§6A) |
+| **4.5.4** Push | Apps must not require push notifications to function | We use no push at all; the Live Activity is updated locally (§6A) |
 | **4.1** Copycats | Original ideas, no copied UI/name/icon | Original comic style and mascot Flip |
 | **4.2** Minimum functionality | Must be useful and "app-like" | Converter, saved plans, deck, export, widgets, pace |
 | **4.2.3** Standalone | Works without other apps or downloads | Fully offline |
@@ -167,6 +171,72 @@ Rules:
 
 ---
 
+## 6A / Live Activities (workout in the Dynamic Island and on the Lock Screen, ADR 0004)
+
+Sources, read 2026-12-21:
+- HIG Live Activities — https://developer.apple.com/design/human-interface-guidelines/live-activities
+- ActivityKit — https://developer.apple.com/documentation/activitykit
+- Displaying live data with Live Activities — https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities
+- App Review Guidelines 4.5.3, 4.5.4, 2.5.16
+
+### What Apple requires
+- **Every presentation:** compact leading and trailing, minimal, expanded, and Lock Screen.
+  - The Lock Screen view also appears as a banner on iPhones without a Dynamic Island, in StandBy (scaled 2×), in the Apple Watch Smart Stack, on CarPlay (buttons disabled) and in the Mac menu bar.
+  - Design for all of them at once. Don't assume the Dynamic Island.
+- **Sizes (pt):**
+  - 393 pt iPhones:
+    - Compact: about 52.33 × 36.67 per side.
+    - Minimal: 36.67–45 × 36.67.
+    - Expanded and Lock Screen: 371 wide, 84–160 high.
+  - 430/440 pt iPhones: 408 wide.
+  - When another app shares the island (`isDynamicIslandLimitedInWidth`), the minimal view gets only a 28 pt circle.
+  - Images must not exceed the presentation size, or the activity won't start.
+- **Background:** the Dynamic Island is always black, so don't paint a background there. Tint the key line to match. A custom background is allowed only on the Lock Screen, and it must work in light, dark and StandBy Night Mode (red tint).
+- **Content:**
+  - Large, heavy text.
+  - Only what changes during the task.
+  - No sensitive data. People can see the Lock Screen.
+  - Don't repeat the app icon or name as decoration.
+- **Interaction:**
+  - At most one interactive element, built as a `Button` or `Toggle` backed by an App Intent (`LiveActivityIntent`).
+  - Tapping elsewhere opens the app at the matching screen.
+  - Don't draw attention to the Dynamic Island from inside the app.
+- **Updates:**
+  - Update only when content changes. Alert only for essential events.
+  - Animations last at most 2 s, and nothing animates on Always-On.
+  - Live Activities can't use the network. The app updates them through ActivityKit, and push updates are optional (4.5.4: push must not be required).
+- **Lifecycle:**
+  - Start when people begin the task, and offer an in-app off switch.
+  - End immediately when the task ends; a custom dismissal can keep the final state for a while (we use 15 min).
+  - The system ends an activity after 8 h active plus up to 4 h on the Lock Screen.
+- **App Review:**
+  - 4.5.3: no marketing, ads or spam in Live Activities.
+  - 2.5.16: the activity must relate to the app's real content.
+
+### OddPool decisions
+| Topic | Decision |
+| ----- | -------- |
+| What it tracks | The current **Deck set**, one set at a time (app.md §04). No timers, no pace, no coaching |
+| Presentations | Compact: goggles + "2/5". Minimal: progress ring with the set number. Expanded and Lock Screen: set label, "10 × 40 m", "Set 2/5", lengths, end wall, mini lane, next set |
+| Button | One: "Next set" ("Done" on the last set) via `LiveActivityIntent`, which runs in the app's process. The app stays the only writer |
+| Start / end | Starts when Deck opens if Settings → "Show workout on Lock Screen" is on (default on). Ends on Done or End workout with a 15 min "Workout done" summary |
+| Alerts | None. Updates are silent, so notch iPhones show it on the Lock Screen only |
+| Privacy | No pool names or notes. "Hide set names there" shows "Set 2" instead of labels |
+| Info.plist | `NSSupportsLiveActivities = YES`. No `NSSupportsLiveActivitiesFrequentUpdates`, no push entitlement |
+| Permissions | None. Live Activities need no notification permission. People can also turn them off in iOS Settings → OddPool |
+| Motion | Set number rolls 200 ms, mini lane redraws 600 ms, labels cross-fade 180 ms; Reduce Motion swaps values |
+| Accessibility | One VoiceOver label per presentation: "Set 2 of 5, Free. 10 times 40 metres, 2 lengths each. Ends at the start wall." Button label "Next set". Text scales with Dynamic Type within Apple's size limits |
+
+- [ ] Compact, minimal, expanded and Lock Screen views built and checked on a physical iPhone with a Dynamic Island **and** one without.
+- [ ] Limited-width minimal view (28 pt) checked with two Live Activities running.
+- [ ] StandBy and Night Mode checked; nothing animates on Always-On.
+- [ ] Next set from the Lock Screen advances Deck when the app is in the background; Done ends the activity.
+- [ ] Turning the Settings toggle off ends any running activity.
+- [ ] No pool names or notes appear; hide-names setting verified.
+- [ ] Info.plist has `NSSupportsLiveActivities` and no push or notification keys.
+
+---
+
 ## 7 / Data storage and App Groups
 
 - Store user data in **Application Support** (not Documents, not Caches) so it is backed up but not exposed in Files.
@@ -194,5 +264,6 @@ Rules:
 - [ ] Dynamic Type, VoiceOver, Reduce Motion, Dark Mode, contrast checked for UI changes.
 - [ ] Hit targets ≥ 44 pt (Deck 56 pt).
 - [ ] Widgets: rendering modes, `containerBackground`, deep link validated, no private data.
+- [ ] Live Activity: all four presentations, one button, silent updates, ends on Done, off switch works (§6A).
 - [ ] System chrome left native (Liquid Glass).
 - [ ] No metadata/marketing claims about training intensity or health outcomes.

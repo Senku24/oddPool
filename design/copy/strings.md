@@ -247,6 +247,34 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | widget.gallery.name | Pinned plan |
 | widget.gallery.description | Lengths and total for the plan you pinned. |
 
+## 12A / Live Activity (ADR 0004)
+
+No exclamation marks, no timers, no coaching. Labels hidden when "Hide set names there" is on ("Set 2").
+
+| Key | String |
+| --- | ------ |
+| live.compact.count | %d/%d |
+| live.set | Set %d/%d |
+| live.lengthsThisSet | %d lengths this set |
+| live.progress | %d of %d lengths done |
+| live.each | %d lengths each (singular: length) |
+| live.alternate | alternate walls |
+| live.endsAt | Ends at Start / Ends at Far |
+| live.next | Next: %@ |
+| live.lastSet | Last set |
+| live.button.next / done | Next set / Done |
+| live.done.title | Workout done |
+| live.done.body | %d lengths in a %@ pool |
+| live.done.footer | Tap to see the summary. This clears in 15 minutes. |
+| settings.live | Show workout on Lock Screen |
+| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. |
+| settings.live.hideNames | Hide set names there |
+| settings.live.hideNames.footer | Shows "Set 2" instead of your label. |
+| deck.live.hint | Also on the Lock Screen and Dynamic Island. |
+| a11y.live | Set %d of %d, %@. %@. %@. Ends at the %@ wall. |
+| a11y.live.compact | OddPool, set %d of %d |
+| a11y.live.button | Next set (last set: Done) |
+
 ## 13 / Errors (validation, plan.md §7.2)
 
 All inline under the field, with a warning glyph. The field keeps the typed value and gets focus. No result and no export until fixed.
