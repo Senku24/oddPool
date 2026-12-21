@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** in progress (round 5 delivered 2026-12-21: widgets, app icon, launch screen, large text)
+**Status:** in progress (rounds 6–8 delivered 2026-12-21: motion, copy, sizes, missing states, accessibility passes, store frames, prototype)
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -16,6 +16,7 @@
 | review-round-3.md | Round 3: Workout, Pools, edge states, three sizes; decisions to confirm |
 | review-round-4.md | Round 4: Saved, pin, Deck, Summary, Pace, Settings, Share; decisions to confirm |
 | review-round-5.md | Round 5: widgets, icon, launch, large text; Phase 1 status and what is left |
+| review-rounds-6-8.md | Rounds 6–8: motion, copy deck, sizes, states, accessibility passes, store frames, prototype; status |
 | tools/ | Python generator (build_mockups.py + modules): every SVG and index.html from one token set |
 | tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
 | components/ | components-sheet.svg |
@@ -24,10 +25,10 @@
 | screens/ | Every screen and state, launch screen and large-text layouts |
 | widgets/ | Widget families, rendering modes, Home and Lock Screen context |
 | export/ | Share PNG card pages (1-page sample, 2-page long workout) |
-| motion/ | (later round) Animation specs + storyboards |
-| copy/ | (later round) Strings and voice |
-| store/ | (later round) App Store screenshot frames |
-| prototype/ | (later round) Clickable HTML prototype |
+| motion/ | Motion tokens, spec sheet, lane and stamp storyboards |
+| copy/ | Copy deck: voice, strings, errors, VoiceOver labels |
+| store/ | App Store screenshot frames (layout, stand-in screens) |
+| prototype/ | Clickable first-minute HTML prototype |
 
 ## Rules for this folder
 - Design system = app.md §06 tokens (+ proposed additions in tokens.json), styled as direction A "Comic Print". Not the kshv-taste house style.

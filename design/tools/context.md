@@ -27,6 +27,8 @@
 | icon.py | App icon art and masters (default, dark, tinted), icon sheet |
 | motion.py | Motion tokens (motion.json), spec sheet, lane and stamp storyboards |
 | states.py | Round 7 states: Workout one set, reorder, per-set override; Pools named pool and delete |
+| store.py | App Store frames: caption + phone with a nested screen, review sheet |
+| prototype.py | Builds design/prototype/index.html (inline CSS/JS, Flip symbols from kit.flip) |
 | ax.py | Launch screen and accessibility XL (AX3) layouts for Convert, Deck and Saved |
 
 ## Rules for this folder
