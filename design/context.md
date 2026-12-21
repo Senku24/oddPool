@@ -34,7 +34,8 @@
 | prototype/ | Clickable HTML prototype of the whole app, with a Live Activity simulation |
 
 ## Rules for this folder
-- Design system = app.md §06 tokens (+ proposed additions in tokens.json), styled as direction A "Comic Print". Not the kshv-taste house style.
+- Design system = app.md §06 tokens plus the five additions approved in design.md §2.2, styled as direction A "Comic Print". Not the kshv-taste house style.
+- `design.md` (root) is the spec. These files are its sources; change both together.
 - SVGs and index.html are **generated**: edit design/tools/ and re-run build_mockups.py; never hand-edit generated files.
 - Original vector art only. No stock, emoji stand-ins or AI raster art as final assets.
 - Design at real point sizes: 375×667, 393×852, 440×956. Light + dark for every screen.

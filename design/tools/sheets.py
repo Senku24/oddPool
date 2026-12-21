@@ -154,5 +154,5 @@ def contrast_md():
 
 
 def tokens_json():
-    return json.dumps({"version": "0.1-draft", "brand": BRAND, "proposedAdditions": EXTRA, "themes": THEMES,
+    return json.dumps({"version": "1.0", "brand": BRAND, "additions": EXTRA, "themes": THEMES,
                        "space": SPACE, "type": TYPE, "fontFamily": "SF Pro Rounded (system .rounded design)"}, indent=2)

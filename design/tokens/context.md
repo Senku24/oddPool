@@ -1,7 +1,7 @@
 # design/tokens — context
 
 **Purpose:** Design tokens: Ink #101C34, Paper #FFF8E8, Water #56DFF4, Cap #FFDA44, Punch #FF795D, Night #081323, dark-mode mapping, type scale, spacing, outlines, corners, shadows.
-**Status:** in progress (round 1)
+**Status:** stable (v1.0, design.md §2–§4)
 **Owner phase:** P1-01/02 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

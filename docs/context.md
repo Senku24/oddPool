@@ -13,6 +13,7 @@
 | decisions/ | Architecture/product decision records (ADRs) |
 | data/ | Persisted data schema documentation |
 | release/ | Store metadata, privacy policy, support page, review notes |
+| ios-simulator.md | How to set up and use the iOS Simulator for OddPool; current state of this Mac |
 
 ## Rules for this folder
 - Top-level truths stay in root files (app.md, plan.md, design.md, agents.md, Apple_Guidelines.md).

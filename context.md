@@ -16,7 +16,7 @@
 | plan.md | Development plan — source of truth #2 |
 | Apple_Guidelines.md | Apple App Review / HIG / widget / privacy rules |
 | toolkit.md | Skills, plugins, MCPs and agents mapped to tasks and phases |
-| design.md | (Phase 1 output) formal design spec — source of truth #3 |
+| design.md | Formal design spec v1.0 (waiting on owner sign-off) — source of truth #3 |
 | .gitignore | Ignores Xcode build output, local signing config, OS files |
 | design/ | Phase 1 design assets and mockups |
 | App/ | iOS app target source |

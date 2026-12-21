@@ -126,7 +126,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 - Round 8 (2026-12-21): P1-11 App Store frames (`design/store/`, layout with stand-in screens) and P1-12 clickable first-minute prototype (`design/prototype/index.html`). See `design/review-rounds-6-8.md`. Next: P1-13 `design.md`.
 - Round 9 (2026-12-21): workout Live Activity designs (`design/live-activity/`, ADR 0004, Apple_Guidelines.md §6A); prototype rebuilt so every control works with the real §05 solver, plus a Live Activity simulation; lane Start/Far labels moved clear of walls and corners; design-council and council reviews in `design/review-round-9.md`.
 - Round 10 (2026-12-21): round-9 findings fixed in the prototype and mockups (whole-set finish wall, Match-impossible warning, per-row differences and 10% flag, Undo for replaced drafts, changed-reps confirm before Share, Deck resume and undo Done, Live Activity copy); see `design/review-round-10.md`.
-- Round 10 (2026-12-21): round-9 findings fixed in the prototype and mockups (whole-set finish wall, Match-impossible warning, per-row differences and 10% flag, Undo for replaced drafts, changed-reps confirm before Share, Deck resume and undo Done, Live Activity copy); see `design/review-round-10.md`.
+- P1-13 (2026-12-21): `design.md` v1.0 written. Owner kept "Match distance". Waiting on owner sign-off (P1-14) before Phase 2.
 
 ### 4.4 Phase 1 exit criteria
 

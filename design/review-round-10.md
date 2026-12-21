@@ -21,7 +21,8 @@ Round 10 fixes the findings from `review-round-9.md`. No council was rerun (owne
 
 ## 2 / Still open (owner decisions or device checks)
 
-- **Naming:** keep "Match distance" (app.md's term) or rename to "Keep total"? Not changed, since app.md wins.
+- ~~Naming~~: **resolved 2026-12-21, owner kept "Match distance".**
+- The other open decisions are recorded with their current choice in `design.md` §18.
 - **Hide set names by default** on the Lock Screen? Still off by default.
 - Council 10: Undo after a Next set tapped by mistake on the Lock Screen. Previous set in Deck covers it for now.
 - Council 11: "N of M lengths done" counts finished sets only.
