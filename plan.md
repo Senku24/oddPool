@@ -117,7 +117,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 ### 4.3.1 Progress
 
 - Round 1 (2026-12-21): P1-01 tokens (draft), P1-02 contrast audit, P1-03 components (first pass), P1-04 Flip (first pass), P1-06 Convert first-minute screens. See `design/review-round-1.md`.
-- Round 2 (2026-12-21): owner rejected Flip v1 and asked for a new background; three directions (A Comic Print, B Pool Day, C Lane Line) in `design/directions/`, awaiting pick.
+- Round 2 (2026-12-21): owner rejected Flip v1 and asked for a new background; three directions shown; owner chose **A · Comic Print** (puffy halftone Flip, Paper canvas with halftone corner bursts). B and C removed. See `design/review-round-2.md`.
 
 ### 4.4 Phase 1 exit criteria
 

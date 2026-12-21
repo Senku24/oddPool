@@ -1,7 +1,7 @@
 # design/flip — context
 
 **Purpose:** Flip the mascot: square-bodied blue pufferfish, oversized goggles, yellow cap, one crooked fin, two-bubble wake. Poses: idle, push-off, turn, landing, puzzled + single-colour silhouette.
-**Status:** in progress (round 1)
+**Status:** in progress (round 2: Comic Print Flip chosen)
 **Owner phase:** P1-04 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

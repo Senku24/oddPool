@@ -18,7 +18,9 @@ BRAND = {
 }
 # Additions proposed by design (not in app.md; owner to approve):
 EXTRA = {
-    "flip": "#1F5FD1",      # mascot body blue: must read on Water lane
+    "flip": "#2468E0",      # mascot body blue: 3.21:1 on Water lane
+    "flipBelly": "#6FA8F7", # mascot belly highlight
+    "flipShade": "#174BB0", # mascot halftone shading
     "surfaceDark": "#13233F",  # raised panel on Night
     "mist": "#A9B8D6",      # lighter outline on Night
 }
@@ -189,72 +191,113 @@ def button(x, y, w, label, t, kind="primary", icon=None, enabled=True):
     return out + "</g>"
 
 
-# --------------------------------------------------------------------------- Flip
-def flip(cx, cy, size, pose="idle", facing="right", t="light", ghost=False, silhouette=None):
-    """Flip the pufferfish. Master art lives in a 120x120 box; (cx, cy) is the centre."""
+# --------------------------------------------------------------------------- Flip (direction A, Comic Print)
+INK, PAPER, CAP, WATER, PUNCH = BRAND["ink"], BRAND["paper"], BRAND["cap"], BRAND["water"], BRAND["punch"]
+
+POSE = {  # pupils (px, py), squash (sx, sy), rotation
+    "idle": ((3, 0), (1, 1), 0), "pushoff": ((4, 0), (1.1, 0.92), -8), "turn": ((0, 1), (0.82, 1.04), 0),
+    "landing": ((3, 1), (1.08, 0.9), 0), "puzzled": ((-3, -4), (1, 1), 7),
+}
+
+
+def wrap(inner, cx, cy, size, pose, facing, ghost):
+    (_, (sx, sy), rot) = POSE[pose]
     s = size / 120.0
-    ink = BRAND["ink"]
-    body = EXTRA["flip"]
-    cap = BRAND["cap"]
-    lens = BRAND["paper"]
-    if silhouette:
-        body = cap = ink = silhouette
-        lens = "var(--knock)" if False else (BRAND["paper"] if silhouette != BRAND["paper"] else BRAND["ink"])
-    px, py = {"idle": (3, 0), "pushoff": (4, 0), "turn": (0, 1), "landing": (3, 1), "puzzled": (-3, -4)}[pose]
-    sx, sy, rot = {"idle": (1, 1, 0), "pushoff": (1.1, 0.92, -8), "turn": (0.8, 1.04, 0),
-                   "landing": (1.08, 0.9, 0), "puzzled": (1, 1, 7)}[pose]
-    flipx = -1 if facing == "left" else 1
-    sw = 6
-    g = []
-    # extras drawn in pose space (behind)
-    if pose == "pushoff":
-        for i, yy in enumerate((44, 62, 80)):
-            g.append(f'<path d="M{-14 - i*3},{yy} H{6}" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>')
-    # wake bubbles
-    if pose in ("idle", "pushoff", "landing"):
-        g.append(f'<circle cx="10" cy="30" r="6" fill="{lens}" stroke="{ink}" stroke-width="3.5"/>')
-        g.append(f'<circle cx="19" cy="16" r="4" fill="{lens}" stroke="{ink}" stroke-width="3"/>')
-    # tail
-    g.append(f'<path d="M30,60 L10,47 Q6,66 11,86 L30,76 Z" fill="{body}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>')
-    # spikes
-    for x in (44, 60, 76):
-        g.append(f'<path d="M{x-6},96 L{x},106 L{x+6},96" fill="{body}" stroke="{ink}" stroke-width="4" stroke-linejoin="round"/>')
-    # body
-    g.append(rect(26, 36, 70, 62, 18, fill=body, stroke=ink, sw=sw, extra='stroke-linejoin="round"'))
-    # crooked fin
-    g.append(f'<path d="M88,80 L102,77 L98,87 L106,94 L89,93 Z" fill="{body}" stroke="{ink}" stroke-width="5" stroke-linejoin="round"/>')
-    # cap + seam
-    g.append(f'<path d="M23,62 C21,16 101,16 99,62 Q61,51 23,62 Z" fill="{cap}" stroke="{ink}" stroke-width="{sw}" stroke-linejoin="round"/>')
-    g.append(f'<path d="M61,24 Q63,38 61,52" fill="none" stroke="{ink}" stroke-width="3" stroke-linecap="round"/>')
-    # goggles
-    g.append(f'<path d="M24,70 H98" stroke="{ink}" stroke-width="{sw}" stroke-linecap="round"/>')
-    for gx in (47, 77):
-        g.append(f'<circle cx="{gx}" cy="70" r="14" fill="{lens}" stroke="{ink}" stroke-width="{sw}"/>')
-        if not silhouette:
-            g.append(f'<circle cx="{gx + px}" cy="{70 + py}" r="5.5" fill="{ink}"/>')
-            g.append(f'<circle cx="{gx + px + 2}" cy="{70 + py - 2.2}" r="1.6" fill="{lens}"/>')
-    # mouth
-    if not silhouette:
-        if pose == "puzzled":
-            g.append(f'<path d="M55,90 L67,87" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>')
-        elif pose == "pushoff":
-            g.append(f'<ellipse cx="62" cy="89" rx="3.5" ry="4" fill="{ink}"/>')
-        else:
-            g.append(f'<path d="M55,87 Q61,93 67,87" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>')
-    # pose extras (front)
-    if pose == "landing":
-        for (x1, y1, x2, y2) in ((110, 50, 120, 44), (112, 66, 124, 66), (110, 82, 120, 88)):
-            g.append(f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>')
-    if pose == "turn":
-        g.append(f'<path d="M30,14 Q61,-4 92,14" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round"/>'
-                 f'<path d="M84,6 L93,14 L82,18" fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
-    if pose == "puzzled":
-        g.append(f'<path d="M100,14 Q100,4 109,4 Q118,4 118,13 Q118,20 110,23 L110,29" fill="none" stroke="{ink}" stroke-width="5" stroke-linecap="round"/>'
-                 f'<circle cx="110" cy="38" r="3.2" fill="{ink}"/>')
-    inner = "".join(g)
-    tf = (f"translate({cx},{cy}) scale({s * flipx},{s}) rotate({rot}) scale({sx},{sy}) translate(-61,-62)")
+    fx = -1 if facing == "left" else 1
+    tf = f"translate({cx},{cy}) scale({s * fx},{s}) rotate({rot}) scale({sx},{sy}) translate(-61,-62)"
     op = ' opacity="0.55"' if ghost else ""
-    return f'<g transform="{tf}"{op}>{inner}</g>'
+    return f'<g transform="{tf}"{op}>{"".join(inner)}</g>'
+
+
+def pose_extras(pose, line):
+    """Speed lines, turn arrow, landing impact lines, question mark (shared by all Flips)."""
+    behind, front = [], []
+    if pose == "pushoff":
+        for i, yy in enumerate((46, 64, 82)):
+            behind.append(f'<path d="M{-16 - i * 3},{yy} H4" stroke="{line}" stroke-width="4" stroke-linecap="round"/>')
+    if pose == "landing":
+        for (x1, y1, x2, y2) in ((112, 48, 122, 42), (114, 64, 126, 64), (112, 80, 122, 86)):
+            front.append(f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{line}" stroke-width="4" stroke-linecap="round"/>')
+    if pose == "turn":
+        front.append(f'<path d="M30,10 Q61,-8 92,10" fill="none" stroke="{line}" stroke-width="4" stroke-linecap="round"/>'
+                     f'<path d="M84,2 L93,10 L82,14" fill="none" stroke="{line}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    if pose == "puzzled":
+        front.append(f'<path d="M102,10 Q102,0 111,0 Q120,0 120,9 Q120,16 112,19 L112,25" fill="none" stroke="{line}" stroke-width="5" stroke-linecap="round"/>'
+                     f'<circle cx="112" cy="34" r="3.2" fill="{line}"/>')
+    return behind, front
+
+
+def mouth(pose, line, w=4):
+    if pose == "puzzled":
+        return f'<path d="M54,84 q3.5,-3 7,0 t7,0" fill="none" stroke="{line}" stroke-width="{w}" stroke-linecap="round"/>'
+    if pose == "pushoff":
+        return f'<ellipse cx="62" cy="84" rx="3.6" ry="4.2" fill="{line}"/>'
+    return f'<path d="M54,81 Q61,88 68,81" fill="none" stroke="{line}" stroke-width="{w}" stroke-linecap="round"/>'
+
+
+def flip(cx, cy, size, pose="idle", facing="right", t="light", ghost=False, silhouette=None):
+    ink = silhouette or INK
+    body = silhouette or EXTRA["flip"]
+    belly = silhouette or EXTRA["flipBelly"]
+    shade = silhouette or EXTRA["flipShade"]
+    cap = silhouette or CAP
+    lens = PAPER if silhouette != PAPER else INK
+    (px, py), _, _ = POSE[pose]
+    behind, front = pose_extras(pose, ink)
+    g = list(behind)
+    if pose in ("idle", "pushoff", "landing"):
+        g.append(f'<circle cx="12" cy="30" r="6" fill="{lens}" stroke="{ink}" stroke-width="3"/>'
+                 f'<circle cx="21" cy="17" r="4" fill="{lens}" stroke="{ink}" stroke-width="2.6"/>')
+    # fan tail with rays
+    g.append(f'<path d="M28,62 C16,50 8,49 5,55 C10,63 10,71 5,79 C8,85 16,84 28,74 Z" fill="{body}" stroke="{ink}" stroke-width="5" stroke-linejoin="round"/>')
+    if not silhouette:
+        g.append(f'<path d="M11,60 L24,66 M11,77 L24,71" stroke="{ink}" stroke-width="2.5" stroke-linecap="round"/>')
+    # rounded spikes
+    for (a, b, c) in (((97, 52), (106, 56), (97, 60)), ((42 - 5, 102), (42, 111), (42 + 5, 102)),
+                      ((60 - 5, 103), (60, 112), (60 + 5, 103)), ((78 - 5, 102), (78, 111), (78 + 5, 102))):
+        g.append(f'<path d="M{a[0]},{a[1]} L{b[0]},{b[1]} L{c[0]},{c[1]}" fill="{body}" stroke="{ink}" stroke-width="4.5" stroke-linejoin="round"/>')
+    g.append(rect(24, 32, 74, 72, 26, fill=body, stroke=ink, sw=6))
+    if not silhouette:
+        g.append(f'<ellipse cx="61" cy="95" rx="25" ry="7.5" fill="{belly}"/>')
+        for row, yy in enumerate(range(72, 98, 6)):        # halftone shading, lower right
+            for col, xx in enumerate(range(80, 94, 6)):
+                r = max(0.6, 2.2 - 0.25 * row - 0.2 * col)
+                g.append(f'<circle cx="{xx}" cy="{yy}" r="{r:.2f}" fill="{shade}"/>')
+    # small cap with band and highlight
+    g.append(f'<path d="M30,50 C30,16 92,16 92,50 Q61,43 30,50 Z" fill="{cap}" stroke="{ink}" stroke-width="6" stroke-linejoin="round"/>')
+    if not silhouette:
+        g.append(f'<path d="M42,30 Q50,23 60,22" fill="none" stroke="{PAPER}" stroke-width="3.5" stroke-linecap="round"/>')
+    # oversized goggles
+    g.append(f'<path d="M24,62 H98" stroke="{ink}" stroke-width="6" stroke-linecap="round"/>')
+    for gx in (46, 76):
+        g.append(f'<circle cx="{gx}" cy="62" r="15" fill="{lens}" stroke="{ink}" stroke-width="6"/>')
+        if not silhouette:
+            g.append(f'<circle cx="{gx + px}" cy="{62 + py}" r="6" fill="{INK}"/><circle cx="{gx + px + 2.2}" cy="{62 + py - 2.4}" r="1.8" fill="{PAPER}"/>')
+    if not silhouette:
+        g.append(f'<ellipse cx="35" cy="80" rx="5" ry="3" fill="{PUNCH}"/><ellipse cx="87" cy="80" rx="5" ry="3" fill="{PUNCH}"/>')
+        g.append(mouth(pose, INK))
+    # crooked fin
+    g.append(f'<path d="M95,82 L106,78 L103,87 L111,93 L95,95 Z" fill="{body}" stroke="{ink}" stroke-width="5" stroke-linejoin="round"/>')
+    g += front
+    return wrap(g, cx, cy, size, pose, facing, ghost)
+
+
+def background(t):
+    """Paper canvas with halftone bursts at two corners only; the centre stays clean."""
+    color = WATER
+    op = 0.55 if t == "light" else 0.22
+    out = [f'<g fill="{color}" opacity="{op}">']
+    for (ox, oy, R) in ((393, 30, 190), (0, 800, 170)):
+        for yy in range(0, 852, 9):
+            for xx in range(0, 393, 9):
+                sx = xx + (4.5 if (yy // 9) % 2 else 0)
+                d = ((sx - ox) ** 2 + (yy - oy) ** 2) ** 0.5
+                if d < R:
+                    r = 3.3 * (1 - d / R)
+                    if r > 0.35:
+                        out.append(f'<circle cx="{sx}" cy="{yy}" r="{r:.2f}"/>')
+    out.append("</g>")
+    return "".join(out)
 
 
 # --------------------------------------------------------------------------- chrome
@@ -330,7 +373,7 @@ def svg_doc(w, h, body, bg, title):
 
 def screen(t, body, title, active="Convert"):
     th = THEMES[t]
-    return svg_doc(W, H, status_bar(t) + body + tab_bar(t, active), th["canvas"], title)
+    return svg_doc(W, H, background(t) + status_bar(t) + body + tab_bar(t, active), th["canvas"], title)
 
 
 # --------------------------------------------------------------------------- lane
@@ -467,9 +510,10 @@ def expanded_panel(t, kind):
         out += check_circle(tx + 9, y + 184, 9)
         out += text(tx + 24, y + 190, tail_badge[0], 15, 700, ink)
     # finish wall with text equivalent
-    out += text(x + w - 18, y + 190, "Ends at Start", 15, 800, ink, "end")
+    fy = y + 126  # finish wall shares the "lengths each" row so the total row never collides
+    out += text(x + w - 18, fy, "Ends at Start", 15, 800, ink, "end")
     ax = x + w - 18 - tw("Ends at Start", 15, 800) - 12
-    out += (f'<path d="M{ax + 6},{y + 185} H{ax - 8} M{ax - 3},{y + 180} L{ax - 8},{y + 185} L{ax - 3},{y + 190}" '
+    out += (f'<path d="M{ax + 6},{fy - 5} H{ax - 8} M{ax - 3},{fy - 10} L{ax - 8},{fy - 5} L{ax - 3},{fy}" '
             f'fill="none" stroke="{ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>')
     return out
 
@@ -589,7 +633,7 @@ def flip_sheet():
     w, h = 960, 560
     ink = BRAND["ink"]
     out = text(40, 60, "Flip", 34, 900, ink)
-    out += text(40, 88, "Square pufferfish · oversized goggles · yellow cap · one crooked fin · two-bubble wake", 15, 600, THEMES["light"]["textSecondary"])
+    out += text(40, 88, "Puffy round body · halftone shading · cheeks · small cap with shine · crooked fin · two-bubble wake", 15, 600, THEMES["light"]["textSecondary"])
     poses = ["idle", "pushoff", "turn", "landing", "puzzled"]
     names = ["Idle", "Push-off", "Turn", "Landing", "Puzzled"]
     for i, (p, n) in enumerate(zip(poses, names)):

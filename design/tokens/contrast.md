@@ -14,7 +14,7 @@ Body text needs ≥ 4.5:1; large text and essential graphics ≥ 3:1. Rows marke
 | Paper on Surface Dark | `#FFF8E8` | `#13233F` | 14.81:1 | 4.5:1 | pass |
 | Paper 74% on Night (secondary) | `#BFBCB5` | `#081323` | 9.82:1 | 4.5:1 | pass |
 | Mist outline on Night | `#A9B8D6` | `#081323` | 9.32:1 | 3.0:1 | pass |
-| Flip Blue on Water (mascot vs lane) | `#1F5FD1` | `#56DFF4` | 3.67:1 | 3.0:1 | pass |
+| Flip Blue on Water (mascot vs lane) | `#2468E0` | `#56DFF4` | 3.21:1 | 3.0:1 | pass |
 | Water panel on Night | `#56DFF4` | `#081323` | 11.76:1 | 3.0:1 | pass |
 | Cap on Paper (chip fill, has ink outline) | `#FFDA44` | `#FFF8E8` | 1.29:1 | — | outline |
 | Punch on Water (changed marker on selected panel, has ink outline) | `#FF795D` | `#56DFF4` | 1.63:1 | — | outline |
