@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** in progress (round 1 delivered 2026-12-21)
+**Status:** in progress (round 1 delivered 2026-12-21; owner rejected Flip v1, round 2 directions out for pick)
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -12,6 +12,7 @@
 | context.md | This file |
 | index.html | Review gallery: open in a browser to see every mockup |
 | review-round-1.md | Round 1 scope, decisions to confirm, known gaps |
+| directions/ | Round 2: three alternate directions (new Flip + background), awaiting owner pick |
 | tools/ | build_mockups.py: generates every SVG from one token set |
 | tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
 | components/ | components-sheet.svg |

@@ -11,6 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | build_mockups.py | Generates tokens.json, contrast.md, token/flip/component sheets, Flip pose SVGs and screen SVGs |
+| build_directions.py | Generates the three alternate directions in design/directions (imports build_mockups) |
 
 ## Rules for this folder
 - Python 3 standard library only. Run from repo root: `python3 -I design/tools/build_mockups.py`.
