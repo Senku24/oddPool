@@ -2,7 +2,7 @@
 
 Free, offline iPhone utility that adapts swim workouts to any pool length and shows which wall you finish at. Sunday-sports-comic style, mascot Flip, Home and Lock Screen widgets.
 
-**Status:** Phase 0 complete (planning). Phase 1 (design) next. No app code yet.
+**Status:** Phases 0–2 done: plan, approved design (`design.md` v1.0) and the Xcode project shell. Phase 3 (core conversion engine) next.
 
 ## Start here
 
@@ -11,7 +11,7 @@ Free, offline iPhone utility that adapts swim workouts to any pool length and sh
 | [`agents.md`](agents.md) | Rules for every agent and contributor. **Read first.** |
 | [`app.md`](app.md) | Product brief — what we build (source of truth #1) |
 | [`plan.md`](plan.md) | Development plan — phases, architecture, data, tests (source of truth #2) |
-| `design.md` | Visual spec — written and frozen at the end of Phase 1 |
+| [`design.md`](design.md) | Visual spec v1.0, approved 2026-12-21 |
 | [`Apple_Guidelines.md`](Apple_Guidelines.md) | Apple App Review, HIG, widget and privacy rules we follow |
 | [`toolkit.md`](toolkit.md) | Which skills, plugins, MCPs and agents to use for which task |
 
@@ -28,7 +28,8 @@ Every folder has a `context.md`. Read it before working in that folder.
 ├── plan.md                 Development plan (source of truth)
 ├── Apple_Guidelines.md     Apple compliance reference
 ├── toolkit.md              Skills / plugins / MCPs / agents and when to use them
-├── design.md               (Phase 1) Formal design spec
+├── design.md               Formal design spec (v1.0, approved)
+├── OddPool.xcodeproj       Xcode project (shared scheme OddPool)
 │
 ├── design/                 Phase 1 design work
 │   ├── tokens/             Colors, type, spacing, contrast audit
@@ -63,8 +64,25 @@ Every folder has a `context.md`. Read it before working in that folder.
     └── release/            Store metadata, privacy policy, support page
 ```
 
-## Build (from Phase 2)
+## Build
 
-Requirements: macOS with **Xcode 26+** (iOS 26 SDK — App Store upload requirement), deployment target iOS 17. No third-party dependencies.
+**Requirements:** macOS with Xcode 26 or later (this Mac has Xcode 27.2) and an iOS Simulator runtime. The deployment target is iOS 17. There are no third-party dependencies. Simulator setup: [`docs/ios-simulator.md`](docs/ios-simulator.md).
 
-Commands will be documented here in P2-09 (`scripts/test-core.sh`, `scripts/test-app.sh`, `scripts/build.sh`).
+| Task | Command |
+| ---- | ------- |
+| Core engine tests | `scripts/test-core.sh` |
+| App unit and UI tests | `scripts/test-app.sh` (or `scripts/test-app.sh "iPhone SE (3rd generation)"`) |
+| Build (Debug / Release) | `scripts/build.sh` / `scripts/build.sh Release` |
+| Lint (and format) | `scripts/lint.sh` (`scripts/lint.sh --fix`) |
+| Open in Xcode | `open OddPool.xcodeproj` |
+
+### Signing and App Group
+
+- Simulator builds need no signing setup.
+- For a device, copy `Configs/Local.xcconfig.example` to `Configs/Local.xcconfig` (git-ignored) and set `DEVELOPMENT_TEAM` to your team ID. Never commit it.
+- Identifiers come from `Configs/Base.xcconfig`:
+  - app: `in.paulnixon.oddpool`
+  - widget: `in.paulnixon.oddpool.widgets`
+  - App Group: `group.in.paulnixon.oddpool`
+- If those identifiers are taken, override `ODDPOOL_BUNDLE_PREFIX` in `Local.xcconfig`.
+- Register the App Group for both the app and the widget in the developer account before testing on a device.

@@ -10,6 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| SolverVersionTests.swift | Package smoke test (replaced by the §05 fixtures in P3) |
 
 ## Rules for this folder
 - Never change an expected fixture value without owner approval.

@@ -1,0 +1,66 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "widget.circular.empty": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin · a plan"
+          }
+        }
+      }
+    },
+    "widget.empty.rect": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open OddPool to pin one"
+          }
+        }
+      }
+    },
+    "widget.empty.small": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin one in OddPool"
+          }
+        }
+      }
+    },
+    "widget.empty.title": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plan pinned"
+          }
+        }
+      }
+    },
+    "widget.gallery.description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lengths and total for the plan you pinned."
+          }
+        }
+      }
+    },
+    "widget.gallery.name": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned plan"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

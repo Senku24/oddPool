@@ -10,6 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| SolverVersion.swift | Rules version stored with saved results (plan.md §8.2) |
 
 ## Rules for this folder
 - One primary type per file.

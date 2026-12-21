@@ -18,7 +18,8 @@
 | Resources/ | Assets, String Catalog, privacy manifest, Info.plist |
 
 ## Rules for this folder
-- No production code before design.md is approved (agents.md §4).
+- design.md v1.0 is approved (2026-12-21); production code follows plan.md phase order.
+- The Xcode project uses folder-synchronized groups: every file here joins the OddPool target automatically. **context.md files must be listed as membership exceptions** in `OddPool.xcodeproj` (target → folder → exceptions), or they are copied as resources and the build fails. Add the exception in the same commit as a new folder.
 - Features never import each other.
 - No literals bypassing DesignSystem tokens.
 

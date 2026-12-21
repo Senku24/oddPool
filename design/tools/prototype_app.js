@@ -386,7 +386,7 @@ function workoutView() {
 function savedView() {
   let h = '<div class="title">Saved</div>';
   if (!S.saved.length) {
-    return h + `<div class="empty"><p style="font-weight:800;font-size:20px">No saved workouts yet</p><p style="color:var(--sec);font-weight:600">Try a 20 m pool with the sample set.</p><button class="btn pri press" data-act="loadSample" style="padding:0 24px">Try a 20 m pool</button></div>`;
+    return h + `<div class="empty"><p style="font-weight:800;font-size:20px">Nothing saved yet</p><p style="color:var(--sec);font-weight:600">Saved workouts stay on this phone.</p><button class="btn pri press" data-act="loadSample" style="padding:0 24px">Try a 20 m pool</button></div>`;
   }
   const pinned = S.saved.find(x => x.id === S.pinned);
   const summ = x => { const w = workout(x.rows, x.mode, x.ret); return `${x.rows.length} ${x.rows.length === 1 ? 'set' : 'sets'} · ${fmtU(w.A, x.pool.unit)} · ${w.len} lengths · ${x.pool.label} pool`; };

@@ -10,6 +10,13 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| OddPoolWidgetsBundle.swift | `@main` widget bundle |
+| PinnedPlanWidget.swift | Pinned-plan widget (small, rectangular, circular) |
+| PinnedPlanEntry.swift / PinnedPlanProvider.swift | Single entry, `.never` policy |
+| PinnedPlanEmptyView.swift | "No plan pinned" empty state (only state until P7) |
+| Info.plist | NSExtension point: WidgetKit |
+| PrivacyInfo.xcprivacy | Widget privacy manifest: nothing collected, no required-reason APIs yet |
+| Localizable.xcstrings | Widget String Catalog |
 
 ## Rules for this folder
 - Imports only OddPoolCore + App/DesignSystem/Shared.

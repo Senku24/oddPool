@@ -10,6 +10,10 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| OddPoolApp.swift | `@main` app entry |
+| RootView.swift | Native TabView: Convert, Saved, Pace; Settings sheet |
+| PlaceholderScreen.swift | Phase 2 stand-in for each tab (removed as features land) |
+| SettingsPlaceholderView.swift | Phase 2 stand-in for Settings (replaced in P8-02) |
 
 ## Rules for this folder
 - Keep thin: composition and wiring only, no feature logic.

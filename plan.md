@@ -138,7 +138,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 
 ---
 
-## 5 / Phase 2 — Project setup
+## 5 / Phase 2 — Project setup ✅ (2026-12-21)
 
 | ID    | Task                                                                                                                |
 | ----- | ------------------------------------------------------------------------------------------------------------------- |
@@ -153,6 +153,20 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 | P2-09 | `README.md` build steps, signing variables, App Group setup, simulator commands                                     |
 
 Exit: app + widget launch in Simulator showing placeholder views; `swift test` runs (0 tests OK).
+
+**Done 2026-12-21.** Checked:
+- `scripts/test-core.sh`: 1 test passes.
+- `scripts/test-app.sh` (iPhone 18 Pro, iOS 27.2): 4 unit tests and 1 UI test pass.
+- `scripts/build.sh Release`: builds with warnings as errors.
+- `scripts/lint.sh`: clean.
+- The app launches to the three native tabs.
+
+Still open:
+- **P2-04:** the owner's team ID goes in the untracked `Configs/Local.xcconfig`, and the availability of `in.paulnixon.oddpool` and the App Group is unverified until it is registered in the developer account.
+- The widget has only been compiled and embedded; it has not been added to a Home Screen yet (that is P7).
+- The project uses folder-synchronized groups (see `App/context.md` for the context.md exception rule).
+
+**Onboarding:** a first-run plan is proposed in `design/onboarding/onboarding-plan.md` and is waiting on owner approval (§15 Q6).
 
 ---
 
@@ -481,3 +495,4 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 3. **Support + privacy pages:** where to host (e.g. GitHub Pages)? Needed before Phase 10.
 4. **iPad:** ship iPhone-only (brief says iPhone) or allow iPhone app on iPad? (Recommend iPhone-only for v1.)
 5. **Localization:** English only at launch, with locale-aware number parsing? (Recommend yes.)
+6. **Onboarding:** approve the plan in `design/onboarding/onboarding-plan.md` (no onboarding screens, four once-only hints, state in UserDefaults)? It lists 13 changes to design.md, strings.md and plan.md, plus 4 open questions.

@@ -10,6 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 
 ## Rules for this folder
 - Inject fakes for store/clock/haptics/widget reloader.

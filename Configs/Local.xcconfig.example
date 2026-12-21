@@ -1,0 +1,5 @@
+// Copy to Configs/Local.xcconfig (git-ignored) and fill in. Never commit the copy.
+// Your 10-character Apple Developer team ID (Xcode › Settings › Accounts).
+DEVELOPMENT_TEAM = ABCDE12345
+// Only if the in.paulnixon.oddpool identifiers are unavailable:
+// ODDPOOL_BUNDLE_PREFIX = com.example.oddpool

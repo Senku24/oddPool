@@ -73,7 +73,7 @@
 | Invoke / tool | Use when | OddPool notes |
 | ------------- | -------- | ------------- |
 | **`swiftui-expert-skill`** | Writing, reviewing or refactoring SwiftUI: `@Observable`, view composition, layouts, safe areas, lists, localization, performance | **Default for all Swift UI code** (Phases 4–9) |
-| **`mobilebuildmcp`** skill + **MobileBuildMCP** MCP (`mcp__mobilebuildmcp__*`) | Build, run, test, screenshot and UI-snapshot in the iOS Simulator; read build settings and schemes | Call `session_show_defaults` before the first build. Use instead of raw `xcodebuild` when available |
+| **`mobilebuildmcp`** skill + **MobileBuildMCP** MCP (`mcp__mobilebuildmcp__*`) | Build, run, test, screenshot and UI-snapshot in the iOS Simulator; read build settings and schemes | Call `session_show_defaults` before the first build. Use instead of raw `xcodebuild` when available. In a git worktree use an absolute `projectPath` and don't persist (docs/ios-simulator.md §3) |
 | `mobilebuildmcp-cli` | Same via CLI | When the MCP is not connected |
 | **iOS Simulator `control` tool** (`mcp__Claude_Code_iOS_Simulator__control`) | Visually check the running app: `attach` first, then launch, inspect, tap, screenshot, dark mode | Visual QA of Convert, Deck landscape, Dynamic Type |
 | `agentic-council:platform-audit` | Audit against iOS HIG + App Store risk | Before every phase gate; pair with `Apple_Guidelines.md` |

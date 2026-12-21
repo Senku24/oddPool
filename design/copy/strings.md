@@ -33,6 +33,8 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | Key | String |
 | --- | ------ |
 | tab.convert / tab.saved / tab.pace | Convert / Saved / Pace |
+| action.done | Done |
+| placeholder.body | This screen is built in a later phase. (Phase 2 shell only; removed before release) |
 | convert.mode.quick / workout | Quick / Workout |
 | convert.sample.sticker | SAMPLE |
 | convert.sample.subtitle | Freestyle · 15 s rest |

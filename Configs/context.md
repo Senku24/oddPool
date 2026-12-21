@@ -10,8 +10,10 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| (to create) Base.xcconfig | Shared settings |
-| (to create) Debug.xcconfig / Release.xcconfig | Per-config settings |
+| Base.xcconfig | Shared settings: iOS 17, iPhone only, Swift 6 strict concurrency, identifiers, includes Local.xcconfig last |
+| Debug.xcconfig / Release.xcconfig | Per-configuration settings; Release treats warnings as errors |
+| Local.xcconfig.example | Template for the untracked Local.xcconfig (DEVELOPMENT_TEAM, optional bundle prefix) |
+| OddPool.entitlements / OddPoolWidgets.entitlements | App Group `$(ODDPOOL_APP_GROUP)` for app and widget |
 | Local.xcconfig | Untracked: DEVELOPMENT_TEAM etc. |
 
 ## Rules for this folder

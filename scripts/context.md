@@ -10,6 +10,10 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| test-core.sh | `swift test` in Packages/OddPoolCore |
+| test-app.sh | App unit + UI tests in the Simulator (default iPhone 18 Pro) |
+| build.sh | Simulator build, Debug or Release |
+| lint.sh | swift-format lint --strict with the repo `.swift-format`; `--fix` formats first |
 
 ## Rules for this folder
 - POSIX shell, no third-party tools.

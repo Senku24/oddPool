@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| (to create) Package.swift | Package manifest, Swift 6 mode |
+| Package.swift | Package manifest: Swift 6 mode, iOS 17 / macOS 14, library OddPoolCore |
 | Sources/ | Library source |
 | Tests/ | Swift Testing suites |
 

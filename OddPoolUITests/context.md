@@ -10,6 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |
 
 ## Depends on / used by
 - Depends on: —

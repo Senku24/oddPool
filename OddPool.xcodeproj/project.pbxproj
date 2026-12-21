@@ -1,0 +1,700 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A3EDF8D9FB17317F23E12637 = {
+			isa = PBXBuildFile;
+			productRef = 86A65BCEC30C1D5755CBE863;
+		};
+		A9DC38B4FF44924B892EEDE1 = {
+			isa = PBXBuildFile;
+			productRef = 54FA441520864BD7E2BB54DA;
+		};
+		B5D5396173550A4B152851AF = {
+			isa = PBXBuildFile;
+			fileRef = 2E9B0B3F7B125E5BC53944CC;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0679B7B6E8FD0ABD8D767AC8 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 3931A8803A1290BD85F9ADEB;
+			remoteInfo = OddPool;
+		};
+		5FF56BECD8C23631BE87B2C5 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 3931A8803A1290BD85F9ADEB;
+			remoteInfo = OddPool;
+		};
+		A0BE724BF9F1F43B0F506E87 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595;
+			proxyType = 1;
+			remoteGlobalIDString = 6E9B977C52B6F3051CC39C7B;
+			remoteInfo = OddPoolWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4AC8CCF12A534D0BC2F5E326 = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B5D5396173550A4B152851AF,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		2E9B0B3F7B125E5BC53944CC = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = OddPoolWidgets.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		3734F6D72A5A021F03B29265 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Debug.xcconfig;
+			sourceTree = "<group>";
+		};
+		712DD2DE18B83C77EB223637 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Release.xcconfig;
+			sourceTree = "<group>";
+		};
+		74F4A975D57A5A288F10A846 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = OddPoolTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		7B5704599E24B6032942A1C5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xcconfig;
+			path = Base.xcconfig;
+			sourceTree = "<group>";
+		};
+		8E604D03A73E04DBF6B6DE8A = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = OddPool.entitlements;
+			sourceTree = "<group>";
+		};
+		B22CD7EE005910E01B67E445 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = OddPoolWidgets.entitlements;
+			sourceTree = "<group>";
+		};
+		BE7DC188E9AEAA0A1E0B9A0E = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = OddPoolUITests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		D682E709472AFBBFD2880567 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = OddPool.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		02E46E9039E1E91CE026AE90 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				DesignSystem/context.md,
+				Features/Convert/context.md,
+				Features/Deck/context.md,
+				Features/Pace/context.md,
+				Features/Pools/context.md,
+				Features/Saved/context.md,
+				Features/Settings/context.md,
+				Features/Share/context.md,
+				Features/context.md,
+				Navigation/context.md,
+				Persistence/context.md,
+				Resources/context.md,
+				Root/context.md,
+				context.md,
+				Resources/Info.plist,
+			);
+			target = 3931A8803A1290BD85F9ADEB;
+		};
+		2AF40504A7C81695A2240D12 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				context.md,
+			);
+			target = 8DCC341679C8F8EE654BEB4F;
+		};
+		8FA40BEF959FD4DAE448FF6B = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				context.md,
+			);
+			target = 3E5AE028C361D6DAFA474A43;
+		};
+		C9EC8C123C8AD18A21D95ECA = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				context.md,
+				Info.plist,
+			);
+			target = 6E9B977C52B6F3051CC39C7B;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		4644A7F19DB5B34C0635867E = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2AF40504A7C81695A2240D12,
+			);
+			path = OddPoolTests;
+			sourceTree = "<group>";
+		};
+		48FDC8EA27620980860C2137 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				02E46E9039E1E91CE026AE90,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		4E4342D1D0DB22E17ECBF1B3 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FA40BEF959FD4DAE448FF6B,
+			);
+			path = OddPoolUITests;
+			sourceTree = "<group>";
+		};
+		BC835E0F59E36FF3FAD39F75 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C9EC8C123C8AD18A21D95ECA,
+			);
+			path = OddPoolWidgets;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		18A6C528F7C238D582DCB76D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A0156925015B52E4BD65264F = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D7E30CC80245FDE84993A7D1 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3EDF8D9FB17317F23E12637,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC89094D50F8478E82361E23 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9DC38B4FF44924B892EEDE1,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		113236722DEE1DC96F378B9D = {
+			isa = PBXGroup;
+			children = (
+				D682E709472AFBBFD2880567,
+				2E9B0B3F7B125E5BC53944CC,
+				74F4A975D57A5A288F10A846,
+				BE7DC188E9AEAA0A1E0B9A0E,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		71DC27D9F8E3B109C877BFC4 = {
+			isa = PBXGroup;
+			children = (
+				48FDC8EA27620980860C2137,
+				BC835E0F59E36FF3FAD39F75,
+				4644A7F19DB5B34C0635867E,
+				4E4342D1D0DB22E17ECBF1B3,
+				ACA45D24CFA633E26A298F52,
+				113236722DEE1DC96F378B9D,
+			);
+			sourceTree = "<group>";
+		};
+		ACA45D24CFA633E26A298F52 = {
+			isa = PBXGroup;
+			children = (
+				7B5704599E24B6032942A1C5,
+				3734F6D72A5A021F03B29265,
+				712DD2DE18B83C77EB223637,
+				8E604D03A73E04DBF6B6DE8A,
+				B22CD7EE005910E01B67E445,
+			);
+			path = Configs;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3931A8803A1290BD85F9ADEB = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2C6E605BF29A32A52D40439C;
+			buildPhases = (
+				5FF51CA33E0885B4EDC5FF77,
+				DC89094D50F8478E82361E23,
+				F1E56ECA674349B7DB55857B,
+				4AC8CCF12A534D0BC2F5E326,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				77DB643414960C4550818B5F,
+			);
+			fileSystemSynchronizedGroups = (
+				48FDC8EA27620980860C2137,
+			);
+			name = OddPool;
+			packageProductDependencies = (
+				54FA441520864BD7E2BB54DA,
+			);
+			productName = OddPool;
+			productReference = D682E709472AFBBFD2880567;
+			productType = "com.apple.product-type.application";
+		};
+		3E5AE028C361D6DAFA474A43 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9C6030C94737CAAB2E1005D3;
+			buildPhases = (
+				D9AEB86484C3FD5EF25FB59B,
+				18A6C528F7C238D582DCB76D,
+				264B5159F377710621C32AEA,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3F4025EE8554A02566028BDB,
+			);
+			fileSystemSynchronizedGroups = (
+				4E4342D1D0DB22E17ECBF1B3,
+			);
+			name = OddPoolUITests;
+			productName = OddPoolUITests;
+			productReference = BE7DC188E9AEAA0A1E0B9A0E;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6E9B977C52B6F3051CC39C7B = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A0C8644B911E76740B4D98BA;
+			buildPhases = (
+				0C577FACDBA6BC7196B4AA1E,
+				D7E30CC80245FDE84993A7D1,
+				1ECF902794E53CBB1B3D160F,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BC835E0F59E36FF3FAD39F75,
+			);
+			name = OddPoolWidgets;
+			packageProductDependencies = (
+				86A65BCEC30C1D5755CBE863,
+			);
+			productName = OddPoolWidgets;
+			productReference = 2E9B0B3F7B125E5BC53944CC;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8DCC341679C8F8EE654BEB4F = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 252AC9DC4EB239ACFEACC590;
+			buildPhases = (
+				1289380A33B614E4959107A5,
+				A0156925015B52E4BD65264F,
+				4097EAFEDB713D62C34D4F9C,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B152F9958E503FFA225A9673,
+			);
+			fileSystemSynchronizedGroups = (
+				4644A7F19DB5B34C0635867E,
+			);
+			name = OddPoolTests;
+			productName = OddPoolTests;
+			productReference = 74F4A975D57A5A288F10A846;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2720;
+				LastUpgradeCheck = 2720;
+				TargetAttributes = {
+					3931A8803A1290BD85F9ADEB = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					6E9B977C52B6F3051CC39C7B = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					8DCC341679C8F8EE654BEB4F = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					3E5AE028C361D6DAFA474A43 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = 32D42B6A09FA42C6EFFC8E0F;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 71DC27D9F8E3B109C877BFC4;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				57D7544190A716225804BA13,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 113236722DEE1DC96F378B9D;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3931A8803A1290BD85F9ADEB,
+				6E9B977C52B6F3051CC39C7B,
+				8DCC341679C8F8EE654BEB4F,
+				3E5AE028C361D6DAFA474A43,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1ECF902794E53CBB1B3D160F = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		264B5159F377710621C32AEA = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4097EAFEDB713D62C34D4F9C = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1E56ECA674349B7DB55857B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0C577FACDBA6BC7196B4AA1E = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1289380A33B614E4959107A5 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5FF51CA33E0885B4EDC5FF77 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9AEB86484C3FD5EF25FB59B = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3F4025EE8554A02566028BDB = {
+			isa = PBXTargetDependency;
+			target = 3931A8803A1290BD85F9ADEB;
+			targetProxy = 5FF56BECD8C23631BE87B2C5;
+		};
+		77DB643414960C4550818B5F = {
+			isa = PBXTargetDependency;
+			target = 6E9B977C52B6F3051CC39C7B;
+			targetProxy = A0BE724BF9F1F43B0F506E87;
+		};
+		B152F9958E503FFA225A9673 = {
+			isa = PBXTargetDependency;
+			target = 3931A8803A1290BD85F9ADEB;
+			targetProxy = 0679B7B6E8FD0ABD8D767AC8;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		08D1B0DDBC8F69240C81E990 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3734F6D72A5A021F03B29265;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		2F7DA506550FE3E63F0004BB = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configs/OddPool.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OddPool;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX)";
+			};
+			name = Release;
+		};
+		320644C4979C1B7DC9632144 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 712DD2DE18B83C77EB223637;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		3D4087B90728E87C53822584 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configs/OddPoolWidgets.entitlements;
+				INFOPLIST_FILE = OddPoolWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OddPool;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).widgets";
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		4048DC39D42A62C24448C044 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OddPool.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OddPool";
+			};
+			name = Release;
+		};
+		41E5EA7D3135518B863A8088 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).tests";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OddPool.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OddPool";
+			};
+			name = Debug;
+		};
+		989F9150E7A18CAFC17B0B0B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).uitests";
+				TEST_TARGET_NAME = OddPool;
+			};
+			name = Release;
+		};
+		9A1590A9633E68661379F700 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Configs/OddPoolWidgets.entitlements;
+				INFOPLIST_FILE = OddPoolWidgets/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OddPool;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).widgets";
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		EDDAD802B368C991281D04AE = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configs/OddPool.entitlements;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = App/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = OddPool;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX)";
+			};
+			name = Debug;
+		};
+		FE24E1086744F9BD1A3B3ACF = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				GENERATE_INFOPLIST_FILE = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ODDPOOL_BUNDLE_PREFIX).uitests";
+				TEST_TARGET_NAME = OddPool;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		252AC9DC4EB239ACFEACC590 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				41E5EA7D3135518B863A8088,
+				4048DC39D42A62C24448C044,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2C6E605BF29A32A52D40439C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EDDAD802B368C991281D04AE,
+				2F7DA506550FE3E63F0004BB,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		32D42B6A09FA42C6EFFC8E0F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				08D1B0DDBC8F69240C81E990,
+				320644C4979C1B7DC9632144,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9C6030C94737CAAB2E1005D3 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FE24E1086744F9BD1A3B3ACF,
+				989F9150E7A18CAFC17B0B0B,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A0C8644B911E76740B4D98BA = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A1590A9633E68661379F700,
+				3D4087B90728E87C53822584,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		57D7544190A716225804BA13 = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OddPoolCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		54FA441520864BD7E2BB54DA = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OddPoolCore;
+		};
+		86A65BCEC30C1D5755CBE863 = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OddPoolCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595;
+}

@@ -1,0 +1,34 @@
+// Shared build settings for every target (plan.md P2-03, P2-04, P2-05).
+// Signing values never live here: put them in the untracked Local.xcconfig (see Local.xcconfig.example).
+
+SDKROOT = iphoneos
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+TARGETED_DEVICE_FAMILY = 1
+SUPPORTS_MACCATALYST = NO
+SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO
+SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// Identifiers. Override ODDPOOL_BUNDLE_PREFIX in Local.xcconfig if the owner's team uses another prefix.
+ODDPOOL_BUNDLE_PREFIX = in.paulnixon.oddpool
+ODDPOOL_APP_GROUP = group.$(ODDPOOL_BUNDLE_PREFIX)
+
+// Swift 6, strict concurrency complete (agents.md §6).
+SWIFT_VERSION = 6.0
+SWIFT_STRICT_CONCURRENCY = complete
+SWIFT_EMIT_LOC_STRINGS = YES
+LOCALIZATION_PREFERS_STRING_CATALOGS = YES
+ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+DEAD_CODE_STRIPPING = YES
+COPY_PHASE_STRIP = NO
+CLANG_ENABLE_MODULES = YES
+CLANG_ENABLE_OBJC_ARC = YES
+
+CODE_SIGN_STYLE = Automatic
+DEVELOPMENT_TEAM =
+
+// Last, so local values win.
+#include? "Local.xcconfig"

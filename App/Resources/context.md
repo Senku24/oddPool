@@ -10,6 +10,10 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| Info.plist | Merged with generated keys: `oddpool` URL scheme, ITSAppUsesNonExemptEncryption = NO, launch screen colour |
+| PrivacyInfo.xcprivacy | App privacy manifest: no tracking, no data collected, UserDefaults CA92.1 |
+| Assets.xcassets | AppIcon (default, dark, tinted 1024 px, rendered from design/icon), LaunchBackground (Paper / Night) |
+| Localizable.xcstrings | App String Catalog; keys from design/copy/strings.md |
 
 ## Rules for this folder
 - Privacy manifest must match code usage (Apple_Guidelines.md §4).
