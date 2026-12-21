@@ -1,20 +1,14 @@
-/// One (reps, lengths per rep) option and its §05 ranking key.
-struct Candidate {
-    let reps: Int
-    let lengthsPerRep: Int
-    /// (|total error|, |rep distance error|, |rep count change|, k, r); smaller is better.
-    let key: [Int64]
-}
-
 /// The §05 candidate search for one row.
 struct CandidateSearch {
+    /// The row being converted.
     let set: SourceSet
+    /// The swimmer's pool.
     let pool: Pool
     /// 2 with Return after each rep (even lengths per rep), else 1.
     let step: Int64
     private let total: Int64
 
-    init(set: SourceSet, pool: Pool, returnAfterEachRep: Bool) throws(ValidationError) {
+    init(set: SourceSet, pool: Pool, returnAfterEachRep: Bool) {
         self.set = set
         self.pool = pool
         step = returnAfterEachRep ? 2 : 1

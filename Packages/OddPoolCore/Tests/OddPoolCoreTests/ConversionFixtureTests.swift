@@ -24,6 +24,7 @@ struct ConversionFixtureTests {
         let result = try convert(reps: 1, metres: 1_000, poolTicks: 5_250_000, options)
         #expect(result.totalLengths == 58)
         #expect(result.actualDistance == (try Distance.whole(1_015, .metres)))
+        #expect(result.delta == (try Distance.whole(15, .metres)))
         #expect(result.finishWall(startingAt: .start) == .start)
     }
 
@@ -40,6 +41,8 @@ struct ConversionFixtureTests {
         let result = try convert(reps: 1, metres: 100, poolTicks: 9_900_000, Self.keep)
         #expect(result.totalLengths == 3)
         #expect(result.actualDistance == (try Distance.whole(99, .metres)))
+        #expect(result.delta == (try Distance.whole(-1, .metres)))
+        #expect(result.warnings == [.repDistanceChanged(from: try .whole(100, .metres), to: try .whole(99, .metres))])
     }
 
     @Test("100 yd in 25 yd: 4 lengths, 91.44 m equivalent")

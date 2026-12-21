@@ -5,7 +5,8 @@ public enum PaceCalculator {
     ///   - seconds: time taken, more than 0.
     ///   - distance: distance swum in that time, more than 0.
     ///   - reference: distance to quote the pace per (100 m, a pool length), more than 0.
-    /// - Throws: `.outOfRange(.duration)`, `.outOfRange(.paceDistance)` or `.overflow`.
+    /// - Throws: `.outOfRange(.duration)` (also when the pace rounds to 0 s),
+    ///   `.outOfRange(.paceDistance)` or `.overflow`.
     public static func pace(
         seconds: Int, distance: Distance, per reference: Distance
     ) throws(ValidationError) -> PaceResult {
@@ -16,6 +17,8 @@ public enum PaceCalculator {
         let twiceDistance = try CheckedMath.multiply(distance.ticks, 2)
         let rounded = try CheckedMath.add(CheckedMath.multiply(numerator, 2), distance.ticks) / twiceDistance
         guard let total = Int(exactly: rounded) else { throw .overflow }
+        // A time too short to show even one second per reference is rejected, never shown as 0:00.
+        guard total > 0 else { throw .outOfRange(.duration) }
         return PaceResult(totalSeconds: total, reference: reference)
     }
 }

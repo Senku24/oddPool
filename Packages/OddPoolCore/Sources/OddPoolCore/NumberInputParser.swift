@@ -2,9 +2,9 @@ import Foundation
 
 /// Turns what a swimmer typed into exact values, using their locale's separators.
 ///
-/// Never goes through `Double` (app.md §05). Accepts up to two decimal places, the `⅓` preset
-/// (`33⅓`), and grouping separators only in groups of three, so "17,5" in English is rejected
-/// instead of read as 175.
+/// Never goes through `Double` (app.md §05). Accepts up to two decimal places, whole numbers
+/// followed by "⅓" or "⅔" (the 33⅓ preset, and the 66⅔ the formatter can show), and grouping
+/// separators only in groups of three, so "17,5" in English is rejected instead of read as 175.
 public struct NumberInputParser: Sendable {
     /// Most digits accepted after the decimal separator.
     public static let maximumFractionDigits = 2
@@ -32,7 +32,7 @@ public struct NumberInputParser: Sendable {
     /// - Throws: `ValidationError` (`.empty`, `.negative`, `.notANumber`, `.notWholeNumber`, `.overflow`).
     public func wholeNumber(from text: String) throws(ValidationError) -> Int {
         let number = try parse(text)
-        guard number.scale == 0, !number.hasThird else { throw .notWholeNumber }
+        guard number.scale == 0, number.thirds == 0 else { throw .notWholeNumber }
         guard let value = Int(exactly: number.mantissa) else { throw .overflow }
         return value
     }
@@ -44,8 +44,13 @@ public struct NumberInputParser: Sendable {
             guard body.count > 1 else { throw .notANumber }
             throw .negative
         }
-        let hasThird = body.last == "⅓"
-        if hasThird { body = body.dropLast() }
+        var thirds = 0
+        if let last = body.last, let value = Self.thirdsValue[last] {
+            thirds = value
+            body = body.dropLast()
+            while body.last?.isWhitespace == true { body = body.dropLast() }
+        }
+        let hasThird = thirds > 0
         let parts = body.split(separator: decimalSeparator, omittingEmptySubsequences: false)
         guard parts.count <= 2 else { throw .notANumber }
         let integerDigits = try groupedDigits(parts[0])
@@ -58,10 +63,13 @@ public struct NumberInputParser: Sendable {
             }
         }
         let mantissa = try Self.accumulate(integerDigits + fractionDigits)
-        return ParsedNumber(mantissa: mantissa, scale: fractionDigits.count, hasThird: hasThird)
+        return ParsedNumber(mantissa: mantissa, scale: fractionDigits.count, thirds: thirds)
     }
 
     /// Integer part: digits, optionally grouped in threes (first group 1–3 digits).
+    /// The vulgar fractions accepted after a whole number, in thirds.
+    private static let thirdsValue: [Character: Int] = ["⅓": 1, "⅔": 2]
+
     private func groupedDigits(_ text: Substring) throws(ValidationError) -> [Character] {
         guard !text.isEmpty else { throw .notANumber }
         let groups = text.split(omittingEmptySubsequences: false) { groupingSeparators.contains($0) }
@@ -82,32 +90,5 @@ public struct NumberInputParser: Sendable {
             value = try CheckedMath.add(CheckedMath.multiply(value, 10), Int64(digitValue))
         }
         return value
-    }
-}
-
-/// A non-negative number exactly as typed: `mantissa / 10^scale`, plus ⅓ when `hasThird`.
-private struct ParsedNumber {
-    let mantissa: Int64
-    let scale: Int
-    let hasThird: Bool
-
-    func ticks(in unit: LengthUnit) throws(ValidationError) -> Int64 {
-        if hasThird {
-            // (n + ⅓) units = (3n + 1) × ticksPerUnit / 3; ticksPerUnit is divisible by 3.
-            let thirds = try CheckedMath.add(CheckedMath.multiply(mantissa, 3), 1)
-            return try CheckedMath.multiply(thirds, unit.ticksPerUnit / 3)
-        }
-        var divisor: Int64 = 1
-        for _ in 0..<scale { divisor *= 10 }
-        let scaled = try CheckedMath.multiply(mantissa, unit.ticksPerUnit)
-        guard scaled % divisor == 0 else { throw .notExactInYards }
-        return scaled / divisor
-    }
-}
-
-extension Character {
-    /// A decimal digit in any script (0–9, ٠–٩, …), not other numerals such as "⅓" or "Ⅳ".
-    fileprivate var isDecimalDigit: Bool {
-        unicodeScalars.count == 1 && unicodeScalars.first?.properties.numericType == .decimal
     }
 }

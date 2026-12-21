@@ -9,7 +9,7 @@ public enum ConversionEngine {
         _ set: SourceSet, in pool: Pool, options: ConversionOptions
     ) throws(ValidationError) -> ConvertedSet {
         let strategy = set.strategyOverride ?? options.strategy
-        let search = try CandidateSearch(set: set, pool: pool, returnAfterEachRep: options.returnAfterEachRep)
+        let search = CandidateSearch(set: set, pool: pool, returnAfterEachRep: options.returnAfterEachRep)
         if strategy == .matchDistance, let best = try search.best(reps: search.matchRepRange, withinRepBounds: true) {
             return try makeResult(search, best, strategy: strategy, usedFallback: false)
         }

@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 
 @testable import OddPoolCore
@@ -47,6 +48,17 @@ struct InputValidationTests {
         #expect(
             try SourceSet(reps: 200, distancePerRep: Distance.whole(10_000, .metres), unit: .metres, restSeconds: 600)
                 .reps == 200)
+    }
+
+    @Test("A stored set uses the plan.md §8.2 keys and is validated on decode")
+    func setCoding() throws {
+        let set = try SourceSet(reps: 8, distancePerRep: .whole(50, .metres), unit: .metres, restSeconds: 15)
+        let object = try #require(
+            try JSONSerialization.jsonObject(with: JSONEncoder().encode(set)) as? [String: Any])
+        #expect(Set(object.keys) == ["reps", "distance", "unit", "restSeconds"])
+        #expect(try JSONDecoder().decode(SourceSet.self, from: JSONEncoder().encode(set)) == set)
+        let tooMany = Data(#"{"reps":201,"distance":{"ticks":15000000},"unit":"m","restSeconds":0}"#.utf8)
+        #expect(throws: ValidationError.outOfRange(.reps)) { try JSONDecoder().decode(SourceSet.self, from: tooMany) }
     }
 
     @Test("A workout has 1–50 rows")

@@ -23,8 +23,12 @@ struct ConversionPropertyTests {
         var random = SplitMix64(seed: seed &+ 100)
         var fallbacks = 0
         var repChanges = 0
-        for _ in 0..<300 {
-            let input = try RandomInput.make(&random, maximumReps: 24, maximumMetres: 400)
+        for index in 0..<300 {
+            // Alternate short sets with long ones (up to 200 reps) to keep the oracle fast.
+            let input =
+                index.isMultiple(of: 2)
+                ? try RandomInput.make(&random, maximumReps: 24, maximumMetres: 400)
+                : try RandomInput.make(&random, maximumReps: 200, maximumMetres: 60)
             let result = try ConversionEngine.convert(input.set, in: input.pool, options: input.options)
             let oracle = BruteForceSolver.solve(input.set, input.pool, input.options)
             #expect(result.reps == oracle.reps && result.lengthsPerRep == oracle.k, "\(input)")
@@ -82,6 +86,15 @@ struct ConversionPropertyTests {
         }
         #expect(result.warnings.contains(.largeChange) == (abs(result.delta.ticks) * 10 > set.totalDistance.ticks))
         #expect(result.warnings.contains(.matchDistanceUnavailable) == result.usedFallback)
+        let repsChanged = result.reps != set.reps
+        #expect(result.warnings.contains(.repsChanged(from: set.reps, to: result.reps)) == repsChanged)
+        #expect(
+            result.warnings.contains(.repDistanceChanged(from: set.distancePerRep, to: result.distancePerRep))
+                == (result.distancePerRep != set.distancePerRep))
+        let restChange = ConversionWarning.aggregateRestChanged(
+            fromSeconds: (set.reps - 1) * set.restSeconds, toSeconds: (result.reps - 1) * set.restSeconds)
+        #expect(result.warnings.contains(restChange) == (repsChanged && set.restSeconds > 0))
+        #expect(result.warnings.count == Set(result.warnings).count, "no duplicate warnings")
     }
 }
 
@@ -140,11 +153,27 @@ struct RandomInput: CustomStringConvertible {
             pool = try Pool(length: Distance(ticks: ticks), unit: unit)
         }
         let reps = Int(random.next(below: UInt64(maximumReps))) + 1
-        let metresTenths = Int64(random.next(below: UInt64(maximumMetres * 10 - 9))) + 10
+        let sourceUnit: LengthUnit = random.next(below: 3) == 0 ? .yards : .metres
+        let distance: Distance
+        switch random.next(below: 6) {
+        case 0:
+            // A whole number of units plus ⅓, e.g. 33⅓ m.
+            let whole = Int64(random.next(below: UInt64(maximumMetres))) + 1
+            distance = try Distance(ticks: whole * sourceUnit.ticksPerUnit).adding(
+                Distance(ticks: sourceUnit.ticksPerUnit / 3))
+        default:
+            // Metres in tenths from 1 m; yards in exact 0.05 yd steps from 1.1 yd (ADR 0005).
+            if sourceUnit == .metres {
+                distance = Distance(ticks: (Int64(random.next(below: UInt64(maximumMetres * 10 - 9))) + 10) * 30_000)
+            } else {
+                distance = Distance(ticks: (Int64(random.next(below: UInt64(maximumMetres * 20 - 21))) + 22) * 13_716)
+            }
+        }
+        let overrides: [Strategy?] = [nil, nil, nil, nil, .keepReps, .matchDistance]
         let set = try SourceSet(
-            reps: reps, distancePerRep: Distance(ticks: metresTenths * 30_000), unit: .metres,
+            reps: reps, distancePerRep: distance, unit: sourceUnit,
             restSeconds: Int(random.next(below: 61)),
-            strategyOverride: random.next(below: 6) == 0 ? .keepReps : nil)
+            strategyOverride: overrides[Int(random.next(below: UInt64(overrides.count)))])
         let options = ConversionOptions(
             strategy: random.next(below: 2) == 0 ? .keepReps : .matchDistance,
             returnAfterEachRep: random.next(below: 3) == 0)

@@ -36,15 +36,20 @@ public struct WidgetSnapshot: Hashable, Codable, Sendable {
     public let generatedAt: Date
 
     /// Builds the snapshot for a pinned plan. Display text uses the pool's unit.
-    public init(planId: UUID, summary: PlanSummary, pool: Pool, formatter: DistanceFormatter, generatedAt: Date) {
+    /// - Parameter unitLabel: the localized short unit ("m", "yd") from the app's String Catalog.
+    public init(
+        planId: UUID, summary: PlanSummary, pool: Pool, formatter: DistanceFormatter,
+        unitLabel: (LengthUnit) -> String = { $0.rawValue }, generatedAt: Date
+    ) {
         schemaVersion = Self.currentSchemaVersion
         self.planId = planId
         poolLength = pool.length
         poolUnit = pool.unit
-        poolDisplay = Self.withUnit(formatter.format(pool.length, in: pool.unit), pool.unit)
+        poolDisplay = Self.withUnit(formatter.format(pool.length, in: pool.unit), unitLabel(pool.unit))
         totalLengths = summary.totalLengths
         totalDistance = summary.actualDistance
-        totalDistanceDisplay = Self.withUnit(formatter.format(summary.actualDistance, in: pool.unit), pool.unit)
+        totalDistanceDisplay = Self.withUnit(
+            formatter.format(summary.actualDistance, in: pool.unit), unitLabel(pool.unit))
         finishWall = summary.finishWall
         self.generatedAt = generatedAt
     }
@@ -58,7 +63,8 @@ public struct WidgetSnapshot: Hashable, Codable, Sendable {
     }
 
     /// Reads a stored snapshot.
-    /// - Throws: `DecodeError.unsupportedSchemaVersion` for a newer schema, or a `DecodingError`.
+    /// - Throws: `DecodeError.unsupportedSchemaVersion` for any schema other than the current one
+    ///   (the app rewrites the snapshot on launch), or a `DecodingError`.
     public static func decode(from data: Data) throws -> WidgetSnapshot {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
@@ -67,8 +73,8 @@ public struct WidgetSnapshot: Hashable, Codable, Sendable {
         return try decoder.decode(WidgetSnapshot.self, from: data)
     }
 
-    private static func withUnit(_ formatted: FormattedDistance, _ unit: LengthUnit) -> String {
-        formatted.text + "\u{00A0}" + unit.rawValue
+    private static func withUnit(_ formatted: FormattedDistance, _ unit: String) -> String {
+        formatted.text + "\u{00A0}" + unit
     }
 
     private struct VersionProbe: Decodable {

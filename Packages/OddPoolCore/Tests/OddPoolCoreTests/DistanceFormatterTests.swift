@@ -26,6 +26,7 @@ struct DistanceFormatterTests {
                 == FormattedDistance(text: "33⅓", isApproximate: false))
         #expect(english.format(Distance(ticks: 20_000_000), in: .metres).text == "66⅔")
         #expect(english.format(.oneThird(ofHundred: .yards), in: .yards).text == "33⅓")
+        #expect(english.format(Distance(ticks: 100_000), in: .metres, signed: true).text == "+⅓")
     }
 
     @Test("Rounded values carry ≈, and a rounded nonzero value is never shown as exact zero")
@@ -34,7 +35,8 @@ struct DistanceFormatterTests {
         #expect(fiftyMetresInYards == FormattedDistance(text: "≈\u{00A0}54.68", isApproximate: true))
         let tiny = english.format(Distance(ticks: 1), in: .metres, signed: true)
         #expect(tiny.isApproximate)
-        #expect(tiny.text == "≈\u{00A0}+0")
+        #expect(tiny.text == "+<\u{00A0}0.01")
+        #expect(english.format(Distance(ticks: -44), in: .metres, signed: true).text == "\u{2212}<\u{00A0}0.01")
     }
 
     @Test("Signed deltas use + and the true minus sign")

@@ -22,7 +22,8 @@ public struct Distance: Hashable, Comparable, Codable, Sendable {
 
     /// The 33⅓ preset: exactly one third of 100 units (10,000,000 ticks for metres).
     public static func oneThird(ofHundred unit: LengthUnit) -> Distance {
-        // 100 × ticksPerUnit is divisible by 3 for both units, so this is exact.
+        // 100 × ticksPerUnit is divisible by 3 for both units, so this is exact. Both
+        // constants are small literals (≤ 300,000 × 100), far from Int64's range.
         Distance(ticks: unit.ticksPerUnit * 100 / 3)
     }
 
@@ -46,9 +47,9 @@ public struct Distance: Hashable, Comparable, Codable, Sendable {
         Distance(ticks: try CheckedMath.multiply(ticks, factor))
     }
 
-    /// The absolute distance. `Int64.min` ticks has no magnitude and is clamped to `Int64.max`;
-    /// no validated input can produce it.
+    /// The absolute distance.
+    /// - Throws: `.overflow` for `Int64.min` ticks, which has no positive counterpart.
     public var magnitude: Distance {
-        Distance(ticks: ticks == .min ? .max : abs(ticks))
+        get throws(ValidationError) { Distance(ticks: try CheckedMath.magnitude(ticks)) }
     }
 }

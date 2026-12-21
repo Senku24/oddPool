@@ -24,6 +24,7 @@ public struct SourceSet: Hashable, Codable, Sendable {
             throw .outOfRange(.distancePerRep)
         }
         guard InputLimits.restSeconds.contains(restSeconds) else { throw .outOfRange(.rest) }
+        totalDistance = try distancePerRep.multiplied(by: Int64(reps))
         self.reps = reps
         self.distancePerRep = distancePerRep
         self.unit = unit
@@ -31,14 +32,17 @@ public struct SourceSet: Hashable, Codable, Sendable {
         self.strategyOverride = strategyOverride
     }
 
-    /// Planned total, reps × distance per rep. Cannot overflow within `InputLimits`.
-    public var totalDistance: Distance {
-        Distance(ticks: Int64(reps) * distancePerRep.ticks)
-    }
+    /// Planned total, reps × distance per rep, computed with checked arithmetic at init.
+    public let totalDistance: Distance
 }
 
 extension SourceSet {
-    private enum CodingKeys: String, CodingKey { case reps, distancePerRep, unit, restSeconds, strategyOverride }
+    /// Keys follow plan.md §8.2 `sourceRows`.
+    private enum CodingKeys: String, CodingKey {
+        case reps
+        case distancePerRep = "distance"
+        case unit, restSeconds, strategyOverride
+    }
 
     /// Decodes through the validating initializer, so stored data cannot bypass `InputLimits`.
     public init(from decoder: any Decoder) throws {

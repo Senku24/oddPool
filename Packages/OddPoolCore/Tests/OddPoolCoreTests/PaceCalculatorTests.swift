@@ -45,6 +45,10 @@ struct PaceCalculatorTests {
         #expect(throws: ValidationError.outOfRange(.paceDistance)) {
             try PaceCalculator.pace(seconds: 60, distance: hundred, per: .zero)
         }
+        // 1 s for 10,000 m would round to 0:00 per 100 m: rejected, never shown as zero.
+        #expect(throws: ValidationError.outOfRange(.duration)) {
+            try PaceCalculator.pace(seconds: 1, distance: .whole(10_000, .metres), per: .whole(100, .metres))
+        }
         #expect(throws: ValidationError.overflow) {
             try PaceCalculator.pace(seconds: .max, distance: Distance(ticks: 1), per: hundred)
         }

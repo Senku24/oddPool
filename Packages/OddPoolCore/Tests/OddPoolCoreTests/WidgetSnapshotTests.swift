@@ -16,6 +16,7 @@ struct WidgetSnapshotTests {
         return WidgetSnapshot(
             planId: UUID(uuidString: "6F0E1D2C-3B4A-4958-8776-655443322110") ?? UUID(),
             summary: summary, pool: pool, formatter: DistanceFormatter(locale: Locale(identifier: "en_US")),
+            unitLabel: { $0 == .metres ? "m" : "yd" },
             generatedAt: Date(timeIntervalSince1970: 1_798_000_000))
     }
 

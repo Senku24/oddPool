@@ -16,7 +16,7 @@
 | InputValidationTests.swift | §05 bounds on pool, set, workout |
 | ConversionFixtureTests.swift | app.md §05 / plan.md §7.5 acceptance fixtures — do not edit expected values |
 | WorkoutConversionTests.swift | Wall parity across rows, full 5-row demo, overrides |
-| ConversionPropertyTests.swift | Seeded property tests, exhaustive-search oracle (BruteForceSolver), SplitMix64 generator |
+| ConversionPropertyTests.swift | Seeded property tests (incl. every warning rule), exhaustive-search oracle (BruteForceSolver) over metre, yard and ⅓ sources up to 200 reps, SplitMix64 generator |
 | PaceCalculatorTests.swift | 400 m in 8:00 fixture, rounding, rejections |
 | DistanceFormatterTests.swift | Exact, thirds, ≈, signs, parser round trip |
 | WidgetSnapshotTests.swift | Snapshot from a plan, JSON keys, newer-schema refusal |

@@ -41,7 +41,9 @@ struct DistanceTests {
         #expect(try a.adding(b) == Distance(ticks: 12))
         #expect(try a.subtracting(b) == Distance(ticks: -2))
         #expect(try b.multiplied(by: 3) == Distance(ticks: 21))
-        #expect(Distance(ticks: -4).magnitude == Distance(ticks: 4))
+        #expect(try Distance(ticks: -4).magnitude == Distance(ticks: 4))
+        // Int64.min has no positive counterpart: an error, never a silent clamp to Int64.max.
+        #expect(throws: ValidationError.overflow) { try Distance(ticks: .min).magnitude }
         #expect(a < b)
     }
 

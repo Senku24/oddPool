@@ -17,20 +17,23 @@
 | InputField.swift | Which field an error belongs to (for focus) |
 | ValidationError.swift | Typed input and overflow errors |
 | InputLimits.swift | app.md §05 product bounds |
-| NumberInputParser.swift | Locale-aware text → ticks / whole numbers, no Double; ⅓ preset; yard exactness (ADR 0005) |
+| NumberInputParser.swift | Locale-aware text → ticks / whole numbers, no Double; whole number + ⅓ or ⅔ (space allowed); yard exactness (ADR 0005) |
+| ParsedNumber.swift | Internal: a typed number as mantissa / 10^scale + thirds, converted to exact ticks |
+| Character+DecimalDigit.swift | Internal: decimal digit in any script (Arabic-Indic, Devanagari, …) |
 | Pool.swift | Validated pool length + unit |
 | SourceSet.swift | Validated row as written (reps, distance, unit, rest, strategy override) |
 | Workout.swift | Validated list of 1–50 rows |
 | Strategy.swift | Keep reps / Match distance |
 | ConversionOptions.swift | Workout strategy + Return after each rep |
 | ConversionWarning.swift | Changes to disclose (reps, rep distance, aggregate rest, >10%, Match fallback) |
+| Candidate.swift | Internal: one (reps, lengths per rep) option and its ranking key |
 | CandidateSearch.swift | Internal §05 candidate generation, filter and ranking key |
 | ConversionEngine.swift | Converts a set or a workout; carries the finish wall across rows |
 | ConvertedSet.swift | One converted row: reps, lengths per rep, actual, delta, warnings |
 | ConvertedRow.swift | A converted row with its start and finish walls |
 | PlanSummary.swift | Workout totals and final wall |
 | PaceCalculator.swift / PaceResult.swift | Integer pace per reference distance, half-up rounding, minute carry |
-| DistanceFormatter.swift / FormattedDistance.swift | Ticks → locale text; ⅓ ⅔; `≈` for rounded values; signed deltas with U+2212 |
+| DistanceFormatter.swift / FormattedDistance.swift | Ticks → locale text; ⅓ ⅔; `≈` for rounded values; `< 0.01` for nonzero values below a hundredth; signed deltas with U+2212 |
 | WidgetSnapshot.swift | Pinned-plan snapshot for the App Group (planned totals only), versioned JSON |
 | SolverVersion.swift | Rules version stored with saved results (plan.md §8.2) |
 

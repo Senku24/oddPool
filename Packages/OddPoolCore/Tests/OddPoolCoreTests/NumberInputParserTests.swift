@@ -22,6 +22,8 @@ struct NumberInputParserTests {
         #expect(try english.distance(from: "33.3", unit: .metres).ticks == 9_990_000)
         #expect(try english.distance(from: "33⅓", unit: .metres).ticks == 10_000_000)
         #expect(try english.distance(from: "33⅓", unit: .yards).ticks == 9_144_000)
+        #expect(try english.distance(from: "33 ⅓", unit: .metres).ticks == 10_000_000)
+        #expect(try english.distance(from: "66⅔", unit: .metres).ticks == 20_000_000)
     }
 
     @Test("Decimal comma locales use their own separators")
