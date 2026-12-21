@@ -335,7 +335,7 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 
 ## 9 / Phases 3–10 — task lists
 
-### Phase 3 — Core engine
+### Phase 3 — Core engine ✅ (2026-12-21)
 | ID    | Task |
 | ----- | ---- |
 | P3-01 | `Distance`, `LengthUnit`, tick constants, checked arithmetic |
@@ -347,6 +347,18 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 | P3-07 | `WidgetSnapshot` model + Codable |
 | P3-08 | Fixture tests (§7.5), property tests, brute-force comparison |
 | P3-09 | Display formatter (ticks → localized string, `≈` rule) |
+
+**Done 2026-12-21.** `scripts/test-core.sh`: 50 tests pass.
+- Every §7.5 fixture is a test, including the full 5-row demo.
+- Properties are checked over 4,000 seeded inputs.
+- The optimized solver matches an exhaustive search on 2,400 inputs.
+- Pace, the formatter, the widget snapshot and the locale-aware parser are tested in en/de/fr.
+
+Notes:
+- Yard decimals: see D5.
+- `SourceSet`, `Pool` and `Workout` decode through their validating initializers, so stored data cannot bypass the bounds.
+- `WidgetSnapshot` adds the exact pool length, unit and total distance to the §8.2 fields, for VoiceOver labels with expanded units.
+- Time-text parsing for Pace ("8:00") is left to P8.
 
 ### Phase 4 — Signature flow
 | ID    | Task |
@@ -485,6 +497,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D2 | Build with Xcode 26 / iOS 26 SDK while keeping iOS 17 deployment target | App Store upload requirement since 2026-04-28 |
 | D3 | Share uses `UIActivityViewController` with Save Image (`.saveToCameraRoll`) excluded, not `ShareLink` | Save Image needs a Photos usage string, which agents.md §3 forbids; `ShareLink` can't exclude it. ADR 0003 |
 | D4 | Adds a workout **Live Activity** (Dynamic Island + Lock Screen) showing the current Deck set with one Next set button | Owner request 2026-12-21. Set-based, no timers, no permissions. ADR 0004, Apple_Guidelines.md §6A |
+| D5 | Yard input accepts two decimals only when exact in ticks (multiples of 0.05 yd); others are rejected, not rounded | 0.01 yd = 2,743.2 ticks, so app.md §05's "two decimals" and "integer ticks" conflict for yards. ADR 0005 |
 
 ---
 

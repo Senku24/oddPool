@@ -1,7 +1,7 @@
 # OddPoolCore (Swift package) — context
 
 **Purpose:** Pure Swift, Foundation-only package: Distance, Pool, SourceSet, Workout, Strategy, ConvertedSet, PlanSummary, PaceCalculator, ConversionEngine, WidgetSnapshot, validation errors.
-**Status:** not started
+**Status:** stable (P3 done 2026-12-21)
 **Owner phase:** P3 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

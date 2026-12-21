@@ -14,6 +14,7 @@
 | 0002-xcode26-sdk-ios17-target.md | Build SDK vs deployment target (deviation D2) |
 | 0003-share-sheet-without-save-image.md | Share PNG via UIActivityViewController without Save Image, so no Photos permission (deviation D3) |
 | 0004-workout-live-activity.md | Workout Live Activity in the Dynamic Island and on the Lock Screen, set-based with one Next set button (deviation D4) |
+| 0005-yard-hundredths-must-be-exact.md | Yard values whose hundredths are not whole ticks are rejected, not rounded (deviation D5) |
 
 ## Rules for this folder
 - File name: NNNN-kebab-title.md, never renumber.
