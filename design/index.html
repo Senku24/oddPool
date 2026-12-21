@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OddPool — Phase 1 design review</title>
+<style>
+  :root { --ink:#101C34; --paper:#FFF8E8; }
+  body { margin:0; background:#ECE6D6; color:var(--ink); font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; }
+  header { padding:32px 40px 8px; }
+  h1 { margin:0; font-size:34px; font-weight:900; }
+  h2 { margin:40px 40px 12px; font-size:22px; }
+  p { margin:8px 0 0; font-size:15px; opacity:.75; max-width:760px; }
+  .row { display:flex; flex-wrap:wrap; gap:28px; padding:0 40px; align-items:flex-start; }
+  figure { margin:0; }
+  figcaption { font-size:13px; font-weight:700; margin-top:8px; }
+  img.phone { width:393px; height:852px; border-radius:48px; box-shadow:0 0 0 10px #101C34, 0 20px 40px rgba(16,28,52,.25); }
+  img.sheet { max-width:960px; width:100%; border:2.5px solid #101C34; border-radius:14px; background:var(--paper); }
+</style>
+</head>
+<body>
+<header>
+  <h1>OddPool · Phase 1 design review · round 1</h1>
+  <p>First-minute flow (app.md §03): sample 8 × 50 m in a 20 m pool. Screens at 393 × 852 pt, light and dark. Generated from design/tools/build_mockups.py.</p>
+</header>
+
+<h2>Convert · first minute (light)</h2>
+<div class="row">
+  <figure><img class="phone" src="screens/convert/convert-choose-393-light.svg" alt="Convert, choose a strategy"><figcaption>1 · Sample loaded, choose</figcaption></figure>
+  <figure><img class="phone" src="screens/convert/convert-keepreps-393-light.svg" alt="Convert, Keep reps selected"><figcaption>2 · Keep reps selected</figcaption></figure>
+  <figure><img class="phone" src="screens/convert/convert-match-393-light.svg" alt="Convert, Match distance selected"><figcaption>3 · Match distance selected</figcaption></figure>
+</div>
+
+<h2>Convert · first minute (dark)</h2>
+<div class="row">
+  <figure><img class="phone" src="screens/convert/convert-choose-393-dark.svg" alt="Convert dark, choose"><figcaption>1 · Sample loaded, choose</figcaption></figure>
+  <figure><img class="phone" src="screens/convert/convert-keepreps-393-dark.svg" alt="Convert dark, Keep reps"><figcaption>2 · Keep reps selected</figcaption></figure>
+  <figure><img class="phone" src="screens/convert/convert-match-393-dark.svg" alt="Convert dark, Match distance"><figcaption>3 · Match distance selected</figcaption></figure>
+</div>
+
+<h2>Flip</h2>
+<div class="row"><img class="sheet" src="flip/flip-sheet.svg" alt="Flip poses"></div>
+
+<h2>Components</h2>
+<div class="row"><img class="sheet" src="components/components-sheet.svg" alt="Components"></div>
+
+<h2>Tokens</h2>
+<div class="row"><img class="sheet" src="tokens/tokens-sheet.svg" alt="Tokens"></div>
+<div style="height:60px"></div>
+</body>
+</html>

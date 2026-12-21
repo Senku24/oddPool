@@ -114,6 +114,10 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 | Widgets                  | §4.2 P1-07                                                                                                        |
 | Launch screen            | Matches Convert's first frame (no splash art per HIG)                                                              |
 
+### 4.3.1 Progress
+
+- Round 1 (2026-12-21): P1-01 tokens (draft), P1-02 contrast audit, P1-03 components (first pass), P1-04 Flip (first pass), P1-06 Convert first-minute screens. See `design/review-round-1.md`.
+
 ### 4.4 Phase 1 exit criteria
 
 - Every row of §4.3 designed in light + dark, SE + Pro Max.

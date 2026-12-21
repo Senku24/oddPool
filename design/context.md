@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** not started
+**Status:** in progress (round 1 delivered 2026-12-21)
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,27 +10,32 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| tokens/ | Colors, type, spacing, radii, shadows, contrast audit |
-| components/ | Reusable UI pieces |
-| flip/ | Mascot construction + poses |
-| icon/ | App icon master and appearances |
-| screens/ | Every screen and state |
-| widgets/ | Widget families and rendering modes |
-| export/ | Share PNG card |
-| motion/ | Animation specs + storyboards |
-| copy/ | Strings and voice |
-| store/ | App Store screenshot frames |
-| prototype/ | Clickable HTML prototype of the first-minute flow |
+| index.html | Review gallery: open in a browser to see every mockup |
+| review-round-1.md | Round 1 scope, decisions to confirm, known gaps |
+| tools/ | build_mockups.py: generates every SVG from one token set |
+| tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
+| components/ | components-sheet.svg |
+| flip/ | Mascot sheet + one SVG per pose |
+| icon/ | (round 2+) App icon master and appearances |
+| screens/ | Every screen and state (convert/ done in round 1) |
+| widgets/ | (later round) Widget families and rendering modes |
+| export/ | (later round) Share PNG card |
+| motion/ | (later round) Animation specs + storyboards |
+| copy/ | (later round) Strings and voice |
+| store/ | (later round) App Store screenshot frames |
+| prototype/ | (later round) Clickable HTML prototype |
 
 ## Rules for this folder
-- Original vector art only (SVG). No stock, emoji stand-ins or AI raster art as final assets.
+- Design system = app.md §06 tokens (+ proposed additions in tokens.json). Not the kshv-taste house style.
+- SVGs are **generated**: edit design/tools/build_mockups.py and re-run it; never hand-edit generated SVGs.
+- Original vector art only. No stock, emoji stand-ins or AI raster art as final assets.
 - Design at real point sizes: 375×667, 393×852, 440×956. Light + dark for every screen.
-- Use only token names from tokens/ — no ad-hoc colors.
+- Use only token names from tokens/ — no ad-hoc colours.
 - Once design.md v1.0 is approved, changes go through the owner and design.md first.
 
 ## Depends on / used by
-- Depends on: —
+- Depends on: app.md §03–07, plan.md §4
 - Used by: App/DesignSystem, OddPoolWidgets, design.md
 
 ## Related docs
-- app.md §06–07, plan.md §4
+- plan.md §4, toolkit.md §1–2, Apple_Guidelines.md §5–6
