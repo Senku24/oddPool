@@ -10,11 +10,20 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| build_mockups.py | Generates tokens.json, contrast.md, token/flip/component sheets, Flip pose SVGs and screen SVGs |
+| build_mockups.py | Entry point: writes every SVG plus tokens.json, contrast.md and design/index.html (gallery built from the same list) |
+| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440) and `use_device()` |
+| chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, tab bar, sheet, alert, toast, keyboard, scroll-edge fade |
+| parts.py | Comic content parts: hero numbers with change marks, lane route, square panel, field, error line, callout, toggle row, summary panel |
+| convert.py | Convert tab, Quick mode: first-minute screens (any device) and §05 edge states |
+| workout.py | Convert tab, Workout mode: sample fixture, expanded set, set error, delete + undo, confirm, empty, summary states sheet |
+| pools.py | Pools sheet: presets + saved pools, custom pool (33.3 / 33,3 / invalid) |
+| sheets.py | Token, Flip and component reference sheets; contrast audit; tokens.json |
 
 ## Rules for this folder
 - Python 3 standard library only. Run from repo root: `python3 -I design/tools/build_mockups.py`.
-- Tokens live at the top of build_mockups.py (BRAND, EXTRA, THEMES, SPACE, TYPE); tokens.json is derived from them.
+- Tokens live in kit.py (BRAND, EXTRA, THEMES, SPACE, TYPE); tokens.json is derived from them.
+- Layout values that vary by phone come from `chrome.layout()`; never hard-code a 393-only position.
+- Run with `-I`; build_mockups.py adds its own folder to sys.path. Delete `__pycache__/` after runs (it is git-ignored).
 - `tw()` text widths are calibrated to SF Pro Rounded in the browser; re-calibrate if labels collide.
 - Design tooling only: never shipped in the app.
 
@@ -23,4 +32,4 @@
 - Used by: design/tokens, design/flip, design/components, design/screens
 
 ## Related docs
-- design/review-round-1.md
+- design/review-round-1.md, review-round-3.md

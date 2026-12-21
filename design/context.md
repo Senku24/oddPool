@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** in progress (round 1 delivered 2026-12-21; round 2: direction A Comic Print chosen)
+**Status:** in progress (round 3 delivered 2026-12-21: Workout, Pools, edge states, 375/440 sizes)
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -13,12 +13,13 @@
 | index.html | Review gallery: open in a browser to see every mockup |
 | review-round-1.md | Round 1 scope, decisions to confirm, known gaps |
 | review-round-2.md | Round 2: direction A (Comic Print) chosen; what changed |
-| tools/ | build_mockups.py: generates every SVG from one token set |
+| review-round-3.md | Round 3: Workout, Pools, edge states, three sizes; decisions to confirm |
+| tools/ | Python generator (build_mockups.py + modules): every SVG and index.html from one token set |
 | tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
 | components/ | components-sheet.svg |
 | flip/ | Mascot sheet + one SVG per pose |
 | icon/ | (round 2+) App icon master and appearances |
-| screens/ | Every screen and state (convert/ done in round 1) |
+| screens/ | Every screen and state (convert/, workout/, pools/ so far) |
 | widgets/ | (later round) Widget families and rendering modes |
 | export/ | (later round) Share PNG card |
 | motion/ | (later round) Animation specs + storyboards |
@@ -28,7 +29,7 @@
 
 ## Rules for this folder
 - Design system = app.md §06 tokens (+ proposed additions in tokens.json), styled as direction A "Comic Print". Not the kshv-taste house style.
-- SVGs are **generated**: edit design/tools/build_mockups.py and re-run it; never hand-edit generated SVGs.
+- SVGs and index.html are **generated**: edit design/tools/ and re-run build_mockups.py; never hand-edit generated files.
 - Original vector art only. No stock, emoji stand-ins or AI raster art as final assets.
 - Design at real point sizes: 375×667, 393×852, 440×956. Light + dark for every screen.
 - Use only token names from tokens/ — no ad-hoc colours.

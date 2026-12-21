@@ -1,7 +1,7 @@
 # design/screens — context
 
 **Purpose:** Mockups for every screen and state in plan.md §4.3. One subfolder per screen once work starts (convert/, pools/, saved/, deck/, summary/, share/, pace/, settings/, pin/, deeplink-fallback/, launch/).
-**Status:** in progress (round 1)
+**Status:** in progress (round 3)
 **Owner phase:** P1-06 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,9 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| convert/ | Convert tab mockups (round 1) |
+| convert/ | Convert tab, Quick mode: first minute (375/393/440) and §05 edge states |
+| workout/ | Convert tab, Workout mode: sample workout, set states, undo, confirm, empty |
+| pools/ | Pools sheet: presets, saved pools, custom entry, invalid length |
 
 ## Rules for this folder
 - Each new subfolder gets its own context.md listing states covered.
