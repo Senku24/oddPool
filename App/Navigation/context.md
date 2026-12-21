@@ -1,6 +1,6 @@
 # App/Navigation — context
 
-**Purpose:** The app's links. The Live Activity uses them; explaining a stale link joins in P7-05.
+**Purpose:** The app's links, used by the widgets and the Live Activity.
 **Status:** in progress
 **Owner phase:** P6-05, P7-05 (see plan.md)
 
@@ -10,11 +10,11 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| WorkoutLink.swift | `oddpool://deck/<uuid>` and `oddpool://summary/<uuid>`, read and written. Also compiled into OddPoolWidgets |
+| WorkoutLink.swift | `oddpool://deck/<uuid>`, `summary/<uuid>`, `done/<uuid>` and `saved`, read and written. Also compiled into OddPoolWidgets |
 
 ## Depends on / used by
 - Depends on: —
-- Used by: App/Root, OddPoolWidgets
+- Used by: App/Root (`AppModel+Links` opens them), OddPoolWidgets
 
 ## Related docs
 - app.md §07

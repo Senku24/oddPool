@@ -13,7 +13,7 @@ struct DeckScreen: View {
     var body: some View {
         NavigationStack {
             Group {
-                if session.isDone {
+                if session.isDone || session.isOverview {
                     SummaryView(app: app, session: session, text: text) { shareRequest = session.plan }
                 } else if let copy = DeckCardCopy(session: session, text: text) {
                     DeckCardView(app: app, session: session, copy: copy)
@@ -23,8 +23,8 @@ struct DeckScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(session.isDone ? "action.close" : "deck.end.action", systemImage: "xmark") {
-                        if session.isDone { app.deck.close() } else { isConfirmingEnd = true }
+                    Button(session.isSwimming ? "deck.end.action" : "action.close", systemImage: "xmark") {
+                        if session.isSwimming { isConfirmingEnd = true } else { app.deck.close() }
                     }
                 }
             }

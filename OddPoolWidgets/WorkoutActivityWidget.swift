@@ -39,6 +39,6 @@ struct WorkoutActivityWidget: Widget {
 
     private func link(_ context: ActivityViewContext<WorkoutActivityAttributes>) -> URL? {
         let id = context.attributes.workoutId
-        return (context.state.current == nil ? WorkoutLink.summary(id) : .deck(id)).url
+        return (context.state.current == nil ? WorkoutLink.done(id) : .deck(id)).url
     }
 }

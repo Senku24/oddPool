@@ -66,13 +66,13 @@ Primary sources:
 
 ## 3 / App Store Connect metadata checklist (Phase 10)
 
-- [ ] App name ≤ 30 chars, subtitle ≤ 30 chars, keywords field (100 chars) — no trademarks or competitor names.
+- [ ] App name ≤ 30 chars, subtitle ≤ 30 chars, keywords field (100 **bytes**) — no trademarks or competitor names.
 - [ ] Privacy policy URL (required for all apps) and support URL.
 - [ ] **App Privacy ("nutrition label")**: answer **Data Not Collected** — verify against the shipping binary.
 - [ ] **Accessibility Nutrition Labels**: declare only features actually supported and tested (VoiceOver, Larger Text, Dark Interface, Differentiate Without Color, Sufficient Contrast, Reduced Motion). **[verify]** current label list.
 - [ ] Age rating questionnaire (updated system with 4+, 9+, 13+, 16+, 18+). OddPool expects **4+**. **[verify]**
 - [ ] Category: **Health & Fitness** or **Utilities** (pick one; Sports is also plausible). Avoid medical framing.
-- [ ] Screenshots for the required iPhone display size (currently the 6.9" class, e.g. 1320 × 2868 px). **[verify]** sizes at submission.
+- [ ] Screenshots for the required iPhone display size (currently the 6.9" class, e.g. 1320 × 2868 px). **[verify]** sizes at submission. As of 2026-12-22 Apple's page also asks for one medium Dynamic Island screenshot (1206 × 2622 or 1179 × 2556 px).
 - [ ] Review notes: no login needed; steps — "Open app → tap Try sample → choose Match distance → Save → Pin → add widget".
 - [ ] Copyright line, version, build number, What's New text.
 - [ ] Never upload or invite testers without explicit owner authorization.
@@ -150,6 +150,11 @@ Rules:
 ### 5.9 Settings
 - In-app Settings for app preferences; don't send people to the Settings app for basic options.
 - Provide a clear "Erase all local data" with confirmation.
+
+### 5.10 Onboarding and launching
+
+- No onboarding screens, launch alert or permission prompt: Convert opens on the sample, and at most four short hints appear once, inline (`design/onboarding/onboarding-plan.md` §2 has the Apple sources).
+- Hints never cover controls, never point at the Dynamic Island, and can always be dismissed.
 
 ---
 

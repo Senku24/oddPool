@@ -2,13 +2,16 @@ import SwiftUI
 
 /// Flip's goggles, OddPool's mark where there is no room for Flip.
 struct GogglesMark: View {
-    private static let size = CGSize(width: 26, height: 12)
-    private static let line: CGFloat = 2.4
+    var width: CGFloat = 26
+
+    /// Height and line as parts of the width.
+    private static let height: CGFloat = 12 / 26
+    private static let line: CGFloat = 2.4 / 26
 
     var body: some View {
         GogglesShape()
-            .stroke(style: StrokeStyle(lineWidth: Self.line, lineCap: .round))
-            .frame(width: Self.size.width, height: Self.size.height)
+            .stroke(style: StrokeStyle(lineWidth: width * Self.line, lineCap: .round))
+            .frame(width: width, height: width * Self.height)
             .accessibilityHidden(true)
     }
 }

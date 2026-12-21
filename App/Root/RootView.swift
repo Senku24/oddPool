@@ -8,8 +8,6 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        // Read in `body` so this view observes it directly.
-        let session = app.deck.session
         // A container that stays put while its content is swapped, so the cover has a stable host.
         ZStack {
             if app.isLoaded { tabs } else { ScreenBackground() }
@@ -24,12 +22,13 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings) { SettingsPlaceholderView() }
-        // Constant: Deck closes only through its own buttons.
-        .fullScreenCover(item: .constant(session)) { DeckScreen(app: app, session: $0) }
+        .sheet(item: Binding(get: { app.pinDone }, set: { if $0 == nil { app.closePinDone() } })) { done in
+            PinDoneSheet(done: done, onClose: app.closePinDone)
+        }
+        .deckCover(app: app, isActive: !app.isConvertSheetOpen)
         .onOpenURL { url in
-            guard let link = WorkoutLink(url) else { return }
             isShowingSettings = false
-            Task { await app.open(link) }
+            Task { await app.open(url) }
         }
         .task {
             // Left over if the app was closed while sharing.

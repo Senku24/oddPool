@@ -2,7 +2,7 @@
 
 **Purpose:** Pinned plan + recent workouts; rename, duplicate, delete with confirmation, edit a copy for another pool; empty state loads sample; recovery banner.
 **Status:** in progress
-**Owner phase:** P5-07, P6 (see plan.md)
+**Owner phase:** P5-07, P6, P7-05 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| SavedScreen.swift | Pinned and recent plans, menu, rename, delete, empty state |
+| SavedScreen.swift | Pinned and recent plans, menu, rename, delete, empty state, the hold hint and the missing-link notice |
 | PinnedPlanCard.swift, RecentPlanRow.swift | The two plan views |
 | PlanTotals.swift | Lengths, distance and finish wall in words |
 | SavedDate.swift | Today, Yesterday, weekday or date |

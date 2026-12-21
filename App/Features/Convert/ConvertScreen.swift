@@ -42,7 +42,8 @@ struct ConvertScreen<PoolsSheet: View>: View {
                     Button("settings.title", systemImage: "gearshape") { isShowingSettings = true }
                 }
             }
-            .sheet(item: $sheet, content: content)
+            .sheet(item: $sheet) { content($0).deckCover(app: app) }
+            .onChange(of: sheet == nil) { _, isClosed in app.isConvertSheetOpen = !isClosed }
         }
     }
 

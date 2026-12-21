@@ -11,10 +11,16 @@
 | ---- | ---------- |
 | context.md | This file |
 | DeckShareTests.swift | Quick → Deck → Summary → share sheet, with no Save Image |
+| FirstRunTests.swift | First minute: nothing in the way, each hint once, widget steps after the first pin |
+| LinkTests.swift | Links with the app closed, open, and showing an editor, Settings or an alert |
+| TestStorage.swift | Storage of its own for one test |
 | LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |
 
+## Rules for this folder
+- Open links in a running app with `XCUIDevice.shared.system.open`. `XCUIApplication.open` restarts the app.
+
 ## Depends on / used by
-- Depends on: —
+- Depends on: App/Root/LaunchStorage.swift
 - Used by: —
 
 ## Related docs

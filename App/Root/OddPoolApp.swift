@@ -1,6 +1,7 @@
 import AppIntents
 import OddPoolCore
 import SwiftUI
+import WidgetKit
 
 /// App entry point: builds the shared model with its real store, haptics and Live Activity.
 @main
@@ -28,11 +29,17 @@ struct OddPoolApp: App {
 
     private static func makeModel() -> AppModel? {
         guard let draft = try? ConvertDraft.sample() else { return nil }
-        let store = LibraryStore(directory: LibraryStore.defaultDirectory)
+        let storage = LaunchStorage.current
+        let store = LibraryStore(directory: storage.directory)
         let haptics = SystemHaptics(isEnabled: { true })
         let deck = DeckModel(
             store: store, haptics: haptics, activityHost: WorkoutActivityHost(),
-            preferences: { WorkoutActivityPreferences(defaults: .standard) })
-        return AppModel(draft: draft, store: store, haptics: haptics, deck: deck)
+            preferences: { WorkoutActivityPreferences(defaults: storage.defaults) })
+        let widget = WidgetSnapshotWriter(file: storage.widgetFile) {
+            WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshotFile.widgetKind)
+        }
+        return AppModel(
+            draft: draft, store: store, haptics: haptics, deck: deck, widget: WidgetModel(writer: widget),
+            hints: HintCoordinator(defaults: storage.defaults))
     }
 }

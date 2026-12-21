@@ -41,17 +41,37 @@ public struct WidgetSnapshot: Hashable, Codable, Sendable {
         planId: UUID, summary: PlanSummary, pool: Pool, formatter: DistanceFormatter,
         unitLabel: (LengthUnit) -> String = { $0.rawValue }, generatedAt: Date
     ) {
+        self.init(
+            planId: planId, totalLengths: summary.totalLengths, totalDistance: summary.actualDistance,
+            finishWall: summary.finishWall, pool: pool, formatter: formatter, unitLabel: unitLabel,
+            generatedAt: generatedAt)
+    }
+
+    /// Builds the snapshot from totals already confirmed in a saved plan.
+    /// - Parameter unitLabel: the localized short unit ("m", "yd") from the app's String Catalog.
+    public init(
+        planId: UUID, totalLengths: Int, totalDistance: Distance, finishWall: Wall, pool: Pool,
+        formatter: DistanceFormatter, unitLabel: (LengthUnit) -> String = { $0.rawValue }, generatedAt: Date
+    ) {
         schemaVersion = Self.currentSchemaVersion
         self.planId = planId
         poolLength = pool.length
         poolUnit = pool.unit
         poolDisplay = Self.withUnit(formatter.format(pool.length, in: pool.unit), unitLabel(pool.unit))
-        totalLengths = summary.totalLengths
-        totalDistance = summary.actualDistance
+        self.totalLengths = totalLengths
+        self.totalDistance = totalDistance
         totalDistanceDisplay = Self.withUnit(
-            formatter.format(summary.actualDistance, in: pool.unit), unitLabel(pool.unit))
-        finishWall = summary.finishWall
+            formatter.format(totalDistance, in: pool.unit), unitLabel(pool.unit))
+        self.finishWall = finishWall
         self.generatedAt = generatedAt
+    }
+
+    /// True when both would show the same widget; only `generatedAt` may differ.
+    public func hasSameContent(as other: WidgetSnapshot) -> Bool {
+        schemaVersion == other.schemaVersion && planId == other.planId && poolLength == other.poolLength
+            && poolUnit == other.poolUnit && poolDisplay == other.poolDisplay && totalLengths == other.totalLengths
+            && totalDistance == other.totalDistance && totalDistanceDisplay == other.totalDistanceDisplay
+            && finishWall == other.finishWall
     }
 
     /// JSON with ISO-8601 dates and sorted keys, for an atomic write to the App Group.

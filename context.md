@@ -1,7 +1,7 @@
 # OddPool (repository root) — context
 
 **Purpose:** Root of the OddPool iPhone app repository: source-of-truth documents, design work, app/widget/package source, tests, configs and docs.
-**Status:** in progress — Phase 0 (planning) and Phase 1 (design, design.md v1.0 approved 2026-12-21) complete; Phase 2 (project setup) done 2026-12-21: app and widget shells build and launch in the Simulator. Phase 3 (core engine) done 2026-12-21: OddPoolCore converts sets and workouts per app.md §05, 50 tests. Phase 4 (signature flow) next.
+**Status:** in progress — Phase 0 (planning) and Phase 1 (design, design.md v1.0 approved 2026-12-21) complete; Phase 2 (project setup) done 2026-12-21: app and widget shells build and launch in the Simulator. Phase 3 (core engine) done 2026-12-21: OddPoolCore converts sets and workouts per app.md §05, 50 tests. Phases 4–6 (Convert, workouts and storage, Deck and sharing) done 2026-12-22. Phase 7 (widgets, links, first-run hints) done in code and Simulator 2026-12-22; checks on a real iPhone are open. Phase 8 (Pace, Settings) next.
 **Owner phase:** all (see plan.md §2)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change at the root.
@@ -28,7 +28,7 @@
 | Configs/ | xcconfig build settings |
 | scripts/ | build/test/lint scripts |
 | docs/ | ADRs, data schema docs, release material |
-| (Phase 2) OddPool.xcodeproj | Xcode project — generated bundle, no context.md inside |
+| site/ | Website draft: home, guides, support, privacy (static, built by site/build.py) |
 
 ## Rules for this folder
 - Source-of-truth order: app.md > plan.md > design.md > docs/decisions > folder context.md.

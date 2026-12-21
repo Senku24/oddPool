@@ -12,7 +12,7 @@ Files are JSON in `Application Support/OddPool/`. The app is the only writer. Ev
 | `<name>.corrupt-<unix seconds>.json` | original bytes | When a file cannot be decoded. Never overwritten: a second one in the same second gets `-2` |
 | `library.recovered-<unix seconds>.json` | original bytes | When Try again opened a set-aside library and merged it |
 
-The widget snapshot (P7) does not exist yet.
+The App Group container holds one more file, `widget-snapshot.json`, below.
 
 ## Common values
 
@@ -108,6 +108,31 @@ Entries for workouts that no longer exist are removed at launch.
 ```json
 {"schemaVersion": 1, "positions": [{"planId": "DD5B2F80-670F-4DBC-81E9-1C536501A49F", "setIndex": 3}]}
 ```
+
+## widget-snapshot.json (App Group)
+
+What the widgets show. The app writes it after each library change and at launch, and only when the content differs; then it reloads the widget. No pinned plan means no file.
+
+| Field | Meaning |
+| ----- | ------- |
+| `schemaVersion` | 1. The widget shows "No plan pinned" for a version it does not know |
+| `planId` | The pinned plan, for the link |
+| `poolLength`, `poolUnit`, `poolDisplay` | Pool, and as shown ("20 m") |
+| `totalLengths`, `totalDistance`, `totalDistanceDisplay` | Confirmed totals, never recalculated |
+| `finishWall` | Where the workout ends |
+| `generatedAt` | When it was written |
+
+It repeats the library, so a damaged one is replaced, not set aside. It never holds the plan's title, notes or pool name.
+While `library.json` cannot be opened, the last snapshot stays.
+
+## UserDefaults keys
+
+| Key | Type | Meaning |
+| --- | ---- | ------- |
+| `oddpool.hints.enabled` | Bool, default true | Show hints |
+| `oddpool.hints.seen` | [String] | Hints already seen: `makeItYours`, `wallsExplained`, `savedMenu`, `widgetSteps`. Unknown names are kept |
+
+No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited draft are already there, the phone was restored from a backup and all four count as seen. The Live Activity settings are in `WorkoutActivityPreferences`.
 
 ## Changing the schema
 

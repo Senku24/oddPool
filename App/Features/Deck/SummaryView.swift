@@ -1,7 +1,8 @@
 import OddPoolCore
 import SwiftUI
 
-/// After Done: the totals and everything that changed from the plan (design.md §8).
+/// After Done, or from a widget before swimming: the totals and everything that changed from the plan
+/// (design.md §8).
 struct SummaryView: View {
     let app: AppModel
     let session: DeckSession
@@ -40,7 +41,10 @@ struct SummaryView: View {
     private var header: some View {
         HStack(alignment: .center) {
             VStack(alignment: .leading, spacing: Space.rhythm / 2) {
-                Text("summary.done \(session.sets.count)").oddFont(.heading).accessibilityAddTraits(.isHeader)
+                Text(
+                    session.isOverview ? "summary.planned \(session.sets.count)" : "summary.done \(session.sets.count)"
+                )
+                .oddFont(.heading).accessibilityAddTraits(.isHeader)
                 let pool = String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))")
                 Text("\(pool) · \(String(localized: "unit.length \(plan.totalLengths)"))")
                     .oddFont(.callout).foregroundStyle(Palette.textSecondary)
@@ -71,21 +75,14 @@ struct SummaryView: View {
 
     private var actions: some View {
         VStack(spacing: Space.rhythm) {
-            Button(action: app.deck.previous) {
-                // Inside the label, so the whole frame takes the tap.
-                Label("deck.done.undo", systemImage: "arrow.uturn.backward")
-                    .oddFont(.callout)
-                    .frame(minHeight: Space.deckButton)
-                    .contentShape(.rect)
-            }
-            .foregroundStyle(Palette.text)
+            if session.isDone { backToLastSet }
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Space.gutter) {
                     share.fixedSize(horizontal: true, vertical: false)
-                    done
+                    primary
                 }
                 VStack(spacing: Space.gutter) {
-                    done
+                    primary
                     share
                 }
             }
@@ -96,7 +93,22 @@ struct SummaryView: View {
         Button("share.title", action: onShare).buttonStyle(ComicButtonStyle(kind: .secondary))
     }
 
-    private var done: some View {
-        Button("action.done", action: app.deck.close).buttonStyle(ComicButtonStyle())
+    @ViewBuilder private var primary: some View {
+        if session.isOverview {
+            Button("saved.openDeck") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle())
+        } else {
+            Button("action.done", action: app.deck.close).buttonStyle(ComicButtonStyle())
+        }
+    }
+
+    private var backToLastSet: some View {
+        Button(action: app.deck.previous) {
+            // Inside the label, so the whole frame takes the tap.
+            Label("deck.done.undo", systemImage: "arrow.uturn.backward")
+                .oddFont(.callout)
+                .frame(minHeight: Space.deckButton)
+                .contentShape(.rect)
+        }
+        .foregroundStyle(Palette.text)
     }
 }

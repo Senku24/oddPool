@@ -79,6 +79,7 @@ struct WorkoutScreen: View {
                     planned: summary.originalDistance, actual: summary.actualDistance, delta: summary.delta,
                     totalLengths: summary.totalLengths, finishWall: summary.finishWall, unit: model.totalsUnit,
                     text: text)
+                ConvertHintView(app: app, hint: .wallsExplained)
             }
         }
     }

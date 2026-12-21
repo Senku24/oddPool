@@ -1,17 +1,21 @@
 import OddPoolCore
 import WidgetKit
 
-/// Supplies a single entry with policy `.never`; the app reloads widgets when the pin changes.
+/// Supplies a single entry with policy `.never`; the app reloads the widget when the pin changes.
 struct PinnedPlanProvider: TimelineProvider {
-    func placeholder(in context: Context) -> PinnedPlanEntry {
-        PinnedPlanEntry(date: .now)
-    }
+    func placeholder(in context: Context) -> PinnedPlanEntry { .sample(date: .now) }
 
+    /// The gallery shows the pinned plan, or the sample while nothing is pinned.
     func getSnapshot(in context: Context, completion: @escaping @Sendable (PinnedPlanEntry) -> Void) {
-        completion(PinnedPlanEntry(date: .now))
+        let entry = current
+        completion(context.isPreview && entry.snapshot == nil ? .sample(date: .now) : entry)
     }
 
     func getTimeline(in context: Context, completion: @escaping @Sendable (Timeline<PinnedPlanEntry>) -> Void) {
-        completion(Timeline(entries: [PinnedPlanEntry(date: .now)], policy: .never))
+        completion(Timeline(entries: [current], policy: .never))
+    }
+
+    private var current: PinnedPlanEntry {
+        PinnedPlanEntry(date: .now, snapshot: WidgetSnapshotFile.read(WidgetSnapshotFile.url))
     }
 }

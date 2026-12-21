@@ -2,7 +2,7 @@
 
 **Purpose:** App entry point (@main), AppModel (shared observable state), root TabView (Convert, Saved, Pace) and Settings toolbar button.
 **Status:** in progress
-**Owner phase:** P2–P6 (see plan.md)
+**Owner phase:** P2–P7 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -12,7 +12,15 @@
 | context.md | This file |
 | OddPoolApp.swift | `@main` app entry; builds the store and app model, writes the draft on leaving the foreground |
 | AppModel.swift | Shared state: draft, library, saving, pinning, undo, write failures |
-| AppModel+Deck.swift | Which workout to open in Deck, links, the Lock Screen button |
+| AppModel+Draft.swift | Replacing the draft, with Undo |
+| AppModel+Deck.swift | Which workout to open in Deck, and the Lock Screen button |
+| AppModel+Links.swift | What each link opens, and what happens when it leads nowhere |
+| AppModel+Hints.swift | When each once-only hint is due and what retires it |
+| Hint.swift, HintCoordinator.swift | The four hints, and which were seen (`UserDefaults`) |
+| WidgetModel.swift | Keeps the widget's snapshot in step with the pinned plan |
+| LaunchStorage.swift | Where files go; Debug builds let UI tests ask for storage of their own |
+| DeckCover.swift | Shows Deck full screen, over an open Convert sheet too |
+| PinDone.swift, PinDoneSheet.swift | The sheet after a pin: widget preview and how to add it |
 | DeckModel.swift, DeckSession.swift | Place in the workout, resume, saved position, Live Activity updates |
 | RootView.swift | Native TabView: Convert, Saved, Pace; stamp; Settings sheet; Deck cover; links |
 | ShareFlow.swift | Asks about changed reps, then shows the share preview |
@@ -25,6 +33,7 @@
 
 ## Rules for this folder
 - Composition, wiring and shared state only; screen logic stays in its feature.
+- `DeckCover` exists because SwiftUI closes an open sheet, and loses its typed text, when the view below it presents.
 - Show the SAVED and PINNED stamps only after the write succeeded.
 
 ## Depends on / used by

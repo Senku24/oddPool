@@ -19,6 +19,8 @@ final class AppModel {
 
     let convert: ConvertModel
     let deck: DeckModel
+    let widget: WidgetModel
+    let hints: HintCoordinator
     private(set) var library = Library()
     /// Set while a library file on this phone cannot be opened.
     private(set) var unopenedLibraryFile: URL?
@@ -26,10 +28,24 @@ final class AppModel {
     private(set) var isLoaded = false
     private(set) var libraryWriteFailed = false
     private(set) var draftWriteFailed = false
-    private(set) var toast: Toast?
+    var toast: Toast?
     /// Shown briefly after Save and Pin.
     private(set) var stamp: StampKind?
-    var selectedTab = Tab.convert
+    /// The sheet after a pin.
+    private(set) var pinDone: PinDone?
+    /// Convert shows a sheet, which then hosts Deck.
+    var isConvertSheetOpen = false
+    /// A link named a workout that is not here; Saved says so until the swimmer moves on.
+    var isLinkMissing = false
+    /// The draft the walls hint appeared with.
+    var wallsHintDraft: ConvertDraft?
+    var selectedTab = Tab.convert {
+        didSet {
+            guard oldValue == .saved, selectedTab != .saved else { return }
+            isLinkMissing = false
+            if showsSavedHint { hints.markSeen(.savedMenu) }
+        }
+    }
 
     private let store: any PlanStoring
     private let haptics: any Haptics
@@ -42,17 +58,20 @@ final class AppModel {
     private static let draftDelay = Duration.milliseconds(300)
 
     init(
-        draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, deck: DeckModel,
+        draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, deck: DeckModel, widget: WidgetModel,
+        hints: HintCoordinator,
         now: @escaping () -> Date = { Date() }
     ) {
         convert = ConvertModel(draft: draft)
         self.deck = deck
+        self.widget = widget
+        self.hints = hints
         self.store = store
         self.haptics = haptics
         self.now = now
     }
 
-    var writeFailed: Bool { libraryWriteFailed || draftWriteFailed || deck.writeFailed }
+    var writeFailed: Bool { libraryWriteFailed || draftWriteFailed || deck.writeFailed || widget.writeFailed }
 
     // MARK: Loading and writing
 
@@ -72,6 +91,8 @@ final class AppModel {
         }
         await deck.load()
         await deck.restoreRunning(plan: plan(withId:))
+        startHints()
+        updateWidget()
         isLoaded = true
     }
 
@@ -79,6 +100,7 @@ final class AppModel {
     func draftChanged() {
         if let toast, let expected = toast.draft, expected != convert.draft { self.toast = nil }
         guard isLoaded else { return }
+        retireConvertHints()
         draftWrite?.cancel()
         draftWrite = Task {
             try? await Task.sleep(for: Self.draftDelay)
@@ -104,10 +126,14 @@ final class AppModel {
             await finishWriting()
         }
         await deck.retryWrite()
+        await widget.retryWrite()
     }
 
     /// Waits for library writes already started.
-    func finishWriting() async { await libraryWrite?.value }
+    func finishWriting() async {
+        await libraryWrite?.value
+        await widget.finishWriting()
+    }
 
     /// "Try again" on the recovery banner.
     func retryRecovery() async {
@@ -115,6 +141,7 @@ final class AppModel {
         // Unwritten changes would be lost by reading the file again.
         guard !libraryWriteFailed else { return await retryWrites() }
         show(await store.retryRecovery())
+        updateWidget()
     }
 
     private func show(_ load: LibraryLoad) {
@@ -122,20 +149,31 @@ final class AppModel {
         unopenedLibraryFile = load.unopenedFile
     }
 
-    private func changeLibrary(stamping kind: StampKind? = nil, _ change: (inout Library) -> Void) {
+    /// The widget shows the pinned plan. While a library file cannot be opened its pin may come back,
+    /// so the widget then keeps what it has.
+    private func updateWidget() {
+        guard library.pinnedPlan != nil || unopenedLibraryFile == nil else { return }
+        widget.show(library.pinnedPlan.map { WidgetSnapshot(plan: $0, text: DistanceText(), now: now()) })
+    }
+
+    private func changeLibrary(
+        stamping kind: StampKind? = nil, pinDone: PinDone? = nil, _ change: (inout Library) -> Void
+    ) {
         change(&library)
-        persistLibrary(stamping: kind)
+        persistLibrary(stamping: kind, pinDone: pinDone)
     }
 
     /// Writes run one after another and always write the latest library.
     /// The stamp waits for the write, so "Saved" is never shown for something that was not stored.
-    private func persistLibrary(stamping kind: StampKind? = nil) {
+    private func persistLibrary(stamping kind: StampKind? = nil, pinDone: PinDone? = nil) {
         libraryWrite = Task { [previous = libraryWrite] in
             await previous?.value
             do {
                 try await store.saveLibrary(library)
                 libraryWriteFailed = false
+                updateWidget()
                 if let kind { celebrate(kind) }
+                if let pinDone { self.pinDone = pinDone }
             } catch {
                 libraryWriteFailed = true
             }
@@ -168,8 +206,15 @@ final class AppModel {
     }
 
     func pin(_ id: SavedPlan.ID) {
-        guard library.pinnedPlanId != id, library.plans.contains(where: { $0.id == id }) else { return }
-        changeLibrary(stamping: .pinned) { $0.pinnedPlanId = id }
+        guard library.pinnedPlanId != id, let plan = library.plans.first(where: { $0.id == id }) else { return }
+        let done = PinDone(
+            plan: plan, replacedTitle: library.pinnedPlan?.title, showsSteps: hints.isAvailable(.widgetSteps))
+        changeLibrary(stamping: .pinned, pinDone: done) { $0.pinnedPlanId = id }
+    }
+
+    func closePinDone() {
+        if pinDone?.showsSteps == true { hints.markSeen(.widgetSteps) }
+        pinDone = nil
     }
 
     func clearStamp() { stamp = nil }
@@ -230,63 +275,5 @@ final class AppModel {
     func deletePool(_ id: StoredPool.ID) {
         guard library.pools.contains(where: { $0.id == id }) else { return }
         changeLibrary { $0.pools.removeAll { $0.id == id } }
-    }
-
-    // MARK: Draft
-
-    /// Deletes a workout row and offers Undo, saying when the finish wall moved.
-    func deleteRow(_ id: WorkoutRow.ID) {
-        guard let index = convert.workout.rows.firstIndex(where: { $0.id == id }) else { return }
-        let before = convert.draft
-        let name = SetText.name(convert.workout.rows[index].label, position: index + 1)
-        let oldWall = convert.workout.summary?.finishWall
-        convert.editWorkout { $0.delete(id) }
-        var message = String(localized: "workout.deleted.noWallChange \(name)")
-        if index < convert.workout.rows.count, let last = convert.workout.rows.last,
-            let wall = convert.workout.summary?.finishWall, wall != oldWall
-        {
-            let lastName = SetText.name(last.label, position: convert.workout.rows.count)
-            message = String(localized: "workout.deleted \(name) \(lastName) \(WallText.name(wall))")
-        }
-        toast = Toast(message: message, undo: before, draft: convert.draft)
-    }
-
-    /// Loads the five-set demo into Workout mode.
-    func loadDemo() {
-        guard let draft = try? convert.draft.loadingDemo() else { return }
-        replaceDraft(with: draft, message: String(localized: "draft.loaded.sample"))
-        selectedTab = .convert
-    }
-
-    /// Opens a saved plan's rows as a new draft; the plan itself stays as it is.
-    func editCopy(of plan: SavedPlan) {
-        replaceDraft(
-            with: convert.draft.loadingCopy(of: plan), message: String(localized: "draft.loaded.copy \(plan.title)"))
-        selectedTab = .convert
-    }
-
-    func undo() {
-        guard let draft = toast?.undo else { return }
-        let replaced = toast?.isDraftReplacement ?? false
-        convert.replace(with: draft)
-        toast = replaced ? Toast(message: String(localized: "draft.restored")) : nil
-    }
-
-    func dismissToast(_ id: Toast.ID) {
-        if toast?.id == id { toast = nil }
-    }
-
-    private func replaceDraft(with draft: ConvertDraft, message: String) {
-        let before = convert.draft
-        var draft = draft
-        draft.isEdited = true
-        convert.replace(with: draft)
-        guard before.isEdited, before != draft else {
-            toast = nil
-            return
-        }
-        toast = Toast(
-            message: String(localized: "draft.replaced \(message)"), undo: before, draft: convert.draft,
-            isDraftReplacement: true)
     }
 }

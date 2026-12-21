@@ -1,7 +1,7 @@
 # design.md — OddPool visual and interaction spec
 
-**Version:** 1.0 (2026-12-21)
-**Status:** approved and frozen by the owner on 2026-12-21 (plan.md P1-14). Changes go through the owner and bump the version (§19).
+**Version:** 1.1 (2026-12-22)
+**Status:** v1.0 approved by the owner on 2026-12-21 (plan.md P1-14); 1.1 adds the approved first-run hints and Phase 7 details. Changes go through the owner and bump the version (§19).
 **Direction:** A · Comic Print (owner choice, round 2)
 
 > This is the source of truth for **how OddPool looks, reads and moves**.
@@ -77,6 +77,7 @@ The Swift `Palette` exposes these names only. Features never use brand hexes dir
 | `shadow` | ink | black | same |
 | `selected` | water (ink text and outline) | water (ink text and outline) | same |
 | `action` | cap (ink text) | cap (ink text) | same |
+| `hint` | `#DAF2EB` (water 22% over paper) | surfaceDark | same |
 | `changed` | punch (ink text, 1.5 pt ink stroke) | same | same, plus shape cue (§12) |
 | `tabInactive` | ink 55% | paper 60% | 100% text |
 
@@ -152,6 +153,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | **Row cell** (Workout) | Label and stroke, reps × distance → result, rest, finish wall; a badge line below | Default · Changed · Review flag · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
 | **Summary bar** | Sticky bottom bar: requested, actual, signed difference, finish wall, all with units | Positive · negative · zero difference | "Planned 1,200 metres, actual 1,200 metres, no difference, ends at Start" |
 | **Error field** | Punch fill, 3 pt Ink outline, 12 pt corner, warning triangle, one-line message under the field. The typed value stays | Shown only after input | Focus moves to the field; message read after the label |
+| **Hint strip** | `hint` fill, 2.5 pt outline, 14 pt corner, no shadow, 17 pt text, 44 pt X at the end. Beside what it explains, never over it | Shown once · AX3 and up: a "Dismiss" button below the text | Reads its text; "Dismiss hint" is a button and a custom action. Not announced by itself |
 | **Toast** | Surface pill above the tab bar with an optional action | Plain (3.2 s) · With Undo (6 s) | Announced; the action is reachable with VoiceOver |
 
 ---
@@ -188,7 +190,7 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | **Convert · Workout** | empty, one set, 5-set demo, expanded row with both results, row error, reorder, per-set override, delete + Undo, confirm changed reps, sticky summary (+ / − / 0) | 393 (fixture at 375 / 440) | A strategy chip beside the pool chip sets the workout default. A row's sheet shows Keep reps and Match distance as a radio choice; picking the other one overrides that set only. Rows show the signed difference, rest change and flags |
 | **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
 | **Saved** | empty ("Try a 20 m pool"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker. Row actions are in the long-press menu; no swipe-to-delete |
-| **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed reps are confirmed first ("Pin with changed reps?"), then "Replace your pinned plan?" if another plan is pinned |
+| **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed reps are confirmed first ("Pin with changed reps?"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
 | **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. The first card says "Check the plan on dry land first." |
 | **Summary** | totals and what changed, after Done | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
 | **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed reps?" first when reps changed. Notes and pool names are off unless the user turns them on |
@@ -196,9 +198,12 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | **Settings** | list, erase confirm | 375 / 393 / 440 | Units, Haptics, Reduced effects, Reset sample, Show workout on Lock Screen, Hide set names there, Privacy, Support, Erase all data |
 | **Launch** | canvas, halftone corners, empty tab bar | 375 / 393 / 440 | No splash art (HIG) |
 
-**Cross-screen behaviours (prototype round 10):**
+**Cross-screen behaviours (prototype round 10, extended in Phase 7):**
 - **Draft safety:** loading the demo or sample, "Try a 20 m pool" and "Edit a copy" replace the draft. Once the draft holds the user's edits, a toast offers Undo for 6 s ("Your earlier draft was replaced").
 - **Deck resume:** End workout remembers the set. Reopening asks "Pick up where you left off?" with Start over / Resume.
+- **First-run hints:** see §12.4.
+- **Links:** one that is broken, or names a workout that is gone, opens Saved with "That plan isn't here anymore". Deck opens over an editor, and the typed text is still there afterwards.
+- **Summary before swimming:** Lock Screen widgets open the Summary as "5 sets planned", with Share and Open deck.
 - **Done is undoable:** "Back to last set" on the Done card returns to the last set and restarts the Live Activity.
 
 ---
@@ -213,6 +218,7 @@ Source: `design/motion/motion.json`, `motion-sheet.svg`, and the lane and stamp 
 | `strategyChange` | Pick or switch strategy | 200 ms snappy, no bounce | `.snappy(duration: 0.2)` + `.contentTransition(.numericText())` | Instant values; VoiceOver reads a one-line summary |
 | `laneResolve` | New result | 450 ms (1 length), 600 ms (2), 700 ms (compressed) | `KeyframeAnimator` on route progress | Static route, end arrow, Flip at the finish |
 | `stamp` | Save, pin, Done | 220 ms critically damped spring, 1.3× → 1×, settles at −7° | `.spring(duration: 0.22, bounce: 0)` | Static check mark, same haptic |
+| `hint` | A hint becomes due | 180 ms ease-out fade | `.easeOut(duration: 0.18)` + `.opacity` | Instant |
 | `deckNext` | Next / Previous set | 180 ms ease-in-out slide in the direction of travel | `.easeInOut(duration: 0.18)` + `.move(edge:)` | Cross-fade 180 ms |
 | `liveActivity` | Set changes | 180–600 ms system transitions | `.contentTransition(.numericText())` | Values swap in place; nothing animates on Always-On |
 
@@ -267,6 +273,19 @@ Rules (all motion):
   - Switches show the iOS On/Off labels.
   - Walls are always text plus an arrow; badges always carry words, never colour alone.
 
+### 12.4 First-run hints (owner approved 2026-12-22, `design/onboarding/`)
+
+No onboarding screens. Four hints, each shown once, inline, one at a time on Convert. A warning takes a hint's place.
+
+| Hint | Where | Shown when | Gone after |
+| ---- | ----- | ---------- | ---------- |
+| "That was the sample…" | Under the picked strategy | A strategy is picked on the sample | Dismiss, any edit, pool change, save or opening Deck |
+| "Start is the wall you start at…" | Under the lane or the workout totals | A result first ends at Far | Dismiss or the next change |
+| "Touch and hold a workout…" | Under the Saved list | There is a saved workout | Dismiss, using the menu, or leaving Saved |
+| Three widget steps | Pin done sheet | First pin | Closing the sheet |
+
+A phone that already holds saved work (restored from a backup) sees none. The strip had no mockup round; its look follows §5.
+
 ---
 
 ## 13 / Widgets
@@ -281,7 +300,9 @@ The source is `design/widgets/`; rules follow app.md §07 and Apple_Guidelines.m
 
 - Planned totals only, never live progress. No names beyond the pool length.
 - Empty state: "No plan pinned / Pin one in OddPool", opening Saved.
-- Long plans drop the numeral from 64 to 54 pt; they never truncate.
+- Long plans drop the numeral from 64 pt in steps to 24 pt; they never truncate. On the Lock Screen, words drop before digits.
+- Labels stop growing at xLarge text, because a widget cannot grow.
+- "Pinned summary" is the Summary before swimming (§8).
 - Accented and vibrant modes use the goggles motif, never a white Flip (it read as a ghost).
 - No animation inside widgets.
 
@@ -371,4 +392,5 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
+| 1.1 | 2026-12-22 | Phase 7: first-run hints (§5, §8, §9, §12.4, `hint` colour), pin sheet steps, summary before swimming, link behaviour, widget text rules (§13) |
 | 1.0 | 2026-12-21 | First full spec after review rounds 1–10. Approved by the owner the same day |

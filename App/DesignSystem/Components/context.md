@@ -26,7 +26,8 @@
 | StatTile.swift | Label and value tile |
 | TotalsBar.swift | Planned, actual, difference and finish wall |
 | FlowLayout.swift | Wrapping row; children wider than the row wrap their text |
-| HalftoneCorners.swift | Corner dots, off with Increase Contrast or Reduced effects |
+| HalftoneCorners.swift | Corner dots for screens and the widget, off with Increase Contrast or Reduced effects |
+| HintStrip.swift | A once-only hint with its dismiss button, and `HintSlot`, which fades it in |
 | ScreenBackground.swift | Canvas colour plus halftone |
 
 ## Rules for this folder

@@ -7,17 +7,22 @@ struct DeckSession: Equatable, Identifiable, Sendable {
     /// 0-based.
     private(set) var index: Int
     private(set) var isDone = false
+    /// Showing the plan's summary before it is swum, from a widget. There is no current set.
+    let isOverview: Bool
     /// The way the last step went, for the slide direction.
     private(set) var isMovingForward = true
 
     var id: SavedPlan.ID { plan.id }
-    var current: PlanSet? { sets.indices.contains(index) ? sets[index] : nil }
+    /// On a set: neither finished nor only looked at.
+    var isSwimming: Bool { !isDone && !isOverview }
+    var current: PlanSet? { sets.indices.contains(index) && !isOverview ? sets[index] : nil }
     var previous: PlanSet? { index > 0 ? sets[index - 1] : nil }
     var next: PlanSet? { index + 1 < sets.count ? sets[index + 1] : nil }
     var isLast: Bool { index == sets.count - 1 }
 
-    init(plan: SavedPlan, index: Int = 0) {
+    init(plan: SavedPlan, index: Int = 0, isOverview: Bool = false) {
         self.plan = plan
+        self.isOverview = isOverview
         sets = plan.sets
         self.index = min(max(index, 0), max(sets.count - 1, 0))
     }

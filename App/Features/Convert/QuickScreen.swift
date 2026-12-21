@@ -22,8 +22,11 @@ struct QuickScreen: View {
                             route: lane.route, title: lane.title, note: lane.note, detail: lane.detail,
                             marker: lane.marker, spokenLabel: lane.spokenLabel, animationID: model.resultRevision)
                     }
+                    ConvertHintView(app: app, hint: .wallsExplained)
                     if let result = model.result {
-                        StrategySection(model: model, result: result, text: text)
+                        StrategySection(model: model, result: result, text: text) {
+                            ConvertHintView(app: app, hint: .makeItYours)
+                        }
                     }
                 }
                 OpenDeckRow(app: app, text: text)

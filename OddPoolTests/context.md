@@ -1,6 +1,6 @@
 # OddPoolTests — context
 
-**Purpose:** App-level unit tests: view models, persistence store (temp directories), deep-link router.
+**Purpose:** App-level unit tests: view models, persistence store (temp directories), hints, widget sync, links.
 **Status:** in progress
 **Owner phase:** P4+ (see plan.md)
 
@@ -14,7 +14,9 @@
 | Convert/ | Quick and Workout tests |
 | Persistence/ | Store, draft and date tests; the fake store |
 | Pools/ | Custom pool form tests |
-| Root/ | App model tests |
+| Root/ | App model, link and overview tests; the shared `AppFixtures` |
+| Hints/ | Once-only hint rules |
+| Widget/ | Snapshot writer, widget sync and small widget layout |
 | Deck/, Share/, LiveActivity/ | Phase 6 tests; the fake activity host |
 | AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 

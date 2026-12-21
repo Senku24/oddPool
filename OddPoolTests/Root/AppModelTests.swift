@@ -19,14 +19,7 @@ struct AppModelTests {
     private let text = ConvertFixtures.english
 
     private func model(store: FakeStore? = nil) async throws -> AppModel {
-        let store = store ?? self.store
-        let deck = DeckModel(
-            store: store, haptics: haptics, activityHost: host, preferences: { WorkoutActivityPreferences() })
-        let app = AppModel(
-            draft: try .sample(), store: store, haptics: haptics, deck: deck,
-            now: { Date(timeIntervalSince1970: 1_700_000_000) })
-        await app.load()
-        return app
+        try await AppFixtures.model(store: store ?? self.store, haptics: haptics, host: host)
     }
 
     @Test("Saving needs a picked strategy, stores the plan and plays one haptic")
@@ -233,19 +226,5 @@ struct AppModelTests {
         await app.finishSet(2, of: plan.id)
         #expect(app.deck.session?.index == 2 && host.events == [.show(set: 3)])
         #expect(await store.deckPositions.index(for: plan.id, count: 5) == 2)
-    }
-
-    @Test("Links open the set or the summary; an unknown workout opens Saved")
-    func links() async throws {
-        let plan = try DeckFixtures.plan()
-        let app = try await model(store: FakeStore(library: Library(plans: [plan])))
-        await app.open(.summary(plan.id))
-        #expect(app.deck.session?.isDone == true && haptics.count == 0)
-        app.deck.close()
-        await app.open(.deck(plan.id))
-        #expect(app.deck.session?.index == 0)
-        app.deck.close()
-        await app.open(.deck(UUID()))
-        #expect(app.deck.session == nil && app.selectedTab == .saved)
     }
 }

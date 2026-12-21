@@ -1,6 +1,6 @@
 # OddPoolWidgets (WidgetKit extension) — context
 
-**Purpose:** The workout Live Activity (P6), and systemSmall, accessoryRectangular, accessoryCircular widgets showing the pinned plan snapshot read from the App Group.
+**Purpose:** The workout Live Activity (P6), and systemSmall, accessoryRectangular, accessoryCircular widgets showing the pinned plan, read from the App Group.
 **Status:** in progress
 **Owner phase:** P6-05, P7 (see plan.md)
 
@@ -11,27 +11,30 @@
 | ---- | ---------- |
 | context.md | This file |
 | OddPoolWidgetsBundle.swift | `@main` widget bundle |
-| PinnedPlanWidget.swift | Pinned-plan widget (small, rectangular, circular) |
-| PinnedPlanEntry.swift / PinnedPlanProvider.swift | Single entry, `.never` policy |
-| PinnedPlanEmptyView.swift | "No plan pinned" empty state (only state until P7) |
+| PinnedPlanWidget.swift | Pinned-plan widget: picks the view and what a tap opens |
+| PinnedPlanAccessoryViews.swift | Lock Screen rectangle and circle |
+| PinnedPlanEntry.swift / PinnedPlanProvider.swift | Single entry, `.never` policy; the sample is for the gallery only |
+| PinnedPlanEmptyView.swift | "No plan pinned", for each family |
 | WorkoutActivityWidget.swift | The Live Activity: Lock Screen and Dynamic Island |
 | WorkoutLockScreenView.swift | Lock Screen card, and the done card |
 | WorkoutExpandedView.swift | Expanded, compact and minimal island views |
-| WorkoutActivityParts.swift, GogglesMark.swift | Button, mini lane and the goggles mark |
+| WorkoutActivityParts.swift | Button and mini lane |
 | WorkoutActivityText.swift | The activity's words, visible and spoken |
-| Info.plist | NSExtension point: WidgetKit |
-| PrivacyInfo.xcprivacy | Widget privacy manifest: nothing collected, no required-reason APIs yet |
+| Info.plist | NSExtension point: WidgetKit; App Group ID |
+| PrivacyInfo.xcprivacy | Widget privacy manifest: nothing collected, no required-reason APIs |
 | Localizable.xcstrings | Widget String Catalog |
 
 ## Rules for this folder
 - Imports only OddPoolCore and the shared files listed in scripts/gen-xcodeproj.py.
+- The small view lives in App/DesignSystem/PinnedPlan, because the app previews it.
+- Numbers shrink or words drop when space is short. A number is never truncated.
 - Read-only: never writes data. The Next set button runs in the app's process.
 - Single timeline entry, .never policy; app triggers reloads.
 - containerBackground, rendering modes, widgetAccentable, VoiceOver labels.
 - Own PrivacyInfo.xcprivacy.
 
 ## Depends on / used by
-- Depends on: Packages/OddPoolCore, shared files from App/DesignSystem, App/LiveActivity and App/Navigation
+- Depends on: Packages/OddPoolCore, shared files from App/DesignSystem, App/LiveActivity, App/Navigation and App/Persistence
 - Used by: —
 
 ## Related docs

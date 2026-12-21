@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| Info.plist | Merged with generated keys: `oddpool` URL scheme, ITSAppUsesNonExemptEncryption = NO, launch screen colour |
+| Info.plist | Merged with generated keys: `oddpool` URL scheme, App Group ID (`OddPoolAppGroup`), ITSAppUsesNonExemptEncryption = NO, launch screen colour |
 | PrivacyInfo.xcprivacy | App privacy manifest: no tracking, no data collected, UserDefaults CA92.1 |
 | Assets.xcassets | AppIcon (default, dark, tinted 1024 px, rendered from design/icon), LaunchBackground (Paper / Night), Palette/ (semantic and brand colours) |
 | Localizable.xcstrings | App String Catalog; keys from design/copy/strings.md |

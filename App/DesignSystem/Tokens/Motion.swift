@@ -9,6 +9,9 @@ enum Motion {
     /// Stamp drop, critically damped.
     static let stamp = Animation.spring(duration: 0.22, bounce: 0)
 
+    /// A hint fades in; instant when motion is reduced.
+    static let hint = Animation.easeOut(duration: 0.18)
+
     /// Next and Previous set in Deck; also the length of the reduced-motion cross-fade.
     static let deckNext = Animation.easeInOut(duration: 0.18)
 

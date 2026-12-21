@@ -56,6 +56,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 │   └── OddPoolCore/        Pure Swift domain + conversion engine (+ Tests)
 ├── OddPoolTests/           App unit tests
 ├── OddPoolUITests/         UI tests
+├── site/                   Website draft (static)
 ├── Configs/                xcconfig files (signing values untracked)
 ├── scripts/                build / test / lint scripts
 └── docs/

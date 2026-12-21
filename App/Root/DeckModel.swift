@@ -66,19 +66,25 @@ final class DeckModel {
         session = finished
     }
 
+    /// Shows a plan's summary before it is swum, from a widget.
+    func openOverview(_ plan: SavedPlan) {
+        resumeIndex = nil
+        session = DeckSession(plan: plan, isOverview: true)
+    }
+
     /// Closes Deck. The set is remembered; a finished workout keeps its Lock Screen summary.
     func close() {
         guard let session else { return }
         self.session = nil
         resumeIndex = nil
         isStampShown = false
-        if !session.isDone { changeActivity { await $0.clear() } }
+        if session.isSwimming { changeActivity { await $0.clear() } }
     }
 
     // MARK: Moving
 
     func next() {
-        guard resumeIndex == nil, session?.isDone == false else { return }
+        guard resumeIndex == nil, session?.isSwimming == true else { return }
         session?.advance()
         moved()
         if session?.isDone == true {
@@ -157,7 +163,7 @@ final class DeckModel {
 
     /// Makes the Live Activity match Deck and the two settings. Settings calls this after a change.
     func updateActivity() {
-        guard let session, resumeIndex == nil else { return }
+        guard let session, !session.isOverview, resumeIndex == nil else { return }
         let preferences = preferences()
         guard preferences.isShown else { return changeActivity { await $0.clear() } }
         let state = WorkoutActivityContent.state(for: session, hidesSetNames: preferences.hidesSetNames, text: text)

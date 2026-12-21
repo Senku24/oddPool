@@ -1101,6 +1101,61 @@
         }
       }
     },
+    "hint.dismiss": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        }
+      }
+    },
+    "hint.dismiss.a11y": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss hint"
+          }
+        }
+      }
+    },
+    "hint.makeItYours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That was the sample. Tap the target or the pool to use your own."
+          }
+        }
+      }
+    },
+    "hint.savedMenu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold a workout to rename, copy, pin or share it."
+          }
+        }
+      }
+    },
+    "hint.walls %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is the wall you start at. %2$@ is the other end."
+          }
+        }
+      }
+    },
     "lane.countPill.partial %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -1108,6 +1163,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld+ lengths"
+          }
+        }
+      }
+    },
+    "link.missing.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It may have been deleted or replaced. Pick a workout below."
+          }
+        }
+      }
+    },
+    "link.missing.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That plan isn’t here anymore"
           }
         }
       }
@@ -1141,6 +1218,83 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workout"
+          }
+        }
+      }
+    },
+    "pin.done.replaced %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is no longer pinned. It stays in Saved."
+          }
+        }
+      }
+    },
+    "pin.done.showSteps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to add the widget"
+          }
+        }
+      }
+    },
+    "pin.done.step1": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch and hold the Home Screen."
+          }
+        }
+      }
+    },
+    "pin.done.step2": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Edit at the top left, then Add Widget."
+          }
+        }
+      }
+    },
+    "pin.done.step2.ios17": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the plus button at the top left."
+          }
+        }
+      }
+    },
+    "pin.done.step3": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose OddPool."
+          }
+        }
+      }
+    },
+    "pin.done.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned to widgets"
           }
         }
       }
@@ -1734,17 +1888,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename"
-          }
-        }
-      }
-    },
-    "saved.menu.tip": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hold a workout for more."
           }
         }
       }
@@ -2443,6 +2586,29 @@
         }
       }
     },
+    "summary.planned %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 set planned"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sets planned"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "summary.rest %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2894,6 +3060,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "This pool is longer than the set"
+          }
+        }
+      }
+    },
+    "widget.small.length": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "length"
+          }
+        }
+      }
+    },
+    "widget.small.lengths": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lengths"
+          }
+        }
+      }
+    },
+    "widget.spoken %@ %@ %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned plan. %1$@ in a %2$@ pool, %3$@, ends at %4$@."
           }
         }
       }

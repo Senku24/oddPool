@@ -9,6 +9,7 @@ actor FakeStore: PlanStoring {
     private(set) var deckPositions: DeckPositions
     private(set) var failsWrites = false
     private let loadedDraft: DraftLoad
+    private var unopenedFile: URL?
 
     init(library: Library? = nil, draft: DraftLoad = .none, deckPositions: DeckPositions = DeckPositions()) {
         self.library = library
@@ -18,7 +19,9 @@ actor FakeStore: PlanStoring {
 
     func setFailsWrites(_ fails: Bool) { failsWrites = fails }
 
-    func loadLibrary() -> LibraryLoad { LibraryLoad(library: library ?? Library()) }
+    func setUnopenedFile(_ file: URL?) { unopenedFile = file }
+
+    func loadLibrary() -> LibraryLoad { LibraryLoad(library: library ?? Library(), unopenedFile: unopenedFile) }
 
     func saveLibrary(_ library: Library) throws(StoreError) {
         guard !failsWrites else { throw .writeFailed }

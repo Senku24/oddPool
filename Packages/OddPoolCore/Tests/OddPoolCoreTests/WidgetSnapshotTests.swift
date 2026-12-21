@@ -5,8 +5,12 @@ import Testing
 
 @Suite("Widget snapshot (P3-07)")
 struct WidgetSnapshotTests {
+    private let demoPool: Pool
+
+    init() throws { demoPool = try Pool(length: .whole(20, .metres), unit: .metres) }
+
     func demoSnapshot() throws -> WidgetSnapshot {
-        let pool = try Pool(length: .whole(20, .metres), unit: .metres)
+        let pool = demoPool
         let rows = try [(1, 200), (8, 50), (4, 100), (4, 25), (1, 100)].map { reps, metres in
             try SourceSet(reps: reps, distancePerRep: .whole(Int64(metres), .metres), unit: .metres, restSeconds: 0)
         }
@@ -43,6 +47,20 @@ struct WidgetSnapshotTests {
             #expect(object[key] != nil, "\(key)")
         }
         #expect(try WidgetSnapshot.decode(from: data) == snapshot)
+    }
+
+    @Test("Content equality ignores only the time it was written")
+    func sameContent() throws {
+        let snapshot = try demoSnapshot()
+        func copy(lengths: Int, at time: TimeInterval) -> WidgetSnapshot {
+            WidgetSnapshot(
+                planId: snapshot.planId, totalLengths: lengths, totalDistance: snapshot.totalDistance,
+                finishWall: snapshot.finishWall, pool: demoPool,
+                formatter: DistanceFormatter(locale: Locale(identifier: "en_US")),
+                unitLabel: { $0 == .metres ? "m" : "yd" }, generatedAt: Date(timeIntervalSince1970: time))
+        }
+        #expect(copy(lengths: 60, at: 1).hasSameContent(as: snapshot))
+        #expect(!copy(lengths: 61, at: 1).hasSameContent(as: snapshot))
     }
 
     @Test("A snapshot from a newer app version is refused, not misread")

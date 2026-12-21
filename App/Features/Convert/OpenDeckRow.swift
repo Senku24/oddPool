@@ -8,7 +8,7 @@ struct OpenDeckRow: View {
     var body: some View {
         if app.canSave {
             Button {
-                if let plan = app.workoutToSwim(text: text) { app.deck.open(plan) }
+                app.openShownWorkout(text: text)
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 0) {

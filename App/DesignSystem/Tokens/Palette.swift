@@ -18,6 +18,8 @@ enum Palette {
     static let shadow = Color("HardShadow")
     /// Selected panels and the lane fill (Water).
     static let selected = Color("Selected")
+    /// Hint strips: a Water tint on Paper, the panel colour in dark.
+    static let hint = Color("Hint")
     /// Primary action and the pool chip (Cap).
     static let action = Color("Action")
     /// Changed-value markers and badges (Punch).

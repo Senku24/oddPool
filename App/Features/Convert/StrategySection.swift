@@ -3,10 +3,12 @@ import SwiftUI
 
 /// The strategy area under the lane (design.md §8): an exact fit; two square panels to pick from;
 /// or the picked strategy in full with the other as a one-line tile.
-struct StrategySection: View {
+struct StrategySection<Hint: View>: View {
     let model: QuickConvertModel
     let result: QuickConvertResult
     let text: DistanceText
+    /// Goes directly under the picked strategy.
+    @ViewBuilder let hint: Hint
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -17,6 +19,7 @@ struct StrategySection: View {
             if let selected = model.selected {
                 SelectedStrategyPanel(
                     copy: StrategyCopy(converted: selected, text: text), isExactFit: result.fitsExactly)
+                hint
                 if let other = otherStrategy {
                     OtherStrategyTile(copy: StrategyCopy(converted: other.converted, text: text)) {
                         choose(other.strategy)

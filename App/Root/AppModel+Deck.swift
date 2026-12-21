@@ -36,25 +36,11 @@ extension AppModel {
         library.plans.first { $0.id == id } ?? (id == unsavedId ? shownWorkout(id: id, text: DistanceText()) : nil)
     }
 
-    /// Opens a link from the Live Activity. An unknown workout opens Saved.
-    func open(_ link: WorkoutLink) async {
-        await load()
-        switch link {
-        case .deck(let id):
-            guard deck.session?.id != id else { return }
-            guard let plan = plan(withId: id) else {
-                selectedTab = .saved
-                return
-            }
-            deck.open(plan)
-        case .summary(let id):
-            guard deck.session?.id != id else { return }
-            guard let plan = plan(withId: id) else {
-                selectedTab = .saved
-                return
-            }
-            deck.openSummary(plan)
-        }
+    /// Opens what Convert shows in Deck, without saving it.
+    func openShownWorkout(text: DistanceText) {
+        guard let plan = workoutToSwim(text: text) else { return }
+        hints.markSeen(.makeItYours)
+        deck.open(plan)
     }
 
     /// The Lock Screen button. iOS may have to launch the app for it, so the files are read first.

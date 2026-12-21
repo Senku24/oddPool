@@ -2,11 +2,13 @@
 
 **Purpose:** Tests for `AppModel`: saving, pinning, undo, write failures, pools, links and opening Deck.
 **Status:** in progress
-**Owner phase:** P5–P6 (see plan.md)
+**Owner phase:** P5–P7 (see plan.md)
 
 ## Contents
 | Path | What it is |
 | ---- | ---------- |
+| `AppFixtures.swift` | Builds an app model on fakes |
+| `AppLinkTests.swift` | What each link opens, and links that lead nowhere |
 | `AppModelTests.swift` | Runs the app model against `FakeStore` with a fixed clock |
 
 ## Rules for this folder

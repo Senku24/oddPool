@@ -20,6 +20,7 @@
 | QuickHeaderView.swift | Pool chip, sticker, the set as written |
 | SampleWorkout.swift | 8 × 50 m sample, the five-set demo, and loading a copy of a plan |
 | QuickLaneContent.swift | The lane panel's words |
+| ConvertHintView.swift | Shows a Convert hint while it is due |
 | OpenDeckRow.swift | Open deck, without saving first |
 | StrategySection.swift | Chooses which strategy views show |
 | StrategySquarePanel.swift, SelectedStrategyPanel.swift, OtherStrategyTile.swift, StrategyFigure.swift | Strategy views |
@@ -39,6 +40,7 @@
 - Cancel outdated motion on input change.
 - `WorkoutSlot` renews row identity after a drop: SwiftUI's `List` can otherwise keep drawing the old order.
 - An input error clears when its text changes.
+- Deck opens over a Convert sheet (`deckCover`), so a widget tap never loses typed text.
 - Confirm rep changes before pin/export.
 
 ## Depends on / used by

@@ -18,6 +18,12 @@ struct SavedScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.gutter) {
                     if app.writeFailed { WriteFailedNotice(app: app) }
+                    if app.isLinkMissing {
+                        NoticePanel(
+                            title: "link.missing.title",
+                            message: app.library.plans.isEmpty ? nil : "link.missing.body"
+                        ) { Button("hint.dismiss") { app.isLinkMissing = false } }
+                    }
                     if let file = app.unopenedLibraryFile { RecoveryNotice(app: app, file: file) }
                     if app.library.plans.isEmpty { empty } else { plans }
                 }
@@ -69,8 +75,9 @@ struct SavedScreen: View {
                 menu(for: plan) { RecentPlanRow(plan: plan, text: text) }.buttonStyle(PanelButtonStyle())
             }
         }
-        Text("saved.menu.tip").oddFont(.caption).foregroundStyle(Palette.textSecondary)
-            .frame(maxWidth: .infinity)
+        HintSlot(text: String(localized: "hint.savedMenu"), isShown: app.showsSavedHint) {
+            app.hints.markSeen(.savedMenu)
+        }
     }
 
     @ViewBuilder private var empty: some View {
@@ -90,27 +97,37 @@ struct SavedScreen: View {
     /// Tapping a plan opens Deck; holding it shows its actions.
     private func menu(for plan: SavedPlan, @ViewBuilder label: () -> some View) -> some View {
         Menu {
-            Button("saved.openDeck", systemImage: "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
+            item("saved.openDeck", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
             Divider()
-            Button("saved.menu.rename", systemImage: "pencil") {
+            item("saved.menu.rename", "pencil") {
                 newTitle = plan.title
                 planToRename = plan
             }
-            Button("saved.menu.duplicate", systemImage: "plus.square.on.square") { app.duplicate(plan.id) }
-            Button("saved.menu.edit", systemImage: "square.and.pencil") { app.editCopy(of: plan) }
-            Button("saved.menu.copy", systemImage: "water.waves") { planToCopy = plan }
+            item("saved.menu.duplicate", "plus.square.on.square") { app.duplicate(plan.id) }
+            item("saved.menu.edit", "square.and.pencil") { app.editCopy(of: plan) }
+            item("saved.menu.copy", "water.waves") { planToCopy = plan }
             if plan.id != app.library.pinnedPlanId {
-                Button("action.pinPlan", systemImage: "pin") { pinRequest = plan }
+                item("action.pinPlan", "pin") { pinRequest = plan }
             }
-            Button("share.title", systemImage: "square.and.arrow.up") { shareRequest = plan }
+            item("share.title", "square.and.arrow.up") { shareRequest = plan }
             Divider()
-            Button("saved.menu.delete", systemImage: "trash", role: .destructive) { planToDelete = plan }
+            item("saved.menu.delete", "trash", role: .destructive) { planToDelete = plan }
         } label: {
             label()
         } primaryAction: {
             app.deck.open(plan)
         }
         .accessibilityHint(Text("saved.menu.hint"))
+    }
+
+    /// A menu action. Using one shows the swimmer found the menu, so its hint has done its job.
+    private func item(
+        _ title: LocalizedStringKey, _ icon: String, role: ButtonRole? = nil, action: @escaping () -> Void
+    ) -> some View {
+        Button(title, systemImage: icon, role: role) {
+            app.hints.markSeen(.savedMenu)
+            action()
+        }
     }
 
     private func isPresented(_ plan: Binding<SavedPlan?>) -> Binding<Bool> {

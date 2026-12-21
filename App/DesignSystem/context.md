@@ -15,11 +15,12 @@
 | Components/ | Panels, buttons, badges, chip, sticker |
 | Formatting/ | Distance and wall text |
 | Flip/ | Mascot art and view |
+| PinnedPlan/ | The small widget's face, shared by the widget and the pin sheet |
 | Lane/ | Lane drawing and animation |
 
 ## Rules for this folder
 - Single source of visual tokens for app and widgets.
-- Extension-safe files are also compiled into OddPoolWidgets: Flip/, LaneRoute, LaneRouteGeometry, OddFont, Palette and Space. The list is in scripts/gen-xcodeproj.py.
+- Extension-safe files are also compiled into OddPoolWidgets: Flip/, PinnedPlan/, HalftoneCorners, DistanceText, WallText, LaneRoute, LaneRouteGeometry, MotionPolicy, OddFont, Palette and Space. The list is in scripts/gen-xcodeproj.py.
 - Every animated component exposes a Reduce-Motion variant via MotionPolicy.
 
 ## Depends on / used by

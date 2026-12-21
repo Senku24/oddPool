@@ -244,6 +244,131 @@
         }
       }
     },
+    "pool.chip %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pool"
+          }
+        }
+      }
+    },
+    "pool.chip.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the pool length"
+          }
+        }
+      }
+    },
+    "pool.chip.spoken %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pool, %@"
+          }
+        }
+      }
+    },
+    "unit.extraBreak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld extra rest break"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld extra rest breaks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit.extraRep %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld extra rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld extra reps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit.fewerBreak %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fewer rest break"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fewer rest breaks"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit.fewerRep %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fewer rep"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fewer reps"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "unit.length %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -267,6 +392,129 @@
         }
       }
     },
+    "unit.metre.long.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ metre"
+          }
+        }
+      }
+    },
+    "unit.metre.long.other %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ metres"
+          }
+        }
+      }
+    },
+    "unit.metre.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "m"
+          }
+        }
+      }
+    },
+    "unit.second.long %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld second"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld seconds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit.second.short %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "unit.set %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld set"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld sets"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit.yard.long.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yard"
+          }
+        }
+      }
+    },
+    "unit.yard.long.other %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ yards"
+          }
+        }
+      }
+    },
+    "unit.yard.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yd"
+          }
+        }
+      }
+    },
     "wall.far": {
       "extractionState": "manual",
       "localizations": {
@@ -274,6 +522,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Far"
+          }
+        }
+      }
+    },
+    "wall.far.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the far wall"
           }
         }
       }
@@ -289,12 +548,35 @@
         }
       }
     },
-    "widget.circular.empty": {
+    "wall.start.spoken": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pin · a plan"
+            "value": "the start wall"
+          }
+        }
+      }
+    },
+    "widget.circular.empty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "a plan"
+          }
+        }
+      }
+    },
+    "widget.circular.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin"
           }
         }
       }
@@ -315,6 +597,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pin one in OddPool"
+          }
+        }
+      }
+    },
+    "widget.empty.spoken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plan pinned. Open OddPool to pin one."
           }
         }
       }
@@ -345,6 +638,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pinned plan"
+          }
+        }
+      }
+    },
+    "widget.rect.ends %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ends"
+          }
+        }
+      }
+    },
+    "widget.small.length": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "length"
+          }
+        }
+      }
+    },
+    "widget.small.lengths": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lengths"
+          }
+        }
+      }
+    },
+    "widget.spoken %@ %@ %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinned plan. %1$@ in a %2$@ pool, %3$@, ends at %4$@."
           }
         }
       }

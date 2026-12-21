@@ -1,6 +1,6 @@
 # Deck — context
 
-**Purpose:** Full-screen workout, one set at a time, then the summary of what changed.
+**Purpose:** Full-screen workout, one set at a time, then the summary of what changed. A Lock Screen widget opens the summary first.
 **Status:** in progress
 **Owner phase:** P6-01/02 (see plan.md)
 
@@ -17,7 +17,7 @@
 | DeckProgressBar.swift | One segment per set |
 | DeckButtons.swift | Previous set, and Next set or Done |
 | DeckCardCopy.swift | Every word on a card, visible and spoken |
-| SummaryView.swift, SummaryChangePanel.swift | Totals, changed sets, Back to last set, Share, Done |
+| SummaryView.swift, SummaryChangePanel.swift | Totals and changed sets. After Done: Back to last set, Share, Done. From a widget: Share, Open deck |
 | SummaryCopy.swift | What the summary says about changed and unchanged sets |
 
 ## Rules for this folder

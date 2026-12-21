@@ -134,6 +134,7 @@
 				DesignSystem/Formatting/context.md,
 				DesignSystem/Haptics/context.md,
 				DesignSystem/Lane/context.md,
+				DesignSystem/PinnedPlan/context.md,
 				DesignSystem/Tokens/context.md,
 				DesignSystem/context.md,
 				Features/Convert/context.md,
@@ -160,11 +161,13 @@
 				Convert/context.md,
 				Deck/context.md,
 				DesignSystem/context.md,
+				Hints/context.md,
 				LiveActivity/context.md,
 				Persistence/context.md,
 				Pools/context.md,
 				Root/context.md,
 				Share/context.md,
+				Widget/context.md,
 				context.md,
 			);
 			target = 8DCC341679C8F8EE654BEB4F;
@@ -172,6 +175,7 @@
 		6441391A0072C0CE4B0D03AE = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DesignSystem/Components/HalftoneCorners.swift,
 				"DesignSystem/Flip/FlipArt+Idle.swift",
 				"DesignSystem/Flip/FlipArt+Landing.swift",
 				"DesignSystem/Flip/FlipArt+PushOff.swift",
@@ -183,9 +187,16 @@
 				DesignSystem/Flip/FlipPose.swift,
 				DesignSystem/Flip/FlipShapeBuilder.swift,
 				DesignSystem/Flip/FlipView.swift,
+				DesignSystem/Flip/GogglesMark.swift,
 				DesignSystem/Flip/SVGPathParser.swift,
+				DesignSystem/Formatting/DistanceText.swift,
+				DesignSystem/Formatting/WallText.swift,
 				DesignSystem/Lane/LaneRoute.swift,
 				DesignSystem/Lane/LaneRouteGeometry.swift,
+				DesignSystem/PinnedPlan/FittingNumeral.swift,
+				DesignSystem/PinnedPlan/PinnedPlanSmallView.swift,
+				DesignSystem/PinnedPlan/PinnedPlanText.swift,
+				DesignSystem/Tokens/MotionPolicy.swift,
 				DesignSystem/Tokens/OddFont.swift,
 				DesignSystem/Tokens/Palette.swift,
 				DesignSystem/Tokens/Space.swift,
@@ -193,6 +204,7 @@
 				LiveActivity/NextSetIntent.swift,
 				LiveActivity/WorkoutActivityAttributes.swift,
 				Navigation/WorkoutLink.swift,
+				Persistence/WidgetSnapshotFile.swift,
 				Resources/Assets.xcassets,
 			);
 			target = 6E9B977C52B6F3051CC39C7B;

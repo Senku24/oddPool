@@ -17,6 +17,8 @@
 	<false/>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>OddPoolAppGroup</key>
+	<string>$(ODDPOOL_APP_GROUP)</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

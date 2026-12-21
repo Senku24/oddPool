@@ -162,11 +162,10 @@ Exit: app + widget launch in Simulator showing placeholder views; `swift test` r
 - The app launches to the three native tabs.
 
 Still open:
-- **P2-04:** the owner's team ID goes in the untracked `Configs/Local.xcconfig`, and the availability of `in.paulnixon.oddpool` and the App Group is unverified until it is registered in the developer account.
-- The widget has only been compiled and embedded; it has not been added to a Home Screen yet (that is P7).
+- **P2-04:** the team ID is set in the untracked `Configs/Local.xcconfig` (2026-12-22). The availability of `in.paulnixon.oddpool` and the App Group is unverified until it is registered in the developer account.
 - The project uses folder-synchronized groups (see `App/context.md` for the context.md exception rule).
 
-**Onboarding:** a first-run plan is proposed in `design/onboarding/onboarding-plan.md` and is waiting on owner approval (§15 Q6).
+**Onboarding:** a first-run plan in `design/onboarding/onboarding-plan.md` was approved on 2026-12-22 and built in Phase 7.
 
 ---
 
@@ -298,7 +297,7 @@ No server and no Core Data/SwiftData: versioned `Codable` JSON is simpler to aud
 | `*.corrupt-<timestamp>.json`        | Preserved original bytes after decode failure | App  |
 | **App Group** `widget-snapshot.json`| `WidgetSnapshot` for the pinned plan        | App (widget reads) |
 
-Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the privacy manifest).
+Settings (units, haptics, reduced effects) and the first-run hints (`oddpool.hints.enabled`, `oddpool.hints.seen`) use `UserDefaults` (declared in the privacy manifest).
 
 ### 8.2 Schema v1 (outline)
 
@@ -325,7 +324,7 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 
 ### 8.3 Rules
 
-- Every write is atomic; App Group snapshot is replaced atomically, then `WidgetCenter.shared.reloadAllTimelines()`.
+- Every write is atomic; App Group snapshot is replaced atomically, then the pinned-plan widget reloads, only if its content changed.
 - Schema change ⇒ bump `schemaVersion`, add a migration + test, update `docs/data/schema.md` in the same commit.
 - Decode failure ⇒ keep original bytes as `*.corrupt-*.json`, show recovery banner, never overwrite.
 - Write failure ⇒ keep draft in memory, show retry. No silent loss.
@@ -421,7 +420,7 @@ Notes:
 - "Include notes" is left out: no screen can add notes or put a pool name on a plan, so the switch would do nothing. The preview says the picture never includes them.
 - The big Deck figure is 88 pt, as in the approved mockups; design.md says 48–64 pt. The owner should confirm which one stands.
 - The two Live Activity settings work in code and default to on and not hidden. Their switches come with Settings (P8-02).
-- Once during development a deck link opened the app but not Deck. It could not be reproduced in later tries and its cause is unknown; check links again in P7-05.
+- Once during development a deck link opened the app but not Deck. Its cause is unknown; see Phase 7 for the later link checks.
 
 ### Phase 7 — Widgets + deep links
 | ID    | Task |
@@ -434,11 +433,29 @@ Notes:
 | P7-06 | Physical-device verification (signing + App Group provisioned) |
 | P7-07 | Live Activity on a physical iPhone with and without a Dynamic Island; StandBy; Apple_Guidelines.md §6A checklist |
 
+**First-run hints** (approved 2026-12-22, `design/onboarding/onboarding-plan.md`):
+
+| ID    | Task |
+| ----- | ---- |
+| OB-01 | Hint record and rules (`HintCoordinator`, `AppModel+Hints`) |
+| OB-02 | Hint strip; sample and walls hints on Convert |
+| OB-03 | Hold-a-workout hint on Saved |
+| OB-04 | Pin done sheet with the widget steps |
+
+**Status (2026-12-22): P7-01 to P7-05 and OB-01 to OB-04 done in code, tests and Simulator. P7-06 and P7-07 are open: they need a real iPhone.**
+
+- Seen working in the Simulator: pin → shared file → small widget in the gallery and on the Home Screen → tap opens Deck.
+- The Lock Screen, tinted and empty versions were only rendered to an image, not added to a Lock Screen.
+- Fixed on the way: a link that arrived while a set editor was open closed the editor and lost its text. Deck now opens over it (`DeckCover`, `LinkTests`). Phase 6's one-off link failure was not seen again; whether this was its cause is unknown.
+- Widget strings are in both String Catalogs, because the app previews the widget.
+- "Show hints" and "Show hints again" wait for Settings (P8-02).
+- Checks: lint, 52 core tests, 155 app unit tests (iPhone 18 Pro Simulator), 10 UI tests (iPhone SE Simulator), Release build with warnings as errors.
+
 ### Phase 8 — Pace + Settings
 | ID    | Task |
 | ----- | ---- |
 | P8-01 | Pace screen + validation |
-| P8-02 | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), reset sample, privacy/support links, erase data |
+| P8-02 | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), show hints + show hints again, reset sample, privacy/support links, erase data |
 
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |
@@ -452,8 +469,8 @@ Notes:
 | ID     | Task |
 | ------ | ---- |
 | P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
-| P10-02 | Support page + privacy policy page (static, no tracking) |
-| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars) |
+| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants; waiting on the owner (domain, contact, publisher, wording) |
+| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; waiting on the owner |
 | P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
 | P10-05 | Review notes with sample steps |
 | P10-06 | Archive + TestFlight upload **only after owner approval** |
@@ -535,8 +552,8 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 ## 15 / Open questions for the owner
 
 1. **Design tool:** SVG/HTML mockups in-repo (recommended) or Figma?
-2. **Apple Developer team:** team ID and confirmation of the `in.paulnixon.oddpool` identifiers / App Group.
+2. **Apple Developer team:** team ID received 2026-12-22 (kept out of the repo). Still open: registering the `in.paulnixon.oddpool` identifiers and App Group, which the first device build does.
 3. **Support + privacy pages:** where to host (e.g. GitHub Pages)? Needed before Phase 10.
 4. **iPad:** ship iPhone-only (brief says iPhone) or allow iPhone app on iPad? (Recommend iPhone-only for v1.)
 5. **Localization:** English only at launch, with locale-aware number parsing? (Recommend yes.)
-6. **Onboarding:** approve the plan in `design/onboarding/onboarding-plan.md` (no onboarding screens, four once-only hints, state in UserDefaults)? It lists 13 changes to design.md, strings.md and plan.md, plus 4 open questions.
+6. ~~**Onboarding**~~ Approved 2026-12-22, with the recommended answers. It was: approve the plan in `design/onboarding/onboarding-plan.md` (no onboarding screens, four once-only hints, state in UserDefaults)? It lists 13 changes to design.md, strings.md and plan.md, plus 4 open questions.

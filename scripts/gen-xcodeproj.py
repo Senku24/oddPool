@@ -56,11 +56,12 @@ products_group = add("group.products", "PBXGroup", children=list(prod.values()),
 # synchronized folders with exceptions (context.md files, Info.plist)
 extra_exc = {"OddPool": ["Resources/Info.plist"], "OddPoolWidgets": ["Info.plist"]}
 # App files also compiled into the widget extension. Keep them extension-safe (agents.md §5).
-SHARED_FOLDERS = ["DesignSystem/Flip"]
-SHARED_FILES = ["DesignSystem/Lane/LaneRoute.swift", "DesignSystem/Lane/LaneRouteGeometry.swift",
-                "DesignSystem/Tokens/OddFont.swift", "DesignSystem/Tokens/Palette.swift", "DesignSystem/Tokens/Space.swift",
+SHARED_FOLDERS = ["DesignSystem/Flip", "DesignSystem/PinnedPlan"]
+SHARED_FILES = ["DesignSystem/Components/HalftoneCorners.swift", "DesignSystem/Formatting/DistanceText.swift",
+                "DesignSystem/Formatting/WallText.swift", "DesignSystem/Lane/LaneRoute.swift", "DesignSystem/Lane/LaneRouteGeometry.swift",
+                "DesignSystem/Tokens/MotionPolicy.swift", "DesignSystem/Tokens/OddFont.swift", "DesignSystem/Tokens/Palette.swift", "DesignSystem/Tokens/Space.swift",
                 "LiveActivity/NextSetAction.swift", "LiveActivity/NextSetIntent.swift",
-                "LiveActivity/WorkoutActivityAttributes.swift", "Navigation/WorkoutLink.swift", "Resources/Assets.xcassets"]
+                "LiveActivity/WorkoutActivityAttributes.swift", "Navigation/WorkoutLink.swift", "Persistence/WidgetSnapshotFile.swift", "Resources/Assets.xcassets"]
 shared = sorted(SHARED_FILES + [f"{d}/{f}" for d in SHARED_FOLDERS for f in os.listdir(os.path.join(ROOT, "App", d))
                                 if f.endswith(".swift")])
 sync = {}

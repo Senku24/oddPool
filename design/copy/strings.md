@@ -380,7 +380,6 @@ Fact titles start with a capital ("Each rep"). `share.notes.*` is not used: no p
 | deck.next.startsAt | starts at %@ |
 | deck.noSave | No need to save it first |
 | deck.resume.body.unnamed | You stopped at set %d of %d. |
-| saved.menu.tip | Hold a workout for more. |
 | saved.menu.hint (changed) | Opens Deck. Hold for more actions. |
 | share.confirm.rest | Rest per break stays as written. |
 | share.failed.title | The picture couldn’t be made |
@@ -397,3 +396,22 @@ Fact titles start with a capital ("Each rep"). `share.notes.*` is not used: no p
 | live.spoken.set | Set %d of %d |
 | live.spoken.times | %d times %@ |
 | live.spoken.endsAt | Ends at the start wall. / Ends at the far wall. |
+
+### Added in Phase 7 (hints, widgets and links)
+
+Hint wording was approved with the onboarding plan on 2026-12-22. The rest awaits the owner's read-through.
+
+| Key | String |
+| --- | ------ |
+| hint.makeItYours | That was the sample. Tap the target or the pool to use your own. |
+| hint.walls | %1$@ is the wall you start at. %2$@ is the other end. |
+| hint.savedMenu (replaces saved.menu.tip) | Touch and hold a workout to rename, copy, pin or share it. |
+| hint.dismiss | Dismiss (button at AX3 and up; also on the missing-link notice) |
+| hint.dismiss.a11y (VoiceOver) | Dismiss hint |
+| pin.done.showSteps | How to add the widget |
+| pin.done.step2 (changed) | Tap Edit at the top left, then Add Widget. (iOS 27 shows Edit as an icon with no word) |
+| pin.done.step2.ios17 | Tap the plus button at the top left. |
+| pin.done.replaced | “%@” is no longer pinned. It stays in Saved. |
+| summary.planned | 1 set planned / %d sets planned |
+| widget.small.length | length (for a plan of one length) |
+| widget.rect.ends | %@ · ends |
