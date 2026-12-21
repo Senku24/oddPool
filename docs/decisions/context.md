@@ -12,6 +12,7 @@
 | context.md | This file |
 | 0001-design-before-core.md | Design phase precedes core engine (deviation D1) |
 | 0002-xcode26-sdk-ios17-target.md | Build SDK vs deployment target (deviation D2) |
+| 0003-share-sheet-without-save-image.md | Share PNG via UIActivityViewController without Save Image, so no Photos permission (deviation D3) |
 
 ## Rules for this folder
 - File name: NNNN-kebab-title.md, never renumber.

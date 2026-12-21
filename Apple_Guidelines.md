@@ -139,7 +139,9 @@ Rules:
 - iOS 26: build the icon in **Icon Composer** with layers so the system can render **default, dark, clear and tinted** appearances. Keep the design legible at small sizes. **[verify]** current Icon Composer requirements.
 
 ### 5.8 Sharing and files
-- Use `ShareLink` / system share sheet; no Photos permission needed. Provide a preview. Clean temp files.
+- Share the PNG through the system share sheet via `UIActivityViewController` with `excludedActivityTypes = [.saveToCameraRoll]` (ADR 0003). The system "Save Image" action needs `NSPhotoLibraryAddUsageDescription`, which we never add, and `ShareLink` can't exclude it.
+- Saving stays possible through Save to Files, Copy and Print. Provide a preview. Clean temp files.
+- [ ] Info.plist has no `NSPhotoLibrary*` keys; the share sheet shows no Save Image action.
 
 ### 5.9 Settings
 - In-app Settings for app preferences; don't send people to the Settings app for basic options.

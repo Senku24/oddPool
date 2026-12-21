@@ -459,6 +459,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | - | --------- | ------ |
 | D1 | Design phase (Phase 1) runs **before** the core engine, whereas `app.md` §09 starts with core + 8 × 50 example | Owner instruction: finalize design and frontend first. After Phase 1, build order follows `app.md` §09 |
 | D2 | Build with Xcode 26 / iOS 26 SDK while keeping iOS 17 deployment target | App Store upload requirement since 2026-04-28 |
+| D3 | Share uses `UIActivityViewController` with Save Image (`.saveToCameraRoll`) excluded, not `ShareLink` | Save Image needs a Photos usage string, which agents.md §3 forbids; `ShareLink` can't exclude it. ADR 0003 |
 
 ---
 

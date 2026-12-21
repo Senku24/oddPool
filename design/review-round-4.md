@@ -47,12 +47,12 @@ All screens are in light and dark unless noted. Every number traces to app.md §
 
 ## Open questions
 
-- **Saving to Photos from the share sheet.** On iOS, the system "Save Image" action needs `NSPhotoLibraryAddUsageDescription` in Info.plist. Without it the app may crash or the action fails. `ShareLink` can't exclude that action. Options:
+- **Saving to Photos from the share sheet. Resolved 2026-12-21: option (b), see ADR 0003.** On iOS, the system "Save Image" action needs `NSPhotoLibraryAddUsageDescription` in Info.plist. Without it the app may crash or the action fails. `ShareLink` can't exclude that action. Options:
   - (a) Add the add-only Photos usage string. No prompt appears until someone taps Save Image, but it's still a permission string, which agents.md forbids.
   - (b) Use `UIActivityViewController` with `excludedActivityTypes = [.saveToCameraRoll]`.
   - (c) Share a PDF instead of a PNG.
 
-  The mockup shows (b): Copy, Save to Files, Print, with no Save Image. This needs your decision and an ADR. Apple_Guidelines.md §6 should then say which option we chose.
+  The owner chose (b). The mockup already shows it: Copy, Save to Files, Print, with no Save Image. Apple_Guidelines.md §5.8 and plan.md §14 (D3) record it.
 - **Pin replacing a plan.** The pin sheet tells the user which plan it replaced ("This replaces “Long Sunday”…"). Should replacing the pinned plan also need a confirmation before it happens?
 
 ## Known gaps (next round)
