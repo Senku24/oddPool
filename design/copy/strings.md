@@ -341,3 +341,26 @@ Long unit names, wall names in words, changes spoken as "was … now …". Decor
 | Stamp | Pinned | Announcement: "Pinned to widgets" |
 | Strategy change | Announcement: "Match distance. 10 times 40 metres, 2 extra reps." | |
 | Undo toast | Sprint deleted. Easy now ends at the far wall. Undo | |
+
+## Added in Phase 5
+
+Approved wording did not cover these; they are in the String Catalog and await the owner's read-through.
+
+| Key | String |
+| --- | ------ |
+| action.pinned | Pinned |
+| saved.menu.edit | Edit a copy |
+| saved.menu.hint | Shows what you can do with this workout |
+| saved.copy.name | %1$@ (%2$@) |
+| draft.loaded.copy | “%@” opened as a copy. |
+| draft.loaded.sample | Sample loaded. |
+| draft.unreadable | Your last draft couldn’t be opened. The file is kept on this phone. |
+| error.sample | The sample couldn’t be loaded |
+| error.distance.yards | Enter a distance from 1 yd to 10,936 yd. |
+| error.pool.yards | Pools run from 5.5 yd to 109 yd. |
+| error.yardsExact | Yards can use .05 steps, like 25.5 or 25.25, or 33⅓. |
+| pin.replace.stays | “%@” is pinned now. It stays in Saved either way. |
+| pool.chip.hint | Changes the pool length |
+| saved.recovery.empty.title | Nothing else to show yet |
+| saved.recovery.empty.body | Your draft on Convert is safe. |
+| workout.row.hint | Edits this set and shows alternatives |

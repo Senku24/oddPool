@@ -1,8 +1,8 @@
 # Convert — context
 
-**Purpose:** Tests for the Quick convert model, copy and editor.
+**Purpose:** Tests for the Quick and Workout models, copy and set editor.
 **Status:** in progress
-**Owner phase:** P4 (see plan.md)
+**Owner phase:** P4–P5 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -14,7 +14,9 @@
 | QuickConvertModelTests.swift | Sample, choice, exact fit, match unavailable, return toggle, no haptics on input |
 | StrategyCopyTests.swift | Badges, spoken sentences, announcements |
 | QuickLaneContentTests.swift | Lane titles, notes and VoiceOver text |
-| QuickSetDraftTests.swift | Editor validation messages |
+| ConvertModelTests.swift | Mode switch, workout edits, totals, draft round trip |
+| WorkoutSlotTests.swift | Row identity is stable, and renewed after a drop |
+| SetDraftTests.swift | Editor validation messages |
 | PoolPresetsTests.swift | Every preset is valid |
 
 ## Rules for this folder

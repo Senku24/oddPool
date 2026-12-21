@@ -1,0 +1,20 @@
+# Root tests — context
+
+**Purpose:** Tests for `AppModel`: saving, pinning, undo, write failures and pools.
+**Status:** in progress
+**Owner phase:** P5 (see plan.md)
+
+## Contents
+| Path | What it is |
+| ---- | ---------- |
+| `AppModelTests.swift` | Runs the app model against `FakeStore` with a fixed clock |
+
+## Rules for this folder
+- Inject the store, haptics and clock; never touch real files.
+
+## Depends on / used by
+- Depends on: `App/Root`, `OddPoolTests/Persistence/FakeStore.swift`
+- Used by: `scripts/test-app.sh`
+
+## Related docs
+- plan.md §8.3, design.md §8

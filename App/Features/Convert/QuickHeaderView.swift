@@ -6,6 +6,7 @@ struct QuickHeaderView: View {
     let model: QuickConvertModel
     let text: DistanceText
     let onEdit: () -> Void
+    let onPool: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.rhythm) {
@@ -43,7 +44,7 @@ struct QuickHeaderView: View {
     }
 
     private var poolMenu: some View {
-        PoolMenu(pool: model.pool, text: text) { model.update(pool: $0) }
+        PoolChipButton(pool: model.pool, text: text, action: onPool)
     }
 
     @ViewBuilder private var sampleSticker: some View {
@@ -57,16 +58,18 @@ struct QuickHeaderView: View {
         StrategyCopy.restText(seconds: model.set.restSeconds)
     }
 
+    /// "Freestyle · 15 s rest", or the rest alone without a label.
     private var subtitle: String {
-        model.isSample ? String(localized: "convert.sample.subtitle") : restText
+        [model.row.label, restText].compactMap { $0 }.joined(separator: " · ")
     }
 
     private var spokenSet: String {
         let distance = text.spoken(model.set.distancePerRep, in: model.set.unit)
         let times = String(localized: "spoken.times \(model.set.reps) \(distance)")
-        let rest = String(localized: "unit.second.long \(model.set.restSeconds)")
-        return model.isSample
-            ? String(localized: "spoken.set.sample \(times) \(rest)")
-            : String(localized: "spoken.set \(times) \(rest)")
+        let rest =
+            model.set.restSeconds == 0
+            ? String(localized: "workout.row.noRest")
+            : String(localized: "convert.rest \(String(localized: "unit.second.long \(model.set.restSeconds)"))")
+        return [times, model.row.label, rest].compactMap { $0 }.joined(separator: ", ")
     }
 }

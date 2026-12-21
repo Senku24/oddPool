@@ -1,7 +1,7 @@
 # App (iOS app target: OddPool) — context
 
 **Purpose:** Source for the iPhone app target. SwiftUI + Observation, iOS 17+, built with Xcode 26 / iOS 26 SDK.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P2+ (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

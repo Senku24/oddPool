@@ -1,7 +1,7 @@
 # App/Features — context
 
 **Purpose:** Feature modules. Each subfolder contains its View(s), @MainActor @Observable view model and feature-local subviews.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P4–P8 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

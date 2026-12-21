@@ -13,7 +13,13 @@
 | ComicSurface.swift | Outline, corner and hard shadow; pressed, disabled and Increase Contrast states |
 | ComicButtonStyle.swift | Primary and secondary 56 pt buttons |
 | PanelButtonStyle.swift | A whole panel as a button |
-| PoolChip.swift | Yellow pool pill |
+| ChipButtonStyle.swift | Small pill button |
+| PoolChip.swift, PoolChipButton.swift | Yellow pool pill, and the same as a button |
+| EmptyPanel.swift | Empty state: art, title, text, action |
+| NoticePanel.swift | Warning or information panel with actions |
+| FieldError.swift | One-line error under a field |
+| StampView.swift | SAVED / PINNED stamp that fades |
+| ToastView.swift | Message pill with optional action |
 | Sticker.swift | Tilted SAMPLE / PINNED sticker |
 | Badge.swift | Change pill, always words |
 | ChangedValue.swift | A number that differs from the plan |
@@ -24,6 +30,7 @@
 
 ## Rules for this folder
 - No feature logic and no feature strings.
+- Put the 44 pt frame inside a button’s label; outside it, the extra area does not take taps.
 
 ## Depends on / used by
 - Depends on: Tokens

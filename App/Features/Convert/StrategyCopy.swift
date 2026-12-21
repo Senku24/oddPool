@@ -38,9 +38,7 @@ struct StrategyCopy: Equatable {
     init(converted: ConvertedSet, text: DistanceText) {
         let source = converted.source
         let unit = source.unit
-        title =
-            converted.strategy == .keepReps || converted.usedFallback
-            ? String(localized: "strategy.keep.title") : String(localized: "strategy.match.title")
+        title = Self.title(for: converted.usedFallback ? .keepReps : converted.strategy)
         repsText = converted.reps.formatted(.number.locale(text.locale))
         repsChanged = converted.reps != source.reps
         repDistanceText = text.number(converted.distancePerRep, in: unit)
@@ -61,6 +59,13 @@ struct StrategyCopy: Equatable {
         announcement =
             [title, [times, compactBadge].compactMap { $0 }.joined(separator: ", ")]
             .joined(separator: ". ") + "."
+    }
+
+    static func title(for strategy: Strategy) -> String {
+        switch strategy {
+        case .keepReps: String(localized: "strategy.keep.title")
+        case .matchDistance: String(localized: "strategy.match.title")
+        }
     }
 
     static func restText(seconds: Int) -> String {

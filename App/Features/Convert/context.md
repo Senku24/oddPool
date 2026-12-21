@@ -1,6 +1,6 @@
 # Convert — context
 
-**Purpose:** Default tab. Quick mode (target distance + pool) and Workout mode (editable rows), Keep reps / Match distance panels, return-after-each-rep toggle, lane animation, sticky summary, draft autosave.
+**Purpose:** Default tab. Quick mode (one set) and Workout mode (editable rows), Keep reps / Match distance panels, return-after-each-rep toggle, lane animation, sticky summary, draft autosave.
 **Status:** in progress
 **Owner phase:** P4–P5 (see plan.md)
 
@@ -10,28 +10,38 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| ConvertScreen.swift | Quick mode screen |
-| QuickConvertModel.swift | State: pool, set, choice, result |
+| ConvertScreen.swift | Quick / Workout switch, bottom bar and sheets |
+| ConvertModel.swift | Both modes plus the shared pool and return setting; turns into the draft and back |
+| ConvertActions.swift, ConvertBottomBar.swift | Add a set, Save and Pin |
+| ConvertSheet.swift | Which sheet is open |
+| QuickScreen.swift | Quick mode content |
+| QuickConvertModel.swift | State: set, choice, result |
 | QuickConvertResult.swift | Both conversions and how they relate |
-| SampleWorkout.swift | 8 × 50 m, 20 m pool |
 | QuickHeaderView.swift | Pool chip, sticker, the set as written |
-| PoolMenu.swift, PoolPresets.swift | Preset pools; replaced by the Pools sheet in P5-06 |
+| SampleWorkout.swift | 8 × 50 m sample, the five-set demo, and loading a copy of a plan |
 | LanePanel.swift, QuickLaneContent.swift | Lane panel and its words |
 | StrategySection.swift | Chooses which strategy views show |
 | StrategySquarePanel.swift, SelectedStrategyPanel.swift, OtherStrategyTile.swift, StrategyFigure.swift | Strategy views |
 | StrategyCopy.swift | All strategy words, visible and spoken |
 | MatchUnavailableNotice.swift, ConversionErrorNotice.swift | Why something is not offered |
 | ReturnToggleRow.swift | Return after each rep |
-| QuickSetEditor.swift, QuickSetDraft.swift | Edit sheet and its validation |
+| WorkoutScreen.swift, WorkoutEmptyView.swift | Workout list and its empty state |
+| WorkoutModel.swift | Rows, default strategy, converted summary |
+| WorkoutRowCell.swift, WorkoutRowCopy.swift | One set and its words |
+| WorkoutSlot.swift | Row identity for the list, renewed after each drop |
+| WorkoutStrategyMenu.swift, WorkoutSummaryBar.swift | Default strategy menu; totals and finish wall |
+| SetEditor.swift, SetDraft.swift | Edit sheet for one set, and its validation |
+| SetEditorContext.swift, SetStrategySection.swift | In a workout: both results and this set’s own strategy |
 
 ## Rules for this folder
 - Results appear immediately; motion never delays values.
 - Cancel outdated motion on input change.
-- Save is not shown until P5 can store a plan.
+- `WorkoutSlot` renews row identity after a drop: SwiftUI's `List` can otherwise keep drawing the old order.
+- An input error clears when its text changes.
 - Confirm rep changes before pin/export.
 
 ## Depends on / used by
-- Depends on: App/DesignSystem, OddPoolCore
+- Depends on: App/DesignSystem, App/Persistence, App/Root/AppModel.swift, OddPoolCore
 - Used by: App/Root
 
 ## Related docs

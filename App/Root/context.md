@@ -1,8 +1,8 @@
 # App/Root — context
 
 **Purpose:** App entry point (@main), AppModel (shared observable state), root TabView (Convert, Saved, Pace) and Settings toolbar button.
-**Status:** not started
-**Owner phase:** P2/P4 (see plan.md)
+**Status:** in progress
+**Owner phase:** P2–P5 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -10,13 +10,19 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| OddPoolApp.swift | `@main` app entry |
-| RootView.swift | Native TabView: Convert, Saved, Pace; Settings sheet |
-| PlaceholderScreen.swift | Phase 2 stand-in for each tab (removed as features land) |
-| SettingsPlaceholderView.swift | Phase 2 stand-in for Settings (replaced in P8-02) |
+| OddPoolApp.swift | `@main` app entry; builds the store and app model, writes the draft on leaving the foreground |
+| AppModel.swift | Shared state: draft, library, saving, pinning, undo, write failures |
+| RootView.swift | Native TabView: Convert, Saved, Pace; stamp; Settings sheet |
+| DraftAutosave.swift | Watches the draft in its own view, so an edit does not redraw the tabs |
+| Toast.swift, ToastHost.swift | Message with optional Undo, and where it shows |
+| WriteFailedNotice.swift | “Couldn’t save” banner with Try again |
+| PinConfirmation.swift | Asks about changed reps, then about replacing the pinned plan |
+| PlaceholderScreen.swift | Stand-in for Pace until P8 |
+| SettingsPlaceholderView.swift | Stand-in for Settings (replaced in P8-02) |
 
 ## Rules for this folder
-- Keep thin: composition and wiring only, no feature logic.
+- Composition, wiring and shared state only; screen logic stays in its feature.
+- Show the SAVED and PINNED stamps only after the write succeeded.
 
 ## Depends on / used by
 - Depends on: Features, Persistence, Navigation

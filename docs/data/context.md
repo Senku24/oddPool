@@ -1,7 +1,7 @@
 # docs/data — context
 
 **Purpose:** Field-level documentation of every persisted file (library.json, draft.json, deck-position.json, widget-snapshot.json) and migrations.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P5 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| schema.md | (created in P5-01) Current schema, field meanings, units, examples |
+| schema.md | Current schema (v1), field meanings, units, examples |
 | migrations.md | (created with first migration) History of schemaVersion bumps |
 
 ## Rules for this folder

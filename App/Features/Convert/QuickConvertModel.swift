@@ -1,3 +1,4 @@
+import Foundation
 import Observation
 import OddPoolCore
 
@@ -9,7 +10,11 @@ import OddPoolCore
 @Observable
 final class QuickConvertModel {
     private(set) var pool: Pool
-    private(set) var set: SourceSet
+    /// The set as written, with its label.
+    private(set) var row: WorkoutRow
+    var set: SourceSet { row.set }
+    /// The saved plan holding exactly this content; cleared by any change.
+    private(set) var savedPlanId: UUID?
     /// True until the swimmer changes the sample set; drives the SAMPLE sticker.
     private(set) var isSample: Bool
     private(set) var returnAfterEachRep = false
@@ -24,9 +29,24 @@ final class QuickConvertModel {
 
     init(pool: Pool, set: SourceSet, isSample: Bool = false) {
         self.pool = pool
-        self.set = set
+        row = WorkoutRow(label: nil, set: set)
         self.isSample = isSample
         recompute()
+    }
+
+    /// Restores a draft.
+    init(pool: Pool, returnAfterEachRep: Bool, draft: ConvertDraft.Quick) {
+        self.pool = pool
+        self.returnAfterEachRep = returnAfterEachRep
+        row = draft.row
+        choice = draft.choice
+        isSample = draft.isSample
+        recompute()
+        savedPlanId = draft.savedPlanId
+    }
+
+    var draft: ConvertDraft.Quick {
+        ConvertDraft.Quick(row: row, choice: choice, isSample: isSample, savedPlanId: savedPlanId)
     }
 
     /// The 8 × 50 m freestyle sample in a 20 m pool, 15 s rest (app.md §03).
@@ -52,12 +72,18 @@ final class QuickConvertModel {
     func choose(_ strategy: Strategy) {
         guard choice != strategy else { return }
         choice = strategy
+        savedPlanId = nil
         resultRevision += 1
     }
 
-    func update(set newSet: SourceSet) {
-        guard newSet != set else { return }
-        set = newSet
+    func markSaved(as planId: UUID) { savedPlanId = planId }
+
+    /// Replaces the set. It gets a new identity, so adding it to a workout never overwrites the
+    /// earlier version there.
+    func update(set newSet: SourceSet, label: String? = nil) {
+        let newRow = WorkoutRow(label: label, set: newSet)
+        guard newRow.set != row.set || newRow.label != row.label else { return }
+        row = newRow
         isSample = false
         recompute()
     }
@@ -75,6 +101,7 @@ final class QuickConvertModel {
     }
 
     private func recompute() {
+        savedPlanId = nil
         do {
             let keep = try ConversionEngine.convert(
                 set, in: pool, options: ConversionOptions(strategy: .keepReps, returnAfterEachRep: returnAfterEachRep))

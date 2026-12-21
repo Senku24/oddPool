@@ -6,20 +6,22 @@ import Testing
 
 /// The set editor's validation (plan.md §7.2, strings.md §13): typed text stays, errors name the
 /// field and its range, and nothing is applied until every field is valid.
-@Suite("Quick set draft")
-struct QuickSetDraftTests {
+@Suite("Set draft")
+struct SetDraftTests {
     private let english = Locale(identifier: "en_GB")
 
     @Test("Starts from the current set's values")
     func startsFromSet() throws {
-        let draft = QuickSetDraft(set: try ConvertFixtures.set(reps: 8, metres: 50), locale: english)
+        let draft = SetDraft(
+            row: WorkoutRow(label: nil, set: try ConvertFixtures.set(reps: 8, metres: 50)), locale: english)
         #expect(draft.repsText == "8" && draft.distanceText == "50" && draft.restText == "15")
         #expect(draft.unit == .metres)
     }
 
     @Test("Valid text becomes a set")
     func valid() throws {
-        var draft = QuickSetDraft(set: try ConvertFixtures.set(reps: 8, metres: 50), locale: english)
+        var draft = SetDraft(
+            row: WorkoutRow(label: nil, set: try ConvertFixtures.set(reps: 8, metres: 50)), locale: english)
         draft.repsText = "6"
         draft.distanceText = "33⅓"
         draft.restText = "0"
@@ -32,7 +34,8 @@ struct QuickSetDraftTests {
 
     @Test("Each field reports its own error and no set is produced")
     func errors() throws {
-        var draft = QuickSetDraft(set: try ConvertFixtures.set(reps: 8, metres: 50), locale: english)
+        var draft = SetDraft(
+            row: WorkoutRow(label: nil, set: try ConvertFixtures.set(reps: 8, metres: 50)), locale: english)
         draft.repsText = "201"
         draft.distanceText = "abc"
         draft.restText = "700"
@@ -45,7 +48,8 @@ struct QuickSetDraftTests {
 
     @Test("Out-of-range and inexact yard distances explain the allowed values")
     func distanceErrors() throws {
-        var draft = QuickSetDraft(set: try ConvertFixtures.set(reps: 1, metres: 50), locale: english)
+        var draft = SetDraft(
+            row: WorkoutRow(label: nil, set: try ConvertFixtures.set(reps: 1, metres: 50)), locale: english)
         draft.distanceText = "0"
         #expect(draft.validate().errors[.distancePerRep] == "Enter a distance from 1 m to 10,000 m.")
         draft.unit = .yards

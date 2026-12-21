@@ -11,7 +11,10 @@
 | ---- | ---------- |
 | context.md | This file |
 | DesignSystem/ | Lane, motion and SVG parser tests |
-| Convert/ | Quick convert tests |
+| Convert/ | Quick and Workout tests |
+| Persistence/ | Store, draft and date tests; the fake store |
+| Pools/ | Custom pool form tests |
+| Root/ | App model tests |
 | AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 
 ## Rules for this folder

@@ -1,0 +1,99 @@
+# Stored data — schema v1
+
+**Date:** 2026-12-22 · **Status:** current · Source: `App/Persistence`
+
+Files are JSON in `Application Support/OddPool/`. The app is the only writer. Every write is atomic.
+
+| File | Swift type | Written |
+| ---- | ---------- | ------- |
+| `library.json` | `Library` | After each change to plans, pools or the pin |
+| `draft.json` | `ConvertDraft` | Shortly after each edit, and when the app leaves the foreground |
+| `<name>.corrupt-<unix seconds>.json` | original bytes | When a file cannot be decoded. Never overwritten: a second one in the same second gets `-2` |
+| `library.recovered-<unix seconds>.json` | original bytes | When Try again opened a set-aside library and merged it |
+
+`deck-position.json` (P6) and the widget snapshot (P7) do not exist yet.
+
+## Common values
+
+| Value | Form |
+| ----- | ---- |
+| Distance | `{"ticks": Int64}`. 1 m = 300,000 ticks, 1 yd = 274,320 ticks. Never a decimal |
+| `unit` | `"m"` or `"yd"`: how the swimmer entered it |
+| Date | ISO-8601, whole seconds, UTC |
+| `strategy` | `"keepReps"` or `"matchDistance"` |
+| Wall | `"start"` or `"far"` |
+| Optional | Left out when there is no value; never `null` |
+
+**Pool:** `{"length": Distance, "unit": unit}`, 5–100 m equivalent.
+
+**Row** (one set as written):
+
+| Field | Meaning |
+| ----- | ------- |
+| `id` | UUID |
+| `label?` | Name or stroke. Never empty |
+| `reps` | 1–200 |
+| `distance` | Distance per rep, 1–10,000 m equivalent |
+| `unit` | Unit of `distance` |
+| `restSeconds` | Rest after each rep, 0–600 seconds |
+| `strategyOverride?` | This set's own strategy |
+
+## library.json
+
+| Field | Meaning |
+| ----- | ------- |
+| `schemaVersion` | 1 |
+| `pools` | Custom pools: `id`, `name?` (private), `pool`, `createdAt` |
+| `plans` | Saved plans, below |
+| `pinnedPlanId?` | UUID of the pinned plan |
+
+**Plan:**
+
+| Field | Meaning |
+| ----- | ------- |
+| `id`, `title`, `createdAt`, `updatedAt` | `updatedAt` changes on rename |
+| `pool` | The plan's own copy, so deleting a pool changes nothing here |
+| `sourceRows` | 1–50 rows, as written |
+| `strategy`, `returnAfterEachRep` | The settings used |
+| `solverVersion` | Conversion rules used (1) |
+| `confirmedResults` | One per row, same order: `rowId`, `reps`, `lengthsPerRep`, `actual` (Distance), `finishWall` |
+| `notes?` | Reserved. No screen writes it yet |
+
+A plan is rejected on load, and the file set aside, unless each `rowId` matches its row and
+`actual` = reps × lengthsPerRep × pool length.
+
+```json
+{
+  "schemaVersion": 1,
+  "pools": [{"id": "7F76FD46-0CD2-4021-94BC-047E8B6C4372", "createdAt": "2026-12-21T21:18:46Z",
+             "pool": {"length": {"ticks": 10000000}, "unit": "m"}}],
+  "plans": [{
+    "id": "EEA5114B-1AD8-46E2-8052-2B7CE84B2858", "title": "Sample workout",
+    "createdAt": "2026-12-21T21:17:48Z", "updatedAt": "2026-12-21T21:17:48Z",
+    "pool": {"length": {"ticks": 6000000}, "unit": "m"},
+    "sourceRows": [{"id": "0940E4A1-3634-4D59-97A7-8668F3ED8ADB", "label": "Freestyle", "reps": 8,
+                    "distance": {"ticks": 15000000}, "unit": "m", "restSeconds": 15}],
+    "strategy": "matchDistance", "returnAfterEachRep": false, "solverVersion": 1,
+    "confirmedResults": [{"rowId": "0940E4A1-3634-4D59-97A7-8668F3ED8ADB", "reps": 10,
+                          "lengthsPerRep": 2, "actual": {"ticks": 120000000}, "finishWall": "start"}]
+  }]
+}
+```
+
+## draft.json
+
+| Field | Meaning |
+| ----- | ------- |
+| `schemaVersion` | 1 |
+| `mode` | `"quick"` or `"workout"` |
+| `pool`, `returnAfterEachRep` | Shared by both modes |
+| `isEdited` | True after the first change, so replacing the draft offers Undo |
+| `quick` | `row`, `choice?` (strategy picked), `isSample`, `savedPlanId?` |
+| `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?` |
+
+`savedPlanId` is the plan this content was last saved as. Any change clears it.
+
+## Changing the schema
+
+Raise `currentSchemaVersion`, add one step to `SchemaMigrator.steps`, add a migration test and update
+this file, all in one commit. A file from a newer version is set aside, not opened.

@@ -3,25 +3,41 @@ import OddPoolCore
 
 /// The set editor's typed text. Validation keeps the text as typed and reports one message per field
 /// (strings.md §13); a set is produced only when every field is valid.
-struct QuickSetDraft: Equatable {
+struct SetDraft: Equatable {
     /// The outcome of `validate()`.
     struct Outcome: Equatable {
         let set: SourceSet?
         let errors: [InputField: String]
     }
 
+    var label: String
     var repsText: String
     var distanceText: String
     var unit: LengthUnit
     var restText: String
+    /// `nil` follows the workout's strategy.
+    var strategyOverride: Strategy?
     private let locale: Locale
 
-    init(set: SourceSet, locale: Locale) {
+    init(row: WorkoutRow, locale: Locale) {
+        let set = row.set
         self.locale = locale
+        label = row.label ?? ""
+        strategyOverride = set.strategyOverride
         repsText = set.reps.formatted(.number.locale(locale))
         distanceText = DistanceFormatter(locale: locale).format(set.distancePerRep, in: set.unit).text
         unit = set.unit
         restText = set.restSeconds.formatted(.number.locale(locale))
+    }
+
+    /// Blank reps, distance and rest for a new set in `unit`.
+    init(newSetIn unit: LengthUnit, locale: Locale) {
+        self.locale = locale
+        self.unit = unit
+        label = ""
+        repsText = ""
+        distanceText = ""
+        restText = 0.formatted(.number.locale(locale))
     }
 
     func validate() -> Outcome {
@@ -41,7 +57,8 @@ struct QuickSetDraft: Equatable {
         }
         guard let reps, let distance, let rest, errors.isEmpty else { return Outcome(set: nil, errors: errors) }
         do {
-            let set = try SourceSet(reps: reps, distancePerRep: distance, unit: unit, restSeconds: rest)
+            let set = try SourceSet(
+                reps: reps, distancePerRep: distance, unit: unit, restSeconds: rest, strategyOverride: strategyOverride)
             return Outcome(set: set, errors: [:])
         } catch {
             let field = Self.field(for: error)

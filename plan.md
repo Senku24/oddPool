@@ -306,11 +306,11 @@ Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the p
 // library.json
 {
   "schemaVersion": 1,
-  "pools":  [{ "id": "UUID", "name": "String?", "length": { "ticks": 6000000 }, "unit": "m", "createdAt": "ISO-8601" }],
+  "pools":  [{ "id": "UUID", "name": "String?", "pool": { "length": { "ticks": 6000000 }, "unit": "m" }, "createdAt": "ISO-8601" }],
   "plans":  [{
     "id": "UUID", "title": "String", "createdAt": "…", "updatedAt": "…",
-    "poolSnapshot": { "length": {…}, "unit": "m", "displayName": "20 m" },   // survives pool deletion
-    "sourceRows":   [{ "id": "UUID", "reps": 8, "distance": {…}, "unit": "m", "label": "Free", "restSeconds": 15, "strategyOverride": null }],
+    "pool": { "length": {…}, "unit": "m" },                                   // own copy; survives pool deletion
+    "sourceRows":   [{ "id": "UUID", "reps": 8, "distance": {…}, "unit": "m", "label": "Free", "restSeconds": 15, "strategyOverride": "String?" }],
     "strategy": "matchDistance", "returnAfterEachRep": false,
     "solverVersion": 1,
     "confirmedResults": [{ "rowId": "UUID", "reps": 10, "lengthsPerRep": 2, "actual": {…}, "finishWall": "start" }],
@@ -379,7 +379,7 @@ Notes:
 - "Return after each rep" (part of P5-04) is already in Quick mode.
 - Flip is a `Canvas` view (`FlipView`), not the single `FlipShape` in design.md §16, because the art is multi-colour.
 
-### Phase 5 — Workout + persistence
+### Phase 5 — Workout + persistence ✅ (2026-12-22)
 | ID    | Task |
 | ----- | ---- |
 | P5-01 | `LibraryStore` actor, atomic writes, recovery, migrations scaffold; `docs/data/schema.md` |
@@ -390,6 +390,18 @@ Notes:
 | P5-06 | Pools sheet (presets, custom, 33⅓, names, delete keeps snapshots) |
 | P5-07 | Saved tab (pinned, recents, rename, duplicate, delete confirm, edit copy for another pool, empty state) |
 | P5-08 | Rep-change confirmation before pin/export |
+
+**Status: done** (Simulator only; no device check yet).
+
+Notes:
+- Save always adds a new plan. The button then becomes "Pin plan", then "Pinned". Any change brings Save back.
+- The SAVED and PINNED stamps and the haptic wait for the write to succeed.
+- A set is edited in a sheet that only accepts valid values, so a saved row is never invalid and "Fix N sets" is not needed.
+- The Workout summary sits at the top, as in the approved mockups. design.md §5 says "sticky bottom bar"; the owner should confirm which one stands.
+- Totals use the sets' shared unit, or the pool's unit when they differ.
+- Until P6 a tap on a saved plan opens its menu; "Open deck" and "Share" join it then. Export confirmation (P5-08) is reused in P6. The Add widget hint waits for P7.
+- 33⅓ m is a shortcut on the custom pool page, not a preset.
+- Row identity is renewed after a drop, because SwiftUI's `List` could keep drawing the old order.
 
 ### Phase 6 — Deck + Share
 | ID    | Task |

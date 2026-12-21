@@ -1,7 +1,7 @@
 # Saved — context
 
 **Purpose:** Pinned plan + recent workouts; rename, duplicate, delete with confirmation, edit a copy for another pool; empty state loads sample; recovery banner.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P5-07 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,13 +10,20 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| SavedScreen.swift | Pinned and recent plans, menu, rename, delete, empty state |
+| PinnedPlanCard.swift, RecentPlanRow.swift | The two plan views |
+| PlanTotals.swift | Lengths, distance and finish wall in words |
+| SavedDate.swift | Today, Yesterday, weekday or date |
+| CopyForPoolSheet.swift | Converts a plan for another pool and saves it as a new plan |
+| RecoveryNotice.swift | Damaged-file banner: Try again, Share file |
 
 ## Rules for this folder
 - Never silently overwrite a saved plan.
+- Until P6 a tap opens the plan’s menu; Open deck and Share join it then.
 
 ## Depends on / used by
-- Depends on: —
-- Used by: —
+- Depends on: App/DesignSystem, App/Persistence, App/Root/AppModel.swift, OddPoolCore
+- Used by: App/Root
 
 ## Related docs
 - app.md §04 Saved
