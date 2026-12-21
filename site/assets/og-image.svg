@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff8e8"/>
+<g fill="#101c34" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="900">
+<text x="70" y="120" font-size="40">OddPool</text>
+<text x="70" y="205" font-size="55">Swim your workout in the pool you have</text>
+</g>
+<rect x="76" y="266" width="1060" height="300" rx="28" fill="#101c34"/>
+<rect x="70" y="260" width="1060" height="300" rx="28" fill="#56dff4" stroke="#101c34" stroke-width="5"/>
+<g fill="none" stroke="#101c34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110,340 H1080 M1058,322 L1080,340 L1058,358"/>
+<path d="M1080,490 H320 M342,472 L320,490 L342,508"/>
+</g>
+<g fill="#101c34" font-family="ui-rounded, 'SF Pro Rounded', system-ui, sans-serif" font-weight="900" text-anchor="middle">
+<text x="700" y="438" font-size="62">8 × 50 m → 10 × 40 m</text>
+</g>
+<g transform="translate(330,370) scale(-1,1)"><image href="../../design/flip/flip-landing.svg" width="215" height="215"/></g>
+</svg>

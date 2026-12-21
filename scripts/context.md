@@ -16,6 +16,7 @@
 | test-app.sh | App unit + UI tests in the Simulator (default iPhone 18 Pro) |
 | build.sh | Simulator build, Debug or Release |
 | lint.sh | swift-format lint --strict with the repo `.swift-format`; `--fix` formats first |
+| check-site.py | Checks the built website (site/dist) and the App Store text limits; `--prelaunch` and `--release` also fail on placeholders |
 
 ## Rules for this folder
 - POSIX shell, no third-party tools.

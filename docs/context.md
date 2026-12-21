@@ -12,7 +12,7 @@
 | context.md | This file |
 | decisions/ | Architecture/product decision records (ADRs) |
 | data/ | Persisted data schema documentation |
-| release/ | Store metadata, privacy policy, support page, review notes |
+| release/ | Store metadata, search plan (SEO and AI assistants), review notes. The privacy and support pages are in `site/` |
 | ios-simulator.md | How to set up and use the iOS Simulator for OddPool; current state of this Mac |
 
 ## Rules for this folder
