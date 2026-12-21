@@ -11,8 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | convert/ | Convert tab, Quick mode: first minute (375/393/440) and §05 edge states |
-| workout/ | Convert tab, Workout mode: sample workout, set states, undo, confirm, empty |
-| pools/ | Pools sheet: presets, saved pools, custom entry, invalid length |
+| workout/ | Convert tab, Workout mode: sample workout, set states, one set, reorder, override, undo, confirm, empty |
+| pools/ | Pools sheet: presets, saved pools, custom entry, named pool, delete, invalid length |
 | saved/ | Saved tab, row actions, recovery, widget deep-link fallback |
 | pin/ | Pin stamp and Add widget hint |
 | deck/ | Deck cards: first, middle, last, resume, 375, landscape |
@@ -22,6 +22,7 @@
 | share/ | Share preview and system share sheet |
 | launch/ | Launch screen |
 | large-text/ | Key screens at accessibility XL text |
+| a11y/ | Increase Contrast and Differentiate Without Color passes of five key screens |
 
 ## Rules for this folder
 - Each new subfolder gets its own context.md listing states covered.

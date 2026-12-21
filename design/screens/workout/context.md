@@ -17,6 +17,9 @@
 | workout-undo-393-{light,dark}.svg | Sprint deleted: totals 1,100 m, Easy now ends at Far, undo toast |
 | workout-confirm-393-{light,dark}.svg | Pin plan alert listing rep-count changes and added rest |
 | workout-empty-393-{light,dark}.svg | No sets: Flip idle, Add a set, Try the sample |
+| workout-one-row-393-{light,dark}.svg | One set only: 400 m planned and actual, "Add more sets to build a workout." |
+| workout-reorder-393-{light,dark}.svg | Back lifted above Free during a drag; others dimmed; walls update on drop |
+| workout-override-393-{light,dark}.svg | Free set to Keep reps inside a Match distance workout: 8 × 40 m, 1,120 m (−80 m), "Use workout setting" |
 | workout-summary-states.svg | Sticky summary: exact, over, short, error |
 
 ## Rules for this folder

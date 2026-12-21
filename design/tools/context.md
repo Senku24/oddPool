@@ -11,7 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | build_mockups.py | Entry point: writes every SVG plus tokens.json, contrast.md and design/index.html (gallery built from the same list) |
-| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()`; `flip()` takes a `lens` colour, and draws pose extras in Paper on dark |
+| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()`; `flip()` takes a `lens` colour, and draws pose extras in Paper on dark; `use_a11y()` draws Increase Contrast / Differentiate Without Color passes |
 | chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, large-title nav, tab bar, sheet, alert/dialog, context menu, segmented control, toast, keyboard, scroll-edge fade |
 | parts.py | Comic content parts: hero numbers with change marks, lane route (incl. starting at Far), square panel, field, error line, callout, toggle row, summary panel, wrapping badges, small widget preview |
 | convert.py | Convert tab, Quick mode: first-minute screens (any device) and §05 edge states |
@@ -26,6 +26,7 @@
 | widgets.py | Widget families and rendering modes, reference sheet, Home Screen and Lock Screen context |
 | icon.py | App icon art and masters (default, dark, tinted), icon sheet |
 | motion.py | Motion tokens (motion.json), spec sheet, lane and stamp storyboards |
+| states.py | Round 7 states: Workout one set, reorder, per-set override; Pools named pool and delete |
 | ax.py | Launch screen and accessibility XL (AX3) layouts for Convert, Deck and Saved |
 
 ## Rules for this folder

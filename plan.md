@@ -122,6 +122,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 - Round 4 (2026-12-21): Saved (empty, list, menu, rename, delete, copy for another pool, recovery), deep-link fallback, pin flow (replace confirmation, stamp + Add widget hint), Deck (first, middle, last, resume, 375, landscape), post-deck Summary, Pace (empty, valid, invalid), Settings (+ erase confirm), Share (preview 1 and 2 pages, system share sheet) and the export card pages (P1-08 first pass). See `design/review-round-4.md`.
 - Round 5 (2026-12-21): P1-07 widgets (systemSmall, accessoryRectangular, accessoryCircular; full colour, accented, vibrant; filled, long plan, empty; Home and Lock Screen context), P1-05 app icon (default, dark, tinted masters, size test), launch screen (375/393/440), accessibility XL text for Convert, Deck and Saved. See `design/review-round-5.md`.
 - Round 6 (2026-12-21): P1-09 motion spec (tokens in motion.json, spec sheet, lane and stamp storyboards with Reduce Motion endpoints), P1-10 copy deck (`design/copy/strings.md`). Strategy badges now use app.md wording ("2 extra reps", "2 extra rest breaks"). Owner confirmed the goggles motif for tinted and Lock Screen widgets.
+- Round 7 (2026-12-21): round 4 screens at 375 and 440 pt (SE fixes: Summary footer fade, pinned Share image action, pin sheet height); Workout one set, reorder, per-set override; Pools named pool and delete; Increase Contrast and Differentiate Without Color passes (`design/screens/a11y/`).
 
 ### 4.4 Phase 1 exit criteria
 

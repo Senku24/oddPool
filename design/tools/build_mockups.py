@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from kit import ROOT, svg_doc, flip, use_device, DEVICES, esc  # noqa: E402
+from kit import ROOT, svg_doc, flip, use_device, use_a11y, DEVICES, esc  # noqa: E402
 import sheets  # noqa: E402
 import convert  # noqa: E402
 import workout  # noqa: E402
@@ -23,6 +23,7 @@ import widgets  # noqa: E402
 import icon  # noqa: E402
 import ax  # noqa: E402
 import motion  # noqa: E402
+import states  # noqa: E402
 
 THEMES_ = ("light", "dark")
 
@@ -41,6 +42,13 @@ def per_theme(gallery, section, folder, name, fn, caption, device="393", themes=
         rel = write(f"screens/{folder}/{name}-{device}-{t}.svg", fn(t))
         gallery.setdefault(section, []).append((rel, f"{caption} · {t}", "phone", device))
     use_device("393")
+
+
+def with_a11y(fn, **kw):
+    def draw(t):
+        with use_a11y(**kw):
+            return fn(t)
+    return draw
 
 
 def build():
@@ -79,6 +87,9 @@ def build():
     per_theme(g, s, "workout", "workout-undo", workout.workout_undo, "Delete + undo")
     per_theme(g, s, "workout", "workout-confirm", workout.workout_confirm, "Confirm rep changes")
     per_theme(g, s, "workout", "workout-empty", workout.workout_empty, "Empty")
+    per_theme(g, s, "workout", "workout-one-row", states.workout_one_row, "One set")
+    per_theme(g, s, "workout", "workout-reorder", states.workout_reorder, "Reorder (drag)")
+    per_theme(g, s, "workout", "workout-override", states.workout_override, "Per-set override")
     for dv in ("375", "440"):
         per_theme(g, s, "workout", "workout-fixture", workout.workout_fixture, f"Sample workout {dv} pt", dv, ("light",))
     g[s].append((write("screens/workout/workout-summary-states.svg", workout.summary_states_sheet()),
@@ -89,6 +100,8 @@ def build():
     per_theme(g, s, "pools", "pools-custom", pools.pools_custom, "Custom 33.3 m")
     per_theme(g, s, "pools", "pools-custom-comma", lambda t: pools.pools_custom(t, ","), "Decimal comma", themes=("light",))
     per_theme(g, s, "pools", "pools-invalid", lambda t: pools.pools_custom(t, ".", "invalid"), "Invalid length")
+    per_theme(g, s, "pools", "pools-named", states.pools_named, "Named pool")
+    per_theme(g, s, "pools", "pools-delete", states.pools_delete, "Delete a pool")
 
     s = "Saved"
     per_theme(g, s, "saved", "saved-empty", saved.saved_empty, "Empty")
@@ -139,6 +152,43 @@ def build():
     for v in ("default", "dark", "tinted"):
         write(f"icon/icon-{v}-1024.svg", icon.master(v))
 
+    sizes = [
+        ("saved", "saved-empty", saved.saved_empty), ("saved", "saved-list", saved.saved_list),
+        ("saved", "saved-menu", saved.saved_menu), ("saved", "saved-rename", saved.saved_rename),
+        ("saved", "saved-delete", saved.saved_delete), ("saved", "saved-copy", saved.saved_copy),
+        ("saved", "saved-recovery", saved.saved_recovery), ("saved", "saved-deeplink-fallback", saved.deeplink_fallback),
+        ("pin", "pin-replace", share.pin_replace), ("pin", "pin-done", share.pin_done),
+        ("deck", "deck-first", deck.deck_first), ("deck", "deck-middle", deck.deck_middle),
+        ("deck", "deck-last", deck.deck_last), ("deck", "deck-resume", deck.deck_resume),
+        ("summary", "summary", deck.summary),
+        ("pace", "pace-empty", pace.pace_empty), ("pace", "pace-valid", pace.pace_valid),
+        ("pace", "pace-invalid", pace.pace_invalid),
+        ("settings", "settings", settings.settings), ("settings", "settings-erase", settings.settings_erase),
+        ("share", "share-preview", share.share_preview),
+        ("share", "share-preview-multi", lambda t: share.share_preview(t, True)),
+        ("share", "share-handoff", share.share_handoff),
+    ]
+    for dv, label in (("375", "iPhone SE · 375 pt"), ("440", "Pro Max · 440 pt")):
+        s = f"Round 4 screens · {label}"
+        for folder, name, fn in sizes:
+            if dv == "375" and name == "deck-middle":
+                per_theme(g, s, folder, name, fn, name.replace("-", " "), dv, ("dark",))
+                continue
+            per_theme(g, s, folder, name, fn, name.replace("-", " "), dv)
+
+    s = "Accessibility passes"
+    a11y_screens = [
+        ("convert-match", lambda t: convert.convert_selected(t, "match"), "Convert, Match distance"),
+        ("workout-fixture", workout.workout_fixture, "Workout"),
+        ("deck-middle", deck.deck_middle, "Deck, Sprint"),
+        ("saved-list", saved.saved_list, "Saved"),
+        ("settings", settings.settings, "Settings"),
+    ]
+    for key, label, kw in (("contrast", "Increase Contrast", dict(contrast=True)),
+                           ("nocolor", "Differentiate Without Color", dict(nocolor=True))):
+        for name, fn, cap in a11y_screens:
+            per_theme(g, s, "a11y", f"{name}-{key}", with_a11y(fn, **kw), f"{cap} · {label}")
+
     s = "Motion"
     write("motion/motion.json", motion.motion_json())
     g[s] = [(write("motion/motion-sheet.svg", motion.motion_sheet()), "Spec", "sheet", None),
@@ -185,7 +235,7 @@ PAGE = """<!DOCTYPE html>
 <body>
 <header>
   <h1>OddPool · Phase 1 design review</h1>
-  <p>Direction A, Comic Print. Round 5 adds widgets, the app icon, the launch screen and large text.
+  <p>Direction A, Comic Print. Rounds 6–7 add motion, the copy deck, SE and Pro Max sizes, missing Workout and Pools states, and accessibility passes.
   Phones are shown at 75% of their point size. Generated by design/tools/build_mockups.py; do not edit by hand.</p>
 </header>
 {sections}

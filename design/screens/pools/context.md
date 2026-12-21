@@ -13,6 +13,8 @@
 | pools-presets-393-{light,dark}.svg | 20 / 25 / 50 m and 25 yd tiles; saved pools Lido 33⅓ m and Hotel 17.5 m (swiped to Delete) |
 | pools-custom-393-{light,dark}.svg | Custom 33.3 m with 33⅓ m shortcut and 33 / 33.3 / 33⅓ m comparison for 100 m; optional name |
 | pools-custom-comma-393-light.svg | Same with a decimal-comma region (33,3) |
+| pools-named-393-{light,dark}.svg | Custom 17.5 m named "Hotel": privacy note and a live result (57 lengths, 997.5 m, Far) |
+| pools-delete-393-{light,dark}.svg | Delete “Hotel”? Saved workouts keep their own copy of this pool |
 | pools-invalid-393-{light,dark}.svg | 4 m rejected: "Pools run from 5 m to 100 m." Done disabled |
 
 ## Rules for this folder

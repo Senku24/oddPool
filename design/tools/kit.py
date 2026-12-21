@@ -4,6 +4,7 @@
 Shared by every mockup module. Design tooling only; Python standard library only.
 """
 import os
+from contextlib import contextmanager
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
@@ -30,6 +31,7 @@ THEMES = {
                  glass="rgba(255,255,255,0.10)", glassStroke="rgba(255,255,255,0.14)",
                  glassSel="rgba(255,255,255,0.14)", tabInactive="rgba(255,248,232,0.6)", statusInk=BRAND["paper"]),
 }
+A11Y = dict(contrast=False, nocolor=False)  # Increase Contrast / Differentiate Without Color mockup passes
 SPACE = dict(margin=16, gutter=12, rhythm=8, outline=2.5, corner=14, shadow=4, hit=44, deckButton=56)
 TYPE = {
     "hero": dict(size=56, weight=900, note="48–64 pt, rounded heavy, tabular digits"),
@@ -125,8 +127,31 @@ def rect(x, y, w, h, r=0, fill="none", stroke="none", sw=0, extra=""):
             f'stroke="{stroke}" stroke-width="{sw}" {extra}/>')
 
 
-def panel(x, y, w, h, t, fill=None, shadow=True, r=SPACE["corner"], outline=None, sw=SPACE["outline"]):
+@contextmanager
+def use_a11y(contrast=False, nocolor=False):
+    """Draw with Increase Contrast (solid secondary text, heavier outlines, no halftone) and/or
+    Differentiate Without Color (shape cues added to colour-only signals). Restores tokens after."""
+    saved = {k: dict(v) for k, v in THEMES.items()}
+    old, old_outline = dict(A11Y), SPACE["outline"]
+    A11Y.update(contrast=contrast, nocolor=nocolor)
+    if contrast:
+        for th in THEMES.values():
+            th.update(textSecondary=th["text"], tabInactive=th["text"], glassStroke=th["text"])
+        THEMES["dark"]["outline"] = BRAND["paper"]
+        SPACE["outline"] = 3.5
+    try:
+        yield
+    finally:
+        for k, v in saved.items():
+            THEMES[k].clear()
+            THEMES[k].update(v)
+        A11Y.update(old)
+        SPACE["outline"] = old_outline
+
+
+def panel(x, y, w, h, t, fill=None, shadow=True, r=SPACE["corner"], outline=None, sw=None):
     th = THEMES[t]
+    sw = sw or SPACE["outline"]
     fill = fill or th["surface"]
     outline = outline or (BRAND["ink"] if fill in (BRAND["water"], BRAND["cap"], BRAND["punch"]) else th["outline"])
     out = ""
@@ -314,6 +339,8 @@ def flip(cx, cy, size, pose="idle", facing="right", t="light", ghost=False, silh
 
 def background(t):
     """Paper canvas with halftone bursts at two corners only; the centre stays clean."""
+    if A11Y["contrast"]:
+        return ""
     color = WATER
     op = 0.55 if t == "light" else 0.22
     out = [f'<g fill="{color}" opacity="{op}">']

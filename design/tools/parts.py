@@ -29,6 +29,8 @@ def hero_with_marks(x, y, parts, size, t, color, unit_size=None, unit="m"):
             out += rect(cx - pad, y - size * 0.80, wdt + 2 * pad, size * 0.94, 8 if size > 30 else 6,
                         fill=PUNCH, stroke=INK, sw=1.5)
         out += text(cx, y, s, size, 900, INK if changed else color, tabular=True)
+        if changed and A11Y["nocolor"]:  # shape cue: heavy underline under every changed value
+            out += rect(cx - pad, y + size * 0.22, wdt + 2 * pad, max(2.5, size * 0.07), 1.5, fill=color)
         cx += wdt + (pad if changed else 0) + gap
     if unit_size:
         out += text(cx - gap + max(4, gap * 0.6), y, unit, unit_size, 900, color)
@@ -200,7 +202,11 @@ def toggle_switch(x, y, on, t):
     th = THEMES[t]
     track = "#34C759" if on else ("rgba(16,28,52,0.16)" if t == "light" else "rgba(255,255,255,0.22)")
     kx = x + 51 - 15.5 if on else x + 15.5
-    return (rect(x, y, 51, 31, 15.5, fill=track) +
+    labels = ""
+    if A11Y["nocolor"]:  # iOS On/Off labels: a bar when on, a ring when off
+        labels = (rect(x + 13, y + 9, 2.5, 13, 1.25, fill="#FFFFFF") if on else
+                  f'<circle cx="{x + 37}" cy="{y + 15.5}" r="5" fill="none" stroke="{th["text"]}" stroke-width="2"/>')
+    return (rect(x, y, 51, 31, 15.5, fill=track) + labels +
             f'<circle cx="{kx}" cy="{y + 15.5}" r="13.5" fill="#FFFFFF" filter="url(#glassShadow)"/>' +
             ("" if on else rect(x, y, 51, 31, 15.5, fill="none", stroke=th["glassStroke"], sw=1)))
 

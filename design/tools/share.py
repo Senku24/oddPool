@@ -137,8 +137,24 @@ def preview_inner(t, top, multi):
     ty = y + 42
     tg, th_ = toggle_row(t, ty, False, "Include notes", ["Notes and pool names stay off", "the image unless you turn this on."])
     inner += tg
-    inner += button(16, ty + th_ + 16, d.w - 32, "Share image", t, "primary")
+    by = ty + th_ + 16
+    limit = d.h - (34 + 8 if d.island else 12) - 56
+    if by > limit:  # compact screens: the sheet scrolls, the action stays pinned above a fade
+        by = limit
+        inner += sheet_fade(t, by - 12)
+    inner += button(16, by, d.w - 32, "Share image", t, "primary")
     return inner
+
+
+def sheet_fade(t, y):
+    """Scroll-edge fade in the sheet's own colour, behind a pinned sheet action."""
+    d = dev()
+    bg = PAPER if t == "light" else EXTRA["surfaceDark"]
+    gid = f"sheetfade-{t}"
+    return (f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{bg}" '
+            f'stop-opacity="0"/><stop offset="1" stop-color="{bg}"/></linearGradient></defs>'
+            f'<rect x="0" y="{y - 28}" width="{d.w}" height="28" fill="url(#{gid})"/>'
+            + rect(0, y, d.w, d.h - y, fill=bg))
 
 
 def share_preview(t, multi=False):
@@ -216,7 +232,7 @@ def pin_done(t):
     th = THEMES[t]
     d = dev()
     W = workout.wl()
-    top = 452
+    top = d.h - 400
     inner = widget_small(t, 24, top + 74)
     sx = 202
     for i, lines in enumerate((["Touch and hold", "the Home Screen."], ["Tap Edit, then", "Add Widget."],

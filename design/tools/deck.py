@@ -5,7 +5,7 @@ Rows are the app.md §03 demo (Match distance, 20 m). Walls carry across rows: c
 so Easy starts at Far and finishes at Start. Rests other than Free's 15 s are sample data.
 """
 from kit import *  # noqa: F401,F403
-from chrome import layout, status_bar, home_indicator, close_button, glass_circle, dialog
+from chrome import layout, status_bar, home_indicator, close_button, glass_circle, dialog, bottom_fade
 from parts import hero_with_marks, wall_arrow, lane_route, summary_panel, badges_wrap
 
 F, T_ = False, True
@@ -245,6 +245,8 @@ def summary(t):
     out += text(16, y + 16, "In all, that adds 1 minute of rest.", 15, 700, th["text"])
     out += text(16, y + 38, "Warm-up, Back and Easy are as planned.", 15, 600, th["textSecondary"])
     by = d.h - (34 + 8 if d.island else 12) - 56
+    if y + 44 > by - 8:
+        out += bottom_fade(t, by - 12)
     out += button(16, by, 132, "Share", t, "secondary")
     out += button(160, by, d.w - 176, "Done", t, "primary")
     out += home_indicator(t)
