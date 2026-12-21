@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** in progress (rounds 6–9 delivered 2026-12-21: motion, copy, sizes, missing states, accessibility passes, store frames, workout Live Activity, clickable prototype)
+**Status:** stable — design.md v1.0 approved 2026-12-21 after rounds 1–10. Changes now go through the owner and design.md first.
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

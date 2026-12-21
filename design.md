@@ -1,7 +1,7 @@
 # design.md — OddPool visual and interaction spec
 
 **Version:** 1.0 (2026-12-21)
-**Status:** frozen v1.0 when the owner signs off (plan.md P1-14). Until then, change it only through the owner.
+**Status:** approved and frozen by the owner on 2026-12-21 (plan.md P1-14). Changes go through the owner and bump the version (§19).
 **Direction:** A · Comic Print (owner choice, round 2)
 
 > This is the source of truth for **how OddPool looks, reads and moves**.
@@ -371,4 +371,4 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
-| 1.0 | 2026-12-21 | First full spec after review rounds 1–10 |
+| 1.0 | 2026-12-21 | First full spec after review rounds 1–10. Approved by the owner the same day |

@@ -1,7 +1,7 @@
 # OddPool (repository root) — context
 
 **Purpose:** Root of the OddPool iPhone app repository: source-of-truth documents, design work, app/widget/package source, tests, configs and docs.
-**Status:** in progress — Phase 0 (planning) complete; Phase 1 (design) next. No production code yet.
+**Status:** in progress — Phase 0 (planning) and Phase 1 (design, design.md v1.0 approved 2026-12-21) complete; Phase 2 (project setup) next. No production code yet.
 **Owner phase:** all (see plan.md §2)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change at the root.
@@ -16,7 +16,7 @@
 | plan.md | Development plan — source of truth #2 |
 | Apple_Guidelines.md | Apple App Review / HIG / widget / privacy rules |
 | toolkit.md | Skills, plugins, MCPs and agents mapped to tasks and phases |
-| design.md | Formal design spec v1.0 (waiting on owner sign-off) — source of truth #3 |
+| design.md | Formal design spec v1.0, owner-approved 2026-12-21 — source of truth #3 |
 | .gitignore | Ignores Xcode build output, local signing config, OS files |
 | design/ | Phase 1 design assets and mockups |
 | App/ | iOS app target source |
