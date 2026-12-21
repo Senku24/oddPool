@@ -1,0 +1,51 @@
+{
+  "motion": {
+    "press": {
+      "ms": 90,
+      "curve": "easeOut",
+      "swiftui": ".easeOut(duration: 0.09)",
+      "what": "Panel sinks 3 pt into its shadow",
+      "fallback": "Border highlight (outline 2.5 → 4 pt), no movement"
+    },
+    "strategyChange": {
+      "ms": 200,
+      "curve": "snappy, no bounce",
+      "swiftui": ".snappy(duration: 0.2) + .contentTransition(.numericText())",
+      "what": "Numbers roll to new values; changed values get the Punch outline",
+      "fallback": "Values swap instantly; VoiceOver reads a one-line summary"
+    },
+    "laneResolve": {
+      "ms": "450–700",
+      "curve": "easeInOut per segment",
+      "swiftui": "KeyframeAnimator on route progress",
+      "what": "Flip swims the route once, turns at the wall and lands at the finish",
+      "fallback": "Static route with end arrow and Flip at the finish"
+    },
+    "stamp": {
+      "ms": 220,
+      "curve": "spring, critically damped",
+      "swiftui": ".spring(duration: 0.22, bounce: 0)",
+      "what": "Yellow stamp drops from 1.3× to 1×, settles at −7°; one success haptic",
+      "fallback": "Static check mark, same haptic"
+    },
+    "deckNext": {
+      "ms": 180,
+      "curve": "easeInOut",
+      "swiftui": ".easeInOut(duration: 0.18) + .move(edge:)",
+      "what": "Card slides in the direction of travel (Next: from the right)",
+      "fallback": "Crossfade 180 ms"
+    }
+  },
+  "laneDurationsMs": {
+    "1 length": 450,
+    "2 lengths": 600,
+    "compressed route": 700
+  },
+  "rules": [
+    "Results appear before motion starts. Motion never delays a control.",
+    "Any input change cancels running motion and jumps to the new end state.",
+    "Each animation plays once. No loops, bouncing, flashing or idle motion.",
+    "One haptic per save or pin. None per keystroke, none in Deck.",
+    "Reduce Motion and the in-app Reduced effects setting both use the fallbacks."
+  ]
+}

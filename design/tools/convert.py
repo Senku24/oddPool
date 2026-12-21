@@ -35,7 +35,7 @@ def actions(t, enabled=True):
 KEEP = dict(title="Keep reps", parts=[("8", False), ("×", False), ("40", True)], total="320 m total",
             badges=["Each rep 10 m shorter"], tail=("80 m short", True), alt="8 × 40 m · 320 m")
 MATCH = dict(title="Match distance", parts=[("10", True), ("×", False), ("40", True)], total="400 m total",
-             badges=["2 more reps", "30 s more rest"], tail=("Matches the plan", False), alt="10 × 40 m · 400 m")
+             badges=["2 extra reps", "2 extra rest breaks"], tail=("Matches the plan", False), alt="10 × 40 m · 400 m")
 
 
 def expanded_panel(t, kind, y):
@@ -97,7 +97,7 @@ def convert_choose(t):
                                   partial_label="10 m")
     py, sw, sh = L["panels_y"], L["sq_w"], L["sq_h"]
     body += square_panel(16, py, t, "Keep reps", KEEP["parts"], "2 lengths each", "320 m", "80 m short", sw, sh)
-    body += square_panel(28 + sw, py, t, "Match distance", MATCH["parts"], "2 lengths each", "400 m", "2 more reps",
+    body += square_panel(28 + sw, py, t, "Match distance", MATCH["parts"], "2 lengths each", "400 m", "2 extra reps",
                          sw, sh)
     hint_y = py + sh + min(36, (L["actions_y"] - py - sh) / 2 + 5)
     body += text(d.w / 2, hint_y, "Pick one to see where you finish.", 15, 600, th["textSecondary"], "middle")

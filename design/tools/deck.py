@@ -203,8 +203,8 @@ def deck_landscape(t):
 
 # --------------------------------------------------------------------------- summary
 CHANGES = [
-    dict(label="Free", was="8 × 50 m", now="10 × 40 m", badges=["2 more reps", "Each rep 10 m shorter", "30 s more rest"]),
-    dict(label="Sprint", was="4 × 25 m", now="5 × 20 m", badges=["1 more rep", "Each rep 5 m shorter", "30 s more rest"]),
+    dict(label="Free", was="8 × 50 m", now="10 × 40 m", badges=["2 extra reps", "Each rep 10 m shorter", "2 extra rest breaks"]),
+    dict(label="Sprint", was="4 × 25 m", now="5 × 20 m", badges=["1 extra rep", "Each rep 5 m shorter", "1 extra rest break"]),
 ]
 
 

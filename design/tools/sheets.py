@@ -112,7 +112,7 @@ def components_sheet():
     out += sticker(410, 130, "SAMPLE", t)
     out += text(520, 100, "Changed badge", 15, 800, ink)
     b1, bw = badge(520, 130, "80 m short")
-    b2, _ = badge(528 + bw, 130, "2 more reps")
+    b2, _ = badge(528 + bw, 130, "2 extra reps")
     out += b1 + b2
     out += text(40, 200, "Panels", 15, 800, ink)
     out += panel(40, 214, 170, 90, t)

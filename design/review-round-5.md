@@ -18,7 +18,7 @@ Also fixed: in dark mode Flip's pose extras (question mark, speed lines) are now
 ## Decisions to confirm
 
 1. **Small widget** follows app.md exactly: pool chip, the lengths number, "lengths", the total and Flip landing in the corner. It has no finish wall; the Lock Screen rectangle shows it. Tapping it opens the pinned deck.
-2. **Tinted and Lock Screen modes use the goggles motif, not a white Flip.** A one-colour Flip with goggle holes read as a ghost or skull. app.md asks for "a single-colour silhouette"; the goggles are single-colour and are the motif app.md names for accessory widgets. Please confirm this reading.
+2. **Tinted and Lock Screen modes use the goggles motif, not a white Flip.** A one-colour Flip with goggle holes read as a ghost or skull. app.md asks for "a single-colour silhouette"; the goggles are single-colour and are the motif app.md names for accessory widgets. Please confirm this reading. **Confirmed by the owner 2026-12-21.**
 3. **Lock Screen widgets** both open the pinned summary (app.md §07). The rectangle reads "20 m pool · 60 lengths" over "1,200 m · ends ← Start".
 4. **Empty widgets** say "No plan pinned / Pin one in OddPool" and open Saved.
 5. **Long plans** (166 lengths) drop the numeral from 64 to 54 pt instead of shortening the number.

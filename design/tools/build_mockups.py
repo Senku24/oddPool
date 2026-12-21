@@ -22,6 +22,7 @@ import share  # noqa: E402
 import widgets  # noqa: E402
 import icon  # noqa: E402
 import ax  # noqa: E402
+import motion  # noqa: E402
 
 THEMES_ = ("light", "dark")
 
@@ -137,6 +138,12 @@ def build():
     g[s] = [(write("icon/icon-sheet.svg", icon.icon_sheet()), "Appearances and size test", "sheet", None)]
     for v in ("default", "dark", "tinted"):
         write(f"icon/icon-{v}-1024.svg", icon.master(v))
+
+    s = "Motion"
+    write("motion/motion.json", motion.motion_json())
+    g[s] = [(write("motion/motion-sheet.svg", motion.motion_sheet()), "Spec", "sheet", None),
+            (write("motion/storyboard-lane.svg", motion.storyboard_lane()), "Lane resolve", "sheet", None),
+            (write("motion/storyboard-stamp.svg", motion.storyboard_stamp()), "Save / pin stamp", "sheet", None)]
 
     s = "Launch screen"
     for dv in ("375", "393", "440"):

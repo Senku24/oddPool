@@ -25,6 +25,7 @@
 | share.py | Export card (paginated), share preview, system share sheet, pin flow (replace confirmation, done sheet) |
 | widgets.py | Widget families and rendering modes, reference sheet, Home Screen and Lock Screen context |
 | icon.py | App icon art and masters (default, dark, tinted), icon sheet |
+| motion.py | Motion tokens (motion.json), spec sheet, lane and stamp storyboards |
 | ax.py | Launch screen and accessibility XL (AX3) layouts for Convert, Deck and Saved |
 
 ## Rules for this folder
