@@ -83,12 +83,12 @@
 | Agent `agentic-council:Pathfinder` | Mobile/native-app lens on a plan or design | Second opinion on architecture or UX for iPhone |
 | `run` | Launch and screenshot the app to confirm a change works | After UI changes |
 
-**Recommended plugins (not installed; owner approves before installing):**
+**Installed plugins (added 2026-12-21, owner-approved):**
 
 | Plugin | Why |
 | ------ | --- |
-| **SwiftUI App Design** (UXKIN) | SwiftUI screens and flows checked on small and large iPhones, Dynamic Type, dark mode. Optional MCP with 300+ real iOS app journeys. Skills: `swiftui-screens`, `swiftui-flows`, `swiftui-review` |
-| **swift-lsp** (Anthropic) | SourceKit-LSP diagnostics, go-to-definition and references while editing Swift |
+| **SwiftUI App Design** (UXKIN) — use for designing/reviewing SwiftUI screens in Phases 4–9 | SwiftUI screens and flows checked on small and large iPhones, Dynamic Type, dark mode. Optional MCP with 300+ real iOS app journeys. Skills: `swiftui-screens`, `swiftui-flows`, `swiftui-review` |
+| **swift-lsp** (Anthropic) — active automatically when editing Swift | SourceKit-LSP diagnostics, go-to-definition and references while editing Swift |
 
 **Not applicable:** `iphone-widget-builder` builds widgets for the *Claude* app, not WidgetKit. Use `swiftui-expert-skill` + `Apple_Guidelines.md` §6 for OddPool widgets. Unity, Godot, Unreal, React Native and Android skills are not used.
 
