@@ -11,7 +11,8 @@
 3. **`plan.md`** — development plan. Source of truth for *how* and *in what order*.
 4. **`design.md`** — visual spec (exists after Phase 1). Source of truth for *how it looks and moves*.
 5. **`Apple_Guidelines.md`** — Apple platform and App Store rules we must follow.
-6. **`context.md` of every folder you enter** — before reading or editing any file in that folder.
+6. **`toolkit.md`** — which skills, plugins, MCPs and agents to use for which task.
+7. **`context.md` of every folder you enter** — before reading or editing any file in that folder.
 
 Do not skip steps because a task "looks small".
 
@@ -167,6 +168,14 @@ Before saying a task is done:
 
 ---
 
-## 13 / When unsure
+## 13 / Use the toolkit
+
+- Before starting a task, look up its category in `toolkit.md` §0 and invoke the listed skill(s) first (e.g. `kshv-taste:kshv-taste` for design, `swiftui-expert-skill` for SwiftUI, `superpowers:test-driven-development` for core logic, a council for hard decisions).
+- Skills give method; `app.md`, `plan.md` and this file give the rules. When a skill's default (web, React, servers, game engines) conflicts with OddPool, follow OddPool.
+- Do not install new plugins/MCPs without owner approval. When the toolkit changes, update `toolkit.md` in the same commit.
+
+---
+
+## 14 / When unsure
 
 Stop and ask the owner rather than guessing when: a requirement is missing or contradictory, a change would alter math results, a new permission/capability seems needed, or anything would be published externally.

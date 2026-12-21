@@ -13,6 +13,7 @@ Free, offline iPhone utility that adapts swim workouts to any pool length and sh
 | [`plan.md`](plan.md) | Development plan — phases, architecture, data, tests (source of truth #2) |
 | `design.md` | Visual spec — written and frozen at the end of Phase 1 |
 | [`Apple_Guidelines.md`](Apple_Guidelines.md) | Apple App Review, HIG, widget and privacy rules we follow |
+| [`toolkit.md`](toolkit.md) | Which skills, plugins, MCPs and agents to use for which task |
 
 Every folder has a `context.md`. Read it before working in that folder.
 
@@ -26,6 +27,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 ├── app.md                  Product brief (source of truth)
 ├── plan.md                 Development plan (source of truth)
 ├── Apple_Guidelines.md     Apple compliance reference
+├── toolkit.md              Skills / plugins / MCPs / agents and when to use them
 ├── design.md               (Phase 1) Formal design spec
 │
 ├── design/                 Phase 1 design work
