@@ -22,3 +22,7 @@ Configs/Local.xcconfig
 *.p12
 *.cer
 .env
+
+# Python bytecode (design tooling)
+__pycache__/
+*.pyc
