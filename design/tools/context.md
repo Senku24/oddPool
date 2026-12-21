@@ -11,7 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | build_mockups.py | Entry point: writes every SVG plus tokens.json, contrast.md and design/index.html (gallery built from the same list) |
-| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()` |
+| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()`; `flip()` takes a `lens` colour, and draws pose extras in Paper on dark |
 | chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, large-title nav, tab bar, sheet, alert/dialog, context menu, segmented control, toast, keyboard, scroll-edge fade |
 | parts.py | Comic content parts: hero numbers with change marks, lane route (incl. starting at Far), square panel, field, error line, callout, toggle row, summary panel, wrapping badges, small widget preview |
 | convert.py | Convert tab, Quick mode: first-minute screens (any device) and §05 edge states |
@@ -22,7 +22,10 @@
 | deck.py | Deck cards (portrait, 375, landscape, resume) and the post-deck Summary |
 | pace.py | Pace tab: empty, valid, invalid |
 | settings.py | Settings sheet and erase confirmation |
-| share.py | Export card (paginated), share preview, system share sheet, pin flow |
+| share.py | Export card (paginated), share preview, system share sheet, pin flow (replace confirmation, done sheet) |
+| widgets.py | Widget families and rendering modes, reference sheet, Home Screen and Lock Screen context |
+| icon.py | App icon art and masters (default, dark, tinted), icon sheet |
+| ax.py | Launch screen and accessibility XL (AX3) layouts for Convert, Deck and Saved |
 
 ## Rules for this folder
 - Python 3 standard library only. Run from repo root: `python3 -I design/tools/build_mockups.py`.
@@ -37,4 +40,4 @@
 - Used by: design/tokens, design/flip, design/components, design/screens
 
 ## Related docs
-- design/review-round-1.md, review-round-3.md, review-round-4.md
+- design/review-round-1.md, review-round-3.md, review-round-4.md, review-round-5.md

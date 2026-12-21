@@ -1,7 +1,7 @@
 # design/screens — context
 
 **Purpose:** Mockups for every screen and state in plan.md §4.3. One subfolder per screen once work starts (convert/, pools/, saved/, deck/, summary/, share/, pace/, settings/, pin/, deeplink-fallback/, launch/).
-**Status:** in progress (round 4)
+**Status:** in progress (round 5)
 **Owner phase:** P1-06 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -20,6 +20,8 @@
 | pace/ | Pace tab |
 | settings/ | Settings sheet |
 | share/ | Share preview and system share sheet |
+| launch/ | Launch screen |
+| large-text/ | Key screens at accessibility XL text |
 
 ## Rules for this folder
 - Each new subfolder gets its own context.md listing states covered.

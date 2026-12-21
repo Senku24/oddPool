@@ -1,7 +1,7 @@
 # design — context
 
 **Purpose:** All Phase 1 design work: tokens, components, mascot, icon, screens, widgets, export card, motion, copy, store frames and the clickable prototype. Consolidated into root design.md at the end of Phase 1.
-**Status:** in progress (round 4 delivered 2026-12-21: Saved, pin flow, Deck, Summary, Pace, Settings, Share)
+**Status:** in progress (round 5 delivered 2026-12-21: widgets, app icon, launch screen, large text)
 **Owner phase:** P1 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -15,13 +15,14 @@
 | review-round-2.md | Round 2: direction A (Comic Print) chosen; what changed |
 | review-round-3.md | Round 3: Workout, Pools, edge states, three sizes; decisions to confirm |
 | review-round-4.md | Round 4: Saved, pin, Deck, Summary, Pace, Settings, Share; decisions to confirm |
+| review-round-5.md | Round 5: widgets, icon, launch, large text; Phase 1 status and what is left |
 | tools/ | Python generator (build_mockups.py + modules): every SVG and index.html from one token set |
 | tokens/ | tokens.json, tokens-sheet.svg, contrast.md |
 | components/ | components-sheet.svg |
 | flip/ | Mascot sheet + one SVG per pose |
-| icon/ | (round 2+) App icon master and appearances |
-| screens/ | Every screen and state (all §4.3 screens except widgets and launch) |
-| widgets/ | (later round) Widget families and rendering modes |
+| icon/ | App icon masters (default, dark, tinted) and sheet |
+| screens/ | Every screen and state, launch screen and large-text layouts |
+| widgets/ | Widget families, rendering modes, Home and Lock Screen context |
 | export/ | Share PNG card pages (1-page sample, 2-page long workout) |
 | motion/ | (later round) Animation specs + storyboards |
 | copy/ | (later round) Strings and voice |

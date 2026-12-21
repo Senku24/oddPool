@@ -265,15 +265,15 @@ def mouth(pose, line, w=4):
     return f'<path d="M54,81 Q61,88 68,81" fill="none" stroke="{line}" stroke-width="{w}" stroke-linecap="round"/>'
 
 
-def flip(cx, cy, size, pose="idle", facing="right", t="light", ghost=False, silhouette=None):
+def flip(cx, cy, size, pose="idle", facing="right", t="light", ghost=False, silhouette=None, lens=None):
     ink = silhouette or INK
     body = silhouette or EXTRA["flip"]
     belly = silhouette or EXTRA["flipBelly"]
     shade = silhouette or EXTRA["flipShade"]
     cap = silhouette or CAP
-    lens = PAPER if silhouette != PAPER else INK
+    lens = lens or (PAPER if silhouette != PAPER else INK)
     (px, py), _, _ = POSE[pose]
-    behind, front = pose_extras(pose, ink)
+    behind, front = pose_extras(pose, PAPER if (t == "dark" and not silhouette) else ink)
     g = list(behind)
     if pose in ("idle", "pushoff", "landing"):
         g.append(f'<circle cx="12" cy="30" r="6" fill="{lens}" stroke="{ink}" stroke-width="3"/>'

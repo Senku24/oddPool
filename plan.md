@@ -43,7 +43,7 @@ OddPool is a **free, offline iPhone utility** that converts a swimmer's workout 
 | 3  | Core engine                             | Domain types, parser, `ConversionEngine`, `PaceCalculator`, all fixtures and property tests | `swift test` green, fixtures 100%              |
 | 4  | Signature flow                          | Convert Quick mode + 8 × 50 sample + both strategies + lane animation | Demo on Simulator matches §03 of `app.md`      |
 | 5  | Workout + persistence                   | Workout editor, Pools sheet, draft autosave, Saved tab, JSON store | Full demo fixture works end to end, relaunch-safe |
-| 6  | Deck + Share                            | Deck (portrait + landscape), PNG export with pagination         | Export opens in Photos/Messages via share sheet |
+| 6  | Deck + Share                            | Deck (portrait + landscape), PNG export with pagination         | Export opens in Messages/Files via share sheet (no Save Image, D3) |
 | 7  | Widgets + deep links                    | 3 widget families, App Group snapshot, `oddpool://` routing      | Verified on a **physical iPhone**              |
 | 8  | Pace + Settings                         | Pace tool, Settings, erase data, privacy/support links          | Feature complete                               |
 | 9  | Polish + accessibility + QA             | Final art, motion, a11y audit, test matrix                      | QA matrix passes, no placeholder art           |
@@ -120,6 +120,7 @@ Goal: every screen, state, asset and motion is designed and approved **before** 
 - Round 2 (2026-12-21): owner rejected Flip v1 and asked for a new background; three directions shown; owner chose **A · Comic Print** (puffy halftone Flip, Paper canvas with halftone corner bursts). B and C removed. See `design/review-round-2.md`.
 - Round 3 (2026-12-21): generator split into modules and made device-aware; Convert first minute at 375 / 393 / 440 pt; §05 edge states (17.5 m return off/on, 33⅓ m exact, Match impossible, invalid input); Workout mode (fixture, expanded set, set error, undo, confirm, empty, summary states); Pools sheet (presets, saved pools, custom, decimal comma, invalid). See `design/review-round-3.md`.
 - Round 4 (2026-12-21): Saved (empty, list, menu, rename, delete, copy for another pool, recovery), deep-link fallback, pin flow (replace confirmation, stamp + Add widget hint), Deck (first, middle, last, resume, 375, landscape), post-deck Summary, Pace (empty, valid, invalid), Settings (+ erase confirm), Share (preview 1 and 2 pages, system share sheet) and the export card pages (P1-08 first pass). See `design/review-round-4.md`.
+- Round 5 (2026-12-21): P1-07 widgets (systemSmall, accessoryRectangular, accessoryCircular; full colour, accented, vibrant; filled, long plan, empty; Home and Lock Screen context), P1-05 app icon (default, dark, tinted masters, size test), launch screen (375/393/440), accessibility XL text for Convert, Deck and Saved. See `design/review-round-5.md`.
 
 ### 4.4 Phase 1 exit criteria
 
