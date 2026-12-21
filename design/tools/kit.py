@@ -66,6 +66,7 @@ DEVICES = {
     "375": Device("375", 375, 667, False, 20, 0, "iPhone SE (3rd gen)"),
     "393": Device("393", 393, 852, True, 59, 34, "iPhone 16 / 17"),
     "440": Device("440", 440, 956, True, 62, 34, "iPhone 16 / 17 Pro Max"),
+    "852": Device("852", 852, 393, False, 0, 21, "iPhone 16 / 17 landscape"),
 }
 _STATE = {"device": DEVICES["393"]}
 
@@ -346,3 +347,8 @@ def svg_doc(w, h, body, bg, title):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'role="img" aria-label="{esc(title)}">\n<title>{esc(title)}</title>\n{defs()}\n'
             f'<rect width="{w}" height="{h}" fill="{bg}"/>\n{body}\n</svg>\n')
+
+
+def svg_body(doc):
+    """The drawable content of an svg_doc() result, to reuse a whole screen underneath an overlay."""
+    return doc.split("\n", 4)[4].rsplit("\n</svg>", 1)[0]

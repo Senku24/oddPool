@@ -11,13 +11,18 @@
 | ---- | ---------- |
 | context.md | This file |
 | build_mockups.py | Entry point: writes every SVG plus tokens.json, contrast.md and design/index.html (gallery built from the same list) |
-| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440) and `use_device()` |
-| chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, tab bar, sheet, alert, toast, keyboard, scroll-edge fade |
-| parts.py | Comic content parts: hero numbers with change marks, lane route, square panel, field, error line, callout, toggle row, summary panel |
+| kit.py | Tokens (BRAND, EXTRA, THEMES, SPACE, TYPE), drawing primitives, Flip art, halftone background, `Device` sizes (375/393/440 and 852 landscape), `use_device()`, `svg_body()` |
+| chrome.py | Native system chrome, device-aware: `layout()`, status bar, toolbar, large-title nav, tab bar, sheet, alert/dialog, context menu, segmented control, toast, keyboard, scroll-edge fade |
+| parts.py | Comic content parts: hero numbers with change marks, lane route (incl. starting at Far), square panel, field, error line, callout, toggle row, summary panel, wrapping badges, small widget preview |
 | convert.py | Convert tab, Quick mode: first-minute screens (any device) and §05 edge states |
 | workout.py | Convert tab, Workout mode: sample fixture, expanded set, set error, delete + undo, confirm, empty, summary states sheet |
 | pools.py | Pools sheet: presets + saved pools, custom pool (33.3 / 33,3 / invalid) |
 | sheets.py | Token, Flip and component reference sheets; contrast audit; tokens.json |
+| saved.py | Saved tab: empty, list, menu, rename, delete, copy for another pool, recovery, deep-link fallback |
+| deck.py | Deck cards (portrait, 375, landscape, resume) and the post-deck Summary |
+| pace.py | Pace tab: empty, valid, invalid |
+| settings.py | Settings sheet and erase confirmation |
+| share.py | Export card (paginated), share preview, system share sheet, pin flow |
 
 ## Rules for this folder
 - Python 3 standard library only. Run from repo root: `python3 -I design/tools/build_mockups.py`.
@@ -32,4 +37,4 @@
 - Used by: design/tokens, design/flip, design/components, design/screens
 
 ## Related docs
-- design/review-round-1.md, review-round-3.md
+- design/review-round-1.md, review-round-3.md, review-round-4.md

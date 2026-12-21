@@ -231,3 +231,126 @@ def keyboard(t, decimal="."):
             out += text(cx + kw / 2, cy + 31, lab, 25, 400, ink, "middle")
     out += home_indicator(t, "#FFFFFF" if dark else "#000000")
     return out, top
+
+
+# --------------------------------------------------------------------------- round 4 additions
+RED = {"light": "#FF3B30", "dark": "#FF453A"}  # iOS systemRed, used only for native destructive actions
+
+
+def nav_large(t, title, trailing="gear"):
+    """Tab root navigation: glass toolbar button + large title. Content starts at layout()['T'] + 100."""
+    th = THEMES[t]
+    d, L = dev(), layout()
+    T = L["T"]
+    out = ""
+    if trailing == "gear":
+        out += glass_circle(d.w - 38, T + 18, t) + gear_icon(d.w - 38, T + 18, th["text"])
+    return out + text(16, T + 80, title, 34, 800, th["text"])
+
+
+def close_button(t, cx, cy):
+    th = THEMES[t]
+    return glass_circle(cx, cy, t, 22) + (f'<path d="M{cx - 6},{cy - 6} L{cx + 6},{cy + 6} M{cx + 6},{cy - 6} '
+                                          f'L{cx - 6},{cy + 6}" stroke="{th["text"]}" stroke-width="2.4" stroke-linecap="round"/>')
+
+
+def glyph(kind, cx, cy, c):
+    """Small line icons for menus and lists (SF Symbol stand-ins)."""
+    g = f'<g fill="none" stroke="{c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'
+    if kind == "pencil":
+        g += f'<path d="M{cx - 7},{cy + 7} L{cx - 6},{cy + 2} L{cx + 4},{cy - 8} L{cx + 8},{cy - 4} L{cx - 2},{cy + 6} Z"/>'
+    elif kind == "copy":
+        g += f'<rect x="{cx - 8}" y="{cy - 4}" width="11" height="12" rx="2.5"/><path d="M{cx - 4},{cy - 7} V{cy - 8} H{cx + 7} V{cy + 4} H{cx + 6}"/>'
+    elif kind == "pool":
+        g += (f'<path d="M{cx - 9},{cy - 3} q2.25,-3 4.5,0 t4.5,0 t4.5,0 t4.5,0"/>'
+              f'<path d="M{cx - 9},{cy + 4} q2.25,-3 4.5,0 t4.5,0 t4.5,0 t4.5,0"/>')
+    elif kind == "pin":
+        g += (f'<path d="M{cx - 5},{cy - 9} H{cx + 5} L{cx + 3},{cy - 2} L{cx + 7},{cy + 2} H{cx - 7} L{cx - 3},{cy - 2} Z"/>'
+              f'<path d="M{cx},{cy + 2} V{cy + 9}"/>')
+    elif kind == "share":
+        g += (f'<path d="M{cx - 6},{cy - 2} H{cx - 8} V{cy + 9} H{cx + 8} V{cy - 2} H{cx + 6}"/>'
+              f'<path d="M{cx},{cy + 3} V{cy - 9} M{cx - 4},{cy - 5} L{cx},{cy - 9} L{cx + 4},{cy - 5}"/>')
+    elif kind == "trash":
+        g += (f'<path d="M{cx - 8},{cy - 5} H{cx + 8} M{cx - 3},{cy - 8} H{cx + 3} M{cx - 6},{cy - 5} '
+              f'L{cx - 5},{cy + 9} H{cx + 5} L{cx + 6},{cy - 5}"/>')
+    elif kind == "chevron":
+        g += f'<path d="M{cx - 3},{cy - 6} L{cx + 3},{cy} L{cx - 3},{cy + 6}"/>'
+    elif kind == "external":
+        g += f'<path d="M{cx - 5},{cy + 5} L{cx + 5},{cy - 5} M{cx - 1},{cy - 5} H{cx + 5} V{cy + 1}"/>'
+    elif kind == "files":
+        g += f'<path d="M{cx - 9},{cy - 6} H{cx - 2} L{cx},{cy - 3} H{cx + 9} V{cy + 8} H{cx - 9} Z"/>'
+    elif kind == "print":
+        g += (f'<rect x="{cx - 9}" y="{cy - 3}" width="18" height="9" rx="2"/>'
+              f'<path d="M{cx - 5},{cy - 3} V{cy - 8} H{cx + 5} V{cy - 3} M{cx - 5},{cy + 3} V{cy + 9} H{cx + 5} V{cy + 3}"/>')
+    elif kind == "info":
+        g += f'<circle cx="{cx}" cy="{cy}" r="9"/><path d="M{cx},{cy - 1} V{cy + 5}"/><circle cx="{cx}" cy="{cy - 4.5}" r="0.6"/>'
+    return g + "</g>"
+
+
+def context_menu(t, x, y, items, w=262):
+    """Native context menu. items: (label, glyph, destructive) or None for a group gap."""
+    th = THEMES[t]
+    rows = [i for i in items if i]
+    gaps = items.count(None)
+    h = 48 * len(rows) + 8 * gaps + 8
+    card = "rgba(255,253,247,0.96)" if t == "light" else "rgba(38,48,68,0.96)"
+    out = rect(x, y, w, h, 24, fill=card, extra='filter="url(#glassShadow)"')
+    cy = y + 4
+    for it in items:
+        if it is None:
+            out += rect(x, cy, w, 8, 0, fill=th["glassSel"])
+            cy += 8
+            continue
+        label, g, destructive = it
+        c = RED[t] if destructive else th["text"]
+        out += text(x + 20, cy + 30, label, 17, 500, c)
+        out += glyph(g, x + w - 28, cy + 24, c)
+        cy += 48
+    return out
+
+
+def segmented(t, x, y, w, options, selected, h=32):
+    """Native segmented control."""
+    th = THEMES[t]
+    out = rect(x, y, w, h, h / 2, fill=th["glassSel"])
+    seg = (w - 4) / len(options)
+    for i, o in enumerate(options):
+        sx = x + 2 + i * seg
+        if o == selected:
+            out += rect(sx, y + 2, seg, h - 4, (h - 4) / 2, fill="#FFFFFF" if t == "light" else "rgba(255,255,255,0.24)",
+                        extra='filter="url(#glassShadow)"')
+        out += text(sx + seg / 2, y + h / 2 + 5, o, 15, 700 if o == selected else 500, th["text"], "middle")
+    return out
+
+
+def dialog(t, title, lines, secondary, primary, destructive=False, field_value=None):
+    """Alert variant: optional text field (rename) and a destructive primary (systemRed text)."""
+    th = THEMES[t]
+    d = dev()
+    w = 300
+    fh = 52 if field_value is not None else 0
+    h = 116 + 20 * len(lines) + fh
+    x, y = (d.w - w) / 2, (d.h - h) / 2
+    card = "rgba(255,253,247,0.97)" if t == "light" else "rgba(30,40,60,0.97)"
+    out = dim(t) + rect(x, y, w, h, 32, fill=card)
+    out += text(d.w / 2, y + 40, title, 17, 700, th["text"], "middle")
+    for i, ln in enumerate(lines):
+        out += text(d.w / 2, y + 66 + i * 20, ln, 15, 500, th["text"], "middle")
+    if field_value is not None:
+        fy = y + 50 + 20 * len(lines) + 6
+        out += rect(x + 16, fy, w - 32, 40, 12, fill="#FFFFFF" if t == "light" else "rgba(255,255,255,0.10)",
+                    stroke=th["text"], sw=2)
+        out += text(x + 30, fy + 26, field_value, 17, 500, th["text"])
+        cx = x + 30 + tw(field_value, 17, 500) + 3
+        out += rect(cx, fy + 10, 2, 20, 1, fill=th["text"])
+    by = y + h - 64
+    bw = (w - 44) / 2
+    out += rect(x + 16, by, bw, 48, 24, fill=th["glassSel"])
+    out += text(x + 16 + bw / 2, by + 30, secondary, 17, 600, th["text"], "middle")
+    if destructive:
+        out += rect(x + 28 + bw, by, bw, 48, 24, fill=th["glassSel"])
+        out += text(x + 28 + bw * 1.5, by + 30, primary, 17, 700, RED[t], "middle")
+    else:
+        out += rect(x + 28 + bw, by, bw, 48, 24, fill=CAP)
+        out += text(x + 28 + bw * 1.5, by + 30, primary, 17, 800, INK, "middle")
+    return out

@@ -54,11 +54,13 @@ def finish_label(x_right, y, wall, color, size=15):
 
 
 # --------------------------------------------------------------------------- lane
-def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", marker=None, empty=False):
+def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", marker=None, empty=False,
+               reverse=False, x=16, w=None):
     """Swimming lane. n = whole lengths per rep; partial = fraction of one more length (problem state);
-    marker = (fraction, label) for a planned-distance tick; long routes compress with a count pill."""
+    marker = (fraction, label) for a planned-distance tick; long routes compress with a count pill;
+    reverse = the swim starts at the Far wall (walls never move: Start is always on the left)."""
     d, L = dev(), layout()
-    x, w = 16, d.w - 32
+    w = w or d.w - 2 * x
     out = panel(x, y, w, h, t, fill=WATER)
     left, right = x + 34, x + w - 34
     top, bot = y + 50, y + h - 24
@@ -94,7 +96,7 @@ def lane_route(t, y, h, title, note="", n=2, partial=None, partial_label="", mar
                 f'fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>')
 
     for i, yy in enumerate(ys):
-        ltr = i % 2 == 0
+        ltr = (i % 2 == 0) != reverse
         a, b = (Lx, Rx) if ltr else (Rx, Lx)
         last = i == rows_n - 1
         if i < rows_n - 1:
@@ -241,4 +243,33 @@ def summary_panel(t, x, y, w, cells, h=72):
             out += text(cx, vy, value, 17, 900, th["textSecondary"], tabular=True)
         else:
             out += text(cx, vy, value, 17, 900, th["text"], tabular=True)
+    return out
+
+
+def badges_wrap(x, y, max_w, labels, gap=8, row_h=30):
+    """Lay out Punch badges left to right, wrapping. Returns (svg, rows)."""
+    out, cx, rows = "", x, 1
+    for lab in labels:
+        w = tw(lab, 13) + 18
+        if cx > x and cx + w > x + max_w:
+            cx, y, rows = x, y + row_h, rows + 1
+        svg, w = badge(cx, y, lab)
+        out += svg
+        cx += w + gap
+    return out, rows
+
+
+def widget_small(t, x, y, s=158):
+    """Home Screen systemSmall preview for the pinned plan (planned totals, never live progress)."""
+    th = THEMES[t]
+    bg = PAPER if t == "light" else BRAND["night"]
+    fg = INK if t == "light" else PAPER
+    out = rect(x, y, s, s, 24, fill=bg, stroke=th["glassStroke"], sw=1, extra='filter="url(#glassShadow)"')
+    cw = tw("20 m pool", 12, 800) + 20
+    out += rect(x + 14, y + 14, cw, 24, 12, fill=CAP, stroke=INK, sw=2)
+    out += text(x + 24, y + 30, "20 m pool", 12, 800, INK)
+    out += text(x + 14, y + 98, "60", 60, 900, fg, tabular=True)
+    out += text(x + 16, y + 118, "lengths", 15, 800, fg)
+    out += text(x + 16, y + s - 16, "1,200 m", 13, 800, fg, tabular=True)
+    out += flip(x + s - 30, y + s - 34, 46, "landing", "left", t)
     return out
