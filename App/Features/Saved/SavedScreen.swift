@@ -6,6 +6,7 @@ struct SavedScreen: View {
     @Binding var isShowingSettings: Bool
 
     @State private var pinRequest: SavedPlan?
+    @State private var shareRequest: SavedPlan?
     @State private var planToDelete: SavedPlan?
     @State private var planToRename: SavedPlan?
     @State private var planToCopy: SavedPlan?
@@ -34,6 +35,7 @@ struct SavedScreen: View {
                 }
             }
             .pinConfirmation(request: $pinRequest, app: app)
+            .shareFlow(request: $shareRequest)
             .sheet(item: $planToCopy) { CopyForPoolSheet(app: app, plan: $0) }
             .alert("saved.rename.title", isPresented: isPresented($planToRename), presenting: planToRename) { plan in
                 TextField("saved.rename.title", text: $newTitle)
@@ -59,6 +61,7 @@ struct SavedScreen: View {
             heading("saved.pinned")
             menu(for: pinned) { PinnedPlanCard(plan: pinned, text: text) }
                 .buttonStyle(PanelButtonStyle(isSelected: true))
+            Button("saved.openDeck") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle())
         }
         if !app.library.recentPlans.isEmpty {
             heading("saved.recent")
@@ -66,6 +69,8 @@ struct SavedScreen: View {
                 menu(for: plan) { RecentPlanRow(plan: plan, text: text) }.buttonStyle(PanelButtonStyle())
             }
         }
+        Text("saved.menu.tip").oddFont(.caption).foregroundStyle(Palette.textSecondary)
+            .frame(maxWidth: .infinity)
     }
 
     @ViewBuilder private var empty: some View {
@@ -82,9 +87,11 @@ struct SavedScreen: View {
         Text(title).oddFont(.callout).foregroundStyle(Palette.textSecondary).accessibilityAddTraits(.isHeader)
     }
 
-    /// Tapping a plan opens its actions. Deck takes over the tap in Phase 6.
+    /// Tapping a plan opens Deck; holding it shows its actions.
     private func menu(for plan: SavedPlan, @ViewBuilder label: () -> some View) -> some View {
         Menu {
+            Button("saved.openDeck", systemImage: "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
+            Divider()
             Button("saved.menu.rename", systemImage: "pencil") {
                 newTitle = plan.title
                 planToRename = plan
@@ -95,10 +102,13 @@ struct SavedScreen: View {
             if plan.id != app.library.pinnedPlanId {
                 Button("action.pinPlan", systemImage: "pin") { pinRequest = plan }
             }
+            Button("share.title", systemImage: "square.and.arrow.up") { shareRequest = plan }
             Divider()
             Button("saved.menu.delete", systemImage: "trash", role: .destructive) { planToDelete = plan }
         } label: {
             label()
+        } primaryAction: {
+            app.deck.open(plan)
         }
         .accessibilityHint(Text("saved.menu.hint"))
     }

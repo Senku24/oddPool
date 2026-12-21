@@ -403,14 +403,25 @@ Notes:
 - 33⅓ m is a shortcut on the custom pool page, not a preset.
 - Row identity is renewed after a drop, because SwiftUI's `List` could keep drawing the old order.
 
-### Phase 6 — Deck + Share
+### Phase 6 — Deck + Share ✅ (2026-12-22)
 | ID    | Task |
 | ----- | ---- |
 | P6-01 | Deck cards, 56 pt buttons, prev/next preview, Done → summary |
 | P6-02 | Save position on interruption; landscape layout |
 | P6-03 | Share card view; `ImageRenderer` → opaque PNG; pagination at row boundaries |
-| P6-04 | Preview sheet + `ShareLink`; omit pool names/notes by default; clean temp files |
+| P6-04 | Preview sheet + `UIActivityViewController` (D3); omit pool names/notes by default; clean temp files |
 | P6-05 | Workout Live Activity (ADR 0004): `ActivityAttributes`, compact/minimal/expanded/Lock Screen views, `LiveActivityIntent` Next set, start on Deck open, end on Done with 15 min summary |
+
+**Status: done in code and tests.** Not yet looked at: landscape, dark mode, large text and a small phone (P9), and anything on a real iPhone (P7-07).
+
+Notes:
+- Seen in the Simulator: Deck cards, summary, share preview and share sheet; compact and expanded island; Lock Screen card, Next set with the app closed, the done card and its link to the summary.
+- A tap on a saved plan opens Deck; holding it opens the menu, which now has Open deck and Share.
+- Deck also opens from Quick and Workout without saving. Its place is then kept under the first row's id.
+- "Include notes" is left out: no screen can add notes or put a pool name on a plan, so the switch would do nothing. The preview says the picture never includes them.
+- The big Deck figure is 88 pt, as in the approved mockups; design.md says 48–64 pt. The owner should confirm which one stands.
+- The two Live Activity settings work in code and default to on and not hidden. Their switches come with Settings (P8-02).
+- Once during development a deck link opened the app but not Deck. It could not be reproduced in later tries and its cause is unknown; check links again in P7-05.
 
 ### Phase 7 — Widgets + deep links
 | ID    | Task |

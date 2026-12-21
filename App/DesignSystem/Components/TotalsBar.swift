@@ -2,8 +2,13 @@ import OddPoolCore
 import SwiftUI
 
 /// Planned, actual, signed difference and finish wall for the whole workout (app.md §04).
-struct WorkoutSummaryBar: View {
-    let summary: PlanSummary
+struct TotalsBar: View {
+    let planned: Distance
+    let actual: Distance
+    /// Actual minus planned.
+    let delta: Distance
+    let totalLengths: Int
+    let finishWall: Wall
     let unit: LengthUnit
     let text: DistanceText
 
@@ -28,21 +33,21 @@ struct WorkoutSummaryBar: View {
     }
 
     @ViewBuilder private var items: some View {
-        item("workout.summary.planned") { Text(text.short(summary.originalDistance, in: unit)) }
-        item("workout.summary.actual") { Text(text.short(summary.actualDistance, in: unit)) }
+        item("workout.summary.planned") { Text(text.short(planned, in: unit)) }
+        item("workout.summary.actual") { Text(text.short(actual, in: unit)) }
         item("workout.summary.difference") { difference }
         item("workout.summary.finish") {
             Label(
-                WallText.name(summary.finishWall),
-                systemImage: summary.finishWall == .start ? "arrow.left" : "arrow.right"
+                WallText.name(finishWall),
+                systemImage: finishWall == .start ? "arrow.left" : "arrow.right"
             )
             .labelStyle(TightLabelStyle())
         }
     }
 
     @ViewBuilder private var difference: some View {
-        let amount = text.short(summary.delta, in: unit, signed: true)
-        if summary.delta == .zero {
+        let amount = text.short(delta, in: unit, signed: true)
+        if delta == .zero {
             HStack(spacing: Space.rhythm / 2) {
                 Text(amount)
                 Image(systemName: "checkmark.circle.fill").imageScale(.small)
@@ -61,20 +66,20 @@ struct WorkoutSummaryBar: View {
     }
 
     private var spoken: String {
-        let planned = text.spoken(summary.originalDistance, in: unit)
-        let actual = text.spoken(summary.actualDistance, in: unit)
-        let wall = WallText.spoken(summary.finishWall)
-        let lengths = String(localized: "unit.length \(summary.totalLengths)")
-        let magnitude = (try? summary.delta.magnitude).map { text.spoken($0, in: unit) } ?? ""
+        let plannedText = text.spoken(planned, in: unit)
+        let actualText = text.spoken(actual, in: unit)
+        let wall = WallText.spoken(finishWall)
+        let lengths = String(localized: "unit.length \(totalLengths)")
+        let magnitude = (try? delta.magnitude).map { text.spoken($0, in: unit) } ?? ""
         let difference =
-            if summary.delta == .zero {
+            if delta == .zero {
                 String(localized: "spoken.matches")
-            } else if summary.delta.ticks < 0 {
+            } else if delta.ticks < 0 {
                 String(localized: "spoken.short \(magnitude)")
             } else {
                 String(localized: "spoken.over \(magnitude)")
             }
-        return String(localized: "spoken.summary \(planned) \(actual) \(difference) \(lengths) \(wall)")
+        return String(localized: "spoken.summary \(plannedText) \(actualText) \(difference) \(lengths) \(wall)")
     }
 }
 

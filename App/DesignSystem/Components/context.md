@@ -24,6 +24,7 @@
 | Badge.swift | Change pill, always words |
 | ChangedValue.swift | A number that differs from the plan |
 | StatTile.swift | Label and value tile |
+| TotalsBar.swift | Planned, actual, difference and finish wall |
 | FlowLayout.swift | Wrapping row; children wider than the row wrap their text |
 | HalftoneCorners.swift | Corner dots, off with Increase Contrast or Reduced effects |
 | ScreenBackground.swift | Canvas colour plus halftone |

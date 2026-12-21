@@ -16,15 +16,15 @@
 | Formatting/ | Distance and wall text |
 | Flip/ | Mascot art and view |
 | Lane/ | Lane drawing and animation |
-| (to create) Shared/ | Extension-safe drawing code also compiled into OddPoolWidgets |
 
 ## Rules for this folder
 - Single source of visual tokens for app and widgets.
+- Extension-safe files are also compiled into OddPoolWidgets: Flip/, LaneRoute, LaneRouteGeometry, OddFont, Palette and Space. The list is in scripts/gen-xcodeproj.py.
 - Every animated component exposes a Reduce-Motion variant via MotionPolicy.
 
 ## Depends on / used by
 - Depends on: design.md
-- Used by: App/Features, OddPoolWidgets (Shared/ only)
+- Used by: App/Features, OddPoolWidgets (shared files only)
 
 ## Related docs
 - design.md, app.md §06

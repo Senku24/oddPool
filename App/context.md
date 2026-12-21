@@ -14,7 +14,8 @@
 | Features/ | One folder per feature |
 | DesignSystem/ | Tokens, components, Flip, lane, motion policy |
 | Persistence/ | JSON store actor, draft, widget snapshot writer |
-| Navigation/ | Deep-link router |
+| Navigation/ | `oddpool://` links |
+| LiveActivity/ | Workout Live Activity: content, host and Next set button |
 | Resources/ | Assets, String Catalog, privacy manifest, Info.plist |
 
 ## Rules for this folder

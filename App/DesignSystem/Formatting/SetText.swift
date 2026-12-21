@@ -1,0 +1,57 @@
+import OddPoolCore
+
+/// Words about one set shared by Convert, Deck, Share and the Live Activity.
+enum SetText {
+    /// The label, or "Set 2".
+    static func name(_ label: String?, position: Int) -> String {
+        label ?? String(localized: "workout.row.setNumber \(position)")
+    }
+
+    /// "15 s rest" or "No rest".
+    static func rest(seconds: Int) -> String {
+        guard seconds > 0 else { return String(localized: "convert.rest.none") }
+        let duration = String(localized: "unit.second.short \(seconds)")
+        return String(localized: "convert.rest \(duration)")
+    }
+
+    /// Where each rep ends, for sets of more than one rep (design.md §7).
+    static func repDetail(reps: Int, lengthsPerRep: Int, startingAt start: Wall) -> String? {
+        guard reps > 1 else { return nil }
+        if lengthsPerRep.isMultiple(of: 2) {
+            return String(localized: "convert.line.everyRep \(WallText.name(start))")
+        }
+        return String(localized: "convert.line.alternate")
+    }
+
+    /// "8 × 50 m".
+    static func figure(reps: Int, distance: Distance, unit: LengthUnit, text: DistanceText) -> String {
+        "\(reps.formatted(.number.locale(text.locale))) × \(text.short(distance, in: unit))"
+    }
+
+    // MARK: Changes
+
+    /// "Each rep 10 m shorter", or `nil` when unchanged.
+    static func repDistanceChange(from: Distance, to: Distance, unit: LengthUnit, text: DistanceText) -> String? {
+        guard let change = try? to.subtracting(from), change != .zero, let magnitude = try? change.magnitude else {
+            return nil
+        }
+        let amount = text.short(magnitude, in: unit)
+        return change.ticks < 0
+            ? String(localized: "strategy.repShorter \(amount)") : String(localized: "strategy.repLonger \(amount)")
+    }
+
+    /// "2 extra reps" / "1 fewer rep".
+    static func repChange(_ change: Int) -> String {
+        change > 0 ? String(localized: "unit.extraRep \(change)") : String(localized: "unit.fewerRep \(-change)")
+    }
+
+    /// "2 extra rest breaks" / "1 fewer rest break".
+    static func breakChange(_ change: Int) -> String {
+        change > 0 ? String(localized: "unit.extraBreak \(change)") : String(localized: "unit.fewerBreak \(-change)")
+    }
+
+    /// "+30 s", with a true minus sign.
+    static func signedSeconds(_ seconds: Int) -> String {
+        (seconds < 0 ? DistanceFormatter.minusSign : "+") + String(localized: "unit.second.short \(abs(seconds))")
+    }
+}

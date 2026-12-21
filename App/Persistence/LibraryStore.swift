@@ -1,6 +1,6 @@
 import Foundation
 
-/// The only reader and writer of `library.json` and `draft.json` (plan.md §8).
+/// The only reader and writer of `library.json`, `draft.json` and `deck-position.json` (plan.md §8).
 ///
 /// Writes are atomic. A file that cannot be decoded is renamed `*.corrupt-<time>.json`, never
 /// overwritten; one that cannot be read or renamed blocks writing until it can be.
@@ -12,6 +12,7 @@ actor LibraryStore: PlanStoring {
 
     private static let libraryName = "library"
     private static let draftName = "draft"
+    private static let deckName = "deck-position"
 
     init(
         directory: URL, migrator: SchemaMigrator = SchemaMigrator(), now: @escaping @Sendable () -> Date = { Date() }
@@ -68,6 +69,15 @@ actor LibraryStore: PlanStoring {
 
     func saveDraft(_ draft: ConvertDraft) throws(StoreError) {
         try write(draft, name: Self.draftName)
+    }
+
+    func loadDeckPositions() -> DeckPositions {
+        guard case .value(let positions) = load(DeckPositions.self, name: Self.deckName) else { return DeckPositions() }
+        return positions
+    }
+
+    func saveDeckPositions(_ positions: DeckPositions) throws(StoreError) {
+        try write(positions, name: Self.deckName)
     }
 
     private enum Loaded<File> {

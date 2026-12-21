@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| gen-xcodeproj.py | Regenerates OddPool.xcodeproj; run after adding a folder with a context.md |
+| gen-xcodeproj.py | Regenerates OddPool.xcodeproj; run after adding a folder with a context.md, or a file shared with the widget (`SHARED_FILES`) |
 | gen-flip.py | Regenerates the FlipArt+*.swift poses from the design SVGs |
 | test-core.sh | `swift test` in Packages/OddPoolCore |
 | test-app.sh | App unit + UI tests in the Simulator (default iPhone 18 Pro) |

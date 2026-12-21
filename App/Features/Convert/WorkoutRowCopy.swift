@@ -21,11 +21,11 @@ struct WorkoutRowCopy: Equatable {
     init(row: WorkoutRow, position: Int, result: ConvertedRow, text: DistanceText) {
         let converted = result.converted
         let source = row.set
-        title = Self.name(row, position: position)
+        title = SetText.name(row.label, position: position)
         figure = StrategyCopy(converted: converted, text: text)
         let rest =
             source.restSeconds == 0
-            ? String(localized: "workout.row.noRest") : StrategyCopy.restText(seconds: source.restSeconds)
+            ? String(localized: "workout.row.noRest") : SetText.rest(seconds: source.restSeconds)
         let changed = figure.repsChanged || figure.repDistanceChanged
         detail =
             changed
@@ -50,15 +50,6 @@ struct WorkoutRowCopy: Equatable {
             .joined(separator: ", ")
     }
 
-    static func name(_ row: WorkoutRow, position: Int) -> String {
-        row.label ?? String(localized: "workout.row.setNumber \(position)")
-    }
-
-    /// "+30 s", with a true minus sign.
-    static func signedSeconds(_ seconds: Int) -> String {
-        (seconds < 0 ? DistanceFormatter.minusSign : "+") + String(localized: "unit.second.short \(abs(seconds))")
-    }
-
     private static func badges(_ converted: ConvertedSet, text: DistanceText) -> [String] {
         var badges: [String] = []
         if converted.delta != .zero {
@@ -67,7 +58,7 @@ struct WorkoutRowCopy: Equatable {
         for warning in converted.warnings {
             switch warning {
             case .aggregateRestChanged(let from, let to):
-                badges.append(String(localized: "workout.row.restDelta \(signedSeconds(to - from))"))
+                badges.append(String(localized: "workout.row.restDelta \(SetText.signedSeconds(to - from))"))
             case .largeChange: badges.append(String(localized: "badge.review"))
             case .matchDistanceUnavailable: badges.append(String(localized: "workout.row.matchCantFit"))
             case .repsChanged, .repDistanceChanged: break  // Shown in the figure itself.

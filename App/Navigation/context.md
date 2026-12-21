@@ -1,8 +1,8 @@
 # App/Navigation — context
 
-**Purpose:** DeepLinkRouter for oddpool://deck/<uuid> and oddpool://summary/<uuid>; validates UUID and record existence on cold/warm launch; falls back to Saved with explanation.
-**Status:** not started
-**Owner phase:** P7-05 (see plan.md)
+**Purpose:** The app's links. The Live Activity uses them; explaining a stale link joins in P7-05.
+**Status:** in progress
+**Owner phase:** P6-05, P7-05 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -10,10 +10,11 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| WorkoutLink.swift | `oddpool://deck/<uuid>` and `oddpool://summary/<uuid>`, read and written. Also compiled into OddPoolWidgets |
 
 ## Depends on / used by
 - Depends on: —
-- Used by: —
+- Used by: App/Root, OddPoolWidgets
 
 ## Related docs
 - app.md §07

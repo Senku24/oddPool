@@ -1,7 +1,7 @@
 # Deck — context
 
-**Purpose:** Full-screen, one card at a time, 56 pt buttons, previous/next preview, Done → summary, saves position, supports landscape.
-**Status:** not started
+**Purpose:** Full-screen workout, one set at a time, then the summary of what changed.
+**Status:** in progress
 **Owner phase:** P6-01/02 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,14 +10,25 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| DeckScreen.swift | Close button, End workout and Resume alerts, DONE stamp, card or summary |
+| DeckCardView.swift | One card in portrait or landscape, and the slide between cards |
+| DeckCardContent.swift | Name, change line and the Before / Next lines |
+| DeckHeroPanel.swift | The big figure with its facts, and the lane panel |
+| DeckProgressBar.swift | One segment per set |
+| DeckButtons.swift | Previous set, and Next set or Done |
+| DeckCardCopy.swift | Every word on a card, visible and spoken |
+| SummaryView.swift, SummaryChangePanel.swift | Totals, changed sets, Back to last set, Share, Done |
+| SummaryCopy.swift | What the summary says about changed and unchanged sets |
 
 ## Rules for this folder
 - No swim detection; no in-water use.
-- Directional slide 180 ms / crossfade under Reduce Motion.
+- State lives in `App/Root/DeckModel.swift`, because the Lock Screen button uses it too.
+- Directional slide 180 ms; crossfade under Reduce Motion.
+- Targets are at least 56 pt.
 
 ## Depends on / used by
-- Depends on: —
-- Used by: —
+- Depends on: App/DesignSystem, App/Persistence, App/Root (AppModel, DeckModel, ShareFlow), OddPoolCore
+- Used by: App/Root
 
 ## Related docs
-- app.md §04 Deck
+- app.md §04 Deck, design.md §8

@@ -16,7 +16,7 @@ enum PlanTitle {
 
     /// "8 × 50 m".
     static func figure(_ set: SourceSet, text: DistanceText) -> String {
-        "\(set.reps.formatted(.number.locale(text.locale))) × \(text.short(set.distancePerRep, in: set.unit))"
+        SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: set.unit, text: text)
     }
 
     /// "Long Sunday (25 m)".

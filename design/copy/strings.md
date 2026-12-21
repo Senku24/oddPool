@@ -364,3 +364,36 @@ Approved wording did not cover these; they are in the String Catalog and await t
 | saved.recovery.empty.title | Nothing else to show yet |
 | saved.recovery.empty.body | Your draft on Convert is safe. |
 | workout.row.hint | Edits this set and shows alternatives |
+
+## Added in Phase 6
+
+Approved wording did not cover these; they are in the String Catalogs and await the owner's read-through.
+Fact titles start with a capital ("Each rep"). `share.notes.*` is not used: no plan can hold notes yet.
+
+| Key | String |
+| --- | ------ |
+| action.close | Close |
+| card.ends | ends %@ |
+| deck.end.title | End workout? |
+| deck.end.body | Deck keeps your place if you open this workout again. The Lock Screen activity ends now. |
+| deck.end.action / keep | End workout / Keep going |
+| deck.next.startsAt | starts at %@ |
+| deck.noSave | No need to save it first |
+| deck.resume.body.unnamed | You stopped at set %d of %d. |
+| saved.menu.tip | Hold a workout for more. |
+| saved.menu.hint (changed) | Opens Deck. Hold for more actions. |
+| share.confirm.rest | Rest per break stays as written. |
+| share.failed.title | The picture couldn’t be made |
+| share.failed.body | Your workout is safe. Free up some space on this phone, then try again. |
+| share.fileName | OddPool workout (several pages: OddPool workout %d) |
+| share.preview (VoiceOver) | Picture of %@: %@, %@, %@ |
+| share.private | The picture never includes notes or pool names. |
+| spoken.deck.changedFrom | changed from %@ |
+| spoken.deck.reps | %d reps of %@, %@ each |
+| summary.allPlanned | Every set went in as planned. |
+| summary.done (one set) | The set is done |
+| summary.unchanged.one | %@ is as planned. |
+| live.intent.workout / set (Shortcuts metadata, not shown) | Workout / Set |
+| live.spoken.set | Set %d of %d |
+| live.spoken.times | %d times %@ |
+| live.spoken.endsAt | Ends at the start wall. / Ends at the far wall. |

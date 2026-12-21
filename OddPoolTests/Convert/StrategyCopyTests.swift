@@ -62,8 +62,8 @@ struct StrategyCopyTests {
 
     @Test("Rest is stated, including when there is none")
     func restText() {
-        #expect(StrategyCopy.restText(seconds: 15) == "15 s rest")
-        #expect(StrategyCopy.restText(seconds: 0) == "No rest")
+        #expect(SetText.rest(seconds: 15) == "15 s rest")
+        #expect(SetText.rest(seconds: 0) == "No rest")
     }
 
     @Test("Picking a strategy announces its set and main change")

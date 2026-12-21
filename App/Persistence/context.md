@@ -2,7 +2,7 @@
 
 **Purpose:** Stores saved plans, pools and the draft as versioned JSON in Application Support, through one actor with atomic writes. The widget snapshot writer joins in P7.
 **Status:** in progress
-**Owner phase:** P5-01, P7-01 (see plan.md)
+**Owner phase:** P5-01, P6-02, P7-01 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -12,10 +12,12 @@
 | context.md | This file |
 | Library.swift, SavedPlan.swift, ConfirmedResult.swift, StoredPool.swift | What `library.json` holds |
 | ConvertDraft.swift | What `draft.json` holds |
+| DeckPositions.swift | What `deck-position.json` holds |
+| PlanSet.swift | One saved set as it will be swum, and a plan's totals |
 | WorkoutRow.swift | One set with an identity and label |
 | RepChange.swift | A row whose rep count changed, for the confirmation |
 | PlanStoring.swift | Protocol the app model uses; tests inject a fake |
-| LibraryStore.swift | The actor that reads and writes both files, sets damaged ones aside and recovers them |
+| LibraryStore.swift | The actor that reads and writes the three files, sets damaged ones aside and recovers them |
 | VersionedFile.swift, SchemaMigrator.swift | Schema version check and step-by-step migrations; JSON coders |
 | StoreError.swift | Why a read or write failed |
 

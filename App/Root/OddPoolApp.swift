@@ -1,10 +1,19 @@
+import AppIntents
 import OddPoolCore
 import SwiftUI
 
-/// App entry point: builds the shared model with its real store and haptics.
+/// App entry point: builds the shared model with its real store, haptics and Live Activity.
 @main
 struct OddPoolApp: App {
-    @State private var app = Self.makeModel()
+    @State private var app: AppModel?
+
+    init() {
+        let app = Self.makeModel()
+        _app = State(initialValue: app)
+        // Before any scene exists: the Lock Screen button can launch the app in the background.
+        AppDependencyManager.shared.add(
+            dependency: NextSetAction { workoutId, setNumber in await app?.finishSet(setNumber, of: workoutId) })
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -19,8 +28,11 @@ struct OddPoolApp: App {
 
     private static func makeModel() -> AppModel? {
         guard let draft = try? ConvertDraft.sample() else { return nil }
-        return AppModel(
-            draft: draft, store: LibraryStore(directory: LibraryStore.defaultDirectory),
-            haptics: SystemHaptics(isEnabled: { true }))
+        let store = LibraryStore(directory: LibraryStore.defaultDirectory)
+        let haptics = SystemHaptics(isEnabled: { true })
+        let deck = DeckModel(
+            store: store, haptics: haptics, activityHost: WorkoutActivityHost(),
+            preferences: { WorkoutActivityPreferences(defaults: .standard) })
+        return AppModel(draft: draft, store: store, haptics: haptics, deck: deck)
     }
 }

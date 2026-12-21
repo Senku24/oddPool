@@ -18,6 +18,7 @@ final class AppModel {
     }
 
     let convert: ConvertModel
+    let deck: DeckModel
     private(set) var library = Library()
     /// Set while a library file on this phone cannot be opened.
     private(set) var unopenedLibraryFile: URL?
@@ -32,32 +33,45 @@ final class AppModel {
 
     private let store: any PlanStoring
     private let haptics: any Haptics
-    private let now: () -> Date
+    let now: () -> Date
     private var libraryWrite: Task<Void, Never>?
     private var draftWrite: Task<Void, Never>?
+    private var loading: Task<Void, Never>?
 
     /// Waits for typing and dragging to settle before writing the draft.
     private static let draftDelay = Duration.milliseconds(300)
 
-    init(draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, now: @escaping () -> Date = { Date() }) {
+    init(
+        draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, deck: DeckModel,
+        now: @escaping () -> Date = { Date() }
+    ) {
         convert = ConvertModel(draft: draft)
+        self.deck = deck
         self.store = store
         self.haptics = haptics
         self.now = now
     }
 
-    var writeFailed: Bool { libraryWriteFailed || draftWriteFailed }
+    var writeFailed: Bool { libraryWriteFailed || draftWriteFailed || deck.writeFailed }
 
     // MARK: Loading and writing
 
+    /// Reads the files once, however many callers wait for them (the first screen, a link, the
+    /// Lock Screen button).
     func load() async {
-        guard !isLoaded else { return }
+        if loading == nil { loading = Task { await readFiles() } }
+        await loading?.value
+    }
+
+    private func readFiles() async {
         show(await store.loadLibrary())
         switch await store.loadDraft() {
         case .draft(let draft): convert.replace(with: draft)
         case .unreadable: toast = Toast(message: String(localized: "draft.unreadable"))
         case .none: break
         }
+        await deck.load()
+        await deck.restoreRunning(plan: plan(withId:))
         isLoaded = true
     }
 
@@ -89,6 +103,7 @@ final class AppModel {
             persistLibrary()
             await finishWriting()
         }
+        await deck.retryWrite()
     }
 
     /// Waits for library writes already started.
@@ -142,25 +157,8 @@ final class AppModel {
     /// Saves what Convert shows as a new plan. Never overwrites an earlier one.
     func savePlan(text: DistanceText) {
         guard canSave, currentPlan == nil else { return }
-        let rows: [WorkoutRow]
-        let strategy: Strategy
-        switch convert.mode {
-        case .quick:
-            rows = [convert.quick.row]
-            strategy = convert.quick.selected?.strategy ?? .keepReps
-        case .workout:
-            rows = convert.workout.rows
-            strategy = convert.workout.strategy
-        }
         // `canSave` means these rows already converted, so this cannot fail; if it did, nothing is stamped.
-        guard
-            let plan = try? SavedPlan(
-                title: PlanTitle.suggested(
-                    rows: rows, pool: convert.pool,
-                    isSample: convert.mode == .quick ? convert.quick.isSample : convert.workout.isSample, text: text),
-                pool: convert.pool, rows: rows, strategy: strategy,
-                returnAfterEachRep: convert.returnAfterEachRep, now: now())
-        else { return }
+        guard let plan = shownWorkout(id: UUID(), text: text) else { return }
         changeLibrary(stamping: .saved) { $0.plans.append(plan) }
         if convert.mode == .quick {
             convert.quick.markSaved(as: plan.id)
@@ -204,6 +202,7 @@ final class AppModel {
             $0.plans.removeAll { $0.id == id }
             if $0.pinnedPlanId == id { $0.pinnedPlanId = nil }
         }
+        forgetOldDeckPositions()
     }
 
     func saveCopy(_ copy: SavedPlan) {
@@ -239,14 +238,14 @@ final class AppModel {
     func deleteRow(_ id: WorkoutRow.ID) {
         guard let index = convert.workout.rows.firstIndex(where: { $0.id == id }) else { return }
         let before = convert.draft
-        let name = WorkoutRowCopy.name(convert.workout.rows[index], position: index + 1)
+        let name = SetText.name(convert.workout.rows[index].label, position: index + 1)
         let oldWall = convert.workout.summary?.finishWall
         convert.editWorkout { $0.delete(id) }
         var message = String(localized: "workout.deleted.noWallChange \(name)")
         if index < convert.workout.rows.count, let last = convert.workout.rows.last,
             let wall = convert.workout.summary?.finishWall, wall != oldWall
         {
-            let lastName = WorkoutRowCopy.name(last, position: convert.workout.rows.count)
+            let lastName = SetText.name(last.label, position: convert.workout.rows.count)
             message = String(localized: "workout.deleted \(name) \(lastName) \(WallText.name(wall))")
         }
         toast = Toast(message: message, undo: before, draft: convert.draft)

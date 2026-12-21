@@ -1,8 +1,8 @@
 # Root tests — context
 
-**Purpose:** Tests for `AppModel`: saving, pinning, undo, write failures and pools.
+**Purpose:** Tests for `AppModel`: saving, pinning, undo, write failures, pools, links and opening Deck.
 **Status:** in progress
-**Owner phase:** P5 (see plan.md)
+**Owner phase:** P5–P6 (see plan.md)
 
 ## Contents
 | Path | What it is |

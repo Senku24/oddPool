@@ -144,6 +144,7 @@
 				Features/Settings/context.md,
 				Features/Share/context.md,
 				Features/context.md,
+				LiveActivity/context.md,
 				Navigation/context.md,
 				Persistence/context.md,
 				Resources/context.md,
@@ -157,13 +158,44 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Convert/context.md,
+				Deck/context.md,
 				DesignSystem/context.md,
+				LiveActivity/context.md,
 				Persistence/context.md,
 				Pools/context.md,
 				Root/context.md,
+				Share/context.md,
 				context.md,
 			);
 			target = 8DCC341679C8F8EE654BEB4F;
+		};
+		6441391A0072C0CE4B0D03AE = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"DesignSystem/Flip/FlipArt+Idle.swift",
+				"DesignSystem/Flip/FlipArt+Landing.swift",
+				"DesignSystem/Flip/FlipArt+PushOff.swift",
+				"DesignSystem/Flip/FlipArt+Puzzled.swift",
+				"DesignSystem/Flip/FlipArt+Turn.swift",
+				DesignSystem/Flip/FlipArt.swift,
+				DesignSystem/Flip/FlipElement.swift,
+				DesignSystem/Flip/FlipInk.swift,
+				DesignSystem/Flip/FlipPose.swift,
+				DesignSystem/Flip/FlipShapeBuilder.swift,
+				DesignSystem/Flip/FlipView.swift,
+				DesignSystem/Flip/SVGPathParser.swift,
+				DesignSystem/Lane/LaneRoute.swift,
+				DesignSystem/Lane/LaneRouteGeometry.swift,
+				DesignSystem/Tokens/OddFont.swift,
+				DesignSystem/Tokens/Palette.swift,
+				DesignSystem/Tokens/Space.swift,
+				LiveActivity/NextSetAction.swift,
+				LiveActivity/NextSetIntent.swift,
+				LiveActivity/WorkoutActivityAttributes.swift,
+				Navigation/WorkoutLink.swift,
+				Resources/Assets.xcassets,
+			);
+			target = 6E9B977C52B6F3051CC39C7B;
 		};
 		8FA40BEF959FD4DAE448FF6B = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -195,6 +227,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				02E46E9039E1E91CE026AE90,
+				6441391A0072C0CE4B0D03AE,
 			);
 			path = App;
 			sourceTree = "<group>";

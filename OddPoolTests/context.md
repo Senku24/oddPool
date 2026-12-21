@@ -15,6 +15,7 @@
 | Persistence/ | Store, draft and date tests; the fake store |
 | Pools/ | Custom pool form tests |
 | Root/ | App model tests |
+| Deck/, Share/, LiveActivity/ | Phase 6 tests; the fake activity host |
 | AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 
 ## Rules for this folder

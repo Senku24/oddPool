@@ -8,6 +8,9 @@ protocol PlanStoring: Sendable {
     func retryRecovery() async -> LibraryLoad
     func loadDraft() async -> DraftLoad
     func saveDraft(_ draft: ConvertDraft) async throws(StoreError)
+    /// Empty when there is no file or it could not be opened.
+    func loadDeckPositions() async -> DeckPositions
+    func saveDeckPositions(_ positions: DeckPositions) async throws(StoreError)
 }
 
 /// The library plus the file to offer for sharing when an older one could not be opened.

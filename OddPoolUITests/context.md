@@ -1,7 +1,7 @@
 # OddPoolUITests — context
 
 **Purpose:** XCUITest flows: first-minute sample flow, save/pin, deck, share sheet appears.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P4+ (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,6 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| DeckShareTests.swift | Quick → Deck → Summary → share sheet, with no Save Image |
 | LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |
 
 ## Depends on / used by

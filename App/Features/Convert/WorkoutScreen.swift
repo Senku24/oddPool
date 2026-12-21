@@ -75,8 +75,10 @@ struct WorkoutScreen: View {
             if let error = model.conversionError {
                 ConversionErrorNotice(error: error)
             } else if let summary = model.summary {
-                WorkoutSummaryBar(
-                    summary: summary, unit: model.totalsUnit, text: text)
+                TotalsBar(
+                    planned: summary.originalDistance, actual: summary.actualDistance, delta: summary.delta,
+                    totalLengths: summary.totalLengths, finishWall: summary.finishWall, unit: model.totalsUnit,
+                    text: text)
             }
         }
     }
@@ -108,6 +110,7 @@ struct WorkoutScreen: View {
                 .oddFont(.callout)
                 .foregroundStyle(Palette.textSecondary)
                 .frame(maxWidth: .infinity)
+            OpenDeckRow(app: app, text: text)
             ReturnToggleRow(app: app)
             // Below this size the actions stay on screen, in ConvertScreen.
             if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }

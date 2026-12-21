@@ -145,7 +145,7 @@ Rules:
 ### 5.8 Sharing and files
 - Share the PNG through the system share sheet via `UIActivityViewController` with `excludedActivityTypes = [.saveToCameraRoll]` (ADR 0003). The system "Save Image" action needs `NSPhotoLibraryAddUsageDescription`, which we never add, and `ShareLink` can't exclude it.
 - Saving stays possible through Save to Files, Copy and Print. Provide a preview. Clean temp files.
-- [ ] Info.plist has no `NSPhotoLibrary*` keys; the share sheet shows no Save Image action.
+- [x] Info.plist has no `NSPhotoLibrary*` keys; the share sheet shows no Save Image action. (Tests, P6. iOS 27 also hides Save Image by itself when the usage string is missing.)
 
 ### 5.9 Settings
 - In-app Settings for app preferences; don't send people to the Settings app for basic options.
@@ -230,10 +230,10 @@ Sources, read 2026-12-21:
 - [ ] Compact, minimal, expanded and Lock Screen views built and checked on a physical iPhone with a Dynamic Island **and** one without.
 - [ ] Limited-width minimal view (28 pt) checked with two Live Activities running.
 - [ ] StandBy and Night Mode checked; nothing animates on Always-On.
-- [ ] Next set from the Lock Screen advances Deck when the app is in the background; Done ends the activity.
+- [ ] Next set from the Lock Screen advances Deck when the app is in the background; Done ends the activity. (Simulator: works, also with the app closed. Device check: P7-07.)
 - [ ] Turning the Settings toggle off ends any running activity.
 - [ ] No pool names or notes appear; hide-names setting verified.
-- [ ] Info.plist has `NSSupportsLiveActivities` and no push or notification keys.
+- [x] Info.plist has `NSSupportsLiveActivities` and no push or notification keys.
 
 ---
 

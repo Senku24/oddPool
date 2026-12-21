@@ -33,7 +33,8 @@ struct QuickLaneContent: Equatable {
             ? String(localized: "convert.lane.setEnds \(WallText.name(finish))")
             : String(localized: "wall.endsAt \(WallText.name(finish))")
         note = converted.reps > 1 ? String(localized: "convert.lane.showingRep \(converted.reps)") : nil
-        detail = StrategyCopy.repDetail(converted)
+        detail = SetText.repDetail(
+            reps: converted.reps, lengthsPerRep: converted.lengthsPerRep, startingAt: .start)
         marker = nil
         let lengths = String(localized: "unit.length \(converted.lengthsPerRep)")
         var parts = [String(localized: "spoken.lane.eachRep \(lengths)")]

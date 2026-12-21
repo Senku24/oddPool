@@ -55,11 +55,24 @@ products_group = add("group.products", "PBXGroup", children=list(prod.values()),
 
 # synchronized folders with exceptions (context.md files, Info.plist)
 extra_exc = {"OddPool": ["Resources/Info.plist"], "OddPoolWidgets": ["Info.plist"]}
+# App files also compiled into the widget extension. Keep them extension-safe (agents.md §5).
+SHARED_FOLDERS = ["DesignSystem/Flip"]
+SHARED_FILES = ["DesignSystem/Lane/LaneRoute.swift", "DesignSystem/Lane/LaneRouteGeometry.swift",
+                "DesignSystem/Tokens/OddFont.swift", "DesignSystem/Tokens/Palette.swift", "DesignSystem/Tokens/Space.swift",
+                "LiveActivity/NextSetAction.swift", "LiveActivity/NextSetIntent.swift",
+                "LiveActivity/WorkoutActivityAttributes.swift", "Navigation/WorkoutLink.swift", "Resources/Assets.xcassets"]
+shared = sorted(SHARED_FILES + [f"{d}/{f}" for d in SHARED_FOLDERS for f in os.listdir(os.path.join(ROOT, "App", d))
+                                if f.endswith(".swift")])
 sync = {}
 for n, c in TARGETS.items():
     excs = ctx_files(c["folder"]) + extra_exc.get(n, [])
     ex = add("exc." + n, "PBXFileSystemSynchronizedBuildFileExceptionSet", membershipExceptions=excs, target=T[n])
-    sync[n] = add("sync." + n, "PBXFileSystemSynchronizedRootGroup", exceptions=[ex], path=c["folder"], sourceTree="<group>")
+    exs = [ex]
+    if n == "OddPool":
+        # For a target that does not own the folder, membershipExceptions lists the files it adds.
+        exs.append(add("exc.shared", "PBXFileSystemSynchronizedBuildFileExceptionSet", membershipExceptions=shared,
+                       target=T["OddPoolWidgets"]))
+    sync[n] = add("sync." + n, "PBXFileSystemSynchronizedRootGroup", exceptions=exs, path=c["folder"], sourceTree="<group>")
 
 # configs group
 cfg_files = ["Base.xcconfig", "Debug.xcconfig", "Release.xcconfig", "OddPool.entitlements", "OddPoolWidgets.entitlements"]

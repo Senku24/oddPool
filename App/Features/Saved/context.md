@@ -2,7 +2,7 @@
 
 **Purpose:** Pinned plan + recent workouts; rename, duplicate, delete with confirmation, edit a copy for another pool; empty state loads sample; recovery banner.
 **Status:** in progress
-**Owner phase:** P5-07 (see plan.md)
+**Owner phase:** P5-07, P6 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
 
@@ -19,7 +19,7 @@
 
 ## Rules for this folder
 - Never silently overwrite a saved plan.
-- Until P6 a tap opens the plan’s menu; Open deck and Share join it then.
+- A tap opens Deck; holding a plan opens its menu.
 
 ## Depends on / used by
 - Depends on: App/DesignSystem, App/Persistence, App/Root/AppModel.swift, OddPoolCore

@@ -55,7 +55,7 @@ struct QuickHeaderView: View {
     }
 
     private var restText: String {
-        StrategyCopy.restText(seconds: model.set.restSeconds)
+        SetText.rest(seconds: model.set.restSeconds)
     }
 
     /// "Freestyle · 15 s rest", or the rest alone without a label.

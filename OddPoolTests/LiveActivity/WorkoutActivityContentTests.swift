@@ -1,0 +1,59 @@
+import Foundation
+import OddPoolCore
+import Testing
+
+@testable import OddPool
+
+/// What the Live Activity may show (ADR 0004).
+@Suite("Live Activity content")
+struct WorkoutActivityContentTests {
+    private let text = ConvertFixtures.english
+
+    @Test("Set 2 shows its figure, rest, finish wall, next set and only finished lengths")
+    func middle() throws {
+        let session = DeckSession(plan: try DeckFixtures.plan(), index: 1)
+        let set = try #require(WorkoutActivityContent.state(for: session, hidesSetNames: false, text: text).current)
+        #expect(set.number == 2 && set.name == "Free" && set.reps == 10 && set.distance == "40" && set.unit == "m")
+        #expect(set.lengthsPerRep == 2 && set.restSeconds == 15 && set.finishWall == .start)
+        #expect(set.lengthsDone == 10 && set.next == "Back 4 × 100\u{00A0}m")
+    }
+
+    @Test("The last set has no next; done has no set")
+    func lastAndDone() throws {
+        var session = DeckSession(plan: try DeckFixtures.plan(), index: 4)
+        let last = WorkoutActivityContent.state(for: session, hidesSetNames: false, text: text)
+        #expect(last.current?.next == nil && last.current?.lengthsDone == 55)
+        session.advance()
+        #expect(WorkoutActivityContent.state(for: session, hidesSetNames: false, text: text).current == nil)
+    }
+
+    @Test("Hiding names removes every label")
+    func hidden() throws {
+        let session = DeckSession(plan: try DeckFixtures.plan(), index: 1)
+        let set = try #require(WorkoutActivityContent.state(for: session, hidesSetNames: true, text: text).current)
+        #expect(set.name == "Set 2" && set.next == "Set 3 4 × 100\u{00A0}m")
+    }
+
+    @Test("Attributes and state are Codable and well under ActivityKit's 4 KB limit")
+    func size() throws {
+        let plan = try DeckFixtures.plan()
+        let attributes = WorkoutActivityContent.attributes(for: plan, text: text)
+        #expect(attributes.setCount == 5 && attributes.totalLengths == 60 && attributes.pool == "20\u{00A0}m")
+        let state = WorkoutActivityContent.state(
+            for: DeckSession(plan: plan, index: 1), hidesSetNames: false, text: text)
+        let data = try JSONEncoder().encode(state)
+        #expect(try JSONDecoder().decode(WorkoutActivityAttributes.ContentState.self, from: data) == state)
+        #expect(data.count + (try JSONEncoder().encode(attributes)).count < 1024)
+    }
+
+    @Test("Links round-trip; anything else is refused")
+    func links() throws {
+        let id = UUID()
+        for link in [WorkoutLink.deck(id), .summary(id)] {
+            #expect(WorkoutLink(try #require(link.url)) == link)
+        }
+        for bad in ["oddpool://deck/abc", "oddpool://deck", "oddpool://pace/\(id)", "https://deck/\(id)"] {
+            #expect(WorkoutLink(try #require(URL(string: bad))) == nil)
+        }
+    }
+}

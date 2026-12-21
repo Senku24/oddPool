@@ -16,7 +16,3 @@ struct PlanTotals: View {
         }
     }
 }
-
-extension SavedPlan {
-    var totalsUnit: LengthUnit { sourceRows.sharedUnit ?? pool.unit }
-}

@@ -1,8 +1,8 @@
 # Persistence tests — context
 
-**Purpose:** Tests for the saved library, the draft file and the dates shown in Saved.
+**Purpose:** Tests for the saved library, the draft file, Deck positions and the dates shown in Saved.
 **Status:** in progress
-**Owner phase:** P5 (see plan.md)
+**Owner phase:** P5–P6 (see plan.md)
 
 ## Contents
 | Path | What it is |

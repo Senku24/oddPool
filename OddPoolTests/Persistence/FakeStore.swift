@@ -6,11 +6,13 @@ import Foundation
 actor FakeStore: PlanStoring {
     private(set) var library: Library?
     private(set) var draft: ConvertDraft?
+    private(set) var deckPositions: DeckPositions
     private(set) var failsWrites = false
     private let loadedDraft: DraftLoad
 
-    init(library: Library? = nil, draft: DraftLoad = .none) {
+    init(library: Library? = nil, draft: DraftLoad = .none, deckPositions: DeckPositions = DeckPositions()) {
         self.library = library
+        self.deckPositions = deckPositions
         loadedDraft = draft
     }
 
@@ -30,5 +32,12 @@ actor FakeStore: PlanStoring {
     func saveDraft(_ draft: ConvertDraft) throws(StoreError) {
         guard !failsWrites else { throw .writeFailed }
         self.draft = draft
+    }
+
+    func loadDeckPositions() -> DeckPositions { deckPositions }
+
+    func saveDeckPositions(_ positions: DeckPositions) throws(StoreError) {
+        guard !failsWrites else { throw .writeFailed }
+        deckPositions = positions
     }
 }

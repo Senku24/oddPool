@@ -141,4 +141,28 @@ struct LibraryStoreTests {
                 == #"{"distance":{"ticks":15000000},"id":"00000000-0000-0000-0000-000000000001","label":"Free","reps":8,"restSeconds":15,"unit":"m"}"#
         )
     }
+
+    @Test("Deck positions survive a new launch; an unreadable file is kept and starts fresh")
+    func deckPositions() async throws {
+        let id = UUID()
+        var positions = DeckPositions()
+        positions.set(2, for: id)
+        try await store().saveDeckPositions(positions)
+        #expect(await store().loadDeckPositions() == positions)
+        positions.set(0, for: id)
+        #expect(positions == DeckPositions())
+        try write("not json", to: "deck-position.json")
+        #expect(await store().loadDeckPositions() == DeckPositions())
+        #expect(try names() == ["deck-position.corrupt-1700000000.json"])
+    }
+
+    @Test("Sets run wall to wall in order")
+    func planSets() throws {
+        let sets = try plan("Saturday").sets
+        #expect(sets.map(\.reps) == [1, 10, 4, 5, 1] && sets.map(\.lengthsPerRep) == [10, 2, 5, 1, 5])
+        #expect(sets.map(\.startWall) == [.start, .start, .start, .start, .far])
+        #expect(sets.map(\.finishWall) == [.start, .start, .start, .far, .start])
+        #expect(sets.map(\.lengthsBefore) == [0, 10, 30, 50, 55])
+        #expect(sets.map(\.isChanged) == [false, true, false, true, false])
+    }
 }

@@ -18,12 +18,15 @@ struct QuickScreen: View {
                     ConversionErrorNotice(error: error)
                 } else {
                     if let lane = QuickLaneContent(model: model, text: text) {
-                        LanePanel(content: lane, animationID: model.resultRevision)
+                        LanePanel(
+                            route: lane.route, title: lane.title, note: lane.note, detail: lane.detail,
+                            marker: lane.marker, spokenLabel: lane.spokenLabel, animationID: model.resultRevision)
                     }
                     if let result = model.result {
                         StrategySection(model: model, result: result, text: text)
                     }
                 }
+                OpenDeckRow(app: app, text: text)
                 ReturnToggleRow(app: app)
                 // Below this size the actions stay on screen, in ConvertScreen.
                 if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }

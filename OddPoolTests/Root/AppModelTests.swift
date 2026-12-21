@@ -15,11 +15,15 @@ struct AppModelTests {
 
     private let store = FakeStore()
     private let haptics = CountingHaptics()
+    private let host = FakeActivityHost()
     private let text = ConvertFixtures.english
 
     private func model(store: FakeStore? = nil) async throws -> AppModel {
+        let store = store ?? self.store
+        let deck = DeckModel(
+            store: store, haptics: haptics, activityHost: host, preferences: { WorkoutActivityPreferences() })
         let app = AppModel(
-            draft: try .sample(), store: store ?? self.store, haptics: haptics,
+            draft: try .sample(), store: store, haptics: haptics, deck: deck,
             now: { Date(timeIntervalSince1970: 1_700_000_000) })
         await app.load()
         return app
@@ -185,5 +189,63 @@ struct AppModelTests {
         app.savePlan(text: text)
         let message = RepChangeText.message(for: app.library.plans[0].repChanges, locale: text.locale)
         #expect(message == "Free: 8 → 10 reps\nSprint: 4 → 5 reps\nThat adds 1 minute of rest.")
+    }
+
+    @Test("An unsaved workout opens in Deck without being saved, and keeps its place after a relaunch")
+    func unsavedDeck() async throws {
+        let app = try await model()
+        #expect(app.workoutToSwim(text: text) == nil, "Quick needs a picked strategy first")
+        app.loadDemo()
+        let workout = try #require(app.workoutToSwim(text: text))
+        app.deck.open(workout)
+        app.deck.next()
+        app.deck.close()
+        await app.writeDraft()
+        await app.deck.finishWriting()
+        #expect(app.library.plans.isEmpty)
+
+        let draft = try #require(await store.draft)
+        let later = try await model(store: FakeStore(draft: .draft(draft), deckPositions: await store.deckPositions))
+        later.deck.open(try #require(later.workoutToSwim(text: text)))
+        #expect(later.deck.resumeIndex == 1)
+    }
+
+    @Test("Deleting a plan forgets its Deck place")
+    func deleteForgetsPlace() async throws {
+        let app = try await model()
+        app.loadDemo()
+        app.savePlan(text: text)
+        let plan = app.library.plans[0]
+        app.deck.open(plan)
+        app.deck.next()
+        app.deck.close()
+        app.deletePlan(plan.id)
+        await app.deck.finishWriting()
+        #expect(await store.deckPositions == DeckPositions())
+    }
+
+    @Test("The Lock Screen button works when it has to launch the app")
+    func buttonLaunchesApp() async throws {
+        let plan = try DeckFixtures.plan()
+        let store = FakeStore(library: Library(plans: [plan]))
+        host.running = RunningWorkoutActivity(workoutId: plan.id, setNumber: 2, isStale: false)
+        let app = try await model(store: store)
+        await app.finishSet(2, of: plan.id)
+        #expect(app.deck.session?.index == 2 && host.events == [.show(set: 3)])
+        #expect(await store.deckPositions.index(for: plan.id, count: 5) == 2)
+    }
+
+    @Test("Links open the set or the summary; an unknown workout opens Saved")
+    func links() async throws {
+        let plan = try DeckFixtures.plan()
+        let app = try await model(store: FakeStore(library: Library(plans: [plan])))
+        await app.open(.summary(plan.id))
+        #expect(app.deck.session?.isDone == true && haptics.count == 0)
+        app.deck.close()
+        await app.open(.deck(plan.id))
+        #expect(app.deck.session?.index == 0)
+        app.deck.close()
+        await app.open(.deck(UUID()))
+        #expect(app.deck.session == nil && app.selectedTab == .saved)
     }
 }

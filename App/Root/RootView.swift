@@ -8,7 +8,10 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        Group {
+        // Read in `body` so this view observes it directly.
+        let session = app.deck.session
+        // A container that stays put while its content is swapped, so the cover has a stable host.
+        ZStack {
             if app.isLoaded { tabs } else { ScreenBackground() }
         }
         .tint(Palette.text)
@@ -21,7 +24,18 @@ struct RootView: View {
             }
         }
         .sheet(isPresented: $isShowingSettings) { SettingsPlaceholderView() }
-        .task { await app.load() }
+        // Constant: Deck closes only through its own buttons.
+        .fullScreenCover(item: .constant(session)) { DeckScreen(app: app, session: $0) }
+        .onOpenURL { url in
+            guard let link = WorkoutLink(url) else { return }
+            isShowingSettings = false
+            Task { await app.open(link) }
+        }
+        .task {
+            // Left over if the app was closed while sharing.
+            ShareCardRenderer.cleanUp()
+            await app.load()
+        }
         .background { DraftAutosave(app: app) }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { Task { await app.writeDraft() } }

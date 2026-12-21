@@ -8,10 +8,11 @@ Files are JSON in `Application Support/OddPool/`. The app is the only writer. Ev
 | ---- | ---------- | ------- |
 | `library.json` | `Library` | After each change to plans, pools or the pin |
 | `draft.json` | `ConvertDraft` | Shortly after each edit, and when the app leaves the foreground |
+| `deck-position.json` | `DeckPositions` | After each move in Deck |
 | `<name>.corrupt-<unix seconds>.json` | original bytes | When a file cannot be decoded. Never overwritten: a second one in the same second gets `-2` |
 | `library.recovered-<unix seconds>.json` | original bytes | When Try again opened a set-aside library and merged it |
 
-`deck-position.json` (P6) and the widget snapshot (P7) do not exist yet.
+The widget snapshot (P7) does not exist yet.
 
 ## Common values
 
@@ -92,6 +93,21 @@ A plan is rejected on load, and the file set aside, unless each `rowId` matches 
 | `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?` |
 
 `savedPlanId` is the plan this content was last saved as. Any change clears it.
+
+## deck-position.json
+
+| Field | Meaning |
+| ----- | ------- |
+| `schemaVersion` | 1 |
+| `positions` | One entry per workout left part-way: `planId`, `setIndex` |
+
+`setIndex` counts from 0 and is never 0: a workout at its first set, or finished, has no entry.
+`planId` is the saved plan's `id`, or the first row's `id` for a workout that is not saved.
+Entries for workouts that no longer exist are removed at launch.
+
+```json
+{"schemaVersion": 1, "positions": [{"planId": "DD5B2F80-670F-4DBC-81E9-1C536501A49F", "setIndex": 3}]}
+```
 
 ## Changing the schema
 

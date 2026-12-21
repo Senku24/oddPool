@@ -9,6 +9,9 @@ enum Motion {
     /// Stamp drop, critically damped.
     static let stamp = Animation.spring(duration: 0.22, bounce: 0)
 
+    /// Next and Previous set in Deck; also the length of the reduced-motion cross-fade.
+    static let deckNext = Animation.easeInOut(duration: 0.18)
+
     /// Lane resolve duration for a route: 450 ms (1 length), 600 ms (2), 700 ms (compressed).
     static func laneResolveDuration(shownLengths: Int, isCompressed: Bool) -> Duration {
         if isCompressed { return .milliseconds(700) }

@@ -19,7 +19,8 @@
 | QuickConvertResult.swift | Both conversions and how they relate |
 | QuickHeaderView.swift | Pool chip, sticker, the set as written |
 | SampleWorkout.swift | 8 × 50 m sample, the five-set demo, and loading a copy of a plan |
-| LanePanel.swift, QuickLaneContent.swift | Lane panel and its words |
+| QuickLaneContent.swift | The lane panel's words |
+| OpenDeckRow.swift | Open deck, without saving first |
 | StrategySection.swift | Chooses which strategy views show |
 | StrategySquarePanel.swift, SelectedStrategyPanel.swift, OtherStrategyTile.swift, StrategyFigure.swift | Strategy views |
 | StrategyCopy.swift | All strategy words, visible and spoken |
@@ -29,7 +30,7 @@
 | WorkoutModel.swift | Rows, default strategy, converted summary |
 | WorkoutRowCell.swift, WorkoutRowCopy.swift | One set and its words |
 | WorkoutSlot.swift | Row identity for the list, renewed after each drop |
-| WorkoutStrategyMenu.swift, WorkoutSummaryBar.swift | Default strategy menu; totals and finish wall |
+| WorkoutStrategyMenu.swift | Default strategy menu |
 | SetEditor.swift, SetDraft.swift | Edit sheet for one set, and its validation |
 | SetEditorContext.swift, SetStrategySection.swift | In a workout: both results and this set’s own strategy |
 

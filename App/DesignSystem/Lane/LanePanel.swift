@@ -3,24 +3,29 @@ import SwiftUI
 /// The Water lane panel: title and note above the lane drawing, per-rep detail below. Reads as one
 /// element with the lane's text equivalent (design.md §5).
 struct LanePanel: View {
-    let content: QuickLaneContent
-    let animationID: Int
+    let route: LaneRoute
+    let title: String
+    var note: String?
+    var detail: String?
+    var marker: String?
+    let spokenLabel: String
+    var animationID = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.rhythm) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .firstTextBaseline) {
-                    title
+                    titleText
                     Spacer(minLength: Space.rhythm)
-                    note
+                    noteText
                 }
                 VStack(alignment: .leading, spacing: Space.rhythm / 2) {
-                    title
-                    note
+                    titleText
+                    noteText
                 }
             }
-            LaneView(route: content.route, marker: content.marker, animationID: animationID)
-            if let detail = content.detail {
+            LaneView(route: route, marker: marker, animationID: animationID)
+            if let detail {
                 Text(detail).oddFont(.caption)
             }
         }
@@ -29,13 +34,13 @@ struct LanePanel: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .comicSurface(fill: Palette.selected)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(content.title)
-        .accessibilityValue(content.spokenLabel)
+        .accessibilityLabel(title)
+        .accessibilityValue(spokenLabel)
     }
 
-    private var title: some View { Text(content.title).oddFont(.bodyStrong) }
+    private var titleText: some View { Text(title).oddFont(.bodyStrong) }
 
-    @ViewBuilder private var note: some View {
-        if let note = content.note { Text(note).oddFont(.caption) }
+    @ViewBuilder private var noteText: some View {
+        if let note { Text(note).oddFont(.caption) }
     }
 }
