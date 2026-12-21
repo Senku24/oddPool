@@ -1,7 +1,7 @@
 # OddPoolTests — context
 
 **Purpose:** App-level unit tests: view models, persistence store (temp directories), deep-link router.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P4+ (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,6 +10,8 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| DesignSystem/ | Lane, motion and SVG parser tests |
+| Convert/ | Quick convert tests |
 | AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 
 ## Rules for this folder

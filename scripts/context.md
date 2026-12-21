@@ -1,7 +1,7 @@
 # scripts — context
 
 **Purpose:** Developer scripts: test-core.sh, test-app.sh, build.sh, lint.sh.
-**Status:** not started
+**Status:** stable
 **Owner phase:** P2-08 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,6 +10,8 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| gen-xcodeproj.py | Regenerates OddPool.xcodeproj; run after adding a folder with a context.md |
+| gen-flip.py | Regenerates the FlipArt+*.swift poses from the design SVGs |
 | test-core.sh | `swift test` in Packages/OddPoolCore |
 | test-app.sh | App unit + UI tests in the Simulator (default iPhone 18 Pro) |
 | build.sh | Simulator build, Debug or Release |

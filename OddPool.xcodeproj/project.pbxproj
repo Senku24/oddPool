@@ -129,6 +129,12 @@
 		02E46E9039E1E91CE026AE90 = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				DesignSystem/Components/context.md,
+				DesignSystem/Flip/context.md,
+				DesignSystem/Formatting/context.md,
+				DesignSystem/Haptics/context.md,
+				DesignSystem/Lane/context.md,
+				DesignSystem/Tokens/context.md,
 				DesignSystem/context.md,
 				Features/Convert/context.md,
 				Features/Deck/context.md,
@@ -150,6 +156,8 @@
 		2AF40504A7C81695A2240D12 = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				Convert/context.md,
+				DesignSystem/context.md,
 				context.md,
 			);
 			target = 8DCC341679C8F8EE654BEB4F;

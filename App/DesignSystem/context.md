@@ -1,7 +1,7 @@
 # App/DesignSystem — context
 
 **Purpose:** SwiftUI implementation of design.md: palette, typography, spacing, Panel, StatTile, PoolChip, LaneView, FlipShape, Stamp, MotionPolicy, haptics policy.
-**Status:** not started
+**Status:** in progress
 **Owner phase:** P4-01+ (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,6 +10,12 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
+| Tokens/ | Colours, type, spacing, motion |
+| Haptics/ | Success-only haptics |
+| Components/ | Panels, buttons, badges, chip, sticker |
+| Formatting/ | Distance and wall text |
+| Flip/ | Mascot art and view |
+| Lane/ | Lane drawing and animation |
 | (to create) Shared/ | Extension-safe drawing code also compiled into OddPoolWidgets |
 
 ## Rules for this folder

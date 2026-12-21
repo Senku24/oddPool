@@ -371,6 +371,14 @@ Notes:
 | P4-06 | Lane resolve animation (450–700 ms), cancellation on input change, Reduce Motion fallback |
 | P4-07 | Haptics policy (success only; never per keystroke) |
 
+**Status: done** (Simulator only; no device check yet).
+
+Notes:
+- Save plan is not shown until P5 can store a plan. The first success haptic is wired there.
+- The pool chip is a menu of presets until the Pools sheet (P5-06).
+- "Return after each rep" (part of P5-04) is already in Quick mode.
+- Flip is a `Canvas` view (`FlipView`), not the single `FlipShape` in design.md §16, because the art is multi-colour.
+
 ### Phase 5 — Workout + persistence
 | ID    | Task |
 | ----- | ---- |
