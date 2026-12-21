@@ -1,0 +1,40 @@
+# OddPool (repository root) — context
+
+**Purpose:** Root of the OddPool iPhone app repository: source-of-truth documents, design work, app/widget/package source, tests, configs and docs.
+**Status:** in progress — Phase 0 (planning) complete; Phase 1 (design) next. No production code yet.
+**Owner phase:** all (see plan.md §2)
+
+> Read `agents.md` first. Keep this file true: update it in the same commit as any change at the root.
+
+## Contents
+| Path | What it is |
+| ---- | ---------- |
+| context.md | This file |
+| README.md | Human overview + folder structure |
+| agents.md | Mandatory rules for every agent |
+| app.md | Product brief — source of truth #1 (do not edit without owner) |
+| plan.md | Development plan — source of truth #2 |
+| Apple_Guidelines.md | Apple App Review / HIG / widget / privacy rules |
+| design.md | (Phase 1 output) formal design spec — source of truth #3 |
+| .gitignore | Ignores Xcode build output, local signing config, OS files |
+| design/ | Phase 1 design assets and mockups |
+| App/ | iOS app target source |
+| OddPoolWidgets/ | WidgetKit extension source |
+| Packages/OddPoolCore/ | Pure Swift domain + conversion engine |
+| OddPoolTests/, OddPoolUITests/ | App unit and UI tests |
+| Configs/ | xcconfig build settings |
+| scripts/ | build/test/lint scripts |
+| docs/ | ADRs, data schema docs, release material |
+| (Phase 2) OddPool.xcodeproj | Xcode project — generated bundle, no context.md inside |
+
+## Rules for this folder
+- Source-of-truth order: app.md > plan.md > design.md > docs/decisions > folder context.md.
+- Keep only top-level truth documents and project files at the root; everything else goes in a folder.
+- Every folder must contain a context.md (agents.md §2).
+
+## Depends on / used by
+- Depends on: —
+- Used by: every agent and contributor
+
+## Related docs
+- agents.md, plan.md §2 (phases), README.md (folder tree)

@@ -1,0 +1,26 @@
+# docs/decisions — context
+
+**Purpose:** Numbered ADRs recording every decision that deviates from or refines app.md / plan.md.
+**Status:** in progress
+**Owner phase:** P0+ (see plan.md)
+
+> Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
+
+## Contents
+| Path | What it is |
+| ---- | ---------- |
+| context.md | This file |
+| 0001-design-before-core.md | Design phase precedes core engine (deviation D1) |
+| 0002-xcode26-sdk-ios17-target.md | Build SDK vs deployment target (deviation D2) |
+
+## Rules for this folder
+- File name: NNNN-kebab-title.md, never renumber.
+- Template: Context / Decision / Consequences / Status / Date.
+- Add each deviation to plan.md §14 too.
+
+## Depends on / used by
+- Depends on: —
+- Used by: All agents
+
+## Related docs
+- plan.md §14, agents.md §11

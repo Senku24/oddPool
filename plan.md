@@ -1,0 +1,464 @@
+# OddPool — Development Plan
+
+> Status: **Draft for owner review** • Version 0.1 • 2026-12-21
+> Sources of truth: [`app.md`](app.md) (product brief) → this file (how we build it) → `design.md` (visual spec, written at the end of Phase 1).
+> If this plan and `app.md` disagree, `app.md` wins unless the deviation is listed in [§14](#14--deviations-from-appmd).
+
+---
+
+## 0 / How to use this document
+
+- Every agent and contributor reads [`agents.md`](agents.md) first, then this plan, then the `context.md` of the folder they work in.
+- Phases are sequential and **gated**. A phase starts only when the previous gate is signed off by the owner.
+- Each task has an ID (`P3-04`). Reference it in commit messages and decision records.
+- When a task changes scope, update this file in the same commit and log the reason in `docs/decisions/`.
+
+---
+
+## 1 / Product in one paragraph
+
+OddPool is a **free, offline iPhone utility** that converts a swimmer's workout (written for one pool length) into whole crossings for the pool they actually have, and shows which wall they finish at. It has a "Sunday sports comic" art style with a mascot, **Flip** (a square blue pufferfish in goggles and a yellow cap). Signature moment: an awkward distance resolves into whole lengths while Flip swims the lane and lands at the finish wall. Launch scope: Convert (quick + workout), Pools, Saved, Deck, Share PNG, Pace, Settings, and three widgets.
+
+### Non-negotiables (from `app.md`)
+
+| Never                                                   | Always                                                         |
+| ------------------------------------------------------- | -------------------------------------------------------------- |
+| Subscriptions, ads, IAP, login, accounts                | Work fully offline                                             |
+| Analytics/crash SDKs, any server, any network call      | Exact integer math (ticks), checked `Int64`                    |
+| Third-party dependencies                                | Disclose every change to a workout (reps, distance, rest)      |
+| Exercise prescription or "equivalent intensity" claims  | Respect Reduce Motion, VoiceOver, Dynamic Type, contrast       |
+| HealthKit, camera, location, Photos, network permissions | Keep the build runnable at every milestone                    |
+| Silent clamping, silent overwrites, silent data loss    | Use "length" (wall-to-wall). Never the ambiguous word "lap"    |
+| Publishing / TestFlight invites without owner approval  | Document deviations in `docs/decisions/`                       |
+
+---
+
+## 2 / Phase overview
+
+| #  | Phase                                   | Output                                                         | Gate (owner signs off)                         |
+| -- | --------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
+| 0  | Foundation (this commit)                | `plan.md`, `agents.md`, `Apple_Guidelines.md`, folder tree, `context.md` everywhere | Plan approved                                  |
+| 1  | **Design**                              | Tokens, Flip poses, icon, every screen + state, widgets, export card, motion specs, `design.md` | Design approved, `design.md` frozen at v1.0    |
+| 2  | Project setup                           | Xcode project, 3 targets, `OddPoolCore` package, schemes, scripts | Empty app + widget build and run in Simulator  |
+| 3  | Core engine                             | Domain types, parser, `ConversionEngine`, `PaceCalculator`, all fixtures and property tests | `swift test` green, fixtures 100%              |
+| 4  | Signature flow                          | Convert Quick mode + 8 × 50 sample + both strategies + lane animation | Demo on Simulator matches §03 of `app.md`      |
+| 5  | Workout + persistence                   | Workout editor, Pools sheet, draft autosave, Saved tab, JSON store | Full demo fixture works end to end, relaunch-safe |
+| 6  | Deck + Share                            | Deck (portrait + landscape), PNG export with pagination         | Export opens in Photos/Messages via share sheet |
+| 7  | Widgets + deep links                    | 3 widget families, App Group snapshot, `oddpool://` routing      | Verified on a **physical iPhone**              |
+| 8  | Pace + Settings                         | Pace tool, Settings, erase data, privacy/support links          | Feature complete                               |
+| 9  | Polish + accessibility + QA             | Final art, motion, a11y audit, test matrix                      | QA matrix passes, no placeholder art           |
+| 10 | Release prep                            | Privacy manifest, store metadata, screenshots, TestFlight build | Owner authorizes upload; five-swimmer test run |
+
+If the schedule slips: defer Pace (Phase 8) and extra Flip pose variants. Never defer conversion correctness, widgets, accessibility or the lane interaction.
+
+---
+
+## 3 / Phase 0 — Foundation ✅ (this commit)
+
+| ID    | Task                                                                    |
+| ----- | ----------------------------------------------------------------------- |
+| P0-01 | Read and digest `app.md`                                                |
+| P0-02 | Write `plan.md` (this file)                                             |
+| P0-03 | Write `agents.md` (rules for every agent)                               |
+| P0-04 | Research and write `Apple_Guidelines.md`                                |
+| P0-05 | Create documented folder tree, root `README.md`, `context.md` in every folder |
+
+---
+
+## 4 / Phase 1 — Design (frontend first)
+
+Goal: every screen, state, asset and motion is designed and approved **before** production SwiftUI code is written.
+
+### 4.1 Approach
+
+- **Tooling (recommended):** hand-authored **SVG + HTML mockups** at real iPhone point sizes, stored in `design/`, viewable in any browser and publishable as a private review page. Flip and the icon are drawn as **original SVG vectors** so they convert 1:1 into SwiftUI `Shape`/`Path` later. No stock art, no emoji stand-ins.
+- Alternative if the owner prefers: Figma (needs the Figma connector authorized). Decide at Phase 1 kickoff ([§15 Q1](#15--open-questions-for-the-owner)).
+- Canvas sizes: iPhone SE (375 × 667 pt), iPhone 16/17 (393 × 852 pt), iPhone Pro Max (440 × 956 pt). Light + dark for every screen. One accessibility-XL variant per key screen.
+
+### 4.2 Tasks
+
+| ID    | Task                                                                                       | Output path                         |
+| ----- | ------------------------------------------------------------------------------------------ | ----------------------------------- |
+| P1-01 | Design tokens: colors (Ink, Paper, Water, Cap, Punch, Night + dark-mode mapping), type scale, spacing (8 pt rhythm, 16 pt margins, 12 pt gutters), outlines 2.5 pt, corners 14 pt, hard shadow 4 pt offset | `design/tokens/`                    |
+| P1-02 | Contrast audit of every token pair (≥ 4.5:1 body, ≥ 3:1 large text/graphics) in light, dark, Increase Contrast | `design/tokens/contrast.md`         |
+| P1-03 | Components: Panel, StrategyPanel, StatTile, PoolChip, LaneView, Sticker/Badge (changed-value Punch badge), Stamp, Buttons (primary/secondary/destructive, 56 pt deck buttons), Row editor cell, Summary bar | `design/components/`                |
+| P1-04 | Flip mascot: master construction sheet + poses **idle, push-off, turn, landing, puzzled**; one-colour silhouette for widgets; readable at 32 pt | `design/flip/`                      |
+| P1-05 | App icon: Flip breaking a cyan waterline; 1024 px full-bleed master, no baked corners; light, dark and tinted variants (iOS 26 Icon Composer layers) | `design/icon/`                      |
+| P1-06 | Screens (see inventory §4.3), each with all states                                         | `design/screens/<screen>/`          |
+| P1-07 | Widgets: systemSmall, accessoryRectangular, accessoryCircular × full-colour / accented / vibrant × empty / filled | `design/widgets/`                   |
+| P1-08 | Share PNG card: single page + paginated (page 1 of N), opaque, high contrast              | `design/export/`                    |
+| P1-09 | Motion spec sheet: every animation in `app.md` §06 with duration, easing, and Reduce-Motion fallback; storyboard for the lane resolve | `design/motion/`                    |
+| P1-10 | Copy deck: every string, voice rules, VoiceOver labels, error messages                     | `design/copy/strings.md`            |
+| P1-11 | App Store screenshots (5 frames from `app.md` §09) — layout only                           | `design/store/`                     |
+| P1-12 | Clickable HTML prototype of the first-minute flow (sample → strategies → selected → save) | `design/prototype/`                 |
+| P1-13 | Write **`design.md`** (formal spec: tokens, components, screens, motion, a11y, assets list, SwiftUI mapping) | `design.md`                         |
+| P1-14 | Owner review rounds → freeze `design.md` v1.0                                              | —                                   |
+
+### 4.3 Screen and state inventory (design must cover all)
+
+| Screen / surface         | States to design                                                                                                  |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Convert — Quick          | Sample (badge visible), user input, exact hit, mid-pool ghost marker, invalid input (inline error), large text     |
+| Convert — Strategy panels | Keep reps selected, Match distance selected, Match-distance-impossible warning, return-after-each-rep on/off       |
+| Convert — Workout        | Empty, 1 row, 5-row demo fixture, row expanded (alternates), row error, reorder, delete + undo toast, per-row override, sticky summary (positive / negative / zero delta), rep-change confirmation dialog |
+| Lane illustration        | Static, animating (frames), Reduce Motion endpoint + arrow, long set (compressed route with count), finish Start / Far |
+| Pools sheet              | Presets (20 m, 25 m, 50 m, 25 yd), custom entry, 33 / 33.3 / 33⅓ m, decimal comma locale, named pool, delete       |
+| Saved                    | Empty ("Try a 20 m pool"), pinned plan + recents, rename, duplicate, delete confirmation, edit copy for other pool, recovery banner (corrupt file) |
+| Deck                     | Portrait, landscape, first card, middle, last ("Done"), interrupted/resumed, large text                            |
+| Summary (post-deck)      | Totals, change flags                                                                                               |
+| Share                    | Preview sheet, single page, multi-page, system share sheet handoff                                                 |
+| Pace                     | Empty, valid result (400 m / 8:00 → 2:00/100 m, 0:24/20 m), invalid                                               |
+| Settings                 | Default units, haptics, reduced effects, reset sample, privacy, support, erase data confirm                       |
+| Pin flow                 | Pin confirm (with rep-change confirmation), stamp animation, "Add widget" hint                                     |
+| Deep-link fallback       | Missing/stale plan → Saved with explanation                                                                       |
+| Widgets                  | §4.2 P1-07                                                                                                        |
+| Launch screen            | Matches Convert's first frame (no splash art per HIG)                                                              |
+
+### 4.4 Phase 1 exit criteria
+
+- Every row of §4.3 designed in light + dark, SE + Pro Max.
+- Flip has 5 poses + silhouette, all original vectors.
+- `design.md` v1.0 committed and owner-approved.
+- No open design questions that block Phase 4.
+
+---
+
+## 5 / Phase 2 — Project setup
+
+| ID    | Task                                                                                                                |
+| ----- | ------------------------------------------------------------------------------------------------------------------- |
+| P2-01 | Create `OddPool.xcodeproj` (iOS app target **OddPool**, WidgetKit extension **OddPoolWidgets**, unit test + UI test targets) |
+| P2-02 | Create local Swift package `Packages/OddPoolCore` (Foundation only) and link it to both targets                     |
+| P2-03 | Deployment target **iOS 17.0**; build with **Xcode 26 / iOS 26 SDK** (App Store upload requirement since 2026-04-28) |
+| P2-04 | Bundle IDs `in.paulnixon.oddpool`, `in.paulnixon.oddpool.widgets`; App Group `group.in.paulnixon.oddpool` (verify availability; signing via `xcconfig` variables, no team ID committed) |
+| P2-05 | Shared scheme `OddPool`; `Configs/*.xcconfig` for Debug/Release; Swift 6 language mode, strict concurrency complete, warnings as errors in Release |
+| P2-06 | `PrivacyInfo.xcprivacy` in app and widget (see `Apple_Guidelines.md` §4)                                           |
+| P2-07 | URL scheme `oddpool`; `ITSAppUsesNonExemptEncryption = NO`; iPhone-only; Deck supports landscape                   |
+| P2-08 | `scripts/` — `test-core.sh`, `test-app.sh`, `build.sh`, `lint.sh` (uses `swift format` from the toolchain, no third-party tools) |
+| P2-09 | `README.md` build steps, signing variables, App Group setup, simulator commands                                     |
+
+Exit: app + widget launch in Simulator showing placeholder views; `swift test` runs (0 tests OK).
+
+---
+
+## 6 / Architecture
+
+### 6.1 Modules and dependency rule
+
+```
+┌────────────────────────────┐     ┌─────────────────────────────┐
+│  App target (OddPool)      │     │  Widget extension            │
+│  App/ Features/ DesignSystem│     │  OddPoolWidgets/            │
+│  Persistence/ Navigation/  │     │  (extension-safe drawing)    │
+└──────────────┬─────────────┘     └──────────────┬──────────────┘
+               │ imports                          │ imports
+               ▼                                  ▼
+        ┌───────────────────────────────────────────────┐
+        │  OddPoolCore (Swift package, Foundation only)  │
+        │  Distance • Pool • SourceSet • Workout •       │
+        │  Strategy • ConvertedSet • PlanSummary •       │
+        │  ConversionEngine • PaceCalculator •           │
+        │  WidgetSnapshot • Validation errors            │
+        └───────────────────────────────────────────────┘
+```
+
+- `OddPoolCore` imports **Foundation only**. No SwiftUI, no UIKit, no file I/O except pure `Codable`.
+- Features never import each other. Shared UI goes to `DesignSystem`; shared state goes through `AppModel` (`App/Root`).
+- The widget imports only `OddPoolCore` plus files explicitly marked extension-safe (`DesignSystem/Shared/`, target membership in both).
+- The **app is the only writer** of persisted data. The widget reads the App Group snapshot only.
+
+### 6.2 Patterns
+
+- SwiftUI + **Observation** (`@Observable`), view models are `@MainActor final class`.
+- Core outputs are **immutable value types**; computation is pure and deterministic.
+- Errors are **typed** (`enum ValidationError: Error, Equatable`), never strings. UI maps them to copy.
+- Persistence is a **serialized `actor`** doing atomic writes (`Data.write(options: .atomic)`).
+- Dependencies are injected via initializers (store, clock, haptics, widget reloader) so tests use fakes.
+- Motion is policy-driven: `MotionPolicy` reads Reduce Motion / app "reduced effects" and returns the variant.
+
+### 6.3 Navigation
+
+- `TabView` with three native tabs: **Convert, Saved, Pace**. Settings = toolbar button (sheet).
+- Deck = `fullScreenCover`. Pools = sheet. Share preview = sheet.
+- `DeepLinkRouter` parses `oddpool://deck/<uuid>` and `oddpool://summary/<uuid>`, validates UUID and record existence on cold and warm launch, falls back to Saved with an explanation.
+
+---
+
+## 7 / Domain and conversion engine (OddPoolCore)
+
+All rules from `app.md` §05. Summary of the contract the code must implement:
+
+### 7.1 Units — integer ticks
+
+| Unit                 | Ticks         |
+| -------------------- | ------------- |
+| 1 metre              | 300,000       |
+| 1 yard               | 274,320       |
+| ⅓ of 100 m (33⅓ m)   | 10,000,000    |
+
+- `Distance` stores `ticks: Int64`. All arithmetic uses `multipliedReportingOverflow` / `addingReportingOverflow`; overflow → `ValidationError.overflow`.
+- Parsing: locale-aware decimal **string → ticks**, never via `Double`. Up to 2 decimal places, plus explicit 33⅓ preset. Distinguish 33, 33.3, 33⅓.
+- Display formatting is one-way (ticks → string). Never parse a formatted string back for math. Rounded values show `≈`.
+
+### 7.2 Validation bounds (reject inline, never clamp)
+
+| Field                 | Bound                          |
+| --------------------- | ------------------------------ |
+| Pool length           | 5–100 m equivalent             |
+| Source distance / rep | 1–10,000 m equivalent          |
+| Reps                  | 1–200                          |
+| Rows                  | 1–50                           |
+| Rest                  | 0–600 s                        |
+
+### 7.3 Solver (per row; no cross-row adjustment)
+
+```
+R = reps, D = distance per rep, P = pool, T = R × D      (all in ticks)
+step = return-after-each-rep ? 2 : 1
+Keep reps:      r ∈ {R}
+Match distance: r ∈ [ceil(R/2), min(2R, 200)];  single swim (R = 1) stays r = 1
+For each r:     m = T / (r × P × step)   (integer floor)
+                k ∈ { max(1, m) × step, (m + 1) × step }   (exact hit included)
+Match distance filter: keep k only if 0.5·D ≤ k·P ≤ 1.5·D
+                        none qualify → return Keep-reps result + .matchConstraintUnmet warning
+Rank lexicographically: (|actual − T|, |k·P − D|, |r − R|, k, r)
+Actual = r·k·P, delta = actual − T, breaks = r − 1, rest per break preserved
+Warnings: repsChanged, repDistanceChanged, aggregateRestChanged, largeChange (> 10% of T)
+Finish wall: cumulative length parity across the WHOLE workout (never reset between rows)
+```
+
+### 7.4 Types (initial sketch — finalized in P3)
+
+`Distance`, `LengthUnit`, `Pool`, `SourceSet`, `Workout`, `Strategy { keepReps, matchDistance }`, `ConversionOptions`, `ConvertedSet`, `ConversionWarning`, `Wall { start, far }`, `PlanSummary`, `PaceCalculator`, `PaceResult`, `WidgetSnapshot`, `ValidationError`, `SolverVersion`.
+
+### 7.5 Acceptance fixtures (must pass before Phase 4)
+
+| Input                        | Expected                                |
+| ---------------------------- | --------------------------------------- |
+| 1,000 m in 17.5 m            | 57 lengths, 997.5 m, −2.5 m, Far        |
+| Same, return enabled         | 58 lengths, 1,015 m, Start              |
+| 100 m in 33⅓ m               | 3 lengths exactly                       |
+| 100 m in 33 m                | 3 lengths, 99 m                         |
+| 100 yd in 25 yd              | 4 lengths, 91.44 m equivalent           |
+| 8 × 50 m in 20 m, Keep reps  | 8 × 40 m, 2 lengths, 320 m, −80 m       |
+| 8 × 50 m in 20 m, Match      | 10 × 40 m, 2 lengths, 400 m, +2 reps, +2 rest breaks |
+| 1 × 10 m in 50 m             | 1 length, +40 m, prominent warning      |
+| 0, blank, negative, overflow | No result, no export, focused correction |
+| Two successive 3-length rows | Far, then Start                         |
+| Full demo (5 rows, Match, 20 m) | 1,200 m → 1,200 m, 60 lengths; sprint ends Far, cooldown returns Start |
+
+Property tests: determinism, positive integers, divisibility (`actual % P == 0`), even constraint, conservation of displayed totals, unit round trips, original input unchanged. Optimized solver vs exhaustive brute force on small inputs.
+
+### 7.6 Pace
+
+`pace = seconds × referenceDistance / actualDistance` in integer ticks/seconds; round to nearest second with minute carry. 400 m in 8:00 → 2:00 / 100 m and 0:24 / 20 m. Reject zero/invalid. Never alters prescribed rest.
+
+---
+
+## 8 / Data layer ("database") — local JSON store
+
+No server and no Core Data/SwiftData: versioned `Codable` JSON is simpler to audit, diff and recover. Full field-level docs live in [`docs/data/schema.md`](docs/data/schema.md) (written in P5, kept in sync with code).
+
+### 8.1 Files
+
+| File (Application Support/OddPool/) | Contents                                    | Writer |
+| ----------------------------------- | ------------------------------------------- | ------ |
+| `library.json`                      | Saved plans, pools, pinned plan ID          | App    |
+| `draft.json`                        | Current Convert draft (autosaved)           | App    |
+| `deck-position.json`                | Last Deck position per plan                 | App    |
+| `*.corrupt-<timestamp>.json`        | Preserved original bytes after decode failure | App  |
+| **App Group** `widget-snapshot.json`| `WidgetSnapshot` for the pinned plan        | App (widget reads) |
+
+Settings (units, haptics, reduced effects) use `UserDefaults` (declared in the privacy manifest).
+
+### 8.2 Schema v1 (outline)
+
+```jsonc
+// library.json
+{
+  "schemaVersion": 1,
+  "pools":  [{ "id": "UUID", "name": "String?", "length": { "ticks": 6000000 }, "unit": "m", "createdAt": "ISO-8601" }],
+  "plans":  [{
+    "id": "UUID", "title": "String", "createdAt": "…", "updatedAt": "…",
+    "poolSnapshot": { "length": {…}, "unit": "m", "displayName": "20 m" },   // survives pool deletion
+    "sourceRows":   [{ "id": "UUID", "reps": 8, "distance": {…}, "unit": "m", "label": "Free", "restSeconds": 15, "strategyOverride": null }],
+    "strategy": "matchDistance", "returnAfterEachRep": false,
+    "solverVersion": 1,
+    "confirmedResults": [{ "rowId": "UUID", "reps": 10, "lengthsPerRep": 2, "actual": {…}, "finishWall": "start" }],
+    "notes": "String?"                                                          // never exported or shown in widgets
+  }],
+  "pinnedPlanId": "UUID?"
+}
+// widget-snapshot.json
+{ "schemaVersion": 1, "planId": "UUID", "poolDisplay": "20 m", "totalLengths": 60,
+  "totalDistanceDisplay": "1,200 m", "finishWall": "start", "generatedAt": "…" }
+```
+
+### 8.3 Rules
+
+- Every write is atomic; App Group snapshot is replaced atomically, then `WidgetCenter.shared.reloadAllTimelines()`.
+- Schema change ⇒ bump `schemaVersion`, add a migration + test, update `docs/data/schema.md` in the same commit.
+- Decode failure ⇒ keep original bytes as `*.corrupt-*.json`, show recovery banner, never overwrite.
+- Write failure ⇒ keep draft in memory, show retry. No silent loss.
+- Pinning stores a UUID; deleting the pinned plan clears the snapshot.
+
+---
+
+## 9 / Phases 3–10 — task lists
+
+### Phase 3 — Core engine
+| ID    | Task |
+| ----- | ---- |
+| P3-01 | `Distance`, `LengthUnit`, tick constants, checked arithmetic |
+| P3-02 | Locale-aware decimal parser (string → ticks), 33⅓ preset |
+| P3-03 | Validation errors and bounds |
+| P3-04 | `ConversionEngine` (Keep reps, Match distance, return toggle, ranking, warnings) |
+| P3-05 | Workout-level finish-wall parity and `PlanSummary` |
+| P3-06 | `PaceCalculator` |
+| P3-07 | `WidgetSnapshot` model + Codable |
+| P3-08 | Fixture tests (§7.5), property tests, brute-force comparison |
+| P3-09 | Display formatter (ticks → localized string, `≈` rule) |
+
+### Phase 4 — Signature flow
+| ID    | Task |
+| ----- | ---- |
+| P4-01 | `DesignSystem`: tokens, Panel, StatTile, PoolChip, buttons (from `design.md`) |
+| P4-02 | `FlipShape` + poses as SwiftUI paths |
+| P4-03 | `LaneView` with ghost marker, route, finish label (+ text equivalent) |
+| P4-04 | Convert Quick mode with sample badge, 8 × 50 m sample |
+| P4-05 | Strategy panels, selection, numeric transitions, changed-value outlines |
+| P4-06 | Lane resolve animation (450–700 ms), cancellation on input change, Reduce Motion fallback |
+| P4-07 | Haptics policy (success only; never per keystroke) |
+
+### Phase 5 — Workout + persistence
+| ID    | Task |
+| ----- | ---- |
+| P5-01 | `LibraryStore` actor, atomic writes, recovery, migrations scaffold; `docs/data/schema.md` |
+| P5-02 | Draft autosave + restore on cold start |
+| P5-03 | Workout editor: add, reorder, duplicate, delete + undo, per-row override, expand alternates |
+| P5-04 | Quick → Workout keeps input; "Return after each rep" toggle with explanation |
+| P5-05 | Sticky summary (requested, actual, signed delta, finish wall) |
+| P5-06 | Pools sheet (presets, custom, 33⅓, names, delete keeps snapshots) |
+| P5-07 | Saved tab (pinned, recents, rename, duplicate, delete confirm, edit copy for another pool, empty state) |
+| P5-08 | Rep-change confirmation before pin/export |
+
+### Phase 6 — Deck + Share
+| ID    | Task |
+| ----- | ---- |
+| P6-01 | Deck cards, 56 pt buttons, prev/next preview, Done → summary |
+| P6-02 | Save position on interruption; landscape layout |
+| P6-03 | Share card view; `ImageRenderer` → opaque PNG; pagination at row boundaries |
+| P6-04 | Preview sheet + `ShareLink`; omit pool names/notes by default; clean temp files |
+
+### Phase 7 — Widgets + deep links
+| ID    | Task |
+| ----- | ---- |
+| P7-01 | App Group snapshot writer + `WidgetCenter` reload on pin/edit/delete/reset |
+| P7-02 | Timeline provider (single entry, `.never` policy; refreshed by reloads) |
+| P7-03 | systemSmall, accessoryRectangular, accessoryCircular; rendering modes; `widgetAccentable`; `containerBackground` |
+| P7-04 | Empty state, gallery previews (preview data only), VoiceOver labels |
+| P7-05 | `DeepLinkRouter`, cold/warm launch validation, stale-link fallback |
+| P7-06 | Physical-device verification (signing + App Group provisioned) |
+
+### Phase 8 — Pace + Settings
+| ID    | Task |
+| ----- | ---- |
+| P8-01 | Pace screen + validation |
+| P8-02 | Settings: units, haptics, reduced effects, reset sample, privacy/support links, erase data |
+
+### Phase 9 — Polish, accessibility, QA
+| ID    | Task |
+| ----- | ---- |
+| P9-01 | Final artwork in place, no placeholders |
+| P9-02 | Accessibility audit (VoiceOver, Dynamic Type up to AX5, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt targets) |
+| P9-03 | QA matrix (§10.3) |
+| P9-04 | Performance: launch < 400 ms to first frame on recent devices, no dropped frames in lane animation |
+
+### Phase 10 — Release prep (owner authorization required to upload)
+| ID     | Task |
+| ------ | ---- |
+| P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
+| P10-02 | Support page + privacy policy page (static, no tracking) |
+| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars) |
+| P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
+| P10-05 | Review notes with sample steps |
+| P10-06 | Archive + TestFlight upload **only after owner approval** |
+| P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first |
+
+---
+
+## 10 / Testing strategy
+
+### 10.1 Layers
+
+| Layer          | Tool                       | Scope                                                        |
+| -------------- | -------------------------- | ------------------------------------------------------------ |
+| Core unit      | Swift Testing (`swift test`) | Parser, engine, pace, formatter, snapshot Codable           |
+| Core property  | Swift Testing, seeded generator (no deps) | Invariants in §7.5                               |
+| App unit       | XCTest/Swift Testing via `xcodebuild test` | View models, store (temp dir), router            |
+| UI             | XCUITest                   | First-minute flow, save/pin, deck, share sheet appears        |
+| Visual         | SwiftUI previews + manual  | Light/dark, Dynamic Type, SE/Pro Max                         |
+| Device         | Physical iPhone            | Widgets, App Group, deep links, haptics                       |
+
+### 10.2 Rules
+
+- Core must be test-first (write the fixture, see it fail, implement).
+- Every bug fix adds a regression test.
+- Report commands run and outcomes. Never claim device validation from previews.
+
+### 10.3 QA matrix (Phase 9)
+
+Small and large phones • landscape Deck • AX5 text • decimal-comma locale (de_DE, fr_FR) • dark mode • tinted/clear widgets • airplane mode • relaunch mid-edit • deleted pin • rapid edits • corrupt JSON recovery • disk-full write failure (simulated).
+
+---
+
+## 11 / Definition of done (whole app)
+
+- All fixtures and property tests pass.
+- No placeholder artwork; no clipped totals at any Dynamic Type size.
+- Offline flow works from launch → convert → save → pin → deck → export.
+- Widget links open the right plan; stale links fall back to Saved.
+- Every workout change is clearly disclosed.
+- `Apple_Guidelines.md` checklist complete.
+- Verified locally before TestFlight.
+
+---
+
+## 12 / Risks
+
+| Risk                                         | Mitigation                                                     |
+| -------------------------------------------- | -------------------------------------------------------------- |
+| Solver edge cases (ties, overflow, 33⅓)      | Integer ticks, brute-force comparison tests                    |
+| Comic style fights iOS 26 Liquid Glass chrome | Keep system tab bar/toolbars native; comic style lives in content |
+| Widget unreadable in tinted/vibrant modes    | Single-colour silhouette, hierarchy not colour                 |
+| Large Dynamic Type breaks square panels      | Stacked full-width layout + scroll; never crop units           |
+| Name "OddPool" unavailable on the Store      | Check early (P10-03 can run in Phase 1)                        |
+| Signing/App Group not provisioned            | Owner provides team ID before Phase 7                          |
+
+---
+
+## 13 / Git workflow
+
+- Branch per phase/task: `claude/<phase>-<short-name>` or `feat/<id>-<name>`. Never commit directly to `main`.
+- Commit messages: `P3-04: implement match-distance ranking` (imperative, task ID first).
+- Small commits; build green at every commit.
+- No push/PR/TestFlight without the owner asking.
+
+---
+
+## 14 / Deviations from `app.md`
+
+| # | Deviation | Reason |
+| - | --------- | ------ |
+| D1 | Design phase (Phase 1) runs **before** the core engine, whereas `app.md` §09 starts with core + 8 × 50 example | Owner instruction: finalize design and frontend first. After Phase 1, build order follows `app.md` §09 |
+| D2 | Build with Xcode 26 / iOS 26 SDK while keeping iOS 17 deployment target | App Store upload requirement since 2026-04-28 |
+
+---
+
+## 15 / Open questions for the owner
+
+1. **Design tool:** SVG/HTML mockups in-repo (recommended) or Figma?
+2. **Apple Developer team:** team ID and confirmation of the `in.paulnixon.oddpool` identifiers / App Group.
+3. **Support + privacy pages:** where to host (e.g. GitHub Pages)? Needed before Phase 10.
+4. **iPad:** ship iPhone-only (brief says iPhone) or allow iPhone app on iPad? (Recommend iPhone-only for v1.)
+5. **Localization:** English only at launch, with locale-aware number parsing? (Recommend yes.)

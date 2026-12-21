@@ -1,0 +1,24 @@
+# App/DesignSystem — context
+
+**Purpose:** SwiftUI implementation of design.md: palette, typography, spacing, Panel, StatTile, PoolChip, LaneView, FlipShape, Stamp, MotionPolicy, haptics policy.
+**Status:** not started
+**Owner phase:** P4-01+ (see plan.md)
+
+> Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
+
+## Contents
+| Path | What it is |
+| ---- | ---------- |
+| context.md | This file |
+| (to create) Shared/ | Extension-safe drawing code also compiled into OddPoolWidgets |
+
+## Rules for this folder
+- Single source of visual tokens for app and widgets.
+- Every animated component exposes a Reduce-Motion variant via MotionPolicy.
+
+## Depends on / used by
+- Depends on: design.md
+- Used by: App/Features, OddPoolWidgets (Shared/ only)
+
+## Related docs
+- design.md, app.md §06
