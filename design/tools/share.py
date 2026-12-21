@@ -5,7 +5,7 @@ Sample card = app.md §03 demo. Long card = 14 sets in a 25 m pool, all exact:
 4,150 m, 166 lengths, every set ends at Start.
 """
 from kit import *  # noqa: F401,F403
-from chrome import layout, sheet, glyph, close_button, home_indicator
+from chrome import layout, sheet, glyph, close_button, home_indicator, dialog
 from parts import toggle_row, widget_small, wall_arrow
 import workout
 
@@ -226,8 +226,16 @@ def pin_done(t):
         inner += text(sx + 11, y, str(i + 1), 13, 900, INK, "middle")
         for j, ln in enumerate(lines):
             inner += text(sx + 30, y + j * 19, ln, 15, 600, th["text"])
-    inner += text(24, top + 262, "This replaces “Long Sunday” as your pinned plan.", 13, 600, th["textSecondary"])
+    inner += text(24, top + 262, "“Long Sunday” is no longer pinned. It stays in Saved.", 13, 600, th["textSecondary"])
     inner += button(16, top + 284, d.w - 32, "Done", t, "primary")
     ov = stamp(d.w / 2, W["summary_y"] + 36, t) + sheet(t, top, "Pinned to widgets", inner, right="none")
     return workout.workout_fixture(t, overlay=ov).replace("Workout — sample workout, 5 sets, Match distance",
                                                           "Pin flow — stamp and Add widget hint")
+
+
+def pin_replace(t):
+    """Asked only when another plan is pinned; never for the first pin or re-pinning the same plan."""
+    ov = dialog(t, "Replace your pinned plan?", ["Your widgets show “Long Sunday” now.", "It stays in Saved either way."],
+                "Cancel", "Replace")
+    return workout.workout_fixture(t, overlay=ov).replace("Workout — sample workout, 5 sets, Match distance",
+                                                          "Pin flow — replace the pinned plan?")

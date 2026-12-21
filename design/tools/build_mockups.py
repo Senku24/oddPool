@@ -97,6 +97,7 @@ def build():
     per_theme(g, s, "saved", "saved-deeplink-fallback", saved.deeplink_fallback, "Widget link fallback")
 
     s = "Pin flow"
+    per_theme(g, s, "pin", "pin-replace", share.pin_replace, "Replace the pinned plan?")
     per_theme(g, s, "pin", "pin-done", share.pin_done, "Stamp + Add widget hint")
 
     s = "Deck"

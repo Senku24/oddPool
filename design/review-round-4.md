@@ -10,7 +10,7 @@
 | ---- | ------- | ----- |
 | Saved | empty, pinned + recent, long-press menu, rename, delete confirmation, copy for another pool, file recovery | 393 |
 | Deep-link fallback | Saved with "That plan isn't here anymore" | 393 |
-| Pin flow | PINNED stamp + sheet with widget preview and Add Widget steps | 393 |
+| Pin flow | Replace confirmation, PINNED stamp + sheet with widget preview and Add Widget steps | 393 |
 | Deck | first, middle (Sprint), last (Done), resume after interruption | 393, plus 375 (middle) and landscape |
 | Summary | after Done: totals, what changed, extra rest | 393 |
 | Pace | empty, 400 m in 8:00, invalid seconds | 393 |
@@ -53,7 +53,7 @@ All screens are in light and dark unless noted. Every number traces to app.md §
   - (c) Share a PDF instead of a PNG.
 
   The owner chose (b). The mockup already shows it: Copy, Save to Files, Print, with no Save Image. Apple_Guidelines.md §5.8 and plan.md §14 (D3) record it.
-- **Pin replacing a plan.** The pin sheet tells the user which plan it replaced ("This replaces “Long Sunday”…"). Should replacing the pinned plan also need a confirmation before it happens?
+- **Pin replacing a plan. Resolved 2026-12-21: ask first.** Pinning while a different plan is pinned shows "Replace your pinned plan?" with Cancel / Replace (`screens/pin/pin-replace`). The first pin and re-pinning the same plan skip it. The done sheet then says "“Long Sunday” is no longer pinned. It stays in Saved."
 
 ## Known gaps (next round)
 
