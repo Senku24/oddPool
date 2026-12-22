@@ -1,7 +1,7 @@
 # docs/release — context
 
 **Purpose:** App Store release material: metadata copy, search plan, review notes, screenshot captions. The support and privacy pages are in `site/`.
-**Status:** in progress (P10-02 and P10-03 drafted 2026-12-22; waiting for a domain and the App Store link)
+**Status:** in progress (P10-02 and P10-03 drafted 2026-12-22; waiting for the owner's OK to publish the site, and the App Store link)
 **Owner phase:** P10 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -12,6 +12,7 @@
 | context.md | This file |
 | store-metadata.md | App Store name, subtitle, promotional text, description, category, captions, and hidden keywords for five store languages. Its `store` blocks are counted by scripts/check-site.py |
 | privacy-check.md | The privacy policy checked against Apple's pages clause by clause, what the code confirms, and what is still open |
+| website-launch.md | The website's address, and who does what to put it live |
 | seo-aeo.md | How people find OddPool in web search, AI assistants and the App Store: questions, checklist, order of work, measuring |
 
 ## Rules for this folder

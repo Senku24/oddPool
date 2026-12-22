@@ -1,7 +1,7 @@
 # site — context
 
 **Purpose:** The OddPool website: home, four guides that answer swimmers' questions, support and privacy. Plain HTML and CSS, built by one Python script.
-**Status:** in progress — draft only; not published. Contact address and publisher are set; the domain and App Store link are not.
+**Status:** in progress — draft only; not published. The address will be `oddpool.paulnixon.in`; steps in docs/release/website-launch.md. The App Store link is not set.
 **Owner phase:** P10-02 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| config.py | The only place for the base URL, App Store link, contact address and publisher. The first two are placeholders |
+| config.py | The only place for the base URL, App Store link, contact address and publisher. The App Store link is still a placeholder |
 | build.py | Builds `dist/`: page frame, tables, lane drawings, structured data, sitemap, robots.txt, llms.txt |
 | pages/ | The text of each page |
 | assets/ | Stylesheet, share image and icon |

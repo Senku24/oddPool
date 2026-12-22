@@ -517,7 +517,7 @@ Notes:
 | ID     | Task |
 | ------ | ---- |
 | P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
-| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Waiting on the owner: domain and host. Then add the policy link in Settings |
+| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Ready for `oddpool.paulnixon.in` on Vercel; steps in `docs/release/website-launch.md`. Waiting on the owner: OK to publish, and one DNS record. Then add the policy link in Settings |
 | P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability, App Store link |
 | P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
 | P10-05 | Review notes with sample steps |
