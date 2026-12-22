@@ -36,7 +36,8 @@ Every folder has a `context.md`. Read it before working in that folder.
 ```
 .
 ├── README.md               This file
-├── LICENSE                 MIT license
+├── LICENSE                 MIT license (code and documents)
+├── LICENSE-ARTWORK.md      Flip, the icon and the name: all rights reserved
 ├── context.md              Root context for AI agents
 ├── agents.md               Rules for all agents
 ├── app.md                  Product brief (source of truth)
@@ -107,4 +108,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 
 ## License
 
-[MIT](LICENSE). Copyright 2026 Nixon Paul.
+Copyright 2026 Nixon Paul.
+
+- **Code and documents:** [MIT](LICENSE).
+- **Flip, the app icon and the OddPool name:** [all rights reserved](LICENSE-ARTWORK.md). Replace them before you publish your own version.

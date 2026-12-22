@@ -11,7 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | README.md | What the app does, folder structure, how to build |
-| LICENSE | MIT license, chosen by the owner 2026-12-22 |
+| LICENSE | MIT license for code and documents, chosen by the owner 2026-12-22 |
+| LICENSE-ARTWORK.md | Flip, the app icon and the OddPool name are not under MIT: all rights reserved |
 | agents.md | Mandatory rules for every agent |
 | app.md | Product brief — source of truth #1 (do not edit without owner) |
 | plan.md | Development plan — source of truth #2 |

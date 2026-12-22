@@ -14,6 +14,7 @@
 | flip-{idle,pushoff,turn,landing,puzzled}.svg | One pose per file, 240×240 |
 
 ## Rules for this folder
+- The artwork here is not under the MIT license: see LICENSE-ARTWORK.md at the root.
 - Readable at 32 pt.
 - SVG paths kept simple so they port to SwiftUI Path.
 - No jokes in error states; puzzled pose is for empty/warning states only.

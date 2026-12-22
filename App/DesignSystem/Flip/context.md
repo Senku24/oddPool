@@ -21,6 +21,7 @@
 | SVGPathParser.swift | SVG path data → commands |
 
 ## Rules for this folder
+- The artwork here is not under the MIT license: see LICENSE-ARTWORK.md at the root.
 - design.md §16 names a `FlipShape`. The art is multi-colour, so it is a `Canvas` view (`FlipView`) instead of a single `Shape`.
 - Change the art in design/, then rerun the generator.
 
