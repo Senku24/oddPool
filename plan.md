@@ -442,7 +442,7 @@ Notes:
 | OB-03 | Hold-a-workout hint on Saved |
 | OB-04 | Pin done sheet with the widget steps |
 
-**Status (2026-12-22): P7-01 to P7-05 and OB-01 to OB-04 done in code, tests and Simulator. P7-06 and P7-07 are open: they need a real iPhone.**
+**Status (2026-12-22): P7-01 to P7-05 and OB-01 to OB-04 done in code, tests and Simulator. P7-06: signed, App Group provisioned and installed on an iPhone. The look of the widgets there and P7-07 are open.**
 
 - Seen working in the Simulator: pin → shared file → small widget in the gallery and on the Home Screen → tap opens Deck.
 - The Lock Screen, tinted and empty versions were only rendered to an image, not added to a Lock Screen.
@@ -483,9 +483,9 @@ Notes:
 | P9-01 ✅ | Final artwork in place, no placeholders |
 | P9-02 ✅ Simulator, iPhone pass open | Accessibility audit (VoiceOver, Dynamic Type up to AX5, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt targets) |
 | P9-03 ✅ Simulator, iPhone pass open | QA matrix (§10.3) |
-| P9-04 needs an iPhone | Performance: launch < 400 ms to first frame on recent devices, no dropped frames in lane animation |
+| P9-04 ✅ iPhone 18 Pro, iOS 27.2.1 | Performance: launch < 400 ms to first frame on recent devices, no dropped frames in lane animation |
 
-**Done 2026-12-22, in the Simulator only.**
+**Done 2026-12-22 in the Simulator, then partly on an iPhone (below).**
 
 **Fixed:**
 - VoiceOver: errors under a field are spoken as they appear; plans, rows, pools, pace and unit switches say "metres" and "yards", not letters.
@@ -508,7 +508,18 @@ Notes:
 | Airplane mode | No network code in the app, widgets or Core | Not run with the radio off |
 | Launch | Timed from inside a release build, iPhone SE Simulator | About 80 ms of our own work; first frames at about 0.5 s, of which about 0.23 s is before our code. `PerformanceTests` reports 2.3 s there because of its own overhead |
 
-**Still needs an iPhone:** launch time and dropped frames, VoiceOver by ear, haptics and the pull of the rope, contrast in bright light, the screen staying on in Deck, Lock Screen widgets. The iPhone Duo was not checked.
+**On the owner's iPhone 18 Pro, iOS 27.2.1 (2026-12-22):**
+
+| What | How | Result |
+| ---- | --- | ------ |
+| Install | Release build, signed; the App Group is in both the app and the widget | Installs, opens, no crash logs |
+| Launch | Instruments, release build, three launches, from the start of the app's process to its first frame | 72 to 89 ms |
+| Dropped frames | `PerformanceTests`, five runs each: lane animation, scrolling a workout, pulling the rope | None |
+| Tap areas, descriptions, traits | Apple's audit on 23 stops, standard text, dark mode | No issues |
+| Flows | First run, rope, pace, quick changes with a relaunch, Deck to the share sheet | Pass |
+| Landscape Deck | `ToughConditionsTests` | Not checked: the phone stayed upright, probably rotation lock |
+
+**Still needs a person with the iPhone:** VoiceOver by ear, haptics and the pull of the rope, contrast in bright light, the screen staying on in Deck, landscape Deck, widgets, Live Activity, the Email support button. The iPhone Duo was not checked.
 
 - iOS logs "Invalid frame dimension" when the number pad opens on Pace. It comes from the system's bar above the keyboard: without that bar it is gone. Nothing looks wrong, so the bar stays.
 - Checks: lint, 52 core tests, Release build with warnings as errors, 181 app unit tests (iPhone 18 Pro Simulator) and 24 UI tests (iPhone SE Simulator). In the full run 2 UI tests failed and both passed when run again: one still expected the old spoken pace, one was started by iOS without its test storage.
@@ -601,7 +612,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 ## 15 / Open questions for the owner
 
 1. **Design tool:** SVG/HTML mockups in-repo (recommended) or Figma?
-2. **Apple Developer team:** team ID received 2026-12-22 (kept out of the repo). Still open: registering the `in.paulnixon.oddpool` identifiers and App Group, which the first device build does.
+2. **Apple Developer team:** team ID received 2026-12-22 (kept out of the repo). The first device build registered the identifiers and the App Group on 2026-12-22.
 3. **Support + privacy pages:** where to host (e.g. GitHub Pages)? Needed before Phase 10.
 4. **iPad:** ship iPhone-only (brief says iPhone) or allow iPhone app on iPad? (Recommend iPhone-only for v1.)
 5. **Localization:** English only at launch, with locale-aware number parsing? (Recommend yes.)

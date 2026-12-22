@@ -1,8 +1,22 @@
 # OddPool
 
-Free, offline iPhone utility that adapts swim workouts to any pool length and shows which wall you finish at. Sunday-sports-comic style, mascot Flip, Home and Lock Screen widgets.
+A free, offline iPhone app that turns a swim workout written for one pool into whole lengths of the pool you have, and tells you which wall you finish at.
 
-**Status:** Phases 0–8 done in code and Simulator: every screen, widgets and the Live Activity. Next: Phase 9 (accessibility and QA) and checks on a real iPhone.
+> The plan says 8 × 50 m. Your pool is 20 m, so every 50 ends mid-pool. OddPool gives you two ways to swim it: **8 × 40 m** (keep the reps, 80 m short) or **10 × 40 m** (match the 400 m).
+
+Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https://oddpool.paulnixon.in/privacy.html) · [Support](https://oddpool.paulnixon.in/support.html)
+
+**Status:** version 0.1.0. Every screen, the widgets and the Live Activity are built and tested. It is not on the App Store yet. What is left is in [`plan.md`](plan.md), Phase 10.
+
+## What it does
+
+- **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to reps, distance or rest is shown.
+- **Deck:** one set at a time in large type, with the lane drawn and the wall you end at.
+- **Pace:** time per 100 and per length of your pool.
+- **Save, pin and share:** saved plans, Home and Lock Screen widgets, a Live Activity, and a picture of the workout to send.
+- **Private:** no accounts, ads, tracking or network calls, and no permissions asked. No third-party code.
+
+OddPool converts distances. It does not coach or claim an equal training effect.
 
 ## Start here
 
@@ -56,18 +70,18 @@ Every folder has a `context.md`. Read it before working in that folder.
 │   └── OddPoolCore/        Pure Swift domain + conversion engine (+ Tests)
 ├── OddPoolTests/           App unit tests
 ├── OddPoolUITests/         UI tests
-├── site/                   Website draft (static)
+├── site/                   Website (static), live at oddpool.paulnixon.in
 ├── Configs/                xcconfig files (signing values untracked)
 ├── scripts/                build / test / lint scripts
 └── docs/
     ├── decisions/          ADRs (deviations and key decisions)
     ├── data/               Persisted data schema docs
-    └── release/            Store metadata, privacy policy, support page
+    └── release/            Store metadata, privacy check, website launch
 ```
 
 ## Build
 
-**Requirements:** macOS with Xcode 26 or later (this Mac has Xcode 27.2) and an iOS Simulator runtime. The deployment target is iOS 17. There are no third-party dependencies. Simulator setup: [`docs/ios-simulator.md`](docs/ios-simulator.md).
+**Requirements:** macOS with Xcode 26 or later (built with Xcode 27.2) and an iOS Simulator runtime. The deployment target is iOS 17. There are no third-party dependencies. Simulator setup: [`docs/ios-simulator.md`](docs/ios-simulator.md).
 
 | Task | Command |
 | ---- | ------- |
@@ -75,6 +89,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 | App unit and UI tests | `scripts/test-app.sh` (or `scripts/test-app.sh "iPhone SE (3rd generation)"`) |
 | Build (Debug / Release) | `scripts/build.sh` / `scripts/build.sh Release` |
 | Lint (and format) | `scripts/lint.sh` (`scripts/lint.sh --fix`) |
+| Website | `python3 site/build.py --prelaunch`, then `python3 scripts/check-site.py --prelaunch` |
 | Open in Xcode | `open OddPool.xcodeproj` |
 
 ### Signing and App Group
@@ -87,3 +102,8 @@ Every folder has a `context.md`. Read it before working in that folder.
   - App Group: `group.in.paulnixon.oddpool`
 - If those identifiers are taken, override `ODDPOOL_BUNDLE_PREFIX` in `Local.xcconfig`.
 - Register the App Group for both the app and the widget in the developer account before testing on a device.
+- To run on your iPhone, turn on Developer Mode (Settings, Privacy & Security), connect it by cable, and choose it in Xcode.
+
+## License
+
+No license has been chosen, so all rights are reserved.

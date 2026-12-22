@@ -11,8 +11,7 @@ final class DeckShareTests: XCTestCase {
     /// outcome only; `ShareCardTests` checks our own exclusion.
     @MainActor
     func testShareSheetNeverOffersSaveImage() throws {
-        let app = XCUIApplication()
-        app.launch()
+        let app = TestStorage().launch()
         openSummary(in: app)
 
         let backToLastSet = app.buttons["Back to last set"]
@@ -35,17 +34,9 @@ final class DeckShareTests: XCTestCase {
 
     @MainActor
     private func openSummary(in app: XCUIApplication) {
-        // A running workout reopens Deck by itself.
-        if app.buttons["End workout"].waitForExistence(timeout: 3) {
-            app.buttons["End workout"].firstMatch.tap()
-            app.alerts.buttons["End workout"].firstMatch.tap()
-        }
-        let quick = app.buttons["Quick"].firstMatch
-        XCTAssertTrue(quick.waitForExistence(timeout: 10))
-        quick.tap()
-
-        let openDeck = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Open deck'")).firstMatch
-        for _ in 0..<5 where !openDeck.isHittable { app.swipeUp() }
+        app.pickKeepReps()
+        let openDeck = app.button(startingWith: "Open deck")
+        app.reveal(openDeck)
         openDeck.tap()
 
         let done = app.buttons["Done"]

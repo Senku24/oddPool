@@ -21,7 +21,7 @@
 | AppModel+Hints.swift | When each once-only hint is due and what retires it |
 | Hint.swift, HintCoordinator.swift | The four hints, and which were seen (`UserDefaults`) |
 | WidgetModel.swift | Keeps the widget's snapshot in step with the pinned plan |
-| LaunchStorage.swift | Where files go; Debug builds let UI tests ask for storage of their own |
+| LaunchStorage.swift | Where files go; Debug builds let UI tests ask for storage of their own (on an iPhone, inside the app) |
 | DeckCover.swift | Shows Deck full screen, over an open Convert sheet too |
 | PinDone.swift, PinDoneSheet.swift | The sheet after a pin: widget preview and how to add it |
 | DeckModel.swift, DeckSession.swift | Place in the workout, resume, saved position, keeping the screen on, Live Activity updates |
