@@ -21,19 +21,17 @@ struct ScreenTour {
         app.pickKeepReps()
         settle()
         try stop("02 Quick, picked")
-        app.reveal(app.buttons["Save plan"])
+        for _ in 0..<3 { app.swipeUp() }
+        app.reveal(app.buttons["Add a set"])
         try stop("03 Quick, bottom")
-        app.buttons["Save plan"].tap()
-        let pin = app.buttons["Pin plan"]
-        XCTAssertTrue(pin.waitForExistence(timeout: 10))
-        app.reveal(pin)
-        pin.tap()
-        XCTAssertTrue(app.staticTexts["Pinned to widgets"].waitForExistence(timeout: 10))
+        app.savePlan()
+        app.pinPlan("Sample workout")
         settle()
         try stop("04 Pin done")
         app.reveal(app.buttons["Done"].firstMatch)
         app.buttons["Done"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Pinned to widgets"].waitForNonExistence(timeout: 5))
+        app.tabBars.buttons["Convert"].tap()
     }
 
     private func visitSetEditor(_ stop: (String) throws -> Void) throws {
@@ -77,12 +75,17 @@ struct ScreenTour {
         try stop("11 Workout")
         // To the end: before that, the button can be behind the bottom bar.
         for _ in 0..<3 { app.swipeUp() }
-        app.reveal(app.button(startingWith: "Open deck"))
+        app.reveal(app.buttons["Swim"])
         try stop("12 Workout, bottom")
     }
 
     private func visitDeck(_ stop: (String) throws -> Void) throws {
-        app.button(startingWith: "Open deck").tap()
+        app.buttons["Swim"].tap()
+        let start = app.buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        settle()
+        try stop("13 Deck, ready")
+        start.tap()
         XCTAssertTrue(app.buttons["End workout"].waitForExistence(timeout: 5))
         settle()
         try stop("13 Deck")

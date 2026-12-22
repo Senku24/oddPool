@@ -27,6 +27,14 @@ extension AppModel {
         selectedTab = .convert
     }
 
+    /// Starts an empty workout in the same pool. The Quick set and saved plans stay.
+    func newWorkout() {
+        let hadSets = !convert.workout.rows.isEmpty
+        replaceDraft(with: convert.draft.startingNewWorkout(), message: String(localized: "draft.loaded.new"))
+        // Nothing was replaced, so there is nothing to undo.
+        if !hadSets { toast = nil }
+    }
+
     /// Opens a saved plan's rows as a new draft; the plan itself stays as it is.
     func editCopy(of plan: SavedPlan) {
         replaceDraft(

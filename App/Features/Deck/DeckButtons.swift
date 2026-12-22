@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Previous set and Next set (Done on the last one), 56 pt, always on screen.
+/// Start workout at first; then Previous set and Next set (Done on the last one). 56 pt, always on screen.
 struct DeckButtons: View {
     let deck: DeckModel
     let session: DeckSession
@@ -10,12 +10,12 @@ struct DeckButtons: View {
     var body: some View {
         ViewThatFits(in: .horizontal) {
             HStack(spacing: Space.gutter) {
-                previous.fixedSize(horizontal: true, vertical: false)
-                next
+                if session.isStarted { previous.fixedSize(horizontal: true, vertical: false) }
+                forward
             }
             VStack(spacing: Space.gutter) {
-                next
-                previous
+                forward
+                if session.isStarted { previous }
             }
         }
     }
@@ -27,8 +27,14 @@ struct DeckButtons: View {
             .accessibilityLabel(Text("deck.back"))
     }
 
-    private var next: some View {
-        Button(session.isLast ? "action.done" : "deck.nextSet", action: deck.next)
-            .buttonStyle(ComicButtonStyle())
+    /// One button throughout, so VoiceOver's focus stays on it when it changes.
+    private var forward: some View {
+        Button(forwardTitle) { if session.isStarted { deck.next() } else { deck.start() } }
+            .buttonStyle(ComicButtonStyle(kind: session.isStarted ? .primary : .go))
+    }
+
+    private var forwardTitle: LocalizedStringKey {
+        guard session.isStarted else { return "deck.start" }
+        return session.isLast ? "action.done" : "deck.nextSet"
     }
 }

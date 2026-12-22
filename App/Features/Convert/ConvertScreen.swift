@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// The Convert tab: Quick and Workout modes, with Add a set and Save plan at the bottom.
+/// The Convert tab: Quick and Workout modes, with Swim and Share at the bottom.
 struct ConvertScreen<PoolsSheet: View>: View {
     let app: AppModel
     @Binding var isShowingSettings: Bool
@@ -25,7 +25,7 @@ struct ConvertScreen<PoolsSheet: View>: View {
                     ToastHost(app: app)
                     // At accessibility text sizes the actions scroll with the content instead of covering it.
                     if !dynamicTypeSize.isAccessibilitySize {
-                        ConvertBottomBar(app: app, text: text, sheet: $sheet)
+                        ConvertBottomBar(app: app, text: text)
                     }
                 }
                 .padding(.horizontal, Space.margin)
@@ -38,6 +38,7 @@ struct ConvertScreen<PoolsSheet: View>: View {
             .navigationTitle("tab.convert")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) { ConvertMenu(app: app, text: text) }
                 ToolbarItem(placement: .principal) { modePicker }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("settings.title", systemImage: "gearshape") { isShowingSettings = true }
@@ -73,13 +74,14 @@ struct ConvertScreen<PoolsSheet: View>: View {
                 title: "action.addSet",
                 draft: SetDraft(
                     newSetIn: convert.workout.rows.last?.set.unit ?? app.preferences.defaultUnit, locale: locale),
-                context: workoutContext
+                context: workoutContext(startWall: convert.workout.startWall(of: nil))
             ) { label, set in
                 convert.editWorkout { $0.append(WorkoutRow(label: label, set: set)) }
             }
         case .row(let row):
             SetEditor(
-                title: "editor.title", draft: SetDraft(row: row, locale: locale), context: workoutContext,
+                title: "editor.title", draft: SetDraft(row: row, locale: locale),
+                context: workoutContext(startWall: convert.workout.startWall(of: row.id)),
                 onSave: { label, set in
                     convert.editWorkout { $0.update(WorkoutRow(id: row.id, label: label, set: set)) }
                 },
@@ -89,8 +91,9 @@ struct ConvertScreen<PoolsSheet: View>: View {
         }
     }
 
-    private var workoutContext: SetEditorContext {
+    private func workoutContext(startWall: Wall) -> SetEditorContext {
         .workout(
-            pool: convert.pool, strategy: convert.workout.strategy, returnAfterEachRep: convert.returnAfterEachRep)
+            pool: convert.pool, strategy: convert.workout.strategy, returnAfterEachRep: convert.returnAfterEachRep,
+            startWall: startWall)
     }
 }

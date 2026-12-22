@@ -18,7 +18,7 @@ Options considered:
 - (c) **The current Deck set**, moved one set at a time with a single "Next set" button. **Chosen.**
 
 ## Decision
-- While Deck is open, the app starts one Live Activity for that workout. A Settings toggle, "Show workout on Lock Screen", is on by default.
+- From "Start workout" in Deck, the app shows one Live Activity for that workout (until ADR 0007 it started when Deck opened). A Settings toggle, "Show workout on Lock Screen", is on by default.
 - **Content:**
   - Set label, set number ("Set 2/5"), the converted set ("10 × 40 m") and lengths per rep.
   - The wall the set ends at, the next set, and "30 of 60 lengths done", which counts finished sets only.
@@ -26,7 +26,7 @@ Options considered:
   - No timers, no pace, no saved pool name, no notes. The done summary gives the pool length ("in a 20 m pool"). "Hide set names there" replaces labels with "Set 2"; whether it should be on by default is an open owner decision.
 - **Interaction:** one button, "Next set" ("Done" on the last set), built as a `LiveActivityIntent`. It runs in the app's process, so the app stays the only writer of saved data. Tapping anywhere else opens Deck at the current set.
 - **Lifecycle:**
-  - Starts when Deck opens. Updates only on Next set or Previous set.
+  - Starts on "Start workout" (ADR 0007). Updates only on Next set or Previous set.
   - Locking the phone or switching apps does not end it. Settings says so.
   - Done ends it with a "Workout done" summary on the Lock Screen that clears after 15 minutes. "Back to last set" in Deck reverses Done and restarts the activity at the last set.
   - End workout ends it at once, with no summary. Deck remembers the set and offers "Pick up where you left off?" next time.

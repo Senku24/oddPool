@@ -1,8 +1,8 @@
 import OddPoolCore
 import SwiftUI
 
-/// The strategy area under the lane (design.md §8): an exact fit; or both strategies side by side, before
-/// and after the pick, with what the picked one changes underneath.
+/// The strategy area under the lane (design.md §8): one result when there is nothing to choose; or both
+/// strategies side by side, before and after the pick, with what the picked one changes underneath.
 struct StrategySection<Hint: View>: View {
     let model: QuickConvertModel
     let result: QuickConvertResult
@@ -19,7 +19,7 @@ struct StrategySection<Hint: View>: View {
             if offersBoth {
                 pair
                 if let selected = model.selected {
-                    StrategyChangesPanel(copy: StrategyCopy(converted: selected, text: text))
+                    StrategyChangesPanel(copy: copy(selected))
                     hint
                 } else {
                     Text("convert.pick.hint")
@@ -28,14 +28,10 @@ struct StrategySection<Hint: View>: View {
                         .frame(maxWidth: .infinity)
                 }
             } else if let selected = model.selected {
-                SelectedStrategyPanel(
-                    copy: StrategyCopy(converted: selected, text: text), isExactFit: result.fitsExactly)
+                SelectedStrategyPanel(copy: copy(selected, heading: result.settledHeading))
                 hint
             } else {
                 panel(.keepReps)
-                if result.strategiesAgree {
-                    Text("strategy.agree").oddFont(.callout).foregroundStyle(Palette.textSecondary)
-                }
             }
             if result.matchUnavailable {
                 MatchUnavailableNotice(
@@ -64,15 +60,19 @@ struct StrategySection<Hint: View>: View {
 
     private func panel(_ strategy: Strategy) -> some View {
         StrategySquarePanel(
-            copy: StrategyCopy(converted: result.converted(for: strategy), text: text),
+            copy: copy(result.converted(for: strategy)),
             isSelected: offersBoth && model.choice == strategy
         ) { choose(strategy) }
+    }
+
+    private func copy(_ converted: ConvertedSet, heading: String? = nil) -> StrategyCopy {
+        StrategyCopy(converted: converted, pool: model.pool, heading: heading, text: text)
     }
 
     private func choose(_ strategy: Strategy) {
         let policy = MotionPolicy(reduceMotion: reduceMotion, reducedEffects: reducedEffects)
         withAnimation(policy.animation(Motion.strategyChange)) { model.choose(strategy) }
         let converted = result.converted(for: strategy)
-        AccessibilityNotification.Announcement(StrategyCopy(converted: converted, text: text).announcement).post()
+        AccessibilityNotification.Announcement(copy(converted).announcement).post()
     }
 }

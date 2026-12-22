@@ -74,4 +74,24 @@ struct DeckCopyTests {
         #expect(card.facts.first { $0.id == .rest }?.value == "None")
         #expect(card.spoken.contains("no rest"))
     }
+
+    @Test("In a yard pool, Deck and the summary say yards to swim and metres as planned")
+    func poolUnit() throws {
+        let plan = try DeckFixtures.yardPoolPlan()
+        let card = try #require(DeckCardCopy(session: DeckSession(plan: plan), text: text))
+        #expect(card.facts.first?.value == "100\u{00A0}yd" && card.plan == "Changed from 8 × 100\u{00A0}m")
+        #expect(card.spoken.contains("changed from 8 times 100 metres. 8 reps of 4 lengths, 100 yards each"))
+        let change = SummaryCopy(plan: plan, sets: plan.sets, text: text).changes[0]
+        #expect(change.from == "8 × 100\u{00A0}m" && change.to == "8 × 100\u{00A0}yd")
+        #expect(change.badges == ["Each rep 8.56\u{00A0}m shorter"])
+        #expect(change.spoken.hasPrefix("Free, was 8 times 100 metres, now 8 times 100 yards"))
+    }
+
+    @Test("A saved plan in a yard pool names yards swum and metres planned")
+    func savedPoolUnit() throws {
+        #expect(
+            PlanSpeech.totals(of: try DeckFixtures.yardPoolPlan(), text: text) == [
+                "Pool, 25 yards", "40 lengths", "Swim 1,000 yards", "Planned 1,000 metres", "ends at the start wall",
+            ])
+    }
 }

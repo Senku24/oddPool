@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The 56 pt comic button (design.md §5): Cap for the primary action, green to open Deck, surface for
+/// The 56 pt comic button (design.md §5): Cap for the primary action, green to swim (opens Deck), surface for
 /// secondary.
 struct ComicButtonStyle: ButtonStyle {
     enum Kind {
@@ -13,6 +13,7 @@ struct ComicButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            .labelStyle(ComicLabelStyle())
             .oddFont(.bodyStrong)
             // Off, every kind sits on the plain surface, which is dark in dark mode.
             .foregroundStyle(kind == .secondary || !isEnabled ? Palette.text : Palette.onFill)

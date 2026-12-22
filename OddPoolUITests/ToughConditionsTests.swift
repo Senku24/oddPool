@@ -32,10 +32,7 @@ final class ToughConditionsTests: XCTestCase {
     func testDeckOnItsSide() throws {
         let app = TestStorage().launch()
         app.pickKeepReps()
-        let deck = app.button(startingWith: "Open deck")
-        app.reveal(deck)
-        deck.tap()
-        XCTAssertTrue(app.buttons["End workout"].waitForExistence(timeout: 5))
+        app.swim()
         XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
         let done = app.buttons["Done"]
@@ -104,12 +101,12 @@ final class ToughConditionsTests: XCTestCase {
         let storage = TestStorage()
         let app = storage.launch()
         app.pickKeepReps()
-        XCTAssertTrue(app.buttons["Save plan"].wait(for: \.isEnabled, toEqual: true, timeout: 5))
+        XCTAssertTrue(app.buttons["Swim"].wait(for: \.isEnabled, toEqual: true, timeout: 5))
         try FileManager.default.createDirectory(at: storage.directory, withIntermediateDirectories: true)
         let path = storage.directory.path
         try FileManager.default.setAttributes([.posixPermissions: 0o555], ofItemAtPath: path)
         addTeardownBlock { try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: path) }
-        app.buttons["Save plan"].tap()
+        app.savePlan()
         app.tabBars.buttons["Saved"].tap()
         let retry = app.buttons["Try again"]
         XCTAssertTrue(retry.waitForExistence(timeout: 5))

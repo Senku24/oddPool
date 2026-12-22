@@ -40,7 +40,7 @@ struct WorkoutRowCell: View {
             Text(copy.title).oddFont(.bodyStrong)
             Group {
                 Text(copy.detail)
-                Text(copy.lengths)
+                Text(copy.distance)
             }
             .oddFont(.caption)
             .foregroundStyle(Palette.textSecondary)

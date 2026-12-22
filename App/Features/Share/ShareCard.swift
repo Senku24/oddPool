@@ -49,7 +49,7 @@ struct ShareCard: Equatable {
     let spoken: String
 
     init(plan: SavedPlan, text: DistanceText) {
-        let unit = plan.totalsUnit
+        let unit = plan.pool.unit
         title = plan.title
         pool = String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))")
         distance = text.short(plan.actualDistance, in: unit)
@@ -61,7 +61,7 @@ struct ShareCard: Equatable {
 
         let sets = plan.sets
         let changed = sets.count(where: \.isChanged)
-        let planned = String(localized: "card.planned \(text.short(plan.plannedDistance, in: unit))")
+        let planned = String(localized: "card.planned \(text.short(plan.plannedDistance, in: plan.plannedUnit))")
         let changes =
             changed == 0 ? String(localized: "card.noneChanged") : String(localized: "card.setsChanged \(changed)")
         let totals = Totals(
@@ -83,7 +83,7 @@ struct ShareCard: Equatable {
     }
 
     private static func row(_ set: PlanSet, text: DistanceText) -> Row {
-        let unit = set.source.unit
+        let unit = set.poolUnit
         let locale = text.locale
         let rest = set.restSeconds
         return Row(

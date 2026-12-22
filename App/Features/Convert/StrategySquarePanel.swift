@@ -11,7 +11,7 @@ struct StrategySquarePanel: View {
             VStack(alignment: .leading, spacing: Space.rhythm) {
                 Text(copy.title).oddFont(.bodyStrong)
                 StrategyFigure(copy: copy, style: .panelHero)
-                Text(copy.lengthsEach).oddFont(.callout)
+                Text(copy.distanceEach).oddFont(.callout)
                     .foregroundStyle(isSelected ? Palette.onFill : Palette.textSecondary)
                 Text(copy.finishWall == .start ? "wall.arrow.start" : "wall.arrow.far").oddFont(.callout)
                 FlowLayout(spacing: Space.rhythm) {

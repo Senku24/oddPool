@@ -53,6 +53,7 @@ struct QuickConvertModelTests {
         let result = try #require(model.result)
         #expect(result.matchUnavailable)
         #expect(result.keep.lengthsPerRep == 1)
+        #expect(model.selected == nil, "The one result differs a lot from the plan, so it waits for a tap")
         #expect(result.keep.warnings.contains(.largeChange))
     }
 
@@ -62,6 +63,8 @@ struct QuickConvertModelTests {
         let model = QuickConvertModel(
             pool: try ConvertFixtures.pool(20), set: try ConvertFixtures.set(reps: 1, metres: 45))
         #expect(model.result?.strategiesAgree == true)
+        #expect(model.choice == nil && model.selected == model.result?.keep, "Nothing to choose")
+        #expect(model.canSave && model.result?.settledHeading == "Both strategies agree")
     }
 
     @Test("Changing an input clears the sample flag, keeps the pick and restarts the lane")

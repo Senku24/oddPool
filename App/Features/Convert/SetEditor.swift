@@ -39,10 +39,10 @@ struct SetEditor: View {
                     }
                 }
                 numbers
-                if case .workout(let pool, let strategy, let returns) = context {
+                if case .workout(let pool, let strategy, let returns, let startWall) = context {
                     SetStrategySection(
                         set: draft.validate().set, pool: pool, workoutStrategy: strategy, returnAfterEachRep: returns,
-                        text: DistanceText(locale: locale), override: $draft.strategyOverride)
+                        startWall: startWall, text: DistanceText(locale: locale), override: $draft.strategyOverride)
                 }
                 actions
             }

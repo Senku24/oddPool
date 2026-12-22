@@ -50,6 +50,13 @@ extension ConvertDraft {
             pool: try SampleWorkout.pool(), returnAfterEachRep: false)
     }
 
+    /// This draft with an empty workout in the same pool, with the same strategy and return setting.
+    func startingNewWorkout() -> ConvertDraft {
+        replacingWorkout(
+            with: Workout(rows: [], strategy: workout.strategy, isSample: false), pool: pool,
+            returnAfterEachRep: returnAfterEachRep)
+    }
+
     /// This draft with a saved plan's rows and settings as a new, unsaved workout.
     func loadingCopy(of plan: SavedPlan) -> ConvertDraft {
         replacingWorkout(

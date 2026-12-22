@@ -33,6 +33,7 @@ struct DeckModelTests {
     func walkThrough() async {
         let deck = await model()
         deck.open(plan)
+        deck.start()
         for index in 1...4 {
             deck.next()
             #expect(deck.session?.index == index)
@@ -49,10 +50,33 @@ struct DeckModelTests {
         #expect(host.events == [.show(set: 1), .show(set: 2), .show(set: 3), .show(set: 4), .show(set: 5), .finish])
     }
 
+    @Test("Opening shows the first set and touches nothing on the Lock Screen until Start workout")
+    func opensAsAPreview() async {
+        let deck = await model()
+        deck.open(plan)
+        #expect(deck.session?.current?.position == 1 && deck.session?.isStarted == false)
+        #expect(deck.session?.isSwimming == false, "So closing asks nothing")
+        deck.next()
+        deck.finishSet(1, of: plan.id)
+        deck.updateActivity()
+        #expect(deck.session?.index == 0, "Sets move only once started")
+        deck.close()
+        await deck.finishWriting()
+        #expect(deck.session == nil && host.events.isEmpty)
+        #expect(await store.deckPositions == DeckPositions())
+
+        deck.open(plan)
+        deck.start()
+        deck.start()
+        await deck.finishWriting()
+        #expect(deck.session?.isSwimming == true && host.events == [.show(set: 1)])
+    }
+
     @Test("Back to last set reopens set 5 and restarts the Live Activity")
     func undoDone() async {
         let deck = await model()
         deck.open(plan)
+        deck.start()
         for _ in 1...5 { deck.next() }
         deck.previous()
         #expect(deck.session?.isDone == false && deck.session?.index == 4)
@@ -65,6 +89,7 @@ struct DeckModelTests {
     func resume() async {
         let deck = await model()
         deck.open(plan)
+        deck.start()
         deck.next()
         deck.next()
         deck.close()
@@ -77,6 +102,11 @@ struct DeckModelTests {
         #expect(relaunched.session?.index == 0 && relaunched.resumeIndex == 2)
         relaunched.resume()
         #expect(relaunched.session?.index == 2 && relaunched.resumeIndex == nil)
+        #expect(relaunched.session?.isStarted == false)
+        let events = host.events
+        relaunched.start()
+        await relaunched.finishWriting()
+        #expect(host.events == events + [.show(set: 3)])
     }
 
     @Test("Start over forgets the old place")
@@ -87,12 +117,13 @@ struct DeckModelTests {
         let deck = await model(store: store)
         deck.open(plan)
         await deck.finishWriting()
-        #expect(host.events.isEmpty, "Nothing on the Lock Screen until the question is answered")
+        deck.start()
+        #expect(deck.session?.isStarted == false, "The question comes first")
         deck.startOver()
         #expect(deck.session?.index == 0 && deck.resumeIndex == nil)
         await deck.finishWriting()
         #expect(await store.deckPositions == DeckPositions())
-        #expect(host.events == [.show(set: 1)])
+        #expect(host.events.isEmpty)
     }
 
     @Test("A place outside the workout is not offered")
@@ -108,6 +139,7 @@ struct DeckModelTests {
     func staleTap() async {
         let deck = await model()
         deck.open(plan)
+        deck.start()
         deck.finishSet(1, of: plan.id)
         deck.finishSet(1, of: plan.id)
         #expect(deck.session?.index == 1)
@@ -119,6 +151,7 @@ struct DeckModelTests {
     func closeSummary() async {
         let deck = await model()
         deck.open(plan)
+        deck.start()
         for _ in 1...5 { deck.next() }
         deck.close()
         await deck.finishWriting()
@@ -129,6 +162,7 @@ struct DeckModelTests {
     func settingOff() async {
         let off = await model(preferences: WorkoutActivityPreferences(isShown: false))
         off.open(plan)
+        off.start()
         off.next()
         await off.finishWriting()
         #expect(!host.events.contains { $0 != .clear })
@@ -139,6 +173,7 @@ struct DeckModelTests {
         let deck = await model()
         await store.setFailsWrites(true)
         deck.open(plan)
+        deck.start()
         deck.next()
         await deck.finishWriting()
         #expect(deck.writeFailed)
@@ -153,6 +188,7 @@ struct DeckModelTests {
         host.running = RunningWorkoutActivity(workoutId: plan.id, setNumber: 3, isStale: false)
         let deck = await model()
         await deck.restoreRunning { [plan] id in id == plan.id ? plan : nil }
+        #expect(deck.session?.isStarted == true)
         #expect(deck.session?.index == 2 && !host.events.contains(.clear))
 
         host.running = RunningWorkoutActivity(workoutId: plan.id, setNumber: 3, isStale: true)
@@ -172,11 +208,15 @@ struct DeckModelTests {
         #expect(host.events == [.clear])
     }
 
-    @Test("The screen stays on while a set is showing, and not on the summary, an overview or after closing")
+    @Test(
+        "The screen stays on while a set is showing, and not before Start, on the summary, an overview or after closing"
+    )
     func screenStaysOn() async {
         let deck = await model()
         #expect(!deck.keepsScreenOn)
         deck.open(plan)
+        #expect(!deck.keepsScreenOn)
+        deck.start()
         #expect(deck.keepsScreenOn)
         for _ in 1...5 { deck.next() }
         #expect(!deck.keepsScreenOn)
