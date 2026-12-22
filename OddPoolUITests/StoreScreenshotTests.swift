@@ -29,10 +29,7 @@ final class StoreScreenshotTests: XCTestCase {
         hideHint(in: app)
         take("03-walls")
 
-        for _ in 0..<3 { app.swipeUp() }
-        let deck = app.button(startingWith: "Open deck")
-        app.reveal(deck)
-        deck.tap()
+        app.swim()
         XCTAssertTrue(app.buttons["Next set"].waitForExistence(timeout: 5))
         XCUIDevice.shared.appearance = .dark
         defer { XCUIDevice.shared.appearance = .light }

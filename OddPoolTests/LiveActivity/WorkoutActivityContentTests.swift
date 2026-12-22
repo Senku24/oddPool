@@ -93,4 +93,22 @@ struct WorkoutActivityContentTests {
         let attributes = WorkoutActivityContent.attributes(for: plan, text: text)
         #expect(attributes.totalDistance == "1,000" && attributes.totalUnit == "yd")
     }
+
+    @Test(
+        "A very long name is shortened, so ActivityKit's 4 KB limit never leaves an old set on the Lock Screen",
+        arguments: ["8 × 50 easy, then ", "🏊🏽‍♀️", "\"\\", "e\u{0301}\u{0302}\u{0303}\u{0304}"])
+    func longNames(piece: String) throws {
+        let name = String(repeating: piece, count: 2000)
+        let plan = try SavedPlan(
+            title: "Long", pool: ConvertFixtures.pool(20),
+            rows: (0..<3).map { _ in WorkoutRow(label: name, set: try ConvertFixtures.set(reps: 8, metres: 50)) },
+            strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
+        let state = WorkoutActivityContent.state(
+            for: DeckSession(plan: plan, index: 1), hidesSetNames: false, text: text)
+        let attributes = WorkoutActivityContent.attributes(for: plan, text: text)
+        #expect(try JSONEncoder().encode(state).count + JSONEncoder().encode(attributes).count < 4096)
+        let shown = try #require(state.current?.name)
+        #expect(shown.hasSuffix("…") && name.hasPrefix(shown.dropLast()))
+        #expect(plan.sets[0].label == plan.sourceRows[0].label, "The workout itself keeps the whole name")
+    }
 }

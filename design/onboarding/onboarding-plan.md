@@ -56,6 +56,8 @@ Principle: every step is a normal screen of the app. Nothing is modal, nothing i
 
 ### 3.1 Step by step (cold start to first saved plan)
 
+Steps 7, 9 and 10 updated 2026-12-23 for ADR 0007. The flow of the whole app is in `docs/user-flow.md`.
+
 | # | Moment | On screen | User does | App says (existing keys unless marked NEW) | Motion and Reduce Motion |
 | - | ------ | --------- | --------- | ------------------------------------------ | ------------------------ |
 | 0 | Launch | Launch screen, identical to Convert's first frame, no text (design.md §17) | Nothing | None | Static. No splash. |
@@ -65,14 +67,14 @@ Principle: every step is a normal screen of the app. Nothing is modal, nothing i
 | 4 | Compare (optional) | Taps "Switch to Match distance" row; the panel updates, the original set is unchanged | Taps the switch row | None; the visible switch row is the affordance | `strategyChange`; changed values outlined |
 | 5 | Make it theirs | Tap hero opens the set editor sheet; tap pool chip opens Pools sheet. `SAMPLE` sticker clears on first edit; H1 retires | Enters own numbers or pool | Existing editor and Pools strings | Sheet transitions are system |
 | 6 | Own result with Far finish (maybe) | Lane title reads "Set ends at Far" for the first time; hint H2 appears (PROPOSAL) | Reads | `hint.walls` **NEW** | Same fade |
-| 7 | Save | Taps "Save plan" | Taps once | `action.savePlan`, `saved.stamp` | `stamp` 220 ms, ~1.4 s, one success haptic. Reduce Motion: static check, same haptic. |
+| 7 | Save | Opens "…" and taps "Save plan" | Two taps | `action.savePlan`, `saved.stamp` | `stamp` 220 ms, ~1.4 s, one success haptic. Reduce Motion: static check, same haptic. |
 | 8 | Saved tab | First saved row under "Recent". H3 appears under the list (PROPOSAL) | Opens Saved | `saved.title`, `hint.savedMenu` **NEW** | Fade, as above |
-| 9 | Pin (optional) | "Pin plan" or long-press "Pin to widgets"; changed-reps confirm if reps changed, then "Replace your pinned plan?" only if one exists | Confirms | `pin.stamp`, `pin.done.title`, `pin.done.step1/2/3` shown **only the first time** (PROPOSAL H4) | `stamp` as above |
-| 10 | Deck (optional) | Full-screen Deck, first card note "Check the plan on dry land first." | Opens Deck | `deck.firstNote` (existing, always shown on card 1; it is a safety note, not a tutorial) | `deckNext` 180 ms; Reduce Motion cross-fade |
+| 9 | Pin (optional) | In Saved: "…" or long-press, "Pin plan"; changed-reps confirm if reps changed, then "Replace your pinned plan?" only if one exists | Confirms | `pin.stamp`, `pin.done.title`, `pin.done.step1/2/3` shown **only the first time** (H4) | `stamp` as above |
+| 10 | Deck (optional; "Swim" works from step 2 on, no save) | Full-screen Deck as a look, with "Check the plan on dry land first." until "Start workout" | Taps Swim, then Start workout | `action.swim`, `deck.firstNote`, `deck.start` | `deckNext` 180 ms; Reduce Motion cross-fade |
 
 Notes:
 - **Sample-to-own-data is the real onboarding gap.** The sample is correct but not the swimmer's pool. H1 exists only to say "that was the sample; tap the target or the pool to use yours."
-- **Quick conversion needs no Save** (app.md §03). "Swim it now, no save" and "Add a set" stay visible, so nothing in the hint chain pushes the swimmer to save.
+- **Quick conversion needs no Save** (app.md §03). Swim, Share and "Add a set" stay visible, so nothing in the hint chain pushes the swimmer to save.
 - **Empty Saved on first visit** (before any save): the existing empty state ("Nothing saved yet", "Saved workouts stay on this phone", "Try a 20 m pool"). That button returns to Convert and selects the sample. If the draft is still the untouched sample, no Undo toast appears (design.md §8 draft-safety rule applies only to edited drafts).
 - **Pace tab first visit:** existing empty state only; no hint.
 - **No permission prompts, no account, no ratings prompt, no tutorial video, no "What's new".**

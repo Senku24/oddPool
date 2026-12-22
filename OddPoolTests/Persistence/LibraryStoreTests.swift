@@ -188,4 +188,15 @@ struct LibraryStoreTests {
         #expect(old != current)
         #expect(try SchemaMigrator().decode(ConvertDraft.self, from: Data(old.utf8)) == draft)
     }
+
+    @Test("A plan whose finish wall does not follow from its lengths is refused, never shown")
+    func wrongWall() throws {
+        let data = try JSONEncoder.store.encode(plan("Saturday"))
+        let text = String(decoding: data, as: UTF8.self)
+        for (wall, other) in [("start", "far"), ("far", "start")] {
+            let range = try #require(text.range(of: "\"finishWall\":\"\(wall)\""))
+            let wrong = text.replacingCharacters(in: range, with: "\"finishWall\":\"\(other)\"")
+            #expect(throws: DecodingError.self) { try JSONDecoder.store.decode(SavedPlan.self, from: Data(wrong.utf8)) }
+        }
+    }
 }

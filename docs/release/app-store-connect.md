@@ -104,16 +104,16 @@ Use number 5 only after the widget works on your iPhone. From April 2027 Apple a
 
 ## Hands-on checks before the upload
 
-On the iPhone, with the 1.0.0 build:
+On the iPhone, with a build made after P10-08 and P10-11 (an older 1.0.0 build has other buttons):
 1. Settings, Email support opens a new email.
 2. The rope ticks under your finger when you pull it.
-3. The screen stays on in Deck for longer than your auto-lock time.
+3. After Swim and Start workout, the screen stays on for longer than your auto-lock time.
 4. Deck turns sideways with rotation lock off.
-5. Lock Screen and Dynamic Island show the set. Next set works from the Lock Screen.
-6. The Home Screen and Lock Screen widgets show the pinned plan and open it.
-7. VoiceOver: convert the sample, save it, open Deck.
+5. After Start workout, the Lock Screen and Dynamic Island show the set. Next set works from the Lock Screen. Before it, nothing shows there.
+6. Pin a plan in Saved. The Home Screen and Lock Screen widgets show the pinned plan and open it.
+7. VoiceOver: convert the sample, save it from "…", then Swim and Start workout.
 8. Deck is readable in bright light.
 
 ## The archive
 
-Built on 2026-12-22 with Xcode 27.2: version 1.0.0, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, no warnings from our code. It is a rehearsal and was not kept, because the uploaded one must come from the final commit. It was signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.
+Built on 2026-12-22 with Xcode 27.2: version 1.0.0, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, no warnings from our code. That was before P10-08 and P10-11. It is a rehearsal and was not kept, because the uploaded one must come from the final commit. It was signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.

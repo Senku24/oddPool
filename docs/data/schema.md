@@ -60,8 +60,9 @@ The App Group container holds one more file, `widget-snapshot.json`, below.
 | `confirmedResults` | One per row, same order: `rowId`, `reps`, `lengthsPerRep`, `actual` (Distance), `finishWall` |
 | `notes?` | Reserved. No screen writes it yet |
 
-A plan is rejected on load, and the file set aside, unless each `rowId` matches its row and
-`actual` = reps × lengthsPerRep × pool length.
+A plan is rejected on load, and the file set aside, unless each `rowId` matches its row,
+`actual` = reps × lengthsPerRep × pool length, and each `finishWall` follows from the lengths swum
+so far, starting at Start.
 
 ```json
 {
@@ -88,7 +89,7 @@ A plan is rejected on load, and the file set aside, unless each `rowId` matches 
 | `schemaVersion` | 2 |
 | `mode` | `"quick"` or `"workout"` |
 | `pool`, `returnAfterEachRep` | Shared by both modes |
-| `isEdited` | True after the first change, so replacing the draft offers Undo |
+| `isEdited` | True after the first change to a set, the pool or Return, so replacing the draft offers Undo |
 | `quick` | `row`, `choice?` (strategy picked), `isSample`, `savedPlanId?` |
 | `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?`, `title?` (name of the plan this is a copy of) |
 

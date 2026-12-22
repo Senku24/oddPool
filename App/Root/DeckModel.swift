@@ -9,6 +9,8 @@ final class DeckModel {
     private(set) var session: DeckSession?
     /// Set while Deck asks "Pick up where you left off?" (0-based).
     private(set) var resumeIndex: Int?
+    /// The workout finished last, as it was swum. An unsaved one may have changed on Convert since.
+    private(set) var finishedPlan: SavedPlan?
     /// The DONE stamp.
     private(set) var isStampShown = false
     private(set) var writeFailed = false
@@ -95,6 +97,7 @@ final class DeckModel {
         session?.advance()
         moved()
         if session?.isDone == true {
+            finishedPlan = session?.plan
             isStampShown = true
             haptics.success()
         }
@@ -158,7 +161,7 @@ final class DeckModel {
 
     /// Erase all data: forgets every place and clears the Lock Screen. The store deletes the file.
     func erase() async {
-        (session, resumeIndex, isStampShown, writeFailed) = (nil, nil, false, false)
+        (session, resumeIndex, finishedPlan, isStampShown, writeFailed) = (nil, nil, nil, false, false)
         positions = DeckPositions()
         changeActivity { await $0.clear() }
         await finishWriting()

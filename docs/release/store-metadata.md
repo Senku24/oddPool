@@ -233,18 +233,18 @@ OddPool changes a swim workout so that every rep ends at a wall of the pool you 
 A QUICK LOOK (about one minute)
 1. Open the app. It starts on a sample: 8 x 50 m in a 20 m pool, where each 50 ends mid-pool.
 2. Tap "Match distance". The set becomes 10 x 40 m, and the picture shows where you finish.
-3. Tap "Save plan", then "Pin plan". If a message lists the changed rep counts, tap "Pin plan" again.
-4. Tap Done. The plan is now in the Saved tab.
+3. Tap "..." at the top left, then "Save plan".
+4. The plan is now in the Saved tab.
 
 A WHOLE WORKOUT
 5. In the Convert tab, tap "Workout" at the top, then "Try the sample".
-6. Scroll down and tap "Open deck" to read one set at a time in large type. "Next set" moves on.
+6. Tap "Swim" to read one set at a time in large type. Tap "Start workout", then "Next set" to move on.
 
 WIDGETS
-7. Pin a plan as in step 3. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
+7. In the Saved tab, tap "..." on a plan, then "Pin plan". If a message lists the changed rep counts, tap "Pin plan" again. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
 
 LIVE ACTIVITY
-8. While the deck is open, the current set also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next set". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
+8. After "Start workout" in step 6, the current set also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next set". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
 
 GOOD TO KNOW
 - OddPool converts distances. It does not coach, give health advice, or claim that a converted set trains you in the same way.

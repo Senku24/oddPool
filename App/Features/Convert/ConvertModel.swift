@@ -9,7 +9,8 @@ final class ConvertModel {
     private(set) var mode: ConvertDraft.Mode
     private(set) var quick: QuickConvertModel
     private(set) var workout: WorkoutModel
-    /// True once the swimmer changed a set or loaded content; replacing the draft then offers Undo.
+    /// True once the swimmer changed a set, the pool or Return, or loaded content; replacing the draft
+    /// then offers Undo.
     private(set) var isEdited: Bool
 
     init(draft: ConvertDraft) {
@@ -69,11 +70,13 @@ final class ConvertModel {
     }
 
     func update(pool: Pool) {
+        if pool != self.pool { isEdited = true }
         quick.update(pool: pool)
         workout.update(pool: pool)
     }
 
     func setReturnAfterEachRep(_ isOn: Bool) {
+        if isOn != returnAfterEachRep { isEdited = true }
         quick.setReturnAfterEachRep(isOn)
         workout.setReturnAfterEachRep(isOn)
     }

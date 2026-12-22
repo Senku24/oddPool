@@ -15,7 +15,7 @@
 | AppModel+Library.swift | Renaming, duplicating, copying and deleting plans; custom pools |
 | AppModel+Draft.swift | Replacing the draft (sample, copy, new workout), with Undo |
 | AppModel+Deck.swift | Which workout to open in Deck, and the Lock Screen button |
-| AppModel+Links.swift | What each link opens, and what happens when it leads nowhere |
+| AppModel+Links.swift | What each link opens, and what happens when it leads nowhere. A done link shows the workout as it was swum |
 | AppModel+Settings.swift | Reset sample, and the Live Activity switches |
 | PreferencesModel.swift | The switches in Settings (`UserDefaults`) |
 | AppModel+Hints.swift | When each once-only hint is due and what retires it |

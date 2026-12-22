@@ -87,7 +87,8 @@ extension SavedPlan {
 }
 
 extension SavedPlan {
-    /// Decodes and then checks that the results belong to the rows and are whole lengths of the pool.
+    /// Decodes and then checks that the results belong to the rows, are whole lengths of the pool and
+    /// end at the walls they say.
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)
@@ -112,6 +113,7 @@ extension SavedPlan {
             return false
         }
         var total = Distance.zero
+        var wall = Wall.start
         for result in confirmedResults {
             guard InputLimits.reps.contains(result.reps), result.lengthsPerRep > 0,
                 let rep = try? pool.length.multiplied(by: Int64(result.lengthsPerRep)),
@@ -119,6 +121,8 @@ extension SavedPlan {
                 let sum = try? total.adding(actual)
             else { return false }
             total = sum
+            wall = wall.after(lengths: result.reps * result.lengthsPerRep)
+            guard wall == result.finishWall else { return false }
         }
         return true
     }

@@ -95,4 +95,27 @@ struct AppLinkTests {
         await app.open(try url(.saved))
         #expect(app.selectedTab == .saved && !app.isLinkMissing)
     }
+
+    @Test("The done card opens the workout as it was swum, even after Convert changed")
+    func doneAfterChange() async throws {
+        let app = try await AppFixtures.model(store: FakeStore(), host: FakeActivityHost())
+        app.loadDemo()
+        app.openShownWorkout(text: ConvertFixtures.english)
+        let swum = try #require(app.deck.session?.plan)
+        app.deck.start()
+        for _ in swum.sets { app.deck.next() }
+        app.deck.close()
+        app.convert.update(pool: try ConvertFixtures.pool(25))
+        await app.open(try url(.done(swum.id)))
+        #expect(app.deck.session?.isDone == true && app.deck.session?.plan == swum)
+    }
+
+    @Test("After a relaunch, an unsaved workout's done card opens it without calling it done")
+    func doneAfterRelaunch() async throws {
+        let app = try await AppFixtures.model(store: FakeStore(), host: FakeActivityHost())
+        app.loadDemo()
+        let id = try #require(app.workoutToSwim(text: ConvertFixtures.english)?.id)
+        await app.open(try url(.done(id)))
+        #expect(app.deck.session?.isOverview == true && app.deck.session?.isDone == false)
+    }
 }

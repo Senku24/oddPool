@@ -367,4 +367,26 @@ struct AppModelTests {
         app.savePlan(text: text)
         #expect(app.library.plans.map(\.title) == ["Long Sunday", "Long Sunday 2"])
     }
+
+    @Test("The sample changes the pool, so a swimmer who only picked a pool can undo it")
+    func sampleKeepsPickedPool() async throws {
+        let app = try await model()
+        let picked = try ConvertFixtures.pool(25)
+        app.convert.update(pool: picked)
+        app.loadDemo()
+        #expect(app.toast?.undo != nil)
+        app.undo()
+        #expect(app.convert.pool == picked && app.convert.workout.rows.isEmpty)
+    }
+
+    @Test("Return after each rep alone is also the swimmer's own change")
+    func sampleKeepsReturn() async throws {
+        let app = try await model()
+        app.convert.setReturnAfterEachRep(false)
+        #expect(!app.convert.isEdited, "Nothing changed")
+        app.convert.setReturnAfterEachRep(true)
+        app.loadDemo()
+        app.undo()
+        #expect(app.convert.returnAfterEachRep)
+    }
 }

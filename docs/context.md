@@ -12,6 +12,8 @@
 | context.md | This file |
 | decisions/ | Architecture/product decision records (ADRs) |
 | data/ | Persisted data schema documentation |
+| user-flow.md | How a swimmer moves through the whole app, from first launch to the pool |
+| red-team.md | What was attacked on 2026-12-23, what broke and was fixed, what is accepted, what was not tested |
 | release/ | Store metadata, search plan (SEO and AI assistants), review notes. The privacy and support pages are in `site/` |
 | ios-simulator.md | How to set up and use the iOS Simulator for OddPool; current state of this Mac |
 

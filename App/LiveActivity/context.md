@@ -19,7 +19,7 @@
 
 ## Rules for this folder
 - Local, silent updates only: no push, alerts or timers.
-- No pool names or notes.
+- No pool names or notes. Long set names are shortened, to stay under ActivityKit's 4 KB.
 - The button names its set, so a second tap on an old view cannot skip one.
 - The shared files are listed in `SHARED_FILES` in scripts/gen-xcodeproj.py. They import only OddPoolCore and Apple frameworks.
 
