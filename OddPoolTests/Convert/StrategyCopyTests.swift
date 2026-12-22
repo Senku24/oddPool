@@ -88,4 +88,24 @@ struct StrategyCopyTests {
         let row = WorkoutRowCopy(row: model.row, position: 1, result: result, text: ConvertFixtures.english)
         #expect(row.detail == "Unchanged · no rest")
     }
+
+    @Test("VoiceOver reads a workout row with long units only")
+    func spokenRow() throws {
+        let row = WorkoutRow(label: "Free", set: try ConvertFixtures.set(reps: 8, metres: 50, rest: 15))
+        func spoken(_ strategy: Strategy) throws -> String {
+            let workout = WorkoutModel(
+                pool: try ConvertFixtures.pool(20), returnAfterEachRep: false,
+                draft: .init(rows: [row], strategy: strategy, isSample: false))
+            let result = try #require(workout.summary?.rows.first)
+            return WorkoutRowCopy(row: row, position: 1, result: result, text: ConvertFixtures.english).spokenSummary
+        }
+        #expect(
+            try spoken(.keepReps)
+                == "Free, was 8 times 50 metres, now 8 times 40 metres, 15 seconds rest, 2 lengths each, ends at the start wall, 80 metres short, Review: over 10%"
+        )
+        #expect(
+            try spoken(.matchDistance)
+                == "Free, was 8 times 50 metres, now 10 times 40 metres, 15 seconds rest, 2 lengths each, ends at the start wall, 30 seconds more rest"
+        )
+    }
 }

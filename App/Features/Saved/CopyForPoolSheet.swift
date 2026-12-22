@@ -21,6 +21,7 @@ struct CopyForPoolSheet: View {
                         ForEach(pools, id: \.self) { option in
                             Button(text.short(option.length, in: option.unit)) { pool = option }
                                 .buttonStyle(ChipButtonStyle(fill: option == pool ? Palette.selected : Palette.surface))
+                                .accessibilityLabel(text.spoken(option.length, in: option.unit))
                                 .accessibilityAddTraits(option == pool ? .isSelected : [])
                         }
                     }
@@ -66,7 +67,11 @@ struct CopyForPoolSheet: View {
         .padding(Space.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
         .comicSurface(fill: Palette.selected)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            PlanSpeech.label(
+                PlanSpeech.totals(of: copy, text: text)
+                    + (copy.repChanges.isEmpty ? [] : [RepChangeText.message(for: copy.repChanges, locale: locale)])))
         Text("saved.copy.note \(copy.title)").oddFont(.callout).foregroundStyle(Palette.text)
         Button("saved.copy.action") {
             app.saveCopy(copy)

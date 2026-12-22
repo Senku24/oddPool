@@ -126,6 +126,7 @@ struct PoolsSheet: View {
                     .frame(minHeight: Space.deckButton)
                 }
                 .buttonStyle(PanelButtonStyle(isSelected: selection == stored.pool))
+                .accessibilityLabel(spoken(stored))
                 .accessibilityAddTraits(selection == stored.pool ? .isSelected : [])
                 Button {
                     poolToDelete = stored
@@ -138,6 +139,7 @@ struct PoolsSheet: View {
                         .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(Text("pools.delete.label \(spokenTitle(stored))"))
             }
         }
         Text("pools.deleted.footer").oddFont(.callout).foregroundStyle(Palette.textSecondary)
@@ -145,5 +147,15 @@ struct PoolsSheet: View {
 
     private func title(_ stored: StoredPool) -> String {
         stored.name ?? text.short(stored.pool.length, in: stored.pool.unit)
+    }
+
+    private func spokenTitle(_ stored: StoredPool) -> String {
+        stored.name ?? text.spoken(stored.pool.length, in: stored.pool.unit)
+    }
+
+    /// "Lido, 33⅓ metres", or only the length of a pool without a name.
+    private func spoken(_ stored: StoredPool) -> String {
+        [stored.name, text.spoken(stored.pool.length, in: stored.pool.unit)].compactMap { $0 }
+            .joined(separator: ", ")
     }
 }

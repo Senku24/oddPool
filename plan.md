@@ -480,10 +480,38 @@ Notes:
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |
 | ----- | ---- |
-| P9-01 | Final artwork in place, no placeholders |
-| P9-02 | Accessibility audit (VoiceOver, Dynamic Type up to AX5, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt targets) |
-| P9-03 | QA matrix (§10.3) |
-| P9-04 | Performance: launch < 400 ms to first frame on recent devices, no dropped frames in lane animation |
+| P9-01 ✅ | Final artwork in place, no placeholders |
+| P9-02 ✅ Simulator, iPhone pass open | Accessibility audit (VoiceOver, Dynamic Type up to AX5, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt targets) |
+| P9-03 ✅ Simulator, iPhone pass open | QA matrix (§10.3) |
+| P9-04 needs an iPhone | Performance: launch < 400 ms to first frame on recent devices, no dropped frames in lane animation |
+
+**Done 2026-12-22, in the Simulator only.**
+
+**Fixed:**
+- VoiceOver: errors under a field are spoken as they appear; plans, rows, pools, pace and unit switches say "metres" and "yards", not letters.
+- Form notes used the system grey, under 4.5:1 on Paper. They now use our secondary text colour.
+- A disabled yellow button could hardly be read in dark mode.
+- Deck on its side on a small phone had an empty space where the lane does not fit. It now shows the next set.
+- Flip's outlines are read once, not on every frame.
+
+**Checked:**
+
+| What | How | Result |
+| ---- | --- | ------ |
+| Tap areas, descriptions, traits | Apple's audit on 23 stops, standard and AX5 text, iPhone SE | No issues |
+| Dark mode | Every stop, iPhone SE and Pro Max | Looks right |
+| Increase Contrast | Pro Max in dark, up to the full workout, and Deck on its side | Looks right |
+| Reduce Motion, Differentiate Without Color | Code review: every animation goes through `MotionPolicy` | Not seen running |
+| German and French decimals, quick changes, relaunch with the editor open, damaged file, failed save, landscape Deck | `ToughConditionsTests` | Pass |
+| Deleted pin | `WidgetSyncTests` | Pass |
+| Widget: default, dark, clear, tinted | Small widget on the iPhone SE Simulator's Home Screen | Readable in all four |
+| Airplane mode | No network code in the app, widgets or Core | Not run with the radio off |
+| Launch | Timed from inside a release build, iPhone SE Simulator | About 80 ms of our own work; first frames at about 0.5 s, of which about 0.23 s is before our code. `PerformanceTests` reports 2.3 s there because of its own overhead |
+
+**Still needs an iPhone:** launch time and dropped frames, VoiceOver by ear, haptics and the pull of the rope, contrast in bright light, the screen staying on in Deck, Lock Screen widgets. The iPhone Duo was not checked.
+
+- iOS logs "Invalid frame dimension" when the number pad opens on Pace. It comes from the system's bar above the keyboard: without that bar it is gone. Nothing looks wrong, so the bar stays.
+- Checks: lint, 52 core tests, Release build with warnings as errors, 181 app unit tests (iPhone 18 Pro Simulator) and 24 UI tests (iPhone SE Simulator). In the full run 2 UI tests failed and both passed when run again: one still expected the old spoken pace, one was started by iOS without its test storage.
 
 ### Phase 10 — Release prep (owner authorization required to upload)
 | ID     | Task |

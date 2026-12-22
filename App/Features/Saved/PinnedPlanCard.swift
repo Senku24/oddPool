@@ -21,6 +21,9 @@ struct PinnedPlanCard: View {
         }
         .padding(Space.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            PlanSpeech.label(
+                [plan.title, String(localized: "action.pinned")] + PlanSpeech.totals(of: plan, text: text)))
     }
 }

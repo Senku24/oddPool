@@ -19,12 +19,12 @@ final class SettingsTests: XCTestCase {
     func testDefaultUnitReachesPace() throws {
         let app = TestStorage().launch()
         openSettings(app)
-        app.segmentedControls.buttons["yd"].tap()
+        app.segmentedControls.buttons["Yards"].tap()
         XCTAssertTrue(app.staticTexts["New pools and workouts start in yards."].waitForExistence(timeout: 5))
         app.navigationBars["Settings"].buttons["Done"].tap()
         app.tabBars.buttons["Pace"].tap()
-        XCTAssertTrue(app.segmentedControls.buttons["yd"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.segmentedControls.buttons["yd"].isSelected)
+        XCTAssertTrue(app.segmentedControls.buttons["Yards"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.segmentedControls.buttons["Yards"].isSelected)
     }
 
     @MainActor

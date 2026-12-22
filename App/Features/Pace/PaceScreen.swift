@@ -74,12 +74,8 @@ struct PaceScreen<PoolsSheet: View>: View {
             )
             .keyboardType(.decimalPad)
             .focused($focus, equals: .distance)
-            Picker("editor.unit", selection: $draft.unit) {
-                Text("unit.metre.short").tag(LengthUnit.metres)
-                Text("unit.yard.short").tag(LengthUnit.yards)
-            }
-            .pickerStyle(.segmented)
-            .padding(.top, Space.rhythm)
+            UnitPicker(title: "editor.unit", unit: $draft.unit)
+                .padding(.top, Space.rhythm)
             if let message = message(outcome, .distance) { FieldError(message: message) }
         }
     }

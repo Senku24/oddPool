@@ -38,6 +38,8 @@ struct SVGPathParserTests {
             for element in pose.art.elements {
                 if case .path(let data) = element.shape { _ = try SVGPathParser.commands(in: data) }
             }
+            let outlines = FlipShapeBuilder.paths(for: pose)
+            #expect(outlines.count == pose.art.elements.count && outlines.allSatisfy { !$0.isEmpty })
         }
     }
 }

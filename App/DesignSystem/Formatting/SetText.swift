@@ -65,6 +65,23 @@ enum SetText {
         change > 0 ? String(localized: "unit.extraBreak \(change)") : String(localized: "unit.fewerBreak \(-change)")
     }
 
+    // MARK: Changes, for VoiceOver
+
+    /// "80 metres short", "40 metres over" or "matches the plan".
+    static func spokenDifference(_ delta: Distance, unit: LengthUnit, text: DistanceText) -> String {
+        guard delta != .zero, let magnitude = try? delta.magnitude else { return String(localized: "spoken.matches") }
+        let amount = text.spoken(magnitude, in: unit)
+        return delta.ticks < 0
+            ? String(localized: "spoken.short \(amount)") : String(localized: "spoken.over \(amount)")
+    }
+
+    /// "30 seconds more rest" / "15 seconds less rest".
+    static func spokenRestChange(seconds: Int) -> String {
+        let amount = spokenSeconds(abs(seconds))
+        return seconds > 0
+            ? String(localized: "spoken.moreRest \(amount)") : String(localized: "spoken.lessRest \(amount)")
+    }
+
     /// "+30 s", with a true minus sign.
     static func signedSeconds(_ seconds: Int) -> String {
         (seconds < 0 ? DistanceFormatter.minusSign : "+") + String(localized: "unit.second.short \(abs(seconds))")

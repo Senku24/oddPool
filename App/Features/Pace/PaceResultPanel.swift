@@ -21,7 +21,7 @@ struct PaceResultPanel: View {
             FlowLayout(spacing: Space.rhythm) {
                 row(
                     perLength, size: .panelHero, caption: String(localized: "pace.perLength"),
-                    spoken: String(localized: "pace.perLength"))
+                    spoken: String(localized: "spoken.pace.perLength"))
                 PoolChipButton(pool: pool, text: text, hint: "pace.pool.hint", action: onPool)
             }
             Text("pace.steady").oddFont(.callout)

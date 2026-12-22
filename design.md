@@ -197,7 +197,7 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | The length is a NumberField, 5–100 m in whole steps; 33⅓ has its shortcut and decimals are typed. Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
 | **Saved** | empty ("Try a 20 m pool"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker. Actions are in a "…" button on each plan and in the same long-press menu; no swipe-to-delete. When a plan swims a different distance than planned, both are named: "Swim 1,120 m", "Planned 1,200 m". Copies get a name of their own |
 | **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed reps are confirmed first ("Pin with changed reps?"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
-| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. The first card says "Check the plan on dry land first." |
+| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. The first card says "Check the plan on dry land first." On its side on a small phone, the next set stands where the lane does not fit |
 | **Summary** | totals and what changed, after Done | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
 | **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed reps?" first when reps changed. Notes and pool names are off unless the user turns them on |
 | **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | Distance, minutes and seconds are NumberFields. The result updates as they change; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only, and a pool picked here stays when Convert's changes. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
@@ -266,6 +266,10 @@ Rules (all motion):
 - VoiceOver: every element has a label with long units ("metres", "seconds"). Arrows and walls have text equivalents. Strategy panels, rows and the summary bar each read as one element.
 - Dynamic Type up to AX5. Targets ≥ 44 pt (56 pt in Deck and for primary buttons). Body contrast ≥ 4.5:1.
 - Reduce Motion, Reduced effects, Increase Contrast, Differentiate Without Color, Bold Text, Smart Invert (art is excluded from inversion).
+
+- Errors under a field are spoken as soon as they appear. Unit switches read "Metres" and "Yards".
+- Small text on Paper uses `textSecondary`, never the system grey, which is under 4.5:1 there.
+- `AccessibilityAuditTests` runs Apple's audit of tap areas, descriptions and traits on every screen, at standard and AX5 text.
 
 ### 12.2 Large text (AX3 and up), from `design/screens/large-text/`
 
@@ -397,10 +401,11 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 - Colours, contrast and motion timing on a real iPhone screen in bright light (Phase 4, Phase 9).
 - Which Live Activity view Apple Watch, CarPlay and the Mac show, and whether the Lock Screen button asks to unlock (P7-07).
 - App Store screenshots must be real captures.
-- Accessibility passes cover five key screens. The rules in §12 apply to every screen and are tested in Phase 9.
+- VoiceOver by ear, switch and pull haptics, and the rope's feel on a real iPhone. The iPhone Duo was not checked.
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
+| 1.4 | 2026-12-22 | Phase 9: spoken errors and long units everywhere, readable form notes, disabled primary buttons readable in dark mode (§12.1). On a small phone on its side, Deck shows what comes next where the lane does not fit (§8) |
 | 1.3 | 2026-12-22 | Owner request: numbers are set by pulling a lane rope (NumberField, §5, §10). After the design council: both strategies stay side by side, Edit chip on the set, "…" on saved plans, planned and swum distance named (§5, §8, §12.4). The mockups still show the older panels and fields |
 | 1.2 | 2026-12-22 | Owner requests: `go` green for buttons that open Deck (§2, §5), no visible top bar (§6). Phase 8: Pace and Settings as built (§8) |
 | 1.1 | 2026-12-22 | Phase 7: first-run hints (§5, §8, §9, §12.4, `hint` colour), pin sheet steps, summary before swimming, link behaviour, widget text rules (§13) |

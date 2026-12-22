@@ -3048,6 +3048,28 @@
         }
       }
     },
+    "spoken.pace.perLength": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per length in this pool"
+          }
+        }
+      }
+    },
+    "spoken.pools.close %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 metres becomes %1$@, %2$@"
+          }
+        }
+      }
+    },
     "spoken.row.changed %@ %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3558,6 +3580,17 @@
         }
       }
     },
+    "unit.metre.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metres"
+          }
+        }
+      }
+    },
     "unit.metre.short": {
       "extractionState": "manual",
       "localizations": {
@@ -3666,6 +3699,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ yards"
+          }
+        }
+      }
+    },
+    "unit.yard.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yards"
           }
         }
       }

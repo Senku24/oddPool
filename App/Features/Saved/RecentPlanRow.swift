@@ -22,14 +22,17 @@ struct RecentPlanRow: View {
         // For the … button.
         .padding(.trailing, Space.hit - Space.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(PlanSpeech.label([plan.title, savedDay] + PlanSpeech.totals(of: plan, text: text)))
     }
+
+    private var savedDay: String { SavedDate.text(for: plan.updatedAt, locale: text.locale) }
 
     private var words: some View {
         VStack(alignment: .leading, spacing: Space.rhythm / 2) {
             Text(plan.title).oddFont(.bodyStrong)
             Text(
-                "\(String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))")) · \(SavedDate.text(for: plan.updatedAt, locale: text.locale))"
+                "\(String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))")) · \(savedDay)"
             )
             .oddFont(.caption)
             .foregroundStyle(Palette.textSecondary)

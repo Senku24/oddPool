@@ -2,6 +2,13 @@ import SwiftUI
 
 /// Turns `FlipElement` shapes into SwiftUI paths in the art's local coordinates.
 enum FlipShapeBuilder {
+    /// Every pose's outlines, read once: Flip is redrawn on each frame while he swims.
+    private static let paths: [FlipPose: [Path]] = Dictionary(
+        uniqueKeysWithValues: FlipPose.allCases.map { pose in (pose, pose.art.elements.map { path(for: $0.shape) }) })
+
+    /// One outline per element of the pose's art, in the same order.
+    static func paths(for pose: FlipPose) -> [Path] { paths[pose] ?? [] }
+
     /// The element's outline; empty if its path data cannot be read (a generator bug the
     /// `SVGPathParserTests` catch).
     static func path(for shape: FlipElement.Shape) -> Path {

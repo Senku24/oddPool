@@ -53,6 +53,10 @@ struct DeckCopyTests {
         #expect(
             copy.changes[0].badges == ["2 extra reps", "Each rep 10\u{00A0}m shorter", "2 extra rest breaks"])
         #expect(
+            copy.changes[0].spoken
+                == "Free, was 8 times 50 metres, now 10 times 40 metres, 2 extra reps, Each rep 10 metres shorter, 2 extra rest breaks"
+        )
+        #expect(
             copy.notes == ["In all, that adds 1 minute of rest.", "Warm-up, Back and Easy are as planned."])
     }
 

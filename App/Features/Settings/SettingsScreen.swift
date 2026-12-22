@@ -18,15 +18,10 @@ struct SettingsScreen: View {
             Form {
                 Section {
                     LabeledContent("settings.units") {
-                        Picker("settings.units", selection: $preferences.defaultUnit) {
-                            Text("unit.metre.short").tag(LengthUnit.metres)
-                            Text("unit.yard.short").tag(LengthUnit.yards)
-                        }
-                        .pickerStyle(.segmented)
-                        .fixedSize()
+                        UnitPicker(title: "settings.units", unit: $preferences.defaultUnit).fixedSize()
                     }
                 } footer: {
-                    Text(
+                    FormNote(
                         preferences.defaultUnit == .yards
                             ? "settings.units.footer.yards" : "settings.units.footer.metres")
                 }
@@ -34,9 +29,9 @@ struct SettingsScreen: View {
                     Toggle("settings.haptics", isOn: $preferences.playsHaptics).tint(nil)
                     Toggle("settings.reduced", isOn: $preferences.reducesEffects).tint(nil)
                 } header: {
-                    Text("settings.feel")
+                    FormNote("settings.feel")
                 } footer: {
-                    Text("settings.reduced.footer")
+                    FormNote("settings.reduced.footer")
                 }
                 lockScreen
                 hints
@@ -46,16 +41,18 @@ struct SettingsScreen: View {
                         dismiss()
                     }
                 } footer: {
-                    Text("settings.resetSample.footer")
+                    FormNote("settings.resetSample.footer")
                 }
-                Section("settings.about") {
+                Section {
                     NavigationLink("settings.privacy") { PrivacyScreen() }
                     SupportRow()
+                } header: {
+                    FormNote("settings.about")
                 }
                 Section {
                     Button("settings.erase", role: .destructive) { isConfirmingErase = true }.disabled(isErasing)
                 } footer: {
-                    Text("settings.footer \(Self.version)")
+                    FormNote("settings.footer \(Self.version)")
                 }
             }
             .tint(Palette.text)  // A sheet starts from the system blue.
@@ -89,9 +86,9 @@ struct SettingsScreen: View {
                 Toggle("settings.live.hideNames", isOn: activity(\.hidesSetNames)).tint(nil)
             }
         } header: {
-            Text("settings.live.header")
+            FormNote("settings.live.header")
         } footer: {
-            Text(app.preferences.activity.isShown ? "settings.live.footer" : "settings.live.footer.off")
+            FormNote(app.preferences.activity.isShown ? "settings.live.footer" : "settings.live.footer.off")
         }
     }
 
@@ -106,7 +103,7 @@ struct SettingsScreen: View {
             }
             .disabled(!app.hints.isEnabled || !app.hints.hasSeenAny)
         } footer: {
-            Text(hasReplayedHints ? "settings.hints.replayed" : "settings.hints.footer")
+            FormNote(hasReplayedHints ? "settings.hints.replayed" : "settings.hints.footer")
         }
     }
 

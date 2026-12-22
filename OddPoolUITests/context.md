@@ -16,10 +16,15 @@
 | NumberRulerTests.swift | A number set by pulling the rope; scrolling past keeps a typed one |
 | SettingsTests.swift | Privacy in the app, default units, erase |
 | LinkTests.swift | Links with the app closed, open, and showing an editor, Settings or an alert |
-| TestStorage.swift | Storage of its own for one test |
+| AccessibilityAuditTests.swift | Apple's audit of tap areas, descriptions and traits on every screen, at standard and largest text; attaches screenshots |
+| ScreenTour.swift | The walk through all 23 stops that the audit uses |
+| ToughConditionsTests.swift | QA matrix: German and French decimals, landscape Deck, quick changes, relaunch, damaged file, failed save |
+| PerformanceTests.swift | Launch time; only a run on an iPhone counts |
+| TestStorage.swift | Storage of its own for one test, launch arguments, and shared steps (reveal, type, pick) |
 | LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |
 
 ## Rules for this folder
+- Do not switch the Simulator between light and dark right before a run: iOS may then start the app itself, without the test's storage, and the first test sees the phone's real data.
 - Open links in a running app with `XCUIDevice.shared.system.open`. `XCUIApplication.open` restarts the app.
 
 ## Depends on / used by

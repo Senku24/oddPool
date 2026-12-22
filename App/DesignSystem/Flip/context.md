@@ -17,7 +17,7 @@
 | FlipElement.swift | One shape with fill and stroke |
 | GogglesMark.swift | One-colour goggles for tinted widgets and the Live Activity |
 | FlipInk.swift | Art colour → Palette.Brand |
-| FlipShapeBuilder.swift | Element → `Path` |
+| FlipShapeBuilder.swift | Element → `Path`; keeps every pose’s paths after the first use |
 | SVGPathParser.swift | SVG path data → commands |
 
 ## Rules for this folder

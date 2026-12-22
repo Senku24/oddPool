@@ -69,12 +69,8 @@ struct SetEditor: View {
                     field(
                         .distancePerRep, title: "editor.distance", unit: DistanceText.shortUnit(draft.unit),
                         scale: .swimDistance(draft.unit), keyboard: .decimalPad, text: $draft.distanceText)
-                    Picker("editor.unit", selection: $draft.unit) {
-                        Text("unit.metre.short").tag(LengthUnit.metres)
-                        Text("unit.yard.short").tag(LengthUnit.yards)
-                    }
-                    .pickerStyle(.segmented)
-                    .onChange(of: draft.unit) { errors[.distancePerRep] = nil }
+                    UnitPicker(title: "editor.unit", unit: $draft.unit)
+                        .onChange(of: draft.unit) { errors[.distancePerRep] = nil }
                 }
                 field(
                     .rest, title: "editor.rest", unit: String(localized: "unit.second.unit"), scale: .restSeconds,

@@ -16,8 +16,7 @@ struct FlipView: View {
             context.rotate(by: .degrees(art.rotationDegrees))
             context.scaleBy(x: art.scaleX, y: art.scaleY)
             context.translateBy(x: -FlipArt.pivot.x, y: -FlipArt.pivot.y)
-            for element in art.elements {
-                let path = FlipShapeBuilder.path(for: element.shape)
+            for (element, path) in zip(art.elements, FlipShapeBuilder.paths(for: pose)) {
                 if let fill = element.fill { context.fill(path, with: .color(fill.color)) }
                 if let stroke = element.stroke, element.lineWidth > 0 {
                     let cap: CGLineCap = element.roundCap ? .round : .butt

@@ -9,10 +9,13 @@ struct ComicButtonStyle: ButtonStyle {
 
     var kind: Kind = .primary
 
+    @Environment(\.isEnabled) private var isEnabled
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .oddFont(.bodyStrong)
-            .foregroundStyle(kind == .secondary ? Palette.text : Palette.onFill)
+            // Off, every kind sits on the plain surface, which is dark in dark mode.
+            .foregroundStyle(kind == .secondary || !isEnabled ? Palette.text : Palette.onFill)
             .frame(maxWidth: .infinity, minHeight: Space.deckButton)
             .padding(.horizontal, Space.margin)
             .contentShape(.rect)

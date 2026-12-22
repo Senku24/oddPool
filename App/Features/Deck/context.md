@@ -11,7 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | DeckScreen.swift | Close button, End workout and Resume alerts, DONE stamp, card or summary |
-| DeckCardView.swift | One card in portrait or landscape, and the slide between cards |
+| DeckCardView.swift | One card in portrait or landscape, and the slide between cards. In landscape on a small phone the next set stands where the lane does not fit |
 | DeckCardContent.swift | Name, change line and the Before / Next lines |
 | DeckHeroPanel.swift | The big figure with its facts, and the lane panel |
 | DeckProgressBar.swift | One segment per set |

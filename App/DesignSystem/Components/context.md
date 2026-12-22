@@ -17,7 +17,9 @@
 | PoolChip.swift, PoolChipButton.swift | Yellow pool pill, and the same as a button |
 | EmptyPanel.swift | Empty state: art, title, text, action |
 | NoticePanel.swift | Warning or information panel with actions |
-| FieldError.swift | One-line error under a field |
+| FieldError.swift | One-line error under a field, also announced to VoiceOver |
+| UnitPicker.swift | m / yd switch that VoiceOver reads as Metres / Yards |
+| FormNote.swift | Form section heading or footer in our secondary text colour |
 | StampView.swift | SAVED / PINNED stamp that fades |
 | ToastView.swift | Message pill with optional action |
 | Sticker.swift | Tilted SAMPLE / PINNED sticker |

@@ -27,17 +27,14 @@ struct CustomPoolScreen: View {
                 .keyboardType(.decimalPad)
                 .focused($isLengthFocused)
                 if let error { FieldError(message: error.message) }
-                Picker("editor.unit", selection: $draft.unit) {
-                    Text("unit.metre.short").tag(LengthUnit.metres)
-                    Text("unit.yard.short").tag(LengthUnit.yards)
-                }
-                .pickerStyle(.segmented)
+                UnitPicker(title: "editor.unit", unit: $draft.unit)
                 FlowLayout(spacing: Space.gutter) {
                     Button("pools.thirdShortcut") {
                         draft.lengthText = CustomPoolDraft.thirdText
                         draft.unit = .metres
                     }
                     .buttonStyle(ChipButtonStyle(fill: Palette.action))
+                    .accessibilityLabel(DistanceText(locale: locale).spoken(.oneThird(ofHundred: .metres), in: .metres))
                     Text("pools.third.note")
                         .oddFont(.callout)
                         .foregroundStyle(Palette.textSecondary)
@@ -45,11 +42,14 @@ struct CustomPoolScreen: View {
                 }
                 lookalikes
                 Text("pools.name").oddFont(.callout).foregroundStyle(Palette.textSecondary)
-                TextField("pools.name", text: $name, prompt: Text("pools.name.placeholder"))
-                    .oddFont(.body)
-                    .foregroundStyle(Palette.text)
-                    .padding(Space.gutter)
-                    .comicSurface()
+                TextField(
+                    "pools.name", text: $name,
+                    prompt: Text("pools.name.placeholder").foregroundStyle(Palette.textSecondary)
+                )
+                .oddFont(.body)
+                .foregroundStyle(Palette.text)
+                .padding(Space.gutter)
+                .comicSurface()
                 Text("pools.name.private").oddFont(.callout).foregroundStyle(Palette.textSecondary)
             }
             .padding(Space.margin)
@@ -86,7 +86,8 @@ struct CustomPoolScreen: View {
                         row.isTyped ? Palette.selected : .clear,
                         in: .rect(cornerRadius: Space.rhythm, style: .continuous)
                     )
-                    .accessibilityElement(children: .combine)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(spoken(row, text: text))
                     .accessibilityAddTraits(row.isTyped ? .isSelected : [])
                 }
             }
@@ -94,6 +95,12 @@ struct CustomPoolScreen: View {
             .padding(Space.gutter)
             .comicSurface()
         }
+    }
+
+    private func spoken(_ row: CustomPoolDraft.Lookalike, text: DistanceText) -> String {
+        let lengths = String(localized: "unit.length \(row.lengths)")
+        let swim = String(localized: "spoken.pools.close \(lengths) \(text.spoken(row.actual, in: .metres))")
+        return "\(text.spoken(row.length, in: .metres)). \(swim)"
     }
 
     private func save() {

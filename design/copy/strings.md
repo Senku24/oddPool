@@ -434,3 +434,6 @@ Hint wording was approved with the onboarding plan on 2026-12-22. The rest await
 | --- | ------ |
 | number.blank | Not set (VoiceOver, a number ruler with nothing entered) |
 | spoken.moreRest / lessRest | %@ more rest / %@ less rest |
+| unit.metre.name / unit.yard.name | Metres / Yards (VoiceOver, unit switch) |
+| spoken.pace.perLength | per length in this pool |
+| spoken.pools.close | 100 metres becomes %1$@, %2$@ (VoiceOver, look-alike pools) |

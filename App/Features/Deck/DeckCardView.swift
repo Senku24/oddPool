@@ -57,6 +57,9 @@ struct DeckCardView: View {
             VStack(spacing: Space.gutter) {
                 ViewThatFits(in: .vertical) {
                     DeckLanePanel(copy: copy)
+                    // A small phone has no room for the lane. What comes next is below the fold there, so it
+                    // takes the lane's place; VoiceOver already reads it on the card.
+                    nextLine.frame(maxWidth: .infinity, alignment: .leading).accessibilityHidden(true)
                     Color.clear.frame(height: 0)
                 }
                 Spacer(minLength: 0)
@@ -70,10 +73,14 @@ struct DeckCardView: View {
             if app.writeFailed { WriteFailedNotice(app: app) }
             DeckPlanLine(copy: copy)
             DeckHeroPanel(copy: copy)
-            Text(copy.next.line).oddFont(.callout).foregroundStyle(Palette.textSecondary)
+            nextLine
             if session.index == 0 { firstNote }
         }
         .padding(.bottom, Space.shadow)
+    }
+
+    private var nextLine: some View {
+        Text(copy.next.line).oddFont(.callout).foregroundStyle(Palette.textSecondary)
     }
 
     private var firstNote: some View {

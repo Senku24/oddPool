@@ -70,15 +70,7 @@ struct TotalsBar: View {
         let actualText = text.spoken(actual, in: unit)
         let wall = WallText.spoken(finishWall)
         let lengths = String(localized: "unit.length \(totalLengths)")
-        let magnitude = (try? delta.magnitude).map { text.spoken($0, in: unit) } ?? ""
-        let difference =
-            if delta == .zero {
-                String(localized: "spoken.matches")
-            } else if delta.ticks < 0 {
-                String(localized: "spoken.short \(magnitude)")
-            } else {
-                String(localized: "spoken.over \(magnitude)")
-            }
+        let difference = SetText.spokenDifference(delta, unit: unit, text: text)
         return String(localized: "spoken.summary \(plannedText) \(actualText) \(difference) \(lengths) \(wall)")
     }
 }

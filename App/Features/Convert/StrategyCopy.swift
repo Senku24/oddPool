@@ -116,17 +116,7 @@ struct StrategyCopy: Equatable {
             localized: "spoken.times \(converted.reps) \(text.spoken(converted.distancePerRep, in: unit))")
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(converted.finishWall(startingAt: .start)))")
         let total = String(localized: "spoken.total \(text.spoken(converted.actualDistance, in: unit))")
-        var outcome: String
-        if converted.delta == .zero {
-            outcome = String(localized: "spoken.matches")
-        } else if let magnitude = try? converted.delta.magnitude {
-            let amount = text.spoken(magnitude, in: unit)
-            outcome =
-                converted.delta.ticks < 0
-                ? String(localized: "spoken.short \(amount)") : String(localized: "spoken.over \(amount)")
-        } else {
-            outcome = ""
-        }
+        let outcome = SetText.spokenDifference(converted.delta, unit: unit, text: text)
         let rest = SetText.spokenRest(
             seconds: SetText.restBetween(reps: converted.reps, seconds: converted.source.restSeconds))
         let changes = spokenChanges(converted, text: text)
@@ -146,11 +136,7 @@ struct StrategyCopy: Equatable {
         if repChange != 0 {
             changes += [SetText.repChange(repChange), SetText.breakChange(repChange)]
             if source.restSeconds > 0 {
-                let seconds = SetText.spokenSeconds(abs(repChange) * source.restSeconds)
-                changes.append(
-                    repChange > 0
-                        ? String(localized: "spoken.moreRest \(seconds)")
-                        : String(localized: "spoken.lessRest \(seconds)"))
+                changes.append(SetText.spokenRestChange(seconds: repChange * source.restSeconds))
             }
         }
         if converted.warnings.contains(.largeChange) { changes.append(String(localized: "badge.review")) }

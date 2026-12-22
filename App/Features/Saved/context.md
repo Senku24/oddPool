@@ -14,6 +14,7 @@
 | PinnedPlanCard.swift, RecentPlanRow.swift | The two plan views |
 | PlanTotals.swift | Lengths, distance and finish wall in words |
 | PlanDistance.swift | Distance swum, with the planned one when it differs |
+| PlanSpeech.swift | What VoiceOver says about a plan, with long units |
 | SavedDate.swift | Today, Yesterday, weekday or date |
 | CopyForPoolSheet.swift | Converts a plan for another pool and saves it as a new plan |
 | RecoveryNotice.swift | Damaged-file banner: Try again, Share file |

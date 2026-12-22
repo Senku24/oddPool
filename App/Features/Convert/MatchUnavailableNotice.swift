@@ -15,14 +15,15 @@ struct MatchUnavailableNotice: View {
             FlipView(pose: .puzzled).frame(width: Space.hit, height: Space.hit)
             VStack(alignment: .leading, spacing: Space.rhythm / 2) {
                 Text(title).oddFont(.bodyStrong)
-                Text(message).oddFont(.callout)
+                Text(message { text.short($0, in: $1) }).oddFont(.callout)
             }
         }
         .foregroundStyle(Palette.text)
         .padding(Space.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
         .comicSurface()
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(title). \(message { text.spoken($0, in: $1) })")
     }
 
     private var title: String {
@@ -31,15 +32,16 @@ struct MatchUnavailableNotice: View {
             : String(localized: "warning.matchImpossible.title")
     }
 
-    private var message: String {
+    /// `format` writes a distance with short units on screen and long ones for VoiceOver.
+    private func message(_ format: (Distance, LengthUnit) -> String) -> String {
         let planned = set.distancePerRep
-        let low = text.short(Distance(ticks: planned.ticks / 2), in: set.unit)
-        let high = text.short(Distance(ticks: planned.ticks + planned.ticks / 2), in: set.unit)
+        let low = format(Distance(ticks: planned.ticks / 2), set.unit)
+        let high = format(Distance(ticks: planned.ticks + planned.ticks / 2), set.unit)
         if returnAfterEachRep {
-            let step = text.short(Distance(ticks: pool.length.ticks * 2), in: pool.unit)
+            let step = format(Distance(ticks: pool.length.ticks * 2), pool.unit)
             return String(localized: "warning.matchImpossible.returnBody \(step) \(low) \(high)")
         }
-        let length = text.short(pool.length, in: pool.unit)
+        let length = format(pool.length, pool.unit)
         return String(localized: "warning.matchImpossible.body \(length) \(ratio) \(low) \(high)")
     }
 

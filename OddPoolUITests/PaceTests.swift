@@ -22,7 +22,7 @@ final class PaceTests: XCTestCase {
         app.textFields["Seconds"].typeText(delete + "00")
         app.buttons["Done"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["2 minutes per 100 metres"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.descendants(matching: .any)["24 seconds per length in a"].exists)
+        XCTAssertTrue(app.descendants(matching: .any)["24 seconds per length in this pool"].exists)
     }
 
     @MainActor

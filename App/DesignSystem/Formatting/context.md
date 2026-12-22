@@ -15,7 +15,7 @@
 | PlanTitle.swift | Automatic, duplicate and copy titles for plans |
 | PoolPresets.swift | The four common pools |
 | RepChangeText.swift | Words for changed reps and rest |
-| SetText.swift | One set's name, figure, rest and change wording |
+| SetText.swift | One set's name, figure, rest and change wording, visible and spoken |
 | WallText.swift | Start / Far names, visible and spoken |
 
 ## Rules for this folder

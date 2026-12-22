@@ -46,19 +46,29 @@ struct WorkoutRowCopy: Equatable {
             changed
             ? String(localized: "spoken.row.changed \(planned) \(now)") : String(localized: "spoken.row.same \(now)")
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(result.finishWall))")
-        spokenSummary = ([title, swim, rest, lengths, ends] + badges + [overrideBadge].compactMap { $0 })
+        spokenSummary =
+            ([title, swim, SetText.spokenRest(seconds: seconds), lengths, ends]
+            + Self.badges(converted, text: text, isSpoken: true) + [overrideBadge].compactMap { $0 })
             .joined(separator: ", ")
     }
 
-    private static func badges(_ converted: ConvertedSet, text: DistanceText) -> [String] {
+    /// Long units when `isSpoken`.
+    private static func badges(_ converted: ConvertedSet, text: DistanceText, isSpoken: Bool = false) -> [String] {
         var badges: [String] = []
         if converted.delta != .zero {
-            badges.append(text.short(converted.delta, in: converted.source.unit, signed: true))
+            let unit = converted.source.unit
+            badges.append(
+                isSpoken
+                    ? SetText.spokenDifference(converted.delta, unit: unit, text: text)
+                    : text.short(converted.delta, in: unit, signed: true))
         }
         for warning in converted.warnings {
             switch warning {
             case .aggregateRestChanged(let from, let to):
-                badges.append(String(localized: "workout.row.restDelta \(SetText.signedSeconds(to - from))"))
+                badges.append(
+                    isSpoken
+                        ? SetText.spokenRestChange(seconds: to - from)
+                        : String(localized: "workout.row.restDelta \(SetText.signedSeconds(to - from))"))
             case .largeChange: badges.append(String(localized: "badge.review"))
             case .matchDistanceUnavailable: badges.append(String(localized: "workout.row.matchCantFit"))
             case .repsChanged, .repDistanceChanged: break  // Shown in the figure itself.

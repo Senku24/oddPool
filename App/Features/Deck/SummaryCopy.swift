@@ -34,22 +34,26 @@ struct SummaryCopy: Equatable {
     private static func change(_ set: PlanSet, text: DistanceText) -> Change {
         let unit = set.source.unit
         let name = SetText.name(set.label, position: set.position)
-        let repChange = set.reps - set.source.reps
-        var badges: [String] = []
-        if repChange != 0 { badges.append(SetText.repChange(repChange)) }
-        if let distance = SetText.repDistanceChange(
-            from: set.source.distancePerRep, to: set.distancePerRep, unit: unit, text: text)
-        {
-            badges.append(distance)
-        }
-        if repChange != 0, set.source.restSeconds > 0 { badges.append(SetText.breakChange(repChange)) }
         let planned = String(
             localized: "spoken.times \(set.source.reps) \(text.spoken(set.source.distancePerRep, in: unit))")
         let now = String(localized: "spoken.times \(set.reps) \(text.spoken(set.distancePerRep, in: unit))")
         let swim = String(localized: "spoken.row.changed \(planned) \(now)")
         return Change(
             id: set.position, name: name, from: PlanTitle.figure(set.source, text: text),
-            to: SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: unit, text: text), badges: badges,
-            spoken: ([name, swim] + badges).joined(separator: ", "))
+            to: SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: unit, text: text),
+            badges: badges(set, text: text),
+            spoken: ([name, swim] + badges(set, text: text, isSpoken: true)).joined(separator: ", "))
+    }
+
+    /// Long units when `isSpoken`.
+    private static func badges(_ set: PlanSet, text: DistanceText, isSpoken: Bool = false) -> [String] {
+        let repChange = set.reps - set.source.reps
+        let distance = SetText.repDistanceChange(
+            from: set.source.distancePerRep, to: set.distancePerRep, unit: set.source.unit, text: text,
+            isSpoken: isSpoken)
+        return [
+            repChange == 0 ? nil : SetText.repChange(repChange), distance,
+            repChange != 0 && set.source.restSeconds > 0 ? SetText.breakChange(repChange) : nil,
+        ].compactMap { $0 }
     }
 }
