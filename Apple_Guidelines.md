@@ -71,7 +71,7 @@ Primary sources:
 - [ ] **App Privacy ("nutrition label")**: answer **Data Not Collected** — verify against the shipping binary.
 - [ ] **Accessibility Nutrition Labels**: declare only features actually supported and tested (VoiceOver, Larger Text, Dark Interface, Differentiate Without Color, Sufficient Contrast, Reduced Motion). **[verify]** current label list.
 - [ ] Age rating questionnaire (updated system with 4+, 9+, 13+, 16+, 18+). OddPool expects **4+**. **[verify]**
-- [ ] Category: **Health & Fitness** or **Utilities** (pick one; Sports is also plausible). Avoid medical framing.
+- [x] Category: **Health & Fitness** first, **Utilities** second (owner, 2026-12-22). Avoid medical framing.
 - [ ] Screenshots for the required iPhone display size (currently the 6.9" class, e.g. 1320 × 2868 px). **[verify]** sizes at submission. As of 2026-12-22 Apple's page also asks for one medium Dynamic Island screenshot (1206 × 2622 or 1179 × 2556 px).
 - [ ] Review notes: no login needed; steps — "Open app → tap Try sample → choose Match distance → Save → Pin → add widget".
 - [ ] Copyright line, version, build number, What's New text.

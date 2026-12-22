@@ -11,6 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | DistanceText.swift | Number, short and spoken distances for a locale |
+| PaceText.swift | A pace, short and spoken |
 | PlanTitle.swift | Automatic, duplicate and copy titles for plans |
 | PoolPresets.swift | The four common pools |
 | RepChangeText.swift | Words for changed reps and rest |

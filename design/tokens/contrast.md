@@ -8,6 +8,7 @@ Body text needs ≥ 4.5:1; large text and essential graphics ≥ 3:1. Rows marke
 | Ink on Paper | `#101C34` | `#FFF8E8` | 16.03:1 | 4.5:1 | pass |
 | Ink on Water | `#101C34` | `#56DFF4` | 10.71:1 | 4.5:1 | pass |
 | Ink on Cap | `#101C34` | `#FFDA44` | 12.41:1 | 4.5:1 | pass |
+| Ink on Go | `#101C34` | `#9BE88E` | 11.58:1 | 4.5:1 | pass |
 | Ink on Punch | `#101C34` | `#FF795D` | 6.58:1 | 4.5:1 | pass |
 | Ink 72% on Paper (secondary) | `#535A66` | `#FFF8E8` | 6.57:1 | 4.5:1 | pass |
 | Paper on Night | `#FFF8E8` | `#081323` | 17.60:1 | 4.5:1 | pass |
@@ -17,6 +18,7 @@ Body text needs ≥ 4.5:1; large text and essential graphics ≥ 3:1. Rows marke
 | Flip Blue on Water (mascot vs lane) | `#2468E0` | `#56DFF4` | 3.21:1 | 3.0:1 | pass |
 | Water panel on Night | `#56DFF4` | `#081323` | 11.76:1 | 3.0:1 | pass |
 | Cap on Paper (chip fill, has ink outline) | `#FFDA44` | `#FFF8E8` | 1.29:1 | — | outline |
+| Go on Paper (Open deck button, has ink outline) | `#9BE88E` | `#FFF8E8` | 1.39:1 | — | outline |
 | Punch on Water (changed marker on selected panel, has ink outline) | `#FF795D` | `#56DFF4` | 1.63:1 | — | outline |
 
 Increase Contrast: secondary text switches to 100% Ink/Paper; Mist outline switches to Paper.

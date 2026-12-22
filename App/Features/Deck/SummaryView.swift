@@ -95,7 +95,7 @@ struct SummaryView: View {
 
     @ViewBuilder private var primary: some View {
         if session.isOverview {
-            Button("saved.openDeck") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle())
+            Button("saved.openDeck") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle(kind: .go))
         } else {
             Button("action.done", action: app.deck.close).buttonStyle(ComicButtonStyle())
         }

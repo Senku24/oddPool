@@ -132,7 +132,18 @@ While `library.json` cannot be opened, the last snapshot stays.
 | `oddpool.hints.enabled` | Bool, default true | Show hints |
 | `oddpool.hints.seen` | [String] | Hints already seen: `makeItYours`, `wallsExplained`, `savedMenu`, `widgetSteps`. Unknown names are kept |
 
-No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited draft are already there, the phone was restored from a backup and all four count as seen. The Live Activity settings are in `WorkoutActivityPreferences`.
+No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited draft are already there, the phone was restored from a backup and all four count as seen. 
+| Key | Type | Meaning |
+| --- | ---- | ------- |
+| `oddpool.units` | `"m"` or `"yd"`, default `"m"` | Unit new pools, new workouts and Pace start in. Never converts anything stored |
+| `oddpool.haptics` | Bool, default true | Play haptics |
+| `oddpool.reducedEffects` | Bool, default false | Calmer animations, no halftone |
+| `showsWorkoutOnLockScreen` | Bool, default true | Workout Live Activity |
+| `hidesSetNamesOnLockScreen` | Bool, default false | "Set 2" instead of the label |
+
+## Erase all data
+
+Settings › Erase all data deletes `library.*`, `draft.*` and `deck-position.*`, set-aside and recovered copies included, writes an empty widget snapshot, ends the Live Activity and removes every key above. If a file cannot be deleted, nothing is cleared from memory and the app says so. A new sample draft is written afterwards, as on a first launch.
 
 ## Changing the schema
 

@@ -454,8 +454,17 @@ Notes:
 ### Phase 8 — Pace + Settings
 | ID    | Task |
 | ----- | ---- |
-| P8-01 | Pace screen + validation |
-| P8-02 | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), show hints + show hints again, reset sample, privacy/support links, erase data |
+| P8-01 ✅ | Pace screen + validation |
+| P8-02 ✅ | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), show hints + show hints again, reset sample, privacy/support links, erase data |
+
+**Status: done in code, tests and Simulator (2026-12-22).**
+
+- Pace waits quietly while something is blank, and fills the wrong field when a value is not valid. Its pool chip changes the pool for that pace only.
+- Default units apply to new pools, new workouts and Pace. Stored plans and the sample never change.
+- Erase all data clears files (recovery copies too), widget, Live Activity, settings and hints. If a file cannot be deleted, nothing disappears and the app says so.
+- Privacy is readable in the app without a connection. The link to the full policy waits for the domain (P10-02).
+- Owner requests, same day: buttons that open Deck are green (`go`), and no screen shows a top bar any more (design.md §2, §6).
+- Checks: lint, 52 core tests, Release build with warnings as errors. 171 app unit tests (iPhone 18 Pro Simulator) and 14 UI tests (iPhone SE Simulator) passed before the last visual fixes: Saved and Pace titles moved into the page, switch and Settings text colours. **Still to do:** one full unit and UI run on the committed code. Large text and Privacy were not looked at on screen.
 
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |
@@ -469,8 +478,8 @@ Notes:
 | ID     | Task |
 | ------ | ---- |
 | P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
-| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants; waiting on the owner (domain, contact, publisher, wording) |
-| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; waiting on the owner |
+| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Waiting on the owner: domain and host. Then add the policy link in Settings |
+| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability, App Store link |
 | P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
 | P10-05 | Review notes with sample steps |
 | P10-06 | Archive + TestFlight upload **only after owner approval** |
@@ -546,6 +555,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D3 | Share uses `UIActivityViewController` with Save Image (`.saveToCameraRoll`) excluded, not `ShareLink` | Save Image needs a Photos usage string, which agents.md §3 forbids; `ShareLink` can't exclude it. ADR 0003 |
 | D4 | Adds a workout **Live Activity** (Dynamic Island + Lock Screen) showing the current Deck set with one Next set button | Owner request 2026-12-21. Set-based, no timers, no permissions. ADR 0004, Apple_Guidelines.md §6A |
 | D5 | Yard input accepts two decimals only when exact in ticks (multiples of 0.05 yd); others are rejected, not rounded | 0.01 yd = 2,743.2 ticks, so app.md §05's "two decimals" and "integer ticks" conflict for yards. ADR 0005 |
+| D6 | "lap" is allowed in the hidden App Store keyword field, nowhere else | Owner request 2026-12-22: swimmers search for it. ADR 0006 |
 
 ---
 

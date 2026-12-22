@@ -13,6 +13,7 @@ struct ReturnToggleRow: View {
                 Text("return.on").oddFont(.callout).foregroundStyle(Palette.textSecondary)
             }
         }
+        .tint(nil)  // The system's switch colour, not the app's Ink (design.md §2.5).
         .frame(minHeight: Space.hit)
         .padding(.vertical, Space.rhythm)
     }

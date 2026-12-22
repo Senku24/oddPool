@@ -31,15 +31,16 @@ struct OddPoolApp: App {
         guard let draft = try? ConvertDraft.sample() else { return nil }
         let storage = LaunchStorage.current
         let store = LibraryStore(directory: storage.directory)
-        let haptics = SystemHaptics(isEnabled: { true })
+        let preferences = PreferencesModel(defaults: storage.defaults)
+        let haptics = SystemHaptics(isEnabled: { preferences.playsHaptics })
         let deck = DeckModel(
             store: store, haptics: haptics, activityHost: WorkoutActivityHost(),
-            preferences: { WorkoutActivityPreferences(defaults: storage.defaults) })
+            preferences: { preferences.activity })
         let widget = WidgetSnapshotWriter(file: storage.widgetFile) {
             WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshotFile.widgetKind)
         }
         return AppModel(
             draft: draft, store: store, haptics: haptics, deck: deck, widget: WidgetModel(writer: widget),
-            hints: HintCoordinator(defaults: storage.defaults))
+            hints: HintCoordinator(defaults: storage.defaults), preferences: preferences)
     }
 }

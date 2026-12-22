@@ -34,6 +34,7 @@ struct ConvertScreen<PoolsSheet: View>: View {
                 .background { if !dynamicTypeSize.isAccessibilitySize { Palette.canvas.ignoresSafeArea() } }
             }
             .background { ScreenBackground() }
+            .paperTopBar()
             .navigationTitle("tab.convert")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -70,7 +71,8 @@ struct ConvertScreen<PoolsSheet: View>: View {
         case .newSet:
             SetEditor(
                 title: "action.addSet",
-                draft: SetDraft(newSetIn: convert.workout.rows.last?.set.unit ?? convert.pool.unit, locale: locale),
+                draft: SetDraft(
+                    newSetIn: convert.workout.rows.last?.set.unit ?? app.preferences.defaultUnit, locale: locale),
                 context: workoutContext
             ) { label, set in
                 convert.editWorkout { $0.append(WorkoutRow(label: label, set: set)) }

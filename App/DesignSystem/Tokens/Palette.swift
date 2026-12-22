@@ -22,9 +22,11 @@ enum Palette {
     static let hint = Color("Hint")
     /// Primary action and the pool chip (Cap).
     static let action = Color("Action")
+    /// Buttons that open Deck: green for go.
+    static let go = Color("Go")
     /// Changed-value markers and badges (Punch).
     static let changed = Color("Changed")
-    /// Text and outlines on Water, Cap and Punch fills: always Ink, in both modes.
+    /// Text and outlines on Water, Cap, Go and Punch fills: always Ink, in both modes.
     static let onFill = Color("OnFill")
     /// Halftone dots at the canvas corners.
     static let halftone = Color("Halftone")

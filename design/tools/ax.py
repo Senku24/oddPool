@@ -155,7 +155,7 @@ def saved_ax(t):
     b += wall_arrow(34 + tw("1,200 m", AX["body"], 900) + 30, y + 236, "left", INK, 1.3)
     b += text(34 + tw("1,200 m", AX["body"], 900) + 50, y + 248, "Start", AX["body"], 900, INK)
     y += ch + 30
-    b += button(16, y, W, "", t, "primary").replace("</g>", text(d.w / 2, y + 41, "Open deck", 30, 800, INK, "middle") + "</g>", 1)
+    b += button(16, y, W, "", t, "go").replace("</g>", text(d.w / 2, y + 41, "Open deck", 30, 800, INK, "middle") + "</g>", 1)
     y += 96
     b += text(16, y, "Recent", AX["caption"], 800, th["textSecondary"])
     b += panel(16, y + 14, W, 170, t)

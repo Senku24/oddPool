@@ -69,7 +69,7 @@ Breaking any of these is a blocking defect.
 - **No exercise prescription** or claims about equivalent training intensity. We convert distances; we do not coach.
 - **Exact math.** Distances are integer ticks (`Int64`, checked arithmetic). Never `Double`/`Float` for distance math. Never compute from formatted strings.
 - **No silent behavior.** Never clamp invalid input, overwrite a saved plan, or lose data silently. Every change to reps, distance per rep or aggregate rest is disclosed.
-- **Vocabulary.** "Length" = one wall-to-wall crossing. Never use "lap". Walls are "Start" and "Far".
+- **Vocabulary.** "Length" = one wall-to-wall crossing. Never use "lap", except in the hidden App Store keyword field (ADR 0006). Walls are "Start" and "Far".
 - **Accessibility is a feature,** not polish: VoiceOver, Dynamic Type, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt minimum targets (56 pt in Deck), 4.5:1 body contrast.
 - **No publishing.** Never upload to App Store Connect, send TestFlight invites, push, or open PRs unless the owner explicitly asks in that conversation.
 

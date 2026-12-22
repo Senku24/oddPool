@@ -17,6 +17,7 @@ struct SavedScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.gutter) {
+                    ScreenTitle(title: "saved.title")
                     if app.writeFailed { WriteFailedNotice(app: app) }
                     if app.isLinkMissing {
                         NoticePanel(
@@ -28,13 +29,14 @@ struct SavedScreen: View {
                     if app.library.plans.isEmpty { empty } else { plans }
                 }
                 .padding(.horizontal, Space.margin)
-                .padding(.vertical, Space.gutter)
+                .padding(.bottom, Space.gutter)
             }
             .safeAreaInset(edge: .bottom) {
                 ToastHost(app: app).padding(.horizontal, Space.margin).padding(.bottom, Space.gutter)
             }
             .background { ScreenBackground() }
-            .navigationTitle("saved.title")
+            .paperTopBar()
+            .unshownNavigationTitle("saved.title")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("settings.title", systemImage: "gearshape") { isShowingSettings = true }
@@ -67,7 +69,7 @@ struct SavedScreen: View {
             heading("saved.pinned")
             menu(for: pinned) { PinnedPlanCard(plan: pinned, text: text) }
                 .buttonStyle(PanelButtonStyle(isSelected: true))
-            Button("saved.openDeck") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle())
+            Button("saved.openDeck") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
         }
         if !app.library.recentPlans.isEmpty {
             heading("saved.recent")

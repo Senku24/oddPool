@@ -43,4 +43,9 @@ actor FakeStore: PlanStoring {
         guard !failsWrites else { throw .writeFailed }
         deckPositions = positions
     }
+
+    func eraseAll() throws(StoreError) {
+        guard !failsWrites else { throw .writeFailed }
+        (library, draft, deckPositions, unopenedFile) = (nil, nil, DeckPositions(), nil)
+    }
 }

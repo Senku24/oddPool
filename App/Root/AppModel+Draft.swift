@@ -45,7 +45,7 @@ extension AppModel {
         if toast?.id == id { toast = nil }
     }
 
-    private func replaceDraft(with draft: ConvertDraft, message: String) {
+    func replaceDraft(with draft: ConvertDraft, message: String) {
         let before = convert.draft
         var draft = draft
         draft.isEdited = true

@@ -15,7 +15,7 @@
 | WorkoutActivityContent.swift | Deck state → activity content |
 | WorkoutActivityHosting.swift | Protocol the deck model uses; tests inject a fake |
 | WorkoutActivityHost.swift | ActivityKit: start, update, finish (summary for 15 min), clear |
-| WorkoutActivityPreferences.swift | The two settings from ADR 0004. Their switches arrive in P8-02 |
+| WorkoutActivityPreferences.swift | The two settings from ADR 0004. `PreferencesModel` stores them |
 
 ## Rules for this folder
 - Local, silent updates only: no push, alerts or timers.

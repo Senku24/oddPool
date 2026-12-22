@@ -11,10 +11,13 @@
 | ---- | ---------- |
 | context.md | This file |
 | OddPoolApp.swift | `@main` app entry; builds the store and app model, writes the draft on leaving the foreground |
-| AppModel.swift | Shared state: draft, library, saving, pinning, undo, write failures |
+| AppModel.swift | Shared state: draft, library, saving, pinning, write failures, erasing everything |
+| AppModel+Library.swift | Renaming, duplicating, copying and deleting plans; custom pools |
 | AppModel+Draft.swift | Replacing the draft, with Undo |
 | AppModel+Deck.swift | Which workout to open in Deck, and the Lock Screen button |
 | AppModel+Links.swift | What each link opens, and what happens when it leads nowhere |
+| AppModel+Settings.swift | Reset sample, and the Live Activity switches |
+| PreferencesModel.swift | The switches in Settings (`UserDefaults`) |
 | AppModel+Hints.swift | When each once-only hint is due and what retires it |
 | Hint.swift, HintCoordinator.swift | The four hints, and which were seen (`UserDefaults`) |
 | WidgetModel.swift | Keeps the widget's snapshot in step with the pinned plan |
@@ -28,8 +31,6 @@
 | Toast.swift, ToastHost.swift | Message with optional Undo, and where it shows |
 | WriteFailedNotice.swift | “Couldn’t save” banner with Try again |
 | PinConfirmation.swift | Asks about changed reps, then about replacing the pinned plan |
-| PlaceholderScreen.swift | Stand-in for Pace until P8 |
-| SettingsPlaceholderView.swift | Stand-in for Settings (replaced in P8-02) |
 
 ## Rules for this folder
 - Composition, wiring and shared state only; screen logic stays in its feature.

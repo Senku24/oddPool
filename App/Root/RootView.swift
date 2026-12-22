@@ -21,11 +21,13 @@ struct RootView: View {
                 .id(stamp)
             }
         }
-        .sheet(isPresented: $isShowingSettings) { SettingsPlaceholderView() }
+        .sheet(isPresented: $isShowingSettings) { SettingsScreen(app: app) }
         .sheet(item: Binding(get: { app.pinDone }, set: { if $0 == nil { app.closePinDone() } })) { done in
             PinDoneSheet(done: done, onClose: app.closePinDone)
         }
         .deckCover(app: app, isActive: !app.isConvertSheetOpen)
+        // After the sheets and the cover, so they follow it too.
+        .environment(\.reducedEffects, app.preferences.reducesEffects)
         .onOpenURL { url in
             isShowingSettings = false
             Task { await app.open(url) }
@@ -43,15 +45,20 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: $app.selectedTab) {
-            ConvertScreen(app: app, isShowingSettings: $isShowingSettings) { PoolsSheet(app: app) }
-                .tabItem { Label("tab.convert", systemImage: "arrow.left.arrow.right") }
-                .tag(AppModel.Tab.convert)
+            ConvertScreen(app: app, isShowingSettings: $isShowingSettings) {
+                PoolsSheet(
+                    app: app, selection: app.convert.pool, note: "pools.recompute", onPick: app.convert.update(pool:))
+            }
+            .tabItem { Label("tab.convert", systemImage: "arrow.left.arrow.right") }
+            .tag(AppModel.Tab.convert)
             SavedScreen(app: app, isShowingSettings: $isShowingSettings)
                 .tabItem { Label("tab.saved", systemImage: "bookmark") }
                 .tag(AppModel.Tab.saved)
-            PlaceholderScreen(title: "tab.pace", isShowingSettings: $isShowingSettings)
-                .tabItem { Label("tab.pace", systemImage: "stopwatch") }
-                .tag(AppModel.Tab.pace)
+            PaceScreen(app: app, isShowingSettings: $isShowingSettings) { pool, onPick in
+                PoolsSheet(app: app, selection: pool, note: "pools.paceOnly", onPick: onPick)
+            }
+            .tabItem { Label("tab.pace", systemImage: "stopwatch") }
+            .tag(AppModel.Tab.pace)
         }
     }
 }

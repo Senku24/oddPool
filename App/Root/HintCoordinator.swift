@@ -43,6 +43,9 @@ final class HintCoordinator {
         store(seen + [hint.rawValue])
     }
 
+    /// Whether "Show hints again" would change anything.
+    var hasSeenAny: Bool { seen?.isEmpty == false }
+
     func setEnabled(_ isOn: Bool) {
         isEnabled = isOn
         defaults.set(isOn, forKey: Self.enabledKey)

@@ -27,6 +27,7 @@ CONTRAST_PAIRS = [
     ("Ink on Paper", BRAND["ink"], BRAND["paper"], "body", 4.5),
     ("Ink on Water", BRAND["ink"], BRAND["water"], "body", 4.5),
     ("Ink on Cap", BRAND["ink"], BRAND["cap"], "body", 4.5),
+    ("Ink on Go", BRAND["ink"], EXTRA["go"], "body", 4.5),
     ("Ink on Punch", BRAND["ink"], BRAND["punch"], "body", 4.5),
     ("Ink 72% on Paper (secondary)", blend(BRAND["ink"], BRAND["paper"], 0.72), BRAND["paper"], "body", 4.5),
     ("Paper on Night", BRAND["paper"], BRAND["night"], "body", 4.5),
@@ -36,6 +37,7 @@ CONTRAST_PAIRS = [
     ("Flip Blue on Water (mascot vs lane)", EXTRA["flip"], BRAND["water"], "graphic", 3.0),
     ("Water panel on Night", BRAND["water"], BRAND["night"], "graphic", 3.0),
     ("Cap on Paper (chip fill, has ink outline)", BRAND["cap"], BRAND["paper"], "graphic", 1.0),
+    ("Go on Paper (Open deck button, has ink outline)", EXTRA["go"], BRAND["paper"], "graphic", 1.0),
     ("Punch on Water (changed marker on selected panel, has ink outline)", BRAND["punch"], BRAND["water"], "graphic", 1.0),
 ]
 
@@ -48,7 +50,7 @@ def tokens_sheet():
           ("Water", BRAND["water"], "Lane, selected panels"), ("Cap", BRAND["cap"], "Primary action, mascot cap"),
           ("Punch", BRAND["punch"], "Changed-value badge"), ("Night", BRAND["night"], "Dark canvas"),
           ("Flip Blue*", EXTRA["flip"], "Mascot body"), ("Surface Dark*", EXTRA["surfaceDark"], "Dark panels"),
-          ("Mist*", EXTRA["mist"], "Dark outlines")]
+          ("Mist*", EXTRA["mist"], "Dark outlines"), ("Go*", EXTRA["go"], "Opens Deck")]
     for i, (name, hx, use) in enumerate(sw):
         cx = 40 + (i % 5) * 180
         cy = 120 + (i // 5) * 170
@@ -154,5 +156,5 @@ def contrast_md():
 
 
 def tokens_json():
-    return json.dumps({"version": "1.0", "brand": BRAND, "additions": EXTRA, "themes": THEMES,
+    return json.dumps({"version": "1.2", "brand": BRAND, "additions": EXTRA, "themes": THEMES,
                        "space": SPACE, "type": TYPE, "fontFamily": "SF Pro Rounded (system .rounded design)"}, indent=2)

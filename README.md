@@ -2,7 +2,7 @@
 
 Free, offline iPhone utility that adapts swim workouts to any pool length and shows which wall you finish at. Sunday-sports-comic style, mascot Flip, Home and Lock Screen widgets.
 
-**Status:** Phases 0–2 done: plan, approved design (`design.md` v1.0) and the Xcode project shell. Phase 3 (core conversion engine) next.
+**Status:** Phases 0–8 done in code and Simulator: every screen, widgets and the Live Activity. Next: Phase 9 (accessibility and QA) and checks on a real iPhone.
 
 ## Start here
 

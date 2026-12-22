@@ -11,8 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | ComicSurface.swift | Outline, corner and hard shadow; pressed, disabled and Increase Contrast states |
-| ComicButtonStyle.swift | Primary and secondary 56 pt buttons |
-| PanelButtonStyle.swift | A whole panel as a button |
+| ComicButtonStyle.swift | 56 pt buttons: primary (yellow), go (green, opens Deck), secondary |
+| PanelButtonStyle.swift | A whole panel as a button: plain, selected, or with a fill of its own |
 | ChipButtonStyle.swift | Small pill button |
 | PoolChip.swift, PoolChipButton.swift | Yellow pool pill, and the same as a button |
 | EmptyPanel.swift | Empty state: art, title, text, action |
@@ -28,6 +28,8 @@
 | FlowLayout.swift | Wrapping row; children wider than the row wrap their text |
 | HalftoneCorners.swift | Corner dots for screens and the widget, off with Increase Contrast or Reduced effects |
 | HintStrip.swift | A once-only hint with its dismiss button, and `HintSlot`, which fades it in |
+| PaperTopBar.swift | Plain paper behind a screen's top controls, instead of the system's translucent bar |
+| ScreenTitle.swift | A tab's title as the first line of the page |
 | ScreenBackground.swift | Canvas colour plus halftone |
 
 ## Rules for this folder

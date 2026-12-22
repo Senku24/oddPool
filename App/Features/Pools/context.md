@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| PoolsSheet.swift | Presets, custom pools, delete |
+| PoolsSheet.swift | Presets, custom pools, delete. Convert and Pace each say what a pick changes |
 | CustomPoolScreen.swift | Length, unit, 33⅓ m shortcut, private name, look-alike comparison |
 | CustomPoolDraft.swift | Validates the typed length |
 

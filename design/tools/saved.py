@@ -70,7 +70,7 @@ def saved_body(t, y, open_button=True):
     out += card
     y += 12 + h + 16
     if open_button:
-        out += button(16, y, d.w - 32, "Open deck", t, "primary")
+        out += button(16, y, d.w - 32, "Open deck", t, "go")
         y += 56 + 28
     out += caption(t, y, "Recent")
     y += 12

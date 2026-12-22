@@ -92,6 +92,7 @@ box-shadow:0 2px 4px rgba(0,0,0,.2);transition:left 160ms}
 .btn{height:56px;border:2.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);font-weight:800;font-size:17px;
 background:var(--paper);padding:0 14px}
 .btn.pri{flex:1;background:var(--cap)}.btn.sec{min-width:128px}
+.go:not(:disabled){background:#9BE88E;color:var(--ink)}
 .btn:disabled{background:transparent;color:rgba(16,28,52,.4);border-color:rgba(16,28,52,.3);box-shadow:none;cursor:default}
 .btn.danger{color:#B3261E}
 .tabs{position:absolute;left:16px;right:16px;bottom:26px;height:62px;border-radius:31px;background:var(--glass);

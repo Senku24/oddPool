@@ -80,6 +80,25 @@ actor LibraryStore: PlanStoring {
         try write(positions, name: Self.deckName)
     }
 
+    /// Also deletes the set-aside and recovered copies, which still hold the swimmer's data.
+    func eraseAll() throws(StoreError) {
+        let manager = FileManager.default
+        guard manager.fileExists(atPath: directory.path) else { return }
+        do {
+            for file in try manager.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)
+            where Self.isOwn(file) {
+                try manager.removeItem(at: file)
+            }
+        } catch {
+            throw .writeFailed
+        }
+        blockedFiles = []
+    }
+
+    private static func isOwn(_ file: URL) -> Bool {
+        [libraryName, draftName, deckName].contains { file.lastPathComponent.hasPrefix("\($0).") }
+    }
+
     private enum Loaded<File> {
         case missing
         case value(File)

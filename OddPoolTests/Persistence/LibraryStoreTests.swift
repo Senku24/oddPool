@@ -156,6 +156,20 @@ struct LibraryStoreTests {
         #expect(try names() == ["deck-position.corrupt-1700000000.json"])
     }
 
+    @Test("Erasing deletes every OddPool file, unreadable copies included, and nothing else")
+    func eraseAll() async throws {
+        let store = store()
+        try await store.eraseAll()
+        for name in [
+            "library.json", "library.corrupt-1.json", "library.recovered-1.json", "draft.json", "draft.corrupt-1.json",
+            "deck-position.json", "other.json",
+        ] { try write("x", to: name) }
+        try await store.eraseAll()
+        #expect(try names() == ["other.json"])
+        #expect(await store.loadLibrary() == LibraryLoad(library: Library()))
+        try await store.saveLibrary(Library())
+    }
+
     @Test("Sets run wall to wall in order")
     func planSets() throws {
         let sets = try plan("Saturday").sets

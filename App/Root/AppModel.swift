@@ -21,10 +21,11 @@ final class AppModel {
     let deck: DeckModel
     let widget: WidgetModel
     let hints: HintCoordinator
+    let preferences: PreferencesModel
     private(set) var library = Library()
     /// Set while a library file on this phone cannot be opened.
     private(set) var unopenedLibraryFile: URL?
-    /// False until the files have been read; nothing is written before that.
+    /// False until the files have been read, and while they are being erased; nothing is written then.
     private(set) var isLoaded = false
     private(set) var libraryWriteFailed = false
     private(set) var draftWriteFailed = false
@@ -59,13 +60,14 @@ final class AppModel {
 
     init(
         draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, deck: DeckModel, widget: WidgetModel,
-        hints: HintCoordinator,
+        hints: HintCoordinator, preferences: PreferencesModel,
         now: @escaping () -> Date = { Date() }
     ) {
         convert = ConvertModel(draft: draft)
         self.deck = deck
         self.widget = widget
         self.hints = hints
+        self.preferences = preferences
         self.store = store
         self.haptics = haptics
         self.now = now
@@ -144,6 +146,30 @@ final class AppModel {
         updateWidget()
     }
 
+    /// Erase all data: files, widget, Live Activity, hints and settings, back to a first launch.
+    /// - Returns: false when something could not be erased. Nothing is cleared from memory until the
+    ///   files are gone, so the app never looks empty while they are still there.
+    func eraseAll() async -> Bool {
+        isLoaded = false
+        defer { isLoaded = true }
+        draftWrite?.cancel()
+        await draftWrite?.value
+        await finishWriting()
+        await deck.finishWriting()
+        do { try await store.eraseAll() } catch { return false }
+        await deck.erase()
+        show(LibraryLoad(library: Library()))
+        if let sample = try? ConvertDraft.sample() { convert.replace(with: sample) }
+        (toast, stamp, pinDone, wallsHintDraft) = (nil, nil, nil, nil)
+        (libraryWriteFailed, draftWriteFailed, isLinkMissing) = (false, false, false)
+        selectedTab = .convert
+        hints.erase()
+        preferences.erase()
+        widget.show(nil)
+        await widget.finishWriting()
+        return !widget.writeFailed
+    }
+
     private func show(_ load: LibraryLoad) {
         library = load.library
         unopenedLibraryFile = load.unopenedFile
@@ -156,7 +182,7 @@ final class AppModel {
         widget.show(library.pinnedPlan.map { WidgetSnapshot(plan: $0, text: DistanceText(), now: now()) })
     }
 
-    private func changeLibrary(
+    func changeLibrary(
         stamping kind: StampKind? = nil, pinDone: PinDone? = nil, _ change: (inout Library) -> Void
     ) {
         change(&library)
@@ -222,58 +248,5 @@ final class AppModel {
     private func celebrate(_ kind: StampKind) {
         stamp = kind
         haptics.success()
-    }
-
-    // MARK: Saved plans
-
-    func rename(_ id: SavedPlan.ID, to title: String) {
-        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, let index = library.plans.firstIndex(where: { $0.id == id }),
-            library.plans[index].title != trimmed
-        else { return }
-        changeLibrary { $0.plans[index] = $0.plans[index].renamed(trimmed, now: now()) }
-    }
-
-    func duplicate(_ id: SavedPlan.ID) {
-        guard let plan = library.plans.first(where: { $0.id == id }) else { return }
-        let title = PlanTitle.duplicate(of: plan.title, existing: library.plans.map(\.title))
-        changeLibrary { $0.plans.append(plan.duplicated(title: title, now: now())) }
-        toast = Toast(message: String(localized: "saved.duplicated \(title)"))
-    }
-
-    func deletePlan(_ id: SavedPlan.ID) {
-        guard library.plans.contains(where: { $0.id == id }) else { return }
-        changeLibrary {
-            $0.plans.removeAll { $0.id == id }
-            if $0.pinnedPlanId == id { $0.pinnedPlanId = nil }
-        }
-        forgetOldDeckPositions()
-    }
-
-    func saveCopy(_ copy: SavedPlan) {
-        changeLibrary(stamping: .saved) { $0.plans.append(copy) }
-    }
-
-    /// The same source rows converted for another pool, not yet saved.
-    func copy(of plan: SavedPlan, for pool: Pool, text: DistanceText) -> SavedPlan? {
-        try? SavedPlan(
-            title: PlanTitle.copy(of: plan.title, pool: pool, text: text), pool: pool, rows: plan.sourceRows,
-            strategy: plan.strategy, returnAfterEachRep: plan.returnAfterEachRep, now: now())
-    }
-
-    // MARK: Pools
-
-    /// Adds a custom pool, or finds the same one already there.
-    @discardableResult
-    func addPool(_ pool: Pool, name: String?) -> StoredPool {
-        let new = StoredPool(name: name, pool: pool, createdAt: now())
-        if let existing = library.pools.first(where: { $0.pool == new.pool && $0.name == new.name }) { return existing }
-        changeLibrary { $0.pools.append(new) }
-        return new
-    }
-
-    func deletePool(_ id: StoredPool.ID) {
-        guard library.pools.contains(where: { $0.id == id }) else { return }
-        changeLibrary { $0.pools.removeAll { $0.id == id } }
     }
 }

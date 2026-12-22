@@ -2,9 +2,12 @@ import OddPoolCore
 import SwiftUI
 
 /// Pick a pool: four presets, your own pools, or a new custom one (design.md §8).
-/// Nothing changes until the check mark; switching recalculates from the original sets.
+/// Nothing changes until the check mark.
 struct PoolsSheet: View {
     let app: AppModel
+    /// What picking a pool changes on the screen that asked.
+    let note: LocalizedStringKey
+    let onPick: (Pool) -> Void
 
     @State private var selection: Pool
     @State private var poolToDelete: StoredPool?
@@ -14,9 +17,11 @@ struct PoolsSheet: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Starts on the pool in use; the choice stays here until confirmed.
-    init(app: AppModel) {
+    init(app: AppModel, selection: Pool, note: LocalizedStringKey, onPick: @escaping (Pool) -> Void) {
         self.app = app
-        _selection = State(initialValue: app.convert.pool)
+        self.note = note
+        self.onPick = onPick
+        _selection = State(initialValue: selection)
     }
 
     var body: some View {
@@ -41,15 +46,16 @@ struct PoolsSheet: View {
                         Label("pools.addCustom", systemImage: "plus")
                     }
                     .buttonStyle(ComicButtonStyle(kind: .secondary))
-                    Text("pools.recompute").oddFont(.callout).foregroundStyle(Palette.textSecondary)
+                    Text(note).oddFont(.callout).foregroundStyle(Palette.textSecondary)
                 }
                 .padding(Space.margin)
             }
             .background(Palette.canvas)
+            .paperTopBar(hasHalftone: false)
             .navigationTitle("pools.title")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Route.self) { _ in
-                CustomPoolScreen { pool, name in
+                CustomPoolScreen(unit: app.preferences.defaultUnit) { pool, name in
                     selection = app.addPool(pool, name: name).pool
                     path = NavigationPath()
                 }
@@ -60,7 +66,7 @@ struct PoolsSheet: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("action.done") {
-                        app.convert.update(pool: selection)
+                        onPick(selection)
                         dismiss()
                     }
                 }

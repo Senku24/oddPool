@@ -5,11 +5,17 @@ import SwiftUI
 struct CustomPoolScreen: View {
     let onSave: (Pool, _ name: String) -> Void
 
-    @State private var draft = CustomPoolDraft()
+    @State private var draft: CustomPoolDraft
     @State private var name = ""
     @State private var error: CustomPoolError?
     @FocusState private var isLengthFocused: Bool
     @Environment(\.locale) private var locale
+
+    /// `unit` is where the picker starts; the swimmer can change it.
+    init(unit: LengthUnit, onSave: @escaping (Pool, _ name: String) -> Void) {
+        self.onSave = onSave
+        _draft = State(initialValue: CustomPoolDraft(unit: unit))
+    }
 
     var body: some View {
         ScrollView {
@@ -51,6 +57,7 @@ struct CustomPoolScreen: View {
             .padding(Space.margin)
         }
         .background(Palette.canvas)
+        .paperTopBar(hasHalftone: false)
         .navigationTitle("pools.custom.title")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

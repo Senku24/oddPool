@@ -5,6 +5,7 @@ import SwiftUI
 struct PoolChipButton: View {
     let pool: Pool
     let text: DistanceText
+    var hint: LocalizedStringKey = "pool.chip.hint"
     let action: () -> Void
 
     var body: some View {
@@ -13,6 +14,6 @@ struct PoolChipButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text("pool.chip.spoken \(text.spoken(pool.length, in: pool.unit))"))
-        .accessibilityHint(Text("pool.chip.hint"))
+        .accessibilityHint(Text(hint))
     }
 }

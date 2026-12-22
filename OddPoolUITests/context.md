@@ -12,6 +12,8 @@
 | context.md | This file |
 | DeckShareTests.swift | Quick → Deck → Summary → share sheet, with no Save Image |
 | FirstRunTests.swift | First minute: nothing in the way, each hint once, widget steps after the first pin |
+| PaceTests.swift | A pace from typed numbers, and wrong seconds explained |
+| SettingsTests.swift | Privacy in the app, default units, erase |
 | LinkTests.swift | Links with the app closed, open, and showing an editor, Settings or an alert |
 | TestStorage.swift | Storage of its own for one test |
 | LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |

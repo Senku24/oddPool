@@ -20,6 +20,7 @@ EXTRA = {
     "flipShade": "#174BB0", # mascot halftone shading
     "surfaceDark": "#13233F",  # raised panel on Night
     "mist": "#A9B8D6",      # lighter outline on Night
+    "go": "#9BE88E",        # buttons that open Deck
 }
 THEMES = {
     "light": dict(canvas=BRAND["paper"], surface=BRAND["paper"], text=BRAND["ink"],
@@ -225,9 +226,10 @@ def gear_icon(cx, cy, color):
 def button(x, y, w, label, t, kind="primary", icon=None, enabled=True):
     th = THEMES[t]
     h = 56
-    fill = BRAND["cap"] if kind == "primary" else th["surface"]
-    outline = BRAND["ink"] if kind == "primary" else th["outline"]
-    color = BRAND["ink"] if kind == "primary" else th["text"]
+    filled = {"primary": BRAND["cap"], "go": EXTRA["go"]}.get(kind)
+    fill = filled or th["surface"]
+    outline = BRAND["ink"] if filled else th["outline"]
+    color = BRAND["ink"] if filled else th["text"]
     if not enabled:  # disabled: no colour, quiet outline, secondary text (never a faded yellow)
         fill, outline, color = th["surface"], th["textSecondary"], th["textSecondary"]
     op = "" if enabled else ' opacity="0.6"'

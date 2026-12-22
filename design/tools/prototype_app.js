@@ -284,7 +284,7 @@ function quickView() {
     h += `<button class="panel row press" data-act="choose" data-k="${S.choice === 'keep' ? 'match' : 'keep'}" aria-label="Switch to ${S.choice === 'keep' ? 'Match distance' : 'Keep reps'}, ${other.r} times ${fmt(other.rep, pu)} ${pu}">`
       + `<span>${S.choice === 'keep' ? 'Match distance' : 'Keep reps'}</span><span>${other.r} × ${fmt(other.rep, pu)} ${pu} · ${fmt(other.actual, pu)} ${pu} ⇄</span></button>`;
   }
-  if (!S.savedQuick) h += `<button class="panel row press" data-act="deckQuick"><span>Swim it now, no save</span><span>Open in Deck →</span></button>`;
+  if (!S.savedQuick) h += `<button class="panel row press go" data-act="deckQuick"><span>Swim it now, no save</span><span>Open in Deck →</span></button>`;
   h += retToggle();
   return h + actions(true);
 }
@@ -332,7 +332,7 @@ function actions(canSave) {
   const quick = S.mode === 'quick';
   const saved = quick ? S.savedQuick : false;
   let pri;
-  if (saved) pri = `<button class="btn pri press" data-act="deckQuick">Open in Deck</button>`;
+  if (saved) pri = `<button class="btn pri go press" data-act="deckQuick">Open in Deck</button>`;
   else pri = `<button class="btn pri press" data-act="save" ${canSave ? '' : 'disabled'}>${quick ? 'Save plan' : 'Save workout'}</button>`;
   return `<div class="actions"><button class="btn sec press" data-act="addSet">+ Add a set</button>${pri}</div>`;
 }
@@ -378,7 +378,7 @@ function workoutView() {
       + `<div>Requested<b>${fmt(w.T, pu)}<small> ${pu}</small></b></div><div>Actual<b>${fmt(w.A, pu)}<small> ${pu}</small></b></div>`
       + `<div>Difference<b>${diff > 0 ? '+' : diff < 0 ? '−' : ''}${fmt(Math.abs(diff), pu)}<small> ${pu}</small></b></div><div>Finish<b>${w.wall === 'Start' ? '← Start' : 'Far →'}</b></div></div>`;
   }
-  return h + `<div class="actions"><button class="btn sec press" data-act="deckWorkout" ${w.ok ? '' : 'disabled'}>Open in Deck</button>`
+  return h + `<div class="actions"><button class="btn sec go press" data-act="deckWorkout" ${w.ok ? '' : 'disabled'}>Open in Deck</button>`
     + `<button class="btn pri press" data-act="saveWorkout" ${w.ok ? '' : 'disabled'}>Save workout</button></div>`;
 }
 
@@ -594,7 +594,7 @@ function sheetView() {
     body = `<label class="field"><span>Name</span><input data-rename="${x.id}" value="${esc(x.name)}"></label>`
       + `<p style="font-weight:700;margin:6px 0">${x.pool.label} pool · ${x.mode === 'keep' ? 'Keep reps' : 'Match distance'} · ${fmtU(cards[cards.length - 1].totalDist, x.pool.unit)} · ${cards[0].total} lengths</p>`
       + cards.map((c, i) => `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px;padding:6px 0;border-bottom:1px solid rgba(16,28,52,.1)"><span>${i + 1}. ${esc(c.label)} ${c.r} × ${fmt(c.rep, c.unit)} ${c.unit}</span><span>${c.end === 'Start' ? '← Start' : 'Far →'}</span></div>`).join('')
-      + `<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="btn pri press" data-act="deckSaved" data-id="${x.id}">Open in Deck</button>`
+      + `<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="btn pri go press" data-act="deckSaved" data-id="${x.id}">Open in Deck</button>`
       + `<button class="btn press" data-act="pin" data-id="${x.id}" ${S.pinned === x.id ? 'disabled' : ''}>${S.pinned === x.id ? 'Pinned to widget' : 'Pin to widget'}</button>`
       + `<button class="btn press" data-act="dupSaved" data-id="${x.id}">Duplicate</button>`
       + `<button class="btn press" data-act="editSaved" data-id="${x.id}">Edit a copy</button>`

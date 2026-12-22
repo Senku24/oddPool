@@ -137,6 +137,14 @@ final class DeckModel {
         await lastActivityChange?.value
     }
 
+    /// Erase all data: forgets every place and clears the Lock Screen. The store deletes the file.
+    func erase() async {
+        (session, resumeIndex, isStampShown, writeFailed) = (nil, nil, false, false)
+        positions = DeckPositions()
+        changeActivity { await $0.clear() }
+        await finishWriting()
+    }
+
     private func storePosition() {
         guard let session else { return }
         var updated = positions
@@ -163,9 +171,10 @@ final class DeckModel {
 
     /// Makes the Live Activity match Deck and the two settings. Settings calls this after a change.
     func updateActivity() {
-        guard let session, !session.isOverview, resumeIndex == nil else { return }
         let preferences = preferences()
+        // Also takes away a finished workout's summary, which outlives its session.
         guard preferences.isShown else { return changeActivity { await $0.clear() } }
+        guard let session, !session.isOverview, resumeIndex == nil else { return }
         let state = WorkoutActivityContent.state(for: session, hidesSetNames: preferences.hidesSetNames, text: text)
         if session.isDone { return changeActivity { await $0.finish(state) } }
         let attributes = WorkoutActivityContent.attributes(for: session.plan, text: text)

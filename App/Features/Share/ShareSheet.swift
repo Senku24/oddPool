@@ -27,6 +27,7 @@ struct ShareSheet: View {
             }
             .padding(Space.margin)
             .background { ScreenBackground() }
+            .paperTopBar()
             .navigationTitle("share.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

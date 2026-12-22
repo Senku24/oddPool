@@ -11,6 +11,8 @@ protocol PlanStoring: Sendable {
     /// Empty when there is no file or it could not be opened.
     func loadDeckPositions() async -> DeckPositions
     func saveDeckPositions(_ positions: DeckPositions) async throws(StoreError)
+    /// Deletes every file, including ones that could not be opened.
+    func eraseAll() async throws(StoreError)
 }
 
 /// The library plus the file to offer for sharing when an older one could not be opened.

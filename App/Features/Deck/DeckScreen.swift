@@ -20,6 +20,7 @@ struct DeckScreen: View {
                 }
             }
             .background { ScreenBackground() }
+            .paperTopBar()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

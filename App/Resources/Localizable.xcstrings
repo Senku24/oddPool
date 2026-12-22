@@ -1013,6 +1013,17 @@
         }
       }
     },
+    "error.minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes run from 0 to 999."
+          }
+        }
+      }
+    },
     "error.number": {
       "extractionState": "manual",
       "localizations": {
@@ -1086,6 +1097,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "The sample couldn’t be loaded"
+          }
+        }
+      }
+    },
+    "error.seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds run from 0 to 59."
+          }
+        }
+      }
+    },
+    "error.time.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That time is too short for this distance."
+          }
+        }
+      }
+    },
+    "error.time.zero": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a time longer than 0:00."
           }
         }
       }
@@ -1222,6 +1266,171 @@
         }
       }
     },
+    "pace.distance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance"
+          }
+        }
+      }
+    },
+    "pace.empty.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to see your pace per 100 m and per pool length."
+          }
+        }
+      }
+    },
+    "pace.empty.body.yards": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to see your pace per 100 yd and per pool length."
+          }
+        }
+      }
+    },
+    "pace.empty.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a distance and a time"
+          }
+        }
+      }
+    },
+    "pace.minutes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes"
+          }
+        }
+      }
+    },
+    "pace.note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An estimate only. It never changes the rest in your plan."
+          }
+        }
+      }
+    },
+    "pace.per %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per %@"
+          }
+        }
+      }
+    },
+    "pace.perLength": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per length in a"
+          }
+        }
+      }
+    },
+    "pace.placeholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. 400"
+          }
+        }
+      }
+    },
+    "pace.pool.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the pool for this pace only"
+          }
+        }
+      }
+    },
+    "pace.result.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your pace"
+          }
+        }
+      }
+    },
+    "pace.seconds": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seconds"
+          }
+        }
+      }
+    },
+    "pace.steady": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a steady pace."
+          }
+        }
+      }
+    },
+    "pace.time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "pace.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pace"
+          }
+        }
+      }
+    },
     "pin.done.replaced %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1339,16 +1548,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "PINNED"
-          }
-        }
-      }
-    },
-    "placeholder.body": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This screen is built in a later phase."
           }
         }
       }
@@ -1540,6 +1739,17 @@
         }
       }
     },
+    "pools.paceOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This pool is only for your pace. Convert keeps its own."
+          }
+        }
+      }
+    },
     "pools.recompute": {
       "extractionState": "manual",
       "localizations": {
@@ -1591,6 +1801,138 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your pools"
+          }
+        }
+      }
+    },
+    "privacy.apple.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download totals, and crash reports from people who share them with developers. You can turn that sharing off in your iPhone settings."
+          }
+        }
+      }
+    },
+    "privacy.apple.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Apple can show us"
+          }
+        }
+      }
+    },
+    "privacy.collect.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It has no accounts, ads, tracking or analytics, and it makes no network calls. It asks for no permissions and shares your data with no one."
+          }
+        }
+      }
+    },
+    "privacy.collect.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OddPool collects no data"
+          }
+        }
+      }
+    },
+    "privacy.delete.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase all data in Settings deletes everything OddPool stored on this phone. Deleting the app does too. Neither changes backups, or pictures you already sent."
+          }
+        }
+      }
+    },
+    "privacy.delete.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting your data"
+          }
+        }
+      }
+    },
+    "privacy.email.body %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We get your address and your message, and use them only to help you. Our email is Gmail, so Google stores them for us. To have them deleted, write to %@."
+          }
+        }
+      }
+    },
+    "privacy.email.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you email us"
+          }
+        }
+      }
+    },
+    "privacy.others.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While you use Deck, the current set can show on your Lock Screen, in the Dynamic Island and on a paired Apple Watch. You can turn that off or hide set names in Settings. The widget shows your pinned plan’s totals, not its name. Pictures you share include the workout’s name and set names. None of these show pool names."
+          }
+        }
+      }
+    },
+    "privacy.others.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What other people can see"
+          }
+        }
+      }
+    },
+    "privacy.phone.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your workouts, pools, pool names and settings are stored on this phone. If you back it up, the backup may include them. Apple or your computer holds that backup, not us."
+          }
+        }
+      }
+    },
+    "privacy.phone.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What stays on your iPhone"
           }
         }
       }
@@ -2068,12 +2410,353 @@
         }
       }
     },
+    "settings.about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "settings.erase": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase all data"
+          }
+        }
+      }
+    },
+    "settings.erase.action": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase"
+          }
+        }
+      }
+    },
+    "settings.erase.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes saved workouts, pools and the pinned plan, and resets settings and hints. Widgets go blank. This can’t be undone."
+          }
+        }
+      }
+    },
+    "settings.erase.failed.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OddPool couldn’t erase everything. Try again."
+          }
+        }
+      }
+    },
+    "settings.erase.failed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some data is still here"
+          }
+        }
+      }
+    },
+    "settings.erase.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase all data?"
+          }
+        }
+      }
+    },
+    "settings.feel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feel"
+          }
+        }
+      }
+    },
+    "settings.footer %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OddPool %@. No accounts, no tracking, no ads."
+          }
+        }
+      }
+    },
+    "settings.haptics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "settings.hints": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show hints"
+          }
+        }
+      }
+    },
+    "settings.hints.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short hints appear once, beside what they explain."
+          }
+        }
+      }
+    },
+    "settings.hints.replay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show hints again"
+          }
+        }
+      }
+    },
+    "settings.hints.replayed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hints will show again."
+          }
+        }
+      }
+    },
+    "settings.live": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show workout on Lock Screen"
+          }
+        }
+      }
+    },
+    "settings.live.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch.\n\nHiding set names shows “Set 2” instead of your label."
+          }
+        }
+      }
+    },
+    "settings.live.footer.off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your workout stays inside the app."
+          }
+        }
+      }
+    },
+    "settings.live.header": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lock Screen"
+          }
+        }
+      }
+    },
+    "settings.live.hideNames": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide set names there"
+          }
+        }
+      }
+    },
+    "settings.privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "settings.reduced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduced effects"
+          }
+        }
+      }
+    },
+    "settings.reduced.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calmer lane and stamp animations. OddPool also follows Reduce Motion in iOS."
+          }
+        }
+      }
+    },
+    "settings.resetSample": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset sample workout"
+          }
+        }
+      }
+    },
+    "settings.resetSample.footer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puts the 8 × 50 m sample back. Saved work stays."
+          }
+        }
+      }
+    },
+    "settings.support": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "settings.support.copy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy address"
+          }
+        }
+      }
+    },
+    "settings.support.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens an email to support"
+          }
+        }
+      }
+    },
+    "settings.support.noMail": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mail app is set up"
+          }
+        }
+      }
+    },
     "settings.title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "settings.units": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default units"
+          }
+        }
+      }
+    },
+    "settings.units.footer.metres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New pools and workouts start in metres."
+          }
+        }
+      }
+    },
+    "settings.units.footer.yards": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New pools and workouts start in yards."
           }
         }
       }
@@ -2842,6 +3525,17 @@
         }
       }
     },
+    "unit.minute.short": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "min"
+          }
+        }
+      }
+    },
     "unit.second.long %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -2872,6 +3566,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld s"
+          }
+        }
+      }
+    },
+    "unit.second.unit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "s"
           }
         }
       }

@@ -8,6 +8,8 @@ struct HalftoneCorners: View {
         case screen
         /// One small burst at the top trailing corner of the widget.
         case widget
+        /// The top trailing corner of a screen, for the strip behind its top controls.
+        case topBar
     }
 
     var style = Style.screen
@@ -28,9 +30,9 @@ struct HalftoneCorners: View {
         }
     }
 
-    private var spacing: CGFloat { style == .screen ? 14 : 8 }
-    private var maximumDotRadius: CGFloat { style == .screen ? 4 : 2.8 }
-    private var reach: CGFloat { style == .screen ? 170 : 84 }
+    private var spacing: CGFloat { style == .widget ? 8 : 14 }
+    private var maximumDotRadius: CGFloat { style == .widget ? 2.8 : 4 }
+    private var reach: CGFloat { style == .widget ? 84 : 170 }
 
     /// Dots shrink with distance from `corner` and vanish at `reach`.
     private func draw(in context: inout GraphicsContext, from corner: CGPoint, size: CGSize) {

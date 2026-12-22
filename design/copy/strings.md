@@ -211,12 +211,15 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | --- | ------ |
 | pace.title | Pace |
 | pace.distance / time | Distance / Time |
+| pace.minutes / seconds | Minutes / Seconds (VoiceOver names of the two time fields) |
 | pace.placeholder | e.g. 400 |
 | pace.empty.title | Enter a distance and a time |
-| pace.empty.body | to see your pace per 100 m and per pool length. |
+| pace.empty.body | to see your pace per 100 m and per pool length. (yards: per 100 yd) |
 | pace.result.title | Your pace |
 | pace.per100 | per 100 m (or per 100 yd) |
-| pace.perLength | per length in a %@ |
+| pace.perLength | per length in a (then the pool chip) |
+| pace.pool.hint | Changes the pool for this pace only |
+| pools.paceOnly | This pool is only for your pace. Convert keeps its own. |
 | pace.steady | At a steady pace. |
 | pace.note | An estimate only. It never changes the rest in your plan. |
 
@@ -247,14 +250,19 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | --- | ------ |
 | settings.title | Settings |
 | settings.units / units.footer | Default units / New pools and workouts start in metres. (yards) |
+| settings.feel / live.header / about | Feel / Lock Screen / About (section titles) |
 | settings.haptics | Haptics |
 | settings.reduced / reduced.footer | Reduced effects / Calmer lane and stamp animations. OddPool also follows Reduce Motion in iOS. |
 | settings.resetSample / footer | Reset sample workout / Puts the 8 × 50 m sample back. Saved work stays. |
-| settings.privacy / privacy.value | Privacy / On this phone |
-| settings.support | Support |
+| settings.hints / footer | Show hints / Short hints appear once, beside what they explain. |
+| settings.hints.replay / replayed | Show hints again / Hints will show again. |
+| settings.privacy | Privacy |
+| privacy.* | The policy in six short parts; must match site/pages/privacy.html |
+| settings.support / noMail / copy | Support / No mail app is set up / Copy address |
 | settings.erase | Erase all data |
 | settings.erase.title | Erase all data? |
-| settings.erase.body | Deletes saved workouts, pools and the pinned plan. Widgets go blank. This can't be undone. |
+| settings.erase.body | Deletes saved workouts, pools and the pinned plan, and resets settings and hints. Widgets go blank. This can't be undone. |
+| settings.erase.failed.title / body | Some data is still here / OddPool couldn't erase everything. Try again. |
 | settings.erase.action | Erase |
 | settings.footer | OddPool %@. No accounts, no tracking, no ads. |
 
@@ -289,9 +297,9 @@ No exclamation marks, no timers, no coaching. Labels hidden when "Hide set names
 | live.done.body | %d lengths in a %@ pool |
 | live.done.footer | Tap to see the summary. This clears in 15 minutes. |
 | settings.live | Show workout on Lock Screen |
-| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch. |
+| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch. (off: Your workout stays inside the app.) |
 | settings.live.hideNames | Hide set names there |
-| settings.live.hideNames.footer | Shows "Set 2" instead of your label. |
+| settings.live.footer, second paragraph | Hiding set names shows "Set 2" instead of your label. |
 | a11y.live | Set %d of %d, %@. %@. %@. Ends at the %@ wall. |
 | a11y.live.compact | OddPool, set %d of %d |
 | a11y.live.button | Next set (last set: Done) |
@@ -308,7 +316,9 @@ All inline under the field, with a warning glyph. The field keeps the typed valu
 | error.rows | A workout holds up to 50 sets. |
 | error.rest | Rest runs from 0 to 600 seconds. |
 | error.seconds | Seconds run from 0 to 59. |
+| error.minutes | Minutes run from 0 to 999. |
 | error.time.zero | Enter a time longer than 0:00. |
+| error.time.short | That time is too short for this distance. |
 | error.number | Use digits, like 40 or 33.3. |
 | warning.matchImpossible.title | This pool is longer than the set |
 | warning.matchImpossible.body | One length is %@, %@ times the plan. Match distance needs reps of %@ to %@. Showing Keep reps. |

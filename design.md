@@ -1,7 +1,7 @@
 # design.md — OddPool visual and interaction spec
 
-**Version:** 1.1 (2026-12-22)
-**Status:** v1.0 approved by the owner on 2026-12-21 (plan.md P1-14); 1.1 adds the approved first-run hints and Phase 7 details. Changes go through the owner and bump the version (§19).
+**Version:** 1.2 (2026-12-22)
+**Status:** v1.0 approved by the owner on 2026-12-21 (plan.md P1-14); 1.1 adds the approved first-run hints and Phase 7 details; 1.2 the plain top of the screen and the green Deck buttons the owner asked for, and the built Pace and Settings. Changes go through the owner and bump the version (§19).
 **Direction:** A · Comic Print (owner choice, round 2)
 
 > This is the source of truth for **how OddPool looks, reads and moves**.
@@ -62,6 +62,7 @@
 | `flipShade` | `#174BB0` | Flip's halftone shading |
 | `surfaceDark` | `#13233F` | Panels and sheets in dark mode |
 | `mist` | `#A9B8D6` | Outlines in dark mode (9.32:1 on Night) |
+| `go` | `#9BE88E` | Every button that opens Deck. Ink text 11.58:1 |
 
 ### 2.3 Semantic tokens
 
@@ -77,19 +78,22 @@ The Swift `Palette` exposes these names only. Features never use brand hexes dir
 | `shadow` | ink | black | same |
 | `selected` | water (ink text and outline) | water (ink text and outline) | same |
 | `action` | cap (ink text) | cap (ink text) | same |
+| `go` | `#9BE88E` (ink text) | same | same |
 | `hint` | `#DAF2EB` (water 22% over paper) | surfaceDark | same |
 | `changed` | punch (ink text, 1.5 pt ink stroke) | same | same, plus shape cue (§12) |
 | `tabInactive` | ink 55% | paper 60% | 100% text |
 
-Fills of Water, Cap and Punch always carry Ink text and an Ink outline in both modes.
+**One colour, one job.** Cap keeps or confirms (Save plan, Next set). Go opens Deck. Water is what is selected, and the lane. Punch is a changed value to check. Red was considered for Open deck and rejected: Punch badges sit right above the button and mean "check this".
+
+Fills of Water, Cap, Go and Punch always carry Ink text and an Ink outline in both modes.
 
 ### 2.4 Contrast
 
-Every pair is audited in `design/tokens/contrast.md`. Body text ≥ 4.5:1, large text and essential graphics ≥ 3:1. Lowest body pair: secondary Ink on Paper, 6.57:1. Cap and Punch fills on Paper or Water fall below 3:1, so they always carry the 2.5 pt Ink outline and never stand alone.
+Every pair is audited in `design/tokens/contrast.md`. Body text ≥ 4.5:1, large text and essential graphics ≥ 3:1. Lowest body pair: secondary Ink on Paper, 6.57:1. Cap, Go and Punch fills on Paper or Water fall below 3:1, so they always carry the 2.5 pt Ink outline and never stand alone.
 
 ### 2.5 System colours
 
-Only where the control is native: the destructive role in alerts, menus and swipe actions (system red), and the switch tint (system green). OddPool never draws its own red or green.
+Only where the control is native: the destructive role in alerts, menus and swipe actions (system red), and the switch tint (system green). OddPool never draws its own red. Its one green, `go`, opens Deck and never means "correct" or "on".
 
 ---
 
@@ -149,7 +153,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | **Sticker** | Paper or Cap, Ink 2 pt stroke, −4°, 12 pt black caps | — | Read as text ("Sample") |
 | **Badge** | Punch pill, Ink 1.5 pt stroke, 13 pt bold Ink | Change ("80 m short", "2 extra reps", "2 extra rest breaks (+30 s)") · Review flag ("Review: over 10%") · Constraint ("Match can't fit: kept reps") | Read in full. Always words, so it never relies on colour (§12.3) |
 | **Stamp** | Cap, Ink outline, −7°, UPPERCASE | SAVED (Save, about 1.4 s then fades) · PINNED (Pin) · DONE (Deck) | Announced ("Saved", "Pinned"). Reduce Motion: static check mark |
-| **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Save plan", "Next set") |
+| **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Go (green, opens Deck) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Save plan", "Next set") |
 | **Row cell** (Workout) | Label and stroke, reps × distance → result, rest, finish wall; a badge line below | Default · Changed · Review flag · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
 | **Summary bar** | Sticky bottom bar: requested, actual, signed difference, finish wall, all with units | Positive · negative · zero difference | "Planned 1,200 metres, actual 1,200 metres, no difference, ends at Start" |
 | **Error field** | Punch fill, 3 pt Ink outline, 12 pt corner, warning triangle, one-line message under the field. The typed value stays | Shown only after input | Focus moves to the field; message read after the label |
@@ -161,6 +165,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 ## 6 / Layout and navigation
 
 - **Tabs (native `TabView`):** Convert, Saved, Pace. Settings is a toolbar gear that opens a sheet.
+- **No visible top bar (owner, 2026-12-22):** only the controls show (the Quick / Workout toggle, the gear, a title), on the page itself. The Saved and Pace titles are the first line of the page and scroll with it. Scrolled content goes under plain paper that repeats the page's halftone corner. Nothing blurs, fades or tints there. This holds on every screen and sheet with comic content; the generated mockups still draw the older fade.
 - **Convert** has a native segmented control, Quick / Workout, in the toolbar. Quick → Workout keeps the input and the chosen strategy.
 - **Sheets:** Pools, Settings, Share preview, row editor, pin done. **Full screen:** Deck. **Alerts:** confirms only.
 - **Canvas sizes designed:** 375 × 667 (SE), 393 × 852, 440 × 956 (Pro Max), plus Deck landscape at 852 × 393.
@@ -194,8 +199,8 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. The first card says "Check the plan on dry land first." |
 | **Summary** | totals and what changed, after Done | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
 | **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed reps?" first when reps changed. Notes and pool names are off unless the user turns them on |
-| **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | Footer: "An estimate only. It never changes the rest in your plan." |
-| **Settings** | list, erase confirm | 375 / 393 / 440 | Units, Haptics, Reduced effects, Reset sample, Show workout on Lock Screen, Hide set names there, Privacy, Support, Erase all data |
+| **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | The result updates as you type; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
+| **Settings** | list, erase confirm | 375 / 393 / 440 | Default units, Haptics, Reduced effects, Show workout on Lock Screen, Hide set names there, Show hints, Show hints again, Reset sample, Privacy, Support, Erase all data. Changes apply at once, so there is only Done. Privacy opens inside the app; Support is an email with its address shown. After Erase the app is as on first launch; if something could not be deleted it says so |
 | **Launch** | canvas, halftone corners, empty tab bar | 375 / 393 / 440 | No splash art (HIG) |
 
 **Cross-screen behaviours (prototype round 10, extended in Phase 7):**
@@ -392,5 +397,6 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
+| 1.2 | 2026-12-22 | Owner requests: `go` green for buttons that open Deck (§2, §5), no visible top bar (§6). Phase 8: Pace and Settings as built (§8) |
 | 1.1 | 2026-12-22 | Phase 7: first-run hints (§5, §8, §9, §12.4, `hint` colour), pin sheet steps, summary before swimming, link behaviour, widget text rules (§13) |
 | 1.0 | 2026-12-21 | First full spec after review rounds 1–10. Approved by the owner the same day |
