@@ -1,7 +1,7 @@
 # docs/release — context
 
-**Purpose:** App Store release material: metadata copy, search plan, review notes, screenshot captions. The support and privacy pages are in `site/`.
-**Status:** in progress (P10-02 and P10-03 drafted 2026-12-22; the site is live; waiting for the App Store link)
+**Purpose:** App Store release material: metadata copy, search plan, App Store Connect answers, review notes, screenshots and the swimmer test. The support and privacy pages are in `site/`.
+**Status:** everything is prepared (2026-12-22); waiting for the owner's checks, the app record and the go-ahead to upload
 **Owner phase:** P10 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,10 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| store-metadata.md | App Store name, subtitle, promotional text, description, category, captions, and hidden keywords for five store languages. Its `store` blocks are counted by scripts/check-site.py |
+| app-store-connect.md | **Start here.** The steps to the App Store, and every answer to enter: privacy, medical device, trader status, age rating, accessibility labels, checks before the upload |
+| swimmer-test.md | The five-swimmer test: script, right answers, results sheet |
+| screenshots/ | The ten App Store screenshots |
+| store-metadata.md | App Store name, subtitle, promotional text, description, category, captions, review notes, and hidden keywords for five store languages. Its `store` blocks are counted by scripts/check-site.py |
 | privacy-check.md | The privacy policy checked against Apple's pages clause by clause, what the code confirms, and what is still open |
 | website-launch.md | The website's address, and who does what to put it live |
 | seo-aeo.md | How people find OddPool in web search, AI assistants and the App Store: questions, checklist, order of work, measuring |

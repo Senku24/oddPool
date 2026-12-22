@@ -66,15 +66,17 @@ Primary sources:
 
 ## 3 / App Store Connect metadata checklist (Phase 10)
 
-- [ ] App name ≤ 30 chars, subtitle ≤ 30 chars, keywords field (100 **bytes**) — no trademarks or competitor names.
-- [ ] Privacy policy URL (required for all apps) and support URL.
-- [ ] **App Privacy ("nutrition label")**: answer **Data Not Collected** — verify against the shipping binary.
-- [ ] **Accessibility Nutrition Labels**: declare only features actually supported and tested (VoiceOver, Larger Text, Dark Interface, Differentiate Without Color, Sufficient Contrast, Reduced Motion). **[verify]** current label list.
-- [ ] Age rating questionnaire (updated system with 4+, 9+, 13+, 16+, 18+). OddPool expects **4+**. **[verify]**
+- [x] (Text ready; the name is confirmed when the app record is created.) App name ≤ 30 chars, subtitle ≤ 30 chars, keywords field (100 **bytes**) — no trademarks or competitor names.
+- [x] Privacy policy URL (required for all apps) and support URL. Live.
+- [ ] **App Privacy ("nutrition label")**: answer **Data Not Collected**. Verified against the 1.0.0 archive, 2026-12-22.
+- [ ] **Accessibility Nutrition Labels**: declare only features actually supported and tested (VoiceOver, Larger Text, Dark Interface, Differentiate Without Color, Sufficient Contrast, Reduced Motion). List read 2026-12-22: also Voice Control, Captions, Audio Descriptions. What to claim: `docs/release/app-store-connect.md`.
+- [ ] Age rating questionnaire (updated system with 4+, 9+, 13+, 16+, 18+). OddPool expects **4+**. Read 2026-12-22: "Health or Wellness Topics" gives 9+ and means self-care or exercise advice, which we do not give.
+- [ ] **Regulated medical device status:** required since 2026-03-26 for new Health & Fitness apps in the EEA, UK and U.S. Answer No.
+- [ ] **EU trader status:** required before a new app is submitted. The owner decides.
 - [x] Category: **Health & Fitness** first, **Utilities** second (owner, 2026-12-22). Avoid medical framing.
-- [ ] Screenshots for the required iPhone display size (currently the 6.9" class, e.g. 1320 × 2868 px). **[verify]** sizes at submission. As of 2026-12-22 Apple's page also asks for one medium Dynamic Island screenshot (1206 × 2622 or 1179 × 2556 px).
-- [ ] Review notes: no login needed; steps — "Open app → tap Try sample → choose Match distance → Save → Pin → add widget".
-- [ ] Copyright line, version, build number, What's New text.
+- [x] Screenshots: large Dynamic Island (1320 × 2868 px) and medium (1206 × 2622 px), no transparency. Made in `docs/release/screenshots/`. From April 2027 Apple also asks for iPhone Duo screenshots for apps built with the iOS 27.1 SDK or later.
+- [x] Review notes: no login needed; steps in `docs/release/store-metadata.md`.
+- [x] Copyright "2026 Nixon Paul", version 1.0.0, build 1. What's New is not offered for a first version.
 - [ ] Never upload or invite testers without explicit owner authorization.
 
 ---

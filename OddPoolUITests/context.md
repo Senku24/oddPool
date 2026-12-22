@@ -20,6 +20,7 @@
 | ScreenTour.swift | The walk through all 23 stops that the audit uses |
 | ToughConditionsTests.swift | QA matrix: German and French decimals, landscape Deck, quick changes, relaunch, damaged file, failed save |
 | PerformanceTests.swift | Launch time, and dropped frames in the lane animation, scrolling and the rope; only a run on an iPhone counts |
+| StoreScreenshotTests.swift | Takes App Store screenshots 1 to 4. Skipped unless scripts/store-screenshots.sh runs it |
 | TestStorage.swift | Storage of its own for one test, launch arguments, and shared steps (reveal, type, pick) |
 | LaunchTests.swift | XCTest UI: launch shows the three tabs and opens Settings |
 

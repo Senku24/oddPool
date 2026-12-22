@@ -6,7 +6,7 @@ A free, offline iPhone app that turns a swim workout written for one pool into w
 
 Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https://oddpool.paulnixon.in/privacy.html) · [Support](https://oddpool.paulnixon.in/support.html)
 
-**Status:** version 0.1.0. Every screen, the widgets and the Live Activity are built and tested. It is not on the App Store yet. What is left is in [`plan.md`](plan.md), Phase 10.
+**Status:** version 1.0.0. Every screen, the widgets and the Live Activity are built and tested. It is not on the App Store yet. What is left is in [`plan.md`](plan.md), Phase 10.
 
 ## What it does
 

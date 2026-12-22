@@ -221,7 +221,36 @@ Fixed by `app.md` §09 and laid out in `design/store/`. The images must come fro
 
 Apple sets no limit for text inside a screenshot. The first one to three show in search results, so 1 to 3 carry the message.
 
-**Sizes:** the `design/store` frames are 1320 × 2868 px, which Apple accepts for the large Dynamic Island iPhone. Apple's page now also asks for at least one screenshot for the **medium** Dynamic Island iPhone (1206 × 2622 or 1179 × 2556 px). `Apple_Guidelines.md` §3 lists only the large size.
+**Sizes:** the `design/store` frames are 1320 × 2868 px, which Apple accepts for the large Dynamic Island iPhone. Apple's page also asks for at least one screenshot for the **medium** Dynamic Island iPhone (1206 × 2622 or 1179 × 2556 px). Both sizes are made, in `screenshots/`.
+
+## Review notes
+
+For App Review only. Nobody else sees them. The other answers for App Store Connect are in `app-store-connect.md`.
+
+```store review-notes max=4000 unit=bytes
+OddPool changes a swim workout so that every rep ends at a wall of the pool you have. No sign-in, account or purchase is needed. The app works offline and asks for no permissions.
+
+A QUICK LOOK (about one minute)
+1. Open the app. It starts on a sample: 8 x 50 m in a 20 m pool, where each 50 ends mid-pool.
+2. Tap "Match distance". The set becomes 10 x 40 m, and the picture shows where you finish.
+3. Tap "Save plan", then "Pin plan". If a message lists the changed rep counts, tap "Pin plan" again.
+4. Tap Done. The plan is now in the Saved tab.
+
+A WHOLE WORKOUT
+5. In the Convert tab, tap "Workout" at the top, then "Try the sample".
+6. Scroll down and tap "Open deck" to read one set at a time in large type. "Next set" moves on.
+
+WIDGETS
+7. Pin a plan as in step 3. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
+
+LIVE ACTIVITY
+8. While the deck is open, the current set also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next set". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
+
+GOOD TO KNOW
+- OddPool converts distances. It does not coach, give health advice, or claim that a converted set trains you in the same way.
+- It does not use HealthKit, location, motion, the camera or the network. The links to the privacy policy and support page open in the browser.
+- "Erase all data" is in Settings, the gear at the top right.
+```
 
 ## Still open
 

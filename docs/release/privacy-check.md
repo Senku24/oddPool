@@ -37,7 +37,7 @@ The policy is `site/pages/privacy.html`. This is a check against Apple's publish
 | Do not build profiles, or identify people from Apple's totals | Guidelines 5.1.2(iii) | "What Apple can show us" gives the only uses | Yes |
 | Care with children's data | Guidelines 5.1.4 | "Children". The app is not in the Kids Category and no text says it is for children | Yes |
 | Easy way to contact the developer, in the app and at the Support URL | Guidelines 1.5, Version info | The address is on the website's Support and Privacy pages. Settings has an "Email support" button that opens an email and does not show the address | Yes |
-| Metadata, including privacy information, must be accurate | Guidelines 2.3 | Policy, store text and label say the same | Check against the final build |
+| Metadata, including privacy information, must be accurate | Guidelines 2.3 | Policy, store text and label say the same | Checked against the 1.0.0 archive on 2026-12-22 (`app-store-connect.md`) |
 | "Collect" means sending data off the device and keeping it longer than needed to answer the request | Privacy details | Data processed only on the device is not collected. OddPool sends nothing | Yes |
 | Answer for the label | Manage privacy | Choose "No, we do not collect data from this app". The label is then Data Not Collected | Owner enters it |
 | Data from Apple's own services | Privacy details | Developers must say what data about the app they get from Apple services and how they use it. They do not have to disclose what Apple collects. "What Apple can show us" | Yes. See "To confirm" |
@@ -50,7 +50,7 @@ The policy is `site/pages/privacy.html`. This is a check against Apple's publish
 
 ## Checked in the code
 
-Read on 2026-12-22, while Settings was still being finished. Read these again on the final build.
+Read on 2026-12-22, and the 1.0.0 archive checked the same day. Read these again if the code changes before the upload.
 
 | Claim in the policy | Where |
 | ------------------- | ----- |

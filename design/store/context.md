@@ -1,7 +1,7 @@
 # design/store — context
 
 **Purpose:** App Store screenshot frame layouts (5 frames from app.md §09).
-**Status:** in progress (round 8)
+**Status:** stable; the real pictures are in docs/release/screenshots, made by scripts/store-frames.swift
 **Owner phase:** P1-11 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -20,7 +20,7 @@
 
 ## Depends on / used by
 - Depends on: design/screens, design/widgets
-- Used by: docs/release
+- Used by: scripts/store-frames.swift, which repeats these colours, captions and sizes; docs/release
 
 ## Related docs
 - Apple_Guidelines.md §3

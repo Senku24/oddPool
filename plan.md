@@ -501,7 +501,8 @@ Notes:
 | Tap areas, descriptions, traits | Apple's audit on 23 stops, standard and AX5 text, iPhone SE | No issues |
 | Dark mode | Every stop, iPhone SE and Pro Max | Looks right |
 | Increase Contrast | Pro Max in dark, up to the full workout, and Deck on its side | Looks right |
-| Reduce Motion, Differentiate Without Color | Code review: every animation goes through `MotionPolicy` | Not seen running |
+| Reduce Motion | Code review, then a screen recording of the lane with the setting on and off, Pro Max | On: straight to the end. Off: Flip swims |
+| Differentiate Without Color | Converter, workout and Deck looked at in greys | Nothing relies on colour alone. The extra underline the setting adds was not seen running |
 | German and French decimals, quick changes, relaunch with the editor open, damaged file, failed save, landscape Deck | `ToughConditionsTests` | Pass |
 | Deleted pin | `WidgetSyncTests` | Pass |
 | Widget: default, dark, clear, tinted | Small widget on the iPhone SE Simulator's Home Screen | Readable in all four |
@@ -527,13 +528,13 @@ Notes:
 ### Phase 10 — Release prep (owner authorization required to upload)
 | ID     | Task |
 | ------ | ---- |
-| P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
+| P10-01 ✅ | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected". Checked on the 1.0.0 archive, 2026-12-22 (`docs/release/app-store-connect.md`) |
 | P10-02 ✅ | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Live at `https://oddpool.paulnixon.in` since 2026-12-22 (`docs/release/website-launch.md`). Privacy in the app links to the full policy. Settings has an "Email support" button and shows no address (owner request) |
-| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability, App Store link |
-| P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
-| P10-05 | Review notes with sample steps |
-| P10-06 | Archive + TestFlight upload **only after owner approval** |
-| P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first |
+| P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability (known when the owner creates the app record), App Store link |
+| P10-04 ✅ | Screenshots (5 frames, two sizes, from the real app), accessibility nutrition labels, age rating questionnaire. Number 5 is used only after the widget check on a real iPhone; VoiceOver and Voice Control labels only after someone has used the app that way |
+| P10-05 ✅ | Review notes with sample steps (`docs/release/store-metadata.md`) |
+| P10-06 | Archive + TestFlight upload **only after owner approval**. Rehearsed 2026-12-22: version 1.0.0 archives cleanly. Not uploaded, and Apple's validation has not been run |
+| P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first. Script and results sheet ready in `docs/release/swimmer-test.md`; not run |
 
 ---
 

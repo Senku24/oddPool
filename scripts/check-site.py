@@ -396,7 +396,7 @@ def check_metadata(path, fail):
             fail(path.name, f"{name} uses the word 'lap'; only the hidden keyword fields may")
         if "\u2014" in body or "!" in body:
             fail(path.name, f"{name} has an em dash or an exclamation mark")
-        if not name.startswith("description") and "\n" in body:
+        if not name.startswith(("description", "review-notes")) and "\n" in body:
             fail(path.name, f"{name} must be one line")
     missing = {"name", "subtitle", "promotional-text", "keywords", "description"} - blocks.keys()
     if missing:
