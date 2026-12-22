@@ -36,6 +36,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 ```
 .
 ├── README.md               This file
+├── LICENSE                 MIT license
 ├── context.md              Root context for AI agents
 ├── agents.md               Rules for all agents
 ├── app.md                  Product brief (source of truth)
@@ -106,4 +107,4 @@ Every folder has a `context.md`. Read it before working in that folder.
 
 ## License
 
-No license has been chosen, so all rights are reserved.
+[MIT](LICENSE). Copyright 2026 Nixon Paul.
