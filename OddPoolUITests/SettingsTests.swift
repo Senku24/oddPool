@@ -61,8 +61,7 @@ final class SettingsTests: XCTestCase {
     func testEraseAllDataBringsBackAFirstLaunch() throws {
         let app = TestStorage().launch()
         app.pickKeepReps()
-        app.buttons["Save plan"].tap()
-        XCTAssertTrue(app.buttons["Pin plan"].waitForExistence(timeout: 10))
+        app.savePlan()
 
         openSettings(app)
         scroll(app, to: app.buttons["Erase all data"])

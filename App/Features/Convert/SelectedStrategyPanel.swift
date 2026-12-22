@@ -3,13 +3,11 @@ import SwiftUI
 /// The picked strategy, full width on Water, with every change listed (design.md §5, §8).
 struct SelectedStrategyPanel: View {
     let copy: StrategyCopy
-    /// The plan fits the pool: titled "Exact fit", no choice was needed.
-    let isExactFit: Bool
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.rhythm) {
             HStack {
-                Text(isExactFit ? String(localized: "strategy.exactFit") : copy.title).oddFont(.bodyStrong)
+                Text(copy.title).oddFont(.bodyStrong)
                 Spacer()
                 Image(systemName: "checkmark.circle.fill").imageScale(.large).accessibilityHidden(true)
             }
@@ -50,7 +48,7 @@ struct SelectedStrategyPanel: View {
     }
 
     private var detailLine: some View {
-        Text("\(copy.lengthsEach) · \(copy.restText)")
+        Text("\(copy.distanceEach) · \(copy.restText)")
     }
 
     private var finishLine: some View {

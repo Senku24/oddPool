@@ -3,7 +3,7 @@ import Observation
 import OddPoolCore
 
 /// Quick mode: one set in one pool, both strategies side by side until the swimmer picks one
-/// (app.md §03, design.md §8). Nothing is preselected.
+/// (app.md §03, design.md §8). Nothing is preselected while there is a choice.
 ///
 /// Holds no haptics, store or clock: input and strategy changes never play feedback (P4-07).
 @MainActor
@@ -56,13 +56,13 @@ final class QuickConvertModel {
         QuickConvertModel(pool: try SampleWorkout.pool(), set: try SampleWorkout.set(), isSample: true)
     }
 
-    /// The result to show as chosen: the exact fit, or the swimmer's pick.
+    /// The result to show as chosen: the only one there is, or the swimmer's pick.
     var selected: ConvertedSet? {
         guard let result else { return nil }
-        if result.fitsExactly { return result.keep }
+        if result.isSettled { return result.keep }
         guard let choice else { return nil }
-        // Only one panel is offered in these cases, and it is Keep reps.
-        if result.matchUnavailable || result.strategiesAgree { return result.keep }
+        // Only Keep reps is offered then.
+        if result.matchUnavailable { return result.keep }
         return result.converted(for: choice)
     }
 

@@ -32,15 +32,14 @@ struct SummaryCopy: Equatable {
     }
 
     private static func change(_ set: PlanSet, text: DistanceText) -> Change {
-        let unit = set.source.unit
         let name = SetText.name(set.label, position: set.position)
         let planned = String(
-            localized: "spoken.times \(set.source.reps) \(text.spoken(set.source.distancePerRep, in: unit))")
-        let now = String(localized: "spoken.times \(set.reps) \(text.spoken(set.distancePerRep, in: unit))")
+            localized: "spoken.times \(set.source.reps) \(text.spoken(set.source.distancePerRep, in: set.source.unit))")
+        let now = String(localized: "spoken.times \(set.reps) \(text.spoken(set.distancePerRep, in: set.poolUnit))")
         let swim = String(localized: "spoken.row.changed \(planned) \(now)")
         return Change(
             id: set.position, name: name, from: PlanTitle.figure(set.source, text: text),
-            to: SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: unit, text: text),
+            to: SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: set.poolUnit, text: text),
             badges: badges(set, text: text),
             spoken: ([name, swim] + badges(set, text: text, isSpoken: true)).joined(separator: ", "))
     }

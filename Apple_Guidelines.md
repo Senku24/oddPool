@@ -47,7 +47,7 @@ Primary sources:
 | **2.5.4** Background | Background modes only for intended purposes | No background modes |
 | **2.5.9** System behavior | Don't alter standard switches/UI behaviors | Native controls; standard gestures |
 | **2.5.14** Recording user activity | Explicit consent for recording | We record nothing |
-| **2.5.16** Widgets | Widgets must relate to app content and functionality | Widgets show the pinned plan only; the Live Activity shows the open Deck set only |
+| **2.5.16** Widgets | Widgets must relate to app content and functionality | Widgets show the pinned plan only; the Live Activity shows the current set of a started workout only |
 | **4.5.3** No spam | Don't use Live Activities or notifications for marketing or spam | The Live Activity shows the workout only, with no promotions (§6A) |
 | **4.5.4** Push | Apps must not require push notifications to function | We use no push at all; the Live Activity is updated locally (§6A) |
 | **4.1** Copycats | Original ideas, no copied UI/name/icon | Original comic style and mascot Flip |
@@ -226,7 +226,7 @@ Sources, read 2026-12-21:
 | What it tracks | The current **Deck set**, one set at a time (app.md §04). No timers, no pace, no coaching |
 | Presentations | Compact: goggles + "2/5". Minimal: progress ring with the set number. Expanded and Lock Screen: set label, "10 × 40 m", "Set 2/5", lengths, end wall, mini lane, next set |
 | Button | One: "Next set" ("Done" on the last set) via `LiveActivityIntent`, which runs in the app's process. The app stays the only writer |
-| Start / end | Starts when Deck opens if Settings → "Show workout on Lock Screen" is on (default on). Ends on Done or End workout with a 15 min "Workout done" summary |
+| Start / end | Starts on "Start workout" in Deck if Settings → "Show workout on Lock Screen" is on (default on). Ends on Done or End workout with a 15 min "Workout done" summary |
 | Alerts | None. Updates are silent, so notch iPhones show it on the Lock Screen only |
 | Privacy | No pool names or notes. "Hide set names there" shows "Set 2" instead of labels |
 | Info.plist | `NSSupportsLiveActivities = YES`. No `NSSupportsLiveActivitiesFrequentUpdates`, no push entitlement |

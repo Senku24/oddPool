@@ -20,6 +20,15 @@ struct QuickConvertResult: Equatable, Sendable {
         !matchUnavailable && keep.reps == match.reps && keep.lengthsPerRep == match.lengthsPerRep
     }
 
+    /// True when there is nothing to choose, so the result is selected by itself.
+    var isSettled: Bool { fitsExactly || strategiesAgree }
+
+    /// Why there was nothing to choose: "Exact fit" or "Both strategies agree".
+    var settledHeading: String? {
+        if fitsExactly { return String(localized: "strategy.exactFit") }
+        return strategiesAgree ? String(localized: "strategy.agree") : nil
+    }
+
     /// The result for `strategy`.
     func converted(for strategy: Strategy) -> ConvertedSet {
         strategy == .keepReps ? keep : match

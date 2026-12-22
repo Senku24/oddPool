@@ -9,13 +9,13 @@ struct PlanDistance: View {
     var alignment = HorizontalAlignment.leading
 
     var body: some View {
-        let actual = text.short(plan.actualDistance, in: plan.totalsUnit)
+        let actual = text.short(plan.actualDistance, in: plan.pool.unit)
         if plan.delta == .zero {
             Text(actual)
         } else {
             VStack(alignment: alignment, spacing: 0) {
                 Text("saved.actual \(actual)")
-                Text("card.planned \(text.short(plan.plannedDistance, in: plan.totalsUnit))")
+                Text("card.planned \(text.short(plan.plannedDistance, in: plan.plannedUnit))")
             }
         }
     }

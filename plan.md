@@ -535,6 +535,15 @@ Notes:
 | P10-05 ✅ | Review notes with sample steps (`docs/release/store-metadata.md`) |
 | P10-06 | Archive + TestFlight upload **only after owner approval**. Rehearsed 2026-12-22: version 1.0.0 archives cleanly. Not uploaded, and Apple's validation has not been run |
 | P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first. Script and results sheet ready in `docs/release/swimmer-test.md`; not run |
+| P10-08 ✅ Simulator, iPhone pass open | Usability review, batch 1 (owner approved 2026-12-22, ADR 0007) |
+
+**P10-08 notes (2026-12-22)**
+- Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
+- Bug fixed, with a regression test: the set editor in a workout told VoiceOver the wrong finish wall when the set starts at Far. It now starts where the previous set ends.
+- Convert: Swim and Share are the main buttons; Save plan and New workout (with Undo) are in "…"; Add a set is below the sets. Pin is in Saved only. This replaces the Save → Pin plan button of P5.
+- Results lead with lengths, then the distance in the pool's unit. Plans and differences stay in the unit they were written in. Equal answers are selected by themselves.
+- Deck opens as a look; "Start workout" starts the sets, the Live Activity and keeping the screen on. This replaces "start on Deck open" of P6-05.
+- Not decided yet: pasting a whole workout, and a simpler first screen.
 
 ---
 
@@ -607,6 +616,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D4 | Adds a workout **Live Activity** (Dynamic Island + Lock Screen) showing the current Deck set with one Next set button | Owner request 2026-12-21. Set-based, no timers, no permissions. ADR 0004, Apple_Guidelines.md §6A |
 | D5 | Yard input accepts two decimals only when exact in ticks (multiples of 0.05 yd); others are rejected, not rounded | 0.01 yd = 2,743.2 ticks, so app.md §05's "two decimals" and "integer ticks" conflict for yards. ADR 0005 |
 | D6 | "lap" is allowed in the hidden App Store keyword field, nowhere else | Owner request 2026-12-22: swimmers search for it. ADR 0006 |
+| D7 | Swim and Share lead on Convert, the Live Activity waits for "Start workout", results lead with lengths in the pool's unit | Owner approved 2026-12-22 after a usability review. ADR 0007 |
 
 ---
 

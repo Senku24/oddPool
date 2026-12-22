@@ -2,6 +2,7 @@
 
 **Status:** approved by the owner 2026-12-22 and built in Phase 7, except the Settings rows (P8-02). **Date:** 2026-12-21.
 **How it was built:** the open questions in §10 follow the recommendations (no onboarding screens, metres by default, no extra More button, Live Activity starts silently). No mockup round was done, so the owner has not reviewed the strip's look. Flip is left out of the strip, because iPhones in portrait are always the narrow width.
+**Changed since (ADR 0007):** Swim and Share are the main buttons, Save is in a "…" menu, Pin is in Saved, and the Live Activity starts on "Start workout". Rows 7, 9 and 10 of the journey describe the first version.
 **Sources of truth used:** app.md §03 §04 §06 §07 §09, plan.md §4.3 §6.3 §8, design.md v1.0, Apple_Guidelines.md, design/copy/strings.md, `design/tools/prototype_app.js`.
 
 > Everything marked **PROPOSAL** changes design.md, strings.md, plan.md or persisted data and needs owner approval before it is built. Section 9 lists them all.

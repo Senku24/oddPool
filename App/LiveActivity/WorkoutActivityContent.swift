@@ -6,8 +6,8 @@ enum WorkoutActivityContent {
     static func attributes(for plan: SavedPlan, text: DistanceText) -> WorkoutActivityAttributes {
         WorkoutActivityAttributes(
             workoutId: plan.id, setCount: plan.confirmedResults.count, totalLengths: plan.totalLengths,
-            totalDistance: text.number(plan.actualDistance, in: plan.totalsUnit),
-            totalUnit: DistanceText.shortUnit(plan.totalsUnit), pool: text.short(plan.pool.length, in: plan.pool.unit),
+            totalDistance: text.number(plan.actualDistance, in: plan.pool.unit),
+            totalUnit: DistanceText.shortUnit(plan.pool.unit), pool: text.short(plan.pool.length, in: plan.pool.unit),
             finishWall: plan.finishWall)
     }
 
@@ -15,7 +15,7 @@ enum WorkoutActivityContent {
         -> WorkoutActivityAttributes.ContentState
     {
         guard !session.isDone, let set = session.current else { return .init(current: nil) }
-        let unit = set.source.unit
+        let unit = set.poolUnit
         return .init(
             current: WorkoutActivityAttributes.CurrentSet(
                 number: set.position, name: SetText.name(hidesSetNames ? nil : set.label, position: set.position),
@@ -25,7 +25,7 @@ enum WorkoutActivityContent {
                 finishWall: set.finishWall, lengthsDone: set.lengthsBefore,
                 next: session.next.map { next in
                     let figure = SetText.figure(
-                        reps: next.reps, distance: next.distancePerRep, unit: next.source.unit, text: text)
+                        reps: next.reps, distance: next.distancePerRep, unit: next.poolUnit, text: text)
                     return "\(SetText.name(hidesSetNames ? nil : next.label, position: next.position)) \(figure)"
                 }))
     }

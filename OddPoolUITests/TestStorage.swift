@@ -18,13 +18,18 @@ struct TestStorage {
         return app
     }
 
-    /// The newest saved plan, read from the file the app wrote.
+    /// The newest saved plan, read from the file the app wrote. Waits for the write.
+    @MainActor
     func savedPlanId() throws -> String {
         struct Library: Decodable {
             struct Plan: Decodable { let id: String }
             let plans: [Plan]
         }
-        let data = try Data(contentsOf: directory.appending(path: "library.json"))
+        let file = directory.appending(path: "library.json")
+        for _ in 0..<50 where !FileManager.default.fileExists(atPath: file.path) {
+            _ = XCTWaiter.wait(for: [XCTestExpectation()], timeout: 0.1)
+        }
+        let data = try Data(contentsOf: file)
         return try XCTUnwrap(JSONDecoder().decode(Library.self, from: data).plans.first?.id)
     }
 }
@@ -34,11 +39,46 @@ extension XCUIApplication {
     func pickKeepReps() {
         let panel = buttons.matching(NSPredicate(format: "label BEGINSWITH 'Keep reps'")).firstMatch
         XCTAssertTrue(panel.waitForExistence(timeout: 10))
-        // On a small phone the panel's middle starts behind the bottom bar, where a tap adds a set.
-        let bar = buttons["Add a set"]
+        // On a small phone the panel's middle starts behind the bottom bar, where a tap opens Deck.
+        let bar = buttons["Swim"]
         for _ in 0..<3 where panel.frame.midY > bar.frame.minY { swipeUp(velocity: .slow) }
         XCTAssertLessThan(panel.frame.midY, bar.frame.minY)
         panel.tap()
+    }
+
+    /// "Save plan" in Convert's "…" menu.
+    @MainActor
+    func savePlan() {
+        buttons["More actions"].tap()
+        let save = buttons["Save plan"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        XCTAssertTrue(save.waitForNonExistence(timeout: 5))
+    }
+
+    /// Pins the plan of this name in Saved. Ends on the sheet with the widget steps.
+    @MainActor
+    func pinPlan(_ title: String) {
+        tabBars.buttons["Saved"].tap()
+        let more = buttons["More actions for \(title)"]
+        XCTAssertTrue(more.waitForExistence(timeout: 5))
+        more.tap()
+        let pin = buttons["Pin plan"]
+        XCTAssertTrue(pin.waitForExistence(timeout: 5))
+        pin.tap()
+        XCTAssertTrue(staticTexts["Pinned to widgets"].waitForExistence(timeout: 10))
+    }
+
+    /// Opens what Convert shows in Deck and starts it.
+    @MainActor
+    func swim() {
+        reveal(buttons["Swim"])
+        buttons["Swim"].tap()
+        let start = buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        XCTAssertTrue(buttons["End workout"].waitForExistence(timeout: 5))
     }
 
     @MainActor

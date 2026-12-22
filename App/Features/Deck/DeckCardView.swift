@@ -41,7 +41,7 @@ struct DeckCardView: View {
                         .scrollBounceBehavior(.basedOnSize)
                 }
             }
-            if session.index == 0 { firstNote }
+            if !session.isStarted { firstNote }
             DeckButtons(deck: app.deck, session: session)
         }
     }
@@ -74,7 +74,7 @@ struct DeckCardView: View {
             DeckPlanLine(copy: copy)
             DeckHeroPanel(copy: copy)
             nextLine
-            if session.index == 0 { firstNote }
+            if !session.isStarted { firstNote }
         }
         .padding(.bottom, Space.shadow)
     }

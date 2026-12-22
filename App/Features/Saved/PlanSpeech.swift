@@ -4,8 +4,8 @@ import OddPoolCore
 enum PlanSpeech {
     /// "Pool, 20 metres", "55 lengths", "Swim 1,100 metres", "Planned 1,200 metres", "ends at the far wall".
     static func totals(of plan: SavedPlan, text: DistanceText) -> [String] {
-        let actual = text.spoken(plan.actualDistance, in: plan.totalsUnit)
-        let planned = text.spoken(plan.plannedDistance, in: plan.totalsUnit)
+        let actual = text.spoken(plan.actualDistance, in: plan.pool.unit)
+        let planned = text.spoken(plan.plannedDistance, in: plan.plannedUnit)
         let distances =
             plan.delta == .zero
             ? [actual] : [String(localized: "saved.actual \(actual)"), String(localized: "card.planned \(planned)")]

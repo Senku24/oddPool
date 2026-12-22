@@ -45,13 +45,14 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | convert.lane.oneSwim | One continuous swim |
 | convert.lane.showingRep | Showing 1 rep of %d |
 | convert.lane.setEnds | Set ends at %@ (one rep: "Ends at %@") |
-| convert.panel.endsAt | %d lengths each · ends at %@ |
 | convert.line.everyRep | Every rep ends at %@ |
 | convert.line.alternate | Reps alternate walls |
 | convert.pick.hint | Pick one to see where you finish. |
 | strategy.keep.title | Keep reps |
 | strategy.match.title | Match distance |
-| strategy.lengthsEach | %@ each · e.g. "2 lengths each" |
+| strategy.lengths.one / other | length / lengths (after the big number: "8 × 2 lengths") |
+| strategy.lengthsEach | %@ each · e.g. "40 m each" |
+| strategy.eachEquivalent | %1$@ each (%2$@) · e.g. "100 yd each (91.44 m)", when the plan is in the other unit |
 | strategy.total | %@ total |
 | strategy.short | %@ short |
 | strategy.over | %@ over |
@@ -67,8 +68,13 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | return.why | Useful when your kit is at one end. |
 | return.even / odd | Even number of lengths / Odd number of lengths |
 | action.addSet | Add a set |
+| action.swim | Swim (opens Deck; also in Saved and on the summary) |
+| share.title | Share |
+| convert.menu | More actions (VoiceOver, the … button) |
 | action.savePlan | Save plan |
-| action.pinPlan | Pin plan |
+| action.saved | Saved (in place of Save plan, once saved) |
+| action.newWorkout | New workout |
+| action.pinPlan | Pin plan (in Saved) |
 
 ## 4 / Convert, Workout
 
@@ -100,6 +106,7 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | workout.row.strategy | Strategy for this set |
 | workout.row.strategy.default | (workout setting) |
 | draft.replaced | %@ Your earlier draft was replaced. |
+| draft.loaded.new | New workout started. |
 | draft.undo | Undo |
 | draft.restored | Your earlier draft is back. |
 | workout.oneRow.hint | Add more sets to build a workout. |
@@ -136,7 +143,6 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | saved.actual | Swim %@ (above card.planned, when the two differ) |
 | saved.menu.more | More actions for %@ (VoiceOver, the … button) |
 | saved.pinned.note | Your widgets show this plan. |
-| saved.openDeck | Open deck |
 | saved.empty.title | Nothing saved yet |
 | saved.empty.body | Saved workouts stay on this phone. |
 | saved.empty.action | Try a 20 m pool |
@@ -302,7 +308,7 @@ No exclamation marks, no timers, no coaching. Labels hidden when "Hide set names
 | live.done.body | %d lengths in a %@ pool |
 | live.done.footer | Tap to see the summary. This clears in 15 minutes. |
 | settings.live | Show workout on Lock Screen |
-| settings.live.footer | While Deck is open, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch. (off: Your workout stays inside the app.) |
+| settings.live.footer | After you tap Start workout, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch. (off: Your workout stays inside the app.) |
 | settings.live.hideNames | Hide set names there |
 | settings.live.footer, second paragraph | Hiding set names shows "Set 2" instead of your label. |
 | a11y.live | Set %d of %d, %@. %@. %@. Ends at the %@ wall. |
@@ -341,19 +347,19 @@ Long unit names, wall names in words, changes spoken as "was … now …". Decor
 | Hero target | 8 times 50 metres, freestyle, 15 seconds rest | |
 | Lane (problem) | 50 metres ends in the middle of the pool, 10 metres into the third length | |
 | Lane (resolved) | 2 lengths each rep, back at the start wall | |
-| Strategy panel | Keep reps. 8 times 40 metres, 2 lengths each, 320 metres total, 80 metres short | Selected / Not selected |
-| Strategy panel | Match distance. 10 times 40 metres, 400 metres total, matches the plan. 2 extra reps, 2 extra rest breaks | |
+| Strategy panel | Keep reps. 8 times 2 lengths, 40 metres each, 15 seconds rest, ends at the start wall. 320 metres total, 80 metres short | Selected / Not selected |
+| Strategy panel | Match distance. 10 times 2 lengths, 40 metres each, 15 seconds rest, ends at the start wall. 400 metres total, matches the plan. 2 extra reps, 2 extra rest breaks | |
 | Changed value | 40 metres, changed from 50 | |
 | Finish | Ends at the start wall / Ends at the far wall | |
 | Summary strip | Planned 1,200 metres. Actual 1,200 metres. Difference 0. Ends at the start wall | |
-| Workout row | Free. 10 times 40 metres, was 8 times 50. 2 lengths each, 15 seconds rest. Ends at the start wall | Actions: Edit, Duplicate, Delete, Move up, Move down |
+| Workout row | Free, was 8 times 50 metres, now 10 times 2 lengths, 40 metres each, 15 seconds rest, ends at the start wall | Actions: Edit, Duplicate, Delete, Move up, Move down |
 | Deck card | Set 4 of 5, Sprint, changed. 5 reps of 1 length, 20 metres each, 30 seconds rest. Reps alternate walls, ends at the far wall | |
 | Deck progress | Set 4 of 5 | |
 | Pace result | 2 minutes per 100 metres. 24 seconds per length in a 20 metre pool | |
 | Widget (filled) | Pinned plan. 60 lengths in a 20 metre pool, 1,200 metres, ends at the start wall | |
 | Widget (empty) | No plan pinned. Open OddPool to pin one. | |
 | Stamp | Pinned | Announcement: "Pinned to widgets" |
-| Strategy change | Announcement: "Match distance. 10 times 40 metres, 2 extra reps." | |
+| Strategy change | Announcement: "Match distance. 10 times 2 lengths, 2 extra reps." | |
 | Undo toast | Sprint deleted. Easy now ends at the far wall. Undo | |
 
 ## Added in Phase 5
@@ -392,7 +398,7 @@ Fact titles start with a capital ("Each rep"). `share.notes.*` is not used: no p
 | deck.end.body | Deck keeps your place if you open this workout again. The Lock Screen activity ends now. |
 | deck.end.action / keep | End workout / Keep going |
 | deck.next.startsAt | starts at %@ |
-| deck.noSave | No need to save it first |
+| deck.start | Start workout |
 | deck.resume.body.unnamed | You stopped at set %d of %d. |
 | saved.menu.hint (changed) | Opens Deck. Hold for more actions. |
 | share.confirm.rest | Rest per break stays as written. |

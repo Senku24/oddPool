@@ -11,7 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | ComicSurface.swift | Outline, corner and hard shadow; pressed, disabled and Increase Contrast states |
-| ComicButtonStyle.swift | 56 pt buttons: primary (yellow), go (green, opens Deck), secondary |
+| ComicButtonStyle.swift | 56 pt buttons: primary (yellow), go (green: Swim, Start workout), secondary |
+| ComicLabelStyle.swift | Icon beside the word on those buttons, the same inside a `List` |
 | PanelButtonStyle.swift | A whole panel as a button: plain, selected, or with a fill of its own |
 | ChipButtonStyle.swift | Small pill button |
 | PoolChip.swift, PoolChipButton.swift | Yellow pool pill, and the same as a button |

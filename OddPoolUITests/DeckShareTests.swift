@@ -32,13 +32,41 @@ final class DeckShareTests: XCTestCase {
         XCTAssertFalse(app.cells["Save Image"].exists)
     }
 
+    /// Opening Deck is only a look: it closes without a question. Once started, it asks.
+    @MainActor
+    func testDeckStartsOnlyWithStartWorkout() throws {
+        let app = TestStorage().launch()
+        app.pickKeepReps()
+        app.buttons["Swim"].tap()
+        let start = app.buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(start.frame.height, 56)
+        XCTAssertFalse(app.buttons["End workout"].exists || app.buttons["Done"].exists)
+        app.buttons["Close"].tap()
+        XCTAssertTrue(start.waitForNonExistence(timeout: 5))
+        XCTAssertEqual(app.alerts.count, 0)
+
+        app.swim()
+        app.buttons["End workout"].tap()
+        XCTAssertTrue(app.alerts["End workout?"].waitForExistence(timeout: 5))
+    }
+
+    /// Share is beside Swim, with no save and no Deck first.
+    @MainActor
+    func testShareFromConvert() throws {
+        let app = TestStorage().launch()
+        app.pickKeepReps()
+        app.buttons["Share"].tap()
+        XCTAssertTrue(app.buttons["Share image"].waitForExistence(timeout: 5))
+        app.buttons["Close"].firstMatch.tap()
+        app.tabBars.buttons["Saved"].tap()
+        XCTAssertTrue(app.staticTexts["Nothing saved yet"].waitForExistence(timeout: 5))
+    }
+
     @MainActor
     private func openSummary(in app: XCUIApplication) {
         app.pickKeepReps()
-        let openDeck = app.button(startingWith: "Open deck")
-        app.reveal(openDeck)
-        openDeck.tap()
-
+        app.swim()
         let done = app.buttons["Done"]
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         done.tap()

@@ -77,8 +77,8 @@ struct WorkoutScreen: View {
             } else if let summary = model.summary {
                 TotalsBar(
                     planned: summary.originalDistance, actual: summary.actualDistance, delta: summary.delta,
-                    totalLengths: summary.totalLengths, finishWall: summary.finishWall, unit: model.totalsUnit,
-                    text: text)
+                    totalLengths: summary.totalLengths, finishWall: summary.finishWall,
+                    plannedUnit: model.plannedUnit, poolUnit: model.pool.unit, text: text)
                 ConvertHintView(app: app, hint: .wallsExplained)
             }
         }
@@ -89,7 +89,9 @@ struct WorkoutScreen: View {
             Button {
                 sheet = .row(row)
             } label: {
-                WorkoutRowCell(copy: WorkoutRowCopy(row: row, position: index + 1, result: result, text: text))
+                WorkoutRowCell(
+                    copy: WorkoutRowCopy(
+                        row: row, position: index + 1, result: result, pool: model.pool, text: text))
             }
             .buttonStyle(PanelButtonStyle())
             .accessibilityHint(Text("workout.row.hint"))
@@ -107,14 +109,14 @@ struct WorkoutScreen: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: Space.gutter) {
+            AddSetButton(app: app, sheet: $sheet)
             Text(model.rows.count == 1 ? "workout.oneRow.hint" : "workout.reorder.hint")
                 .oddFont(.callout)
                 .foregroundStyle(Palette.textSecondary)
                 .frame(maxWidth: .infinity)
-            OpenDeckRow(app: app, text: text)
             ReturnToggleRow(app: app)
             // Below this size the actions stay on screen, in ConvertScreen.
-            if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }
+            if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text) }
         }
     }
 }

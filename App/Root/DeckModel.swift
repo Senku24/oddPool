@@ -37,25 +37,32 @@ final class DeckModel {
 
     // MARK: Opening and closing
 
-    /// Opens a workout at its first set, asking first when it was left part-way.
+    /// Shows a workout's first set, asking first when it was left part-way. Nothing reaches the Lock
+    /// Screen before `start()`.
     func open(_ plan: SavedPlan) {
         session = DeckSession(plan: plan)
         resumeIndex = positions.index(for: plan.id, count: plan.confirmedResults.count)
         isStampShown = false
-        if resumeIndex == nil { updateActivity() }
     }
 
+    /// "Start workout": from here the sets move, the screen stays on and the Live Activity shows.
+    func start() {
+        guard resumeIndex == nil, let session, !session.isStarted, !session.isOverview else { return }
+        self.session?.start()
+        updateActivity()
+    }
+
+    /// Shows the set it was left on, ready to start.
     func resume() {
         guard let resumeIndex, let plan = session?.plan else { return }
         self.resumeIndex = nil
         session = DeckSession(plan: plan, index: resumeIndex)
-        updateActivity()
     }
 
+    /// Forgets the old place and stays on the first set, ready to start.
     func startOver() {
         resumeIndex = nil
         storePosition()
-        updateActivity()
     }
 
     /// Opens a finished workout's summary, from its Lock Screen card.
@@ -95,7 +102,9 @@ final class DeckModel {
 
     /// The previous set, or "Back to last set" from the summary.
     func previous() {
-        guard resumeIndex == nil, let session, session.isDone || session.index > 0 else { return }
+        guard resumeIndex == nil, let session, session.isDone || (session.isSwimming && session.index > 0) else {
+            return
+        }
         self.session?.goBack()
         isStampShown = false
         moved()
@@ -114,7 +123,7 @@ final class DeckModel {
         updateActivity()
     }
 
-    /// The screen stays on while a set is showing, so it can be read from the water.
+    /// The screen stays on while a started workout shows a set, so it can be read from the water.
     var keepsScreenOn: Bool { session?.isSwimming == true }
 
     // MARK: Remembering the set
@@ -184,7 +193,7 @@ final class DeckModel {
         let preferences = preferences()
         // Also takes away a finished workout's summary, which outlives its session.
         guard preferences.isShown else { return changeActivity { await $0.clear() } }
-        guard let session, !session.isOverview, resumeIndex == nil else { return }
+        guard let session, session.isStarted else { return }
         let state = WorkoutActivityContent.state(for: session, hidesSetNames: preferences.hidesSetNames, text: text)
         if session.isDone { return changeActivity { await $0.finish(state) } }
         let attributes = WorkoutActivityContent.attributes(for: session.plan, text: text)
@@ -196,7 +205,7 @@ final class DeckModel {
     func restoreRunning(plan: (UUID) -> SavedPlan?) async {
         guard session == nil, let running = activityHost.running, let setNumber = running.setNumber else { return }
         if !running.isStale, preferences().isShown, let plan = plan(running.workoutId) {
-            session = DeckSession(plan: plan, index: setNumber - 1)
+            session = DeckSession(plan: plan, index: setNumber - 1, isStarted: true)
             storePosition()
         } else {
             await activityHost.clear()

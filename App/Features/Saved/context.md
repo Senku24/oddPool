@@ -13,7 +13,7 @@
 | SavedScreen.swift | Pinned and recent plans, menu, rename, delete, empty state, the hold hint and the missing-link notice |
 | PinnedPlanCard.swift, RecentPlanRow.swift | The two plan views |
 | PlanTotals.swift | Lengths, distance and finish wall in words |
-| PlanDistance.swift | Distance swum, with the planned one when it differs |
+| PlanDistance.swift | Distance swum in the pool's unit, with the planned one in its own when it differs |
 | PlanSpeech.swift | What VoiceOver says about a plan, with long units |
 | SavedDate.swift | Today, Yesterday, weekday or date |
 | CopyForPoolSheet.swift | Converts a plan for another pool and saves it as a new plan |
@@ -21,6 +21,7 @@
 
 ## Rules for this folder
 - Never silently overwrite a saved plan.
+- Pinning is offered here only.
 - A tap opens Deck; holding it, or its "…" button, opens the menu.
 
 ## Depends on / used by

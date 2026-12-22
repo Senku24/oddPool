@@ -82,4 +82,15 @@ struct WorkoutActivityContentTests {
             }
         }
     }
+
+    @Test("Distances are in the pool's unit")
+    func poolUnit() throws {
+        let plan = try DeckFixtures.yardPoolPlan()
+        let state = WorkoutActivityContent.state(for: DeckSession(plan: plan), hidesSetNames: false, text: text)
+        let set = try #require(state.current)
+        #expect(set.distance == "100" && set.unit == "yd" && set.spokenDistance == "100 yards")
+        #expect(set.next == "Easy 2 × 100\u{00A0}yd")
+        let attributes = WorkoutActivityContent.attributes(for: plan, text: text)
+        #expect(attributes.totalDistance == "1,000" && attributes.totalUnit == "yd")
+    }
 }

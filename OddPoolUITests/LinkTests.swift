@@ -9,7 +9,7 @@ final class LinkTests: XCTestCase {
     @MainActor
     func testLinkToAMissingPlanExplainsItself() throws {
         let app = TestStorage().launch()
-        XCTAssertTrue(app.buttons["Save plan"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Swim"].waitForExistence(timeout: 10))
         tap(try link("deck", UUID().uuidString))
         XCTAssertTrue(app.staticTexts["That plan isn’t here anymore"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.tabBars.buttons["Saved"].isSelected)
@@ -20,7 +20,7 @@ final class LinkTests: XCTestCase {
         let (app, id) = try appWithASavedPlan()
         app.terminate()
         app.open(try link("deck", id))
-        XCTAssertTrue(app.buttons["End workout"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Start workout"].waitForExistence(timeout: 10))
     }
 
     @MainActor
@@ -29,8 +29,8 @@ final class LinkTests: XCTestCase {
         tap(try link("summary", id))
         XCTAssertTrue(app.staticTexts["1 set planned"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["Back to last set"].exists)
-        app.buttons["Open deck"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["End workout"].waitForExistence(timeout: 5))
+        app.buttons["Swim"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["Start workout"].waitForExistence(timeout: 5))
     }
 
     /// The Deck covers an open editor, and what was typed is still there afterwards.
@@ -46,9 +46,12 @@ final class LinkTests: XCTestCase {
         XCTAssertTrue(typed.contains("Kick"))
 
         tap(try link("deck", id))
+        let start = app.buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        XCTAssertTrue(start.isHittable)
+        start.tap()
         let end = app.buttons["End workout"]
-        XCTAssertTrue(end.waitForExistence(timeout: 10))
-        XCTAssertTrue(end.isHittable)
+        XCTAssertTrue(end.waitForExistence(timeout: 5))
         end.tap()
         app.alerts.buttons["End workout"].tap()
         XCTAssertTrue(end.waitForNonExistence(timeout: 5))
@@ -62,9 +65,9 @@ final class LinkTests: XCTestCase {
         app.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
         tap(try link("deck", id))
-        let end = app.buttons["End workout"]
-        XCTAssertTrue(end.waitForExistence(timeout: 10))
-        XCTAssertTrue(end.isHittable)
+        let start = app.buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        XCTAssertTrue(start.isHittable)
     }
 
     /// Rename is an alert, not a sheet; Deck must open over it too.
@@ -79,9 +82,9 @@ final class LinkTests: XCTestCase {
         rename.tap()
         XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 5))
         tap(try link("deck", id))
-        let end = app.buttons["End workout"]
-        XCTAssertTrue(end.waitForExistence(timeout: 10))
-        XCTAssertTrue(end.isHittable)
+        let start = app.buttons["Start workout"]
+        XCTAssertTrue(start.waitForExistence(timeout: 10))
+        XCTAssertTrue(start.isHittable)
     }
 
     /// Opens a link the way a widget does, with the app still running. `XCUIApplication.open` would
@@ -102,9 +105,7 @@ final class LinkTests: XCTestCase {
         let storage = TestStorage()
         let app = storage.launch()
         app.pickKeepReps()
-        app.buttons["Save plan"].tap()
-        // Pin plan appears once the plan is on disk.
-        XCTAssertTrue(app.buttons["Pin plan"].waitForExistence(timeout: 5))
+        app.savePlan()
         return (app, try storage.savedPlanId())
     }
 }

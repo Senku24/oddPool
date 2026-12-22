@@ -15,12 +15,13 @@
 | DeckCardContent.swift | Name, change line and the Before / Next lines |
 | DeckHeroPanel.swift | The big figure with its facts, and the lane panel |
 | DeckProgressBar.swift | One segment per set |
-| DeckButtons.swift | Previous set, and Next set or Done |
+| DeckButtons.swift | Start workout, then Previous set and Next set or Done |
 | DeckCardCopy.swift | Every word on a card, visible and spoken |
-| SummaryView.swift, SummaryChangePanel.swift | Totals and changed sets. After Done: Back to last set, Share, Done. From a widget: Share, Open deck |
+| SummaryView.swift, SummaryChangePanel.swift | Totals and changed sets. After Done: Back to last set, Share, Done. From a widget: Share, Swim |
 | SummaryCopy.swift | What the summary says about changed and unchanged sets |
 
 ## Rules for this folder
+- Before "Start workout" Deck is only a look: nothing on the Lock Screen, no question on Close (ADR 0007).
 - No swim detection; no in-water use.
 - State lives in `App/Root/DeckModel.swift`, because the Lock Screen button uses it too.
 - Directional slide 180 ms; crossfade under Reduce Motion.
