@@ -26,7 +26,9 @@ One page for each group of questions, so pages do not compete with each other.
 
 Not targeted: race time conversion between pools (OddPool does not do it), swim training plans (it does not coach) and other apps' names.
 
-**Wording gap:** many swimmers say "lap" where we say "length". The website never uses the word, by rule. The 1 km guide explains that there and back is two lengths, which answers the question without it. Whether to allow the word anywhere is a question for the owner in `store-metadata.md`.
+**Wording gap:** many swimmers say "lap" where we say "length". The website never uses the word, by rule. The 1 km guide explains that there and back is two lengths, which answers the question without it. The owner decided on 2026-12-22 that the word may appear only in the App Store's hidden keyword field.
+
+**No hidden keywords on the website.** The App Store has a field made for them. The web does not. Google's [spam policies](https://developers.google.com/search/docs/essentials/spam-policies) name hidden text and keyword stuffing as spam, which can lower or remove a site in results. Google also [ignores the keywords meta tag](https://developers.google.com/search/docs/crawling-indexing/special-tags). So the site has no hidden text, no keyword lists and no such tag. To reach people who use another word, write a visible answer to their question.
 
 ## Why the pages are built this way
 
@@ -62,13 +64,10 @@ Not targeted: race time conversion between pools (OddPool does not do it), swim 
 ## Order of work
 
 ### Before App Store submission
-1. Owner sets the domain, contact address and publisher name in `site/config.py`.
-2. Read the privacy policy against the build you will submit:
-   - If the widgets ship, add this to "What stays on your iPhone": "If you pin a workout, OddPool keeps its pool, total lengths and distance where its own widgets can read them on the same iPhone."
-   - If "Erase all data" ships in Settings, add it to the delete steps on the Privacy and Support pages.
-   - If the Lock Screen switch ships in Settings, say so under "Your Lock Screen".
+1. Owner sets the domain in `site/config.py`. The contact address and publisher are set.
+2. Read the privacy policy against the build you will submit, using the tables in `privacy-check.md`. It now covers widgets, Erase all data and the Lock Screen switches.
 3. Run `python3 site/build.py --prelaunch`, then `python3 scripts/check-site.py --prelaunch`. These pages say "Coming to the App Store" and carry no store link. Apple needs working Support and Privacy URLs at review, before the app is on sale.
-4. Publish `site/dist` (owner only). Enter the URLs in App Store Connect and in the app's Settings.
+4. Publish `site/dist` (owner only). Enter the URLs in App Store Connect, and add the policy and support links to the app's Settings.
 
 ### Only after the app is on sale
 1. Set `APP_STORE_URL`, then build and check with `--release`. This adds the store link and Safari's app banner.
@@ -96,9 +95,12 @@ Questions to ask each time:
 
 Judge the pages after three months. If a guide has impressions but few clicks, rewrite its title. If Search Console shows a question no page answers, add it to the closest guide before making a new page.
 
-## Decisions for the owner
+## Decided by the owner on 2026-12-22
+
+- **Contact and publisher:** set in `site/config.py`, and public on the Support and Privacy pages.
+- **AI training:** allowed. The prelaunch and release `robots.txt` let every crawler in, including those that collect training data.
+- **"Lap":** in the App Store's hidden keyword field only.
+
+## Still to decide
 
 1. Domain and host. The host may keep server logs, and the privacy policy says so.
-2. Contact address and publisher name.
-3. AI training. The release `robots.txt` lets every crawler in, including those that collect training data. That helps assistants know the app. Blocking only training crawlers is possible, but this plan does not recommend it.
-4. The "lap" question in `store-metadata.md`.

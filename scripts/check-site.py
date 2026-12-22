@@ -21,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 TITLE_LENGTH = range(30, 61)
 DESCRIPTION_LENGTH = range(70, 161)
 ANSWER_WORDS = range(40, 61)
-FORBIDDEN_WORD = re.compile(r"\blaps?\b", re.I)  # agents.md §3
+# agents.md §3. The one exception is the App Store keyword field, which nobody sees (owner, 2026-12-22).
+FORBIDDEN_WORD = re.compile(r"\blaps?\b", re.I)
+KEYWORD_LIMIT = 100  # Bytes, for each language (App Store Connect, Platform version information).
+CATEGORY_WORDS = {"health", "fitness", "utilities"}
 PLACEHOLDER = re.compile(r"[^\s\"'<>]*(?:example\.invalid|NOT-SET)[^\s\"'<>]*|\{\{[^}]*\}\}", re.I)
 UNPROVEN_KEYS = {"aggregateRating", "review", "award", "interactionStatistic"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -368,21 +371,29 @@ class Checker:
 
 
 def check_metadata(path, fail):
-    """Every ```store block: `name max=N unit=characters|bytes`, checked against its limit."""
+    """Every ```store block: `name max=N unit=characters|bytes`, checked against its limit.
+
+    `keywords` is the field for the primary language; `keywords-<locale>` is one for another language.
+    """
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    blocks = {name: (int(limit), unit, body) for name, limit, unit, body in
-              re.findall(r"^```store ([\w-]+) max=(\d+) unit=(characters|bytes)\n(.*?)\n```$", text, re.M | re.S)}
+    found = re.findall(r"^```store ([\w-]+) max=(\d+) unit=(characters|bytes)\n(.*?)\n```$", text, re.M | re.S)
+    blocks = {name: (int(limit), unit, body) for name, limit, unit, body in found}
     if not blocks:
         fail(path.name, "has no store blocks to check")
         return
+    if len(blocks) != len(re.findall(r"^```store", text, re.M)):
+        fail(path.name, "a store block is repeated or badly formed, so it was not checked")
     print(f"{path.name}:")
     for name, (limit, unit, body) in blocks.items():
         size = len(body.encode("utf-8")) if unit == "bytes" else len(body)
+        is_keywords = name.startswith("keywords")
         print(f"  {name}: {size} of {limit} {unit}")
         if size > limit:
             fail(path.name, f"{name} is {size} {unit}, over the limit of {limit}")
-        if FORBIDDEN_WORD.search(body):
-            fail(path.name, f"{name} uses the word 'lap'")
+        if is_keywords and (limit, unit) != (KEYWORD_LIMIT, "bytes"):
+            fail(path.name, f"{name} must be marked max={KEYWORD_LIMIT} unit=bytes")
+        if not is_keywords and FORBIDDEN_WORD.search(body):
+            fail(path.name, f"{name} uses the word 'lap'; only the hidden keyword fields may")
         if "\u2014" in body or "!" in body:
             fail(path.name, f"{name} has an em dash or an exclamation mark")
         if not name.startswith("description") and "\n" in body:
@@ -391,15 +402,24 @@ def check_metadata(path, fail):
     if missing:
         fail(path.name, f"missing blocks: {', '.join(sorted(missing))}")
         return
-    keywords = blocks["keywords"][2].split(",")
-    used = set(re.findall(r"\w+", (blocks["name"][2] + " " + blocks["subtitle"][2]).lower()))
+    visible = set(re.findall(r"\w+", (blocks["name"][2] + " " + blocks["subtitle"][2]).lower())) | CATEGORY_WORDS
+    for name, (_, _, body) in blocks.items():
+        if name.startswith("keywords"):
+            check_keywords(name, body.split(","), visible, lambda message: fail(path.name, message))
+
+
+def check_keywords(name, keywords, visible, fail):
+    """Apple's search page: no repeats, plurals count as repeats, no words from the name, subtitle or category."""
+    def singular(word):
+        return re.sub(r"s$", "", word.lower())
+
+    taken = {singular(word) for word in visible}
     for word in keywords:
         if word != word.strip() or len(word) < 3:
-            fail(path.name, f"keyword {word!r} has spaces around it or is under 3 characters")
-        if word.lower() in used:
-            fail(path.name, f"keyword {word!r} is already in the name or subtitle")
-    if len(set(keywords)) != len(keywords):
-        fail(path.name, "a keyword is repeated")
+            fail(f"{name}: {word!r} has spaces around it or is under 3 characters")
+        if singular(word) in taken:
+            fail(f"{name}: {word!r} is already in the name, subtitle, category or this field")
+        taken.add(singular(word))
 
 
 def main():

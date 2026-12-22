@@ -1,7 +1,7 @@
 # site — context
 
 **Purpose:** The OddPool website: home, four guides that answer swimmers' questions, support and privacy. Plain HTML and CSS, built by one Python script.
-**Status:** in progress — draft only; not published. The owner sets the domain, contact address, publisher and App Store link.
+**Status:** in progress — draft only; not published. Contact address and publisher are set; the domain and App Store link are not.
 **Owner phase:** P10-02 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| config.py | The only place for the base URL, App Store link, contact address and publisher. All placeholders now |
+| config.py | The only place for the base URL, App Store link, contact address and publisher. The first two are placeholders |
 | build.py | Builds `dist/`: page frame, tables, lane drawings, structured data, sitemap, robots.txt, llms.txt |
 | pages/ | The text of each page |
 | assets/ | Stylesheet, share image and icon |
@@ -39,6 +39,7 @@ Do this if the conversion engine or the tables change.
 - No JavaScript, cookies, trackers, outside files or web fonts.
 - Say only what `app.md` says and the shipping app does. No ratings, reviews or awards.
 - Never work a conversion out by hand.
+- No hidden text, keyword lists or keywords meta tag. Search engines treat them as spam.
 - Questions live in `<section id="questions">`. build.py makes the FAQ data from that text.
 - Never publish without the owner's authorization.
 

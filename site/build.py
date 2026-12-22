@@ -259,7 +259,7 @@ def app_data(stage):
         "availableOnDevice": "iPhone",
         "inLanguage": "en-GB",
         "isAccessibleForFree": True,
-        "author": {"@type": "Organization", "name": config.PUBLISHER},
+        "author": {"@type": "Person", "name": config.PUBLISHER},
         "featureList": [
             "Converts swim sets to whole lengths of any pool from 5 m to 100 m",
             "Keep reps or match distance",

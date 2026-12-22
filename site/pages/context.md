@@ -16,7 +16,7 @@
 | yards-metres-pool-lengths.html | Guide: yards workouts in a 25 m pool, and the other way round |
 | lengths-for-1-km-swim.html | Guide: lengths for 1 km and other distances in seven pools |
 | support.html | Support page |
-| privacy.html | Privacy policy |
+| privacy.html | Privacy policy. Checked against Apple's rules in docs/release/privacy-check.md |
 
 ## Rules for this folder
 - The first comment holds the title, description, short name (`crumb`), link text and date (`updated`). Change the date when the text changes.
