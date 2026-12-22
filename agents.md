@@ -69,7 +69,7 @@ Breaking any of these is a blocking defect.
 - **No exercise prescription** or claims about equivalent training intensity. We convert distances; we do not coach.
 - **Exact math.** Distances are integer ticks (`Int64`, checked arithmetic). Never `Double`/`Float` for distance math. Never compute from formatted strings.
 - **No silent behavior.** Never clamp invalid input, overwrite a saved plan, or lose data silently. Every change to reps, distance per rep or aggregate rest is disclosed.
-- **Vocabulary.** "Length" = one wall-to-wall crossing. Never use "lap", except in the hidden App Store keyword field (ADR 0006). Walls are "Start" and "Far".
+- **Vocabulary.** "Length" = one wall-to-wall crossing. Never use "lap", except in the hidden App Store keyword field (ADR 0006). Walls are "Start" and "Far". "Set" = one line of the workout, "swim" = one effort inside it; never "rep" in text a person reads or hears (ADR 0008).
 - **Accessibility is a feature,** not polish: VoiceOver, Dynamic Type, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt minimum targets (56 pt in Deck), 4.5:1 body contrast.
 - **No publishing.** Never upload to App Store Connect, send TestFlight invites, push, or open PRs unless the owner explicitly asks in that conversation.
 
@@ -114,8 +114,9 @@ Work follows the phases in `plan.md` §2. **Do not write production Swift code b
 
 - Core logic is **test-first**: add the fixture/property, watch it fail, implement.
 - All `app.md` §05 acceptance fixtures must stay green. Never edit an expected value to make a test pass without owner approval.
-- Every bug fix includes a regression test.
-- Commands: `scripts/test-core.sh` (`swift test` in `Packages/OddPoolCore`) and `scripts/test-app.sh` (`xcodebuild test`).
+- A fixed bug that lost data, gave a wrong number or broke the main path gets a regression test.
+- Commands: `scripts/test-core.sh` (`swift test` in `Packages/OddPoolCore`) and `scripts/test-app.sh` (the essential app tests, one Simulator).
+- **Keep test runs light** (owner, 2026-12-23): few tests, one Simulator, no interface test runs, no parallel builds. Add a test when a real need shows up, not for coverage. A bug in wording or layout is checked by looking, not by a new test.
 - When reporting, list the commands you ran and their real outcomes. Say plainly what you could not verify. **Never claim device validation from previews or Simulator.**
 
 ---

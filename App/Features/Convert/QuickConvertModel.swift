@@ -61,7 +61,7 @@ final class QuickConvertModel {
         guard let result else { return nil }
         if result.isSettled { return result.keep }
         guard let choice else { return nil }
-        // Only Keep reps is offered then.
+        // Only Keep swim count is offered then.
         if result.matchUnavailable { return result.keep }
         return result.converted(for: choice)
     }

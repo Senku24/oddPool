@@ -14,7 +14,7 @@ struct SummaryCopy: Equatable {
     }
 
     let changes: [Change]
-    /// "In all, that adds 1 minute of rest." and "Warm-up and Easy are as planned."
+    /// "Total rest increases by 1 minute." and "Warm-up and Easy are as planned."
     let notes: [String]
 
     init(plan: SavedPlan, sets: [PlanSet], text: DistanceText) {

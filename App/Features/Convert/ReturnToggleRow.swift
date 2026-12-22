@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Return after each rep" with its explanation (strings.md §3). A native switch for both modes.
+/// "Same wall each swim" with its explanation (strings.md §3). A native switch for both modes.
 struct ReturnToggleRow: View {
     let app: AppModel
 

@@ -118,8 +118,8 @@ struct DeckCardCopy: Equatable {
         return Neighbour(title: title, text: "\(base.text) · \(start)", line: "\(base.line), \(start)")
     }
 
-    /// "Set 4 of 5, Sprint, changed from 4 times 25 metres. 5 reps of 1 length, 20 metres each,
-    /// 30 seconds rest. Reps alternate walls, ends at the far wall." (strings.md §13)
+    /// "Set 4 of 5, Sprint, changed from 4 times 25 metres. 5 swims of 1 length, 20 metres per swim,
+    /// 30 seconds rest. Swims alternate walls, ends at the far wall." (strings.md §13)
     private static func spoken(_ set: PlanSet, count: String, detail: String?, text: DistanceText) -> String {
         var heading = [count]
         if let label = set.label { heading.append(label) }

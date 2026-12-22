@@ -10,7 +10,6 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| WorkoutActivityContentTests.swift | Content for each set, the last set and done; hidden set names |
 | FakeActivityHost.swift | Records changes instead of calling ActivityKit; used by Deck tests |
 
 ## Rules for this folder

@@ -33,10 +33,10 @@
 
 1. **The lane explains the maths.** Every result says which wall the set ends at, in words and with an arrow. Colour is never the only signal.
 2. **Results first, motion second.** Numbers appear at once. Motion only explains what already changed, and never delays a control.
-3. **Nothing changes silently.** Any change to reps, distance per rep or total rest is shown on the row, in the summary and in a confirm before Pin, Share or export.
+3. **Nothing changes silently.** Any change to the swim count, distance per swim or total rest is shown on the row, in the summary and in a confirm before Pin, Share or export.
 4. **Comic outside, clean inside.** Halftone, stickers and tilt live at the edges. Numbers sit on flat Paper, Water or Night, level and tabular.
 5. **Native chrome.** The tab bar, navigation bars, sheets, alerts, menus, switches and the share sheet are stock iOS, so Liquid Glass and accessibility work as Apple ships them. The comic style lives inside content.
-6. **Words of the pool.** "Length" means one wall-to-wall crossing, never "lap". The walls are **Start** and **Far**. Strategy names are app.md's: **Keep reps** and **Match distance**.
+6. **Words of the pool.** "Length" means one wall-to-wall crossing, never "lap". The walls are **Start** and **Far**. A **set** is one line of the workout, a **swim** is one effort inside it; "rep" is never shown (ADR 0008). The strategies are **Keep swim count** and **Match distance**.
 
 ---
 
@@ -103,7 +103,7 @@ Font: **SF Pro Rounded** (`.fontDesign(.rounded)`). Digits are always tabular (`
 
 | Style | Size (default) | Weight | Text style it scales with | Use |
 | ----- | -------------- | ------ | ------------------------- | --- |
-| `hero` | 56 pt (48–64) | Heavy | `.largeTitle` | Lengths and reps × lengths in Quick and Deck, widget numeral |
+| `hero` | 56 pt (48–64) | Heavy | `.largeTitle` | Lengths and swims × lengths in Quick and Deck, widget numeral |
 | `panelHero` | 36 pt | Heavy | `.title` | Numbers inside strategy panels |
 | `heading` | 22 pt | Bold | `.title2` | Screen and card headings |
 | `body` / `bodyStrong` | 17 pt | Medium / Bold | `.body` | Everything else |
@@ -146,15 +146,15 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | Component | Anatomy and sizes | States | Accessibility |
 | --------- | ----------------- | ------ | ------------- |
 | **Panel** | Surface fill, 2.5 pt outline, 14 pt corner, 4 pt shadow | Default · Selected (Water) · Pressed (sinks 3 pt, shadow 1 pt) · Disabled (no colour, secondary outline and text, 60% opacity, never faded yellow) | Button trait when tappable. Pressed in Reduce Motion: outline 2.5 → 4 pt, no movement |
-| **StrategyPanel** | Title ("Keep reps" / "Match distance"), `panelHero` reps × lengths ("8 × 2 lengths"), the rep's distance in the pool's unit ("40 m each"; with a plan in the other unit "100 yd each (91.44 m)"), "ends at X", total, signed difference, badges | Pair (two squares side by side, before and after the pick; the picked one is Water with a check on its corner, and a Water panel under both lists its rest and every change) · Each square shows its finish wall, extra reps and extra rest · Alone at full width and already selected ("Exact fit" or "Both strategies agree") · Alone and waiting for a tap (Match can't fit) | Reads as one element: "Keep reps. 8 times 2 lengths, 40 metres each, 15 seconds rest, ends at the start wall. 320 metres total, 80 metres short" |
+| **StrategyPanel** | Title ("Keep swim count" / "Match distance"), `panelHero` swims × lengths ("8 × 2 lengths"), the swim's distance in the pool's unit ("40 m each"; with a plan in the other unit "100 yd each (91.44 m)"), "ends at X", total, signed difference, badges | Pair (two squares side by side, before and after the pick; the picked one is Water with a check on its corner, and a Water panel under both lists its rest and every change) · Each square shows its finish wall, extra swims and extra rest · Alone at full width and already selected ("Exact fit" or "Same result either way") · Alone and waiting for a tap (Match can't fit) | Reads as one element: "Keep reps. 8 times 2 lengths, 40 metres each, 15 seconds rest, ends at the start wall. 320 metres total, 80 metres short" |
 | **StatTile** | Label over value, value in `bodyStrong` or `hero` | Default · Changed (Punch marker behind the value) | Label and value read together |
 | **PoolChip** | Cap pill, 32 pt high, "20 m pool" + chevron | Default · Pressed | "Pool, 20 metres. Change pool" |
-| **LaneView** | Start wall left, Far wall right, Water lane, Flip, route line, end arrow; title above, note below | Static · Animating · Reduce Motion endpoint · Compressed route with count pill (more than 3 lengths) · Mid-pool ghost marker · Finish Start / Far | Text equivalent always present: "Set ends at Far. Reps alternate walls." |
+| **LaneView** | Start wall left, Far wall right, Water lane, Flip, route line, end arrow; title above, note below | Static · Animating · Reduce Motion endpoint · Compressed route with count pill (more than 3 lengths) · Mid-pool ghost marker · Finish Start / Far | Text equivalent always present: "Set ends at Far. Swims alternate walls." |
 | **Sticker** | Paper or Cap, Ink 2 pt stroke, −4°, 12 pt black caps | — | Read as text ("Sample") |
-| **Badge** | Punch pill, Ink 1.5 pt stroke, 13 pt bold Ink | Change ("80 m short", "2 extra reps", "2 extra rest breaks (+30 s)") · Review flag ("Review: over 10%") · Constraint ("Match can't fit: kept reps") | Read in full. Always words, so it never relies on colour (§12.3) |
+| **Badge** | Punch pill, Ink 1.5 pt stroke, 13 pt bold Ink | Change ("80 m short", "2 more swims", "2 more rest breaks (+30 s)") · Review flag ("Change over 10%") · Constraint ("Can't match: swim count kept") | Read in full. Always words, so it never relies on colour (§12.3) |
 | **Stamp** | Cap, Ink outline, −7°, UPPERCASE | SAVED (Save, about 1.4 s then fades) · PINNED (Pin) · DONE (Deck) | Announced ("Saved", "Pinned"). Reduce Motion: static check mark |
 | **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Go (green: Swim, Start workout) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Start workout", "Next set") |
-| **Row cell** (Workout) | Label and stroke, reps × lengths with the rep's distance under it, what it was, rest, finish wall; a badge line below | Default · Changed · Review flag · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
+| **Row cell** (Workout) | Label and stroke, swims × lengths with the swim's distance under it, what it was, rest, finish wall; a badge line below | Default · Changed · Review flag · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
 | **Summary bar** | Sticky bottom bar: requested, actual, signed difference, finish wall, all with units: actual in the pool's, planned and difference in the plan's | Positive · negative · zero difference | "Planned 1,200 metres, actual 1,200 metres, no difference, ends at Start" |
 | **NumberField** | Every number the swimmer enters. `panelHero` number with its unit over a ruler drawn as a lane rope on Water: a float per step, larger ones numbered, a Cap float in the middle under Flip, walls at both ends | Set · Blank (paper float in the middle, prompt in the field) · Being pulled (Flip pushes off, facing the new number) · Between two floats (a typed 33.3) · Error (Punch). Pull, flick or tap a float, or tap the number to type any allowed value. A typed value changes only when the ruler is pulled half a step or more | The number is a text field; the ruler is a separate adjustable control with the same name and a spoken value ("150 metres") |
 | **Error field** | Punch fill, 3 pt Ink outline, 12 pt corner, warning triangle, one-line message under the field. The typed value stays | Shown only after input | Focus moves to the field; message read after the label |
@@ -180,7 +180,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 
 - **Flip:** an original vector puffer with a square-ish puffy body, oversized goggles, a yellow cap with a shine, one crooked fin and a two-bubble wake. Five poses: idle, push-off, turn, landing, puzzled. Readable at 32 pt. Files are in `design/flip/`; the paths stay simple so they port to SwiftUI `Path`.
 - **Puzzled** is only for empty and warning states, never for errors in workout instructions.
-- **Lane title (round 10 rule):** always the whole set's finish wall: "Set ends at Start" (one rep: "Ends at Start"). Per-rep detail goes on the second line, and only when there is more than one rep: "Reps alternate walls" (odd lengths per rep) or "Every rep ends at Start" (even). In Deck the note is "Rep 1 of N".
+- **Lane title (round 10 rule):** always the whole set's finish wall: "Set ends at Start" (one swim: "Ends at Start"). Per-swim detail goes on the second line, and only when there is more than one swim: "Swims alternate walls" (odd lengths per swim) or "Each swim ends at Start" (even). The note is "First of N swims".
 - **Long routes** (more than 3 lengths) draw the first two turns, a count pill ("57 lengths") and the final length. The end arrow always matches the labelled scope.
 - **Walls carry across sets.** A set starts where the previous one ended; Start is always drawn on the left.
 - **Lane labels:** the wall labels sit clear of the walls and corners, and the title sits above the walls (round 9 and 10 fixes).
@@ -193,14 +193,14 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 
 | Screen | States designed | Sizes | Key rules |
 | ------ | --------------- | ----- | --------- |
-| **Convert · Quick** | sample with SAMPLE sticker, choose strategy, Keep reps selected, Match selected, exact hit, mid-pool, 17.5 m return off and on, 33⅓ m, Match impossible, invalid input | 375 / 393 / 440 | No strategy pre-selected while there is a choice: Swim, Share and Save stay disabled until the swimmer picks one. An exact fit, or two equal answers, is selected by itself. Add a set is at the end of the page. Match impossible shows the warning title and body (strings §13) and offers Keep reps only |
-| **Convert · Workout** | empty, one set, 5-set demo, expanded row with both results, row error, reorder, per-set override, delete + Undo, confirm changed reps, sticky summary (+ / − / 0) | 393 (fixture at 375 / 440) | The untouched sample never joins a workout. Add a set is below the list. New workout keeps the pool and offers Undo. A strategy chip beside the pool chip sets the workout default. A row's sheet shows Keep reps and Match distance as a radio choice; picking the other one overrides that set only. Rows show the signed difference, rest change and flags |
+| **Convert · Quick** | sample with SAMPLE sticker, choose strategy, Keep swim count selected, Match selected, exact hit, mid-pool, 17.5 m return off and on, 33⅓ m, Match impossible, invalid input | 375 / 393 / 440 | No strategy pre-selected while there is a choice: Swim, Share and Save stay disabled until the swimmer picks one. An exact fit, or two equal answers, is selected by itself. Add a set is at the end of the page. Match impossible shows the warning title and body (strings §13) and offers Keep swim count only |
+| **Convert · Workout** | empty, one set, 5-set demo, expanded row with both results, row error, reorder, per-set override, delete + Undo, confirm changed swim counts, sticky summary (+ / − / 0) | 393 (fixture at 375 / 440) | The untouched sample never joins a workout. Add a set is below the list. New workout keeps the pool and offers Undo. A strategy chip beside the pool chip sets the workout default. A row's sheet shows Keep swim count and Match distance as a radio choice; picking the other one overrides that set only. Rows show the signed difference, rest change and flags |
 | **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | The length is a NumberField, 5–100 m in whole steps; 33⅓ has its shortcut and decimals are typed. Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
 | **Saved** | empty ("Try a 20 m pool"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker and a Swim button. Pinning is here only. Actions are in a "…" button on each plan and in the same long-press menu; no swipe-to-delete. When a plan swims a different distance than planned, both are named: "Swim 1,120 m", "Planned 1,200 m". Copies get a name of their own |
-| **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed reps are confirmed first ("Pin with changed reps?"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
-| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. It opens as a look, with one green button, "Start workout", and "Check the plan on dry land first." until then On its side on a small phone, the next set stands where the lane does not fit |
+| **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed swim counts are confirmed first ("Swim counts changed"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
+| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero swims × lengths, facts (each swim, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. It opens as a look, with one green button, "Start workout", and "Check the workout before you start." until then On its side on a small phone, the next set stands where the lane does not fit |
 | **Summary** | totals and what changed, after Done | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
-| **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed reps?" first when reps changed. Notes and pool names are off unless the user turns them on |
+| **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed swim counts?" first when they changed. Notes and pool names are off unless the user turns them on |
 | **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | Distance, minutes and seconds are NumberFields. The result updates as they change; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only, and a pool picked here stays when Convert's changes. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
 | **Settings** | list, erase confirm | 375 / 393 / 440 | Default units, Haptics, Reduced effects, Show workout on Lock Screen, Hide set names there, Show hints, Show hints again, Reset sample, Privacy, Support, Erase all data. Changes apply at once, so there is only Done. Privacy opens inside the app; it ends with a link to the full policy on the website. Email support opens a new email and never shows the address; with no mail app it offers the support page. After Erase the app is as on first launch; if something could not be deleted it says so |
 | **Launch** | canvas, halftone corners, empty tab bar | 375 / 393 / 440 | No splash art (HIG) |
@@ -253,11 +253,11 @@ Rules (all motion):
 `design/copy/strings.md` holds every string, plural, VoiceOver label and error, keyed for `Localizable.xcstrings`.
 
 - English with UK spelling (metres). Numbers and decimals follow the device locale.
-- Brief and friendly, outcome first: "Two lengths each." "You'll finish across the pool." "That adds 30 seconds of rest."
+- Brief and friendly, outcome first: "Two lengths each." "One swim ends at Far." "Total rest increases by 30 seconds."
 - Sentence case. No exclamation marks, no em dashes, no jokes in errors or workout instructions.
 - Errors say what is wrong and the allowed range in one line, without blame.
-- Changes are always stated: reps, distance per rep and rest. No coaching or claims of equal training effect.
-- Strategy names stay **Keep reps** and **Match distance** (owner decision, 2026-12-21).
+- Changes are always stated: swim count, distance per swim and rest. No coaching or claims of equal training effect.
+- Strategy names: **Keep swim count** (was Keep reps, ADR 0008) and **Match distance** (owner decision, 2026-12-21).
 
 ---
 
@@ -326,9 +326,9 @@ The source is `design/widgets/`; rules follow app.md §07 and Apple_Guidelines.m
 
 The source is `design/live-activity/`; the rules are in ADR 0004 and Apple_Guidelines.md §6A.
 
-- **Presentations:** compact (goggles · `2/5`), minimal (set count), expanded (set, reps × lengths, each with rest, ends at, next, one button), Lock Screen (the same on OddPool surfaces).
+- **Presentations:** compact (goggles · `2/5`), minimal (set count), expanded (set, swims × lengths, each with rest, ends at, next, one button), Lock Screen (the same on OddPool surfaces).
 - The island background is always black. Only the Lock Screen view uses Paper / Night.
-- **Content:** set label (or "Set 2" when Hide set names is on), lengths per rep **and rest on every set**, finish wall, next set, "30 of 60 lengths done" (finished sets only). No timers, pace, pool names or notes.
+- **Content:** set label (or "Set 2" when Hide set names is on), lengths per swim **and rest on every set**, finish wall, next set, "30 of 60 lengths done" (finished sets only). No timers, pace, pool names or notes.
 - **One button:** "Next set" ("Done" on the last set), via `LiveActivityIntent`.
 - **Lifecycle:**
   - It starts on "Start workout" and survives locking the phone or switching apps.
@@ -343,7 +343,7 @@ The source is `design/live-activity/`; the rules are in ADR 0004 and Apple_Guide
 The source is `design/export/`.
 
 - 360 pt wide, rendered at 3× (1080 px). Always light Paper / Ink, even in dark mode. Opaque.
-- **Contents:** pool size, ordered rows (reps × lengths, distance, rest, "Ends at"), totals, "was …" flags on changed rows, "Planned X · N sets changed", page numbers, a small OddPool signature.
+- **Contents:** pool size, ordered rows (swims × lengths, distance, rest, "Ends at"), totals, "was …" flags on changed rows, "Planned X · N sets changed", page numbers, a small OddPool signature.
 - Paginates at row boundaries (9 sets per page); the totals go on the last page.
 - Notes and pool names are off unless the user turns them on in the preview.
 
@@ -381,10 +381,10 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | # | Decision | v1.0 choice | Source |
 | - | -------- | ----------- | ------ |
-| 1 | Strategy names | **Keep reps** and **Match distance** (app.md's terms) | Owner, 2026-12-21 |
+| 1 | Strategy names | **Keep swim count** and **Match distance** | Owner, 2026-12-21 and 2026-12-23 (ADR 0008) |
 | 2 | Five colour additions | Approved (§2.2) | Rounds 1–2 |
 | 3 | Strategy pre-selected on first load | No; Save disabled until a pick | Round 1 |
-| 4 | Badge wording | app.md wording ("2 extra reps", "2 extra rest breaks (+30 s)"); rest in time appears in the confirm and Summary | Round 6 |
+| 4 | Badge wording | "2 more swims", "2 more rest breaks (+30 s)" (ADR 0008); rest in time appears in the confirm and Summary | Round 6 |
 | 5 | Save feedback | SAVED stamp for about 1.4 s; Pin keeps PINNED + Add widget sheet | Round 8 |
 | 6 | Store frame order and colours | Water, Cap, Paper, Night, Water | Round 8 |
 | 7 | Pin replacing a plan | Always ask first | Round 4 (owner) |
@@ -407,6 +407,7 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
+| 1.6 | 2026-12-23 | Owner request: sets and swims instead of reps, and all text rewritten after a review (ADR 0008, §1, §5, §7, §8, §11). "lengths" goes under the big numbers when a panel is too narrow, so no number is cut. The mockups still show the older words |
 | 1.5 | 2026-12-22 | Usability review, approved by the owner (ADR 0007): Swim and Share are Convert's main buttons, Save and New workout in a "…" menu, Pin in Saved, "Start workout" in Deck, lengths first with the pool's unit, equal answers selected by themselves (§2, §5, §6, §8, §12.4, §14). The mockups still show the older buttons and figures |
 | 1.4 | 2026-12-22 | Phase 9: spoken errors and long units everywhere, readable form notes, disabled primary buttons readable in dark mode (§12.1). On a small phone on its side, Deck shows what comes next where the lane does not fit (§8) |
 | 1.3 | 2026-12-22 | Owner request: numbers are set by pulling a lane rope (NumberField, §5, §10). After the design council: both strategies stay side by side, Edit chip on the set, "…" on saved plans, planned and swum distance named (§5, §8, §12.4). The mockups still show the older panels and fields |

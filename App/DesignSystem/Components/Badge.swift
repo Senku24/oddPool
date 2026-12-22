@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A pill stating a change on Punch, or a setting on Cap in words ("80 m short", "2 extra reps"). Never colour alone
+/// A pill stating a change on Punch, or a setting on Cap in words ("80 m short", "2 more swims"). Never colour alone
 /// (design.md §12.3).
 struct Badge: View {
     let text: String

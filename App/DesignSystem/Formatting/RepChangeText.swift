@@ -1,6 +1,6 @@
 import Foundation
 
-/// The "Rep counts changed" confirmation shown before pinning or exporting (app.md §04).
+/// The "Swim counts changed" confirmation shown before pinning or exporting (app.md §04).
 enum RepChangeText {
     /// One line per changed set, then the rest that adds or removes.
     static func message(for changes: [RepChange], locale: Locale = .current) -> String {
@@ -14,7 +14,7 @@ enum RepChangeText {
         return lines.joined(separator: "\n")
     }
 
-    /// "In all, that adds 1 minute of rest.", or `nil` when total rest is the same.
+    /// "Total rest increases by 1 minute.", or `nil` when total rest is the same.
     static func summary(of changes: [RepChange], locale: Locale) -> String? {
         let rest = changes.reduce(0) { $0 + $1.restSeconds }
         guard rest != 0 else { return nil }

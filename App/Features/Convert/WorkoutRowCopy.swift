@@ -12,9 +12,9 @@ struct WorkoutRowCopy: Equatable {
     /// Numbers for the figure.
     let figure: StrategyCopy
     let finishWall: Wall
-    /// "−80 m", "+30 s rest", "Review: over 10%", "Match can’t fit: kept reps".
+    /// "−80 m", "Total rest +30 s", "Change over 10%", "Can’t match: swim count kept".
     let badges: [String]
-    /// "Set to Keep reps" when this row overrides the workout.
+    /// "This set: Keep swim count" when this row overrides the workout.
     let overrideBadge: String?
     let spokenSummary: String
 

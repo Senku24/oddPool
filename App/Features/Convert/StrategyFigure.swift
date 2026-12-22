@@ -5,22 +5,39 @@ struct StrategyFigure: View {
     let copy: StrategyCopy
     let style: OddFont
 
-    fileprivate static let minimumScale: CGFloat = 0.6
-
     var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: Space.rhythm / 2) {
-            if let reps = copy.repsText {
-                ChangedValue(text: reps, isChanged: copy.repsChanged)
-                    .contentTransition(.numericText())
-                Text(verbatim: "×")
+        // Whole numbers first: where the line is too long, "lengths" goes under it, then it all gets
+        // smaller. A number is never cut to "…" (design.md §3).
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.rhythm / 2) {
+                numbers
+                unit
             }
-            ChangedValue(text: copy.lengthsText, isChanged: copy.lengthsChanged)
-                .contentTransition(.numericText())
-            Text(copy.lengthsUnit).oddFont(.bodyStrong)
+            .oddFont(style)
+            stacked.oddFont(style)
+            stacked.oddFont(.heading)
         }
-        .oddFont(style)
         .lineLimit(1)
-        // Shrinks rather than truncating a number in a narrow square (design.md §3).
-        .minimumScaleFactor(StrategyFigure.minimumScale)
+    }
+
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.rhythm / 2) { numbers }
+            unit
+        }
+    }
+
+    @ViewBuilder private var numbers: some View {
+        if let reps = copy.repsText {
+            ChangedValue(text: reps, isChanged: copy.repsChanged)
+                .contentTransition(.numericText())
+            Text(verbatim: "×")
+        }
+        ChangedValue(text: copy.lengthsText, isChanged: copy.lengthsChanged)
+            .contentTransition(.numericText())
+    }
+
+    private var unit: some View {
+        Text(copy.lengthsUnit).oddFont(.bodyStrong)
     }
 }

@@ -7,7 +7,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move down"
+            "value": "Move set down"
           }
         }
       }
@@ -18,7 +18,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move up"
+            "value": "Move set up"
           }
         }
       }
@@ -149,7 +149,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review: over 10%"
+            "value": "Change over 10%"
           }
         }
       }
@@ -182,7 +182,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reps × lengths"
+            "value": "Swims × lengths"
           }
         }
       }
@@ -226,7 +226,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ends %@"
+            "value": "ends at %@"
           }
         }
       }
@@ -326,7 +326,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You’ll finish across the pool"
+            "value": "One swim ends at Far"
           }
         }
       }
@@ -359,7 +359,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Showing 1 rep of %lld"
+            "value": "First of %lld swims"
           }
         }
       }
@@ -370,7 +370,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reps alternate walls"
+            "value": "Swims alternate walls"
           }
         }
       }
@@ -381,7 +381,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every rep ends at %@"
+            "value": "Each swim ends at %@"
           }
         }
       }
@@ -502,7 +502,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changes reps, distance or rest"
+            "value": "Changes swims, distance or rest"
           }
         }
       }
@@ -546,7 +546,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Before"
+            "value": "Previous"
           }
         }
       }
@@ -623,7 +623,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deck keeps your place if you open this workout again. The Lock Screen activity ends now."
+            "value": "OddPool remembers your set. If the workout is on your Lock Screen, it will disappear."
           }
         }
       }
@@ -656,7 +656,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each rep"
+            "value": "Each swim"
           }
         }
       }
@@ -700,7 +700,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the plan on dry land first."
+            "value": "Check the workout before you start."
           }
         }
       }
@@ -711,7 +711,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "length each rep"
+            "value": "length per swim"
           }
         }
       }
@@ -722,7 +722,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "lengths each rep"
+            "value": "lengths per swim"
           }
         }
       }
@@ -733,7 +733,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "length, one swim"
+            "value": "length in one swim"
           }
         }
       }
@@ -744,7 +744,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "lengths, one swim"
+            "value": "lengths in one swim"
           }
         }
       }
@@ -755,7 +755,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rep 1 of %lld"
+            "value": "First of %lld swims"
           }
         }
       }
@@ -909,7 +909,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New workout started."
+            "value": "New workout ready."
           }
         }
       }
@@ -975,7 +975,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distance per rep"
+            "value": "Distance per swim"
           }
         }
       }
@@ -997,7 +997,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Label"
+            "value": "Set name"
           }
         }
       }
@@ -1008,7 +1008,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "e.g. Free"
+            "value": "e.g. Freestyle"
           }
         }
       }
@@ -1019,7 +1019,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reps"
+            "value": "Swims"
           }
         }
       }
@@ -1085,7 +1085,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Minutes run from 0 to 999."
+            "value": "Enter 0 to 999 minutes."
           }
         }
       }
@@ -1096,7 +1096,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use digits, like 40 or 33.3."
+            "value": "Enter a number, such as 40."
           }
         }
       }
@@ -1107,7 +1107,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pools run from 5 m to 100 m."
+            "value": "Enter a pool length from 5 m to 100 m."
           }
         }
       }
@@ -1118,7 +1118,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pools run from 5.5 yd to 109 yd."
+            "value": "Enter a pool length from 5.5 yd to 109 yd."
           }
         }
       }
@@ -1129,7 +1129,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reps must be from 1 to 200."
+            "value": "Enter a whole number from 1 to 200."
           }
         }
       }
@@ -1140,7 +1140,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest runs from 0 to 600 seconds."
+            "value": "Enter 0 to 600 seconds of rest."
           }
         }
       }
@@ -1173,7 +1173,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Seconds run from 0 to 59."
+            "value": "Enter 0 to 59 seconds."
           }
         }
       }
@@ -1184,7 +1184,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That time is too short for this distance."
+            "value": "Enter a longer time for this distance."
           }
         }
       }
@@ -1206,7 +1206,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yards can use .05 steps, like 25.5 or 25.25, or 33⅓."
+            "value": "Use steps of 0.05 yd, such as 25.25 or 25.5 yd. You can also enter 33⅓ yd."
           }
         }
       }
@@ -1239,7 +1239,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That was the sample. Tap Edit or the pool to use your own."
+            "value": "Tap Edit or the pool to use your own."
           }
         }
       }
@@ -1261,7 +1261,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ is the wall you start at. %2$@ is the other end."
+            "value": "%1$@ is where the workout starts. %2$@ is the opposite wall."
           }
         }
       }
@@ -1283,7 +1283,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It may have been deleted or replaced. Pick a workout below."
+            "value": "The plan may have been deleted or replaced. Pick another below."
           }
         }
       }
@@ -1360,7 +1360,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "to see your pace per 100 m and per pool length."
+            "value": "See your estimated time per 100 m and per pool length."
           }
         }
       }
@@ -1371,7 +1371,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "to see your pace per 100 yd and per pool length."
+            "value": "See your estimated time per 100 yd and per pool length."
           }
         }
       }
@@ -1404,7 +1404,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "An estimate only. It never changes the rest in your plan."
+            "value": "This estimate doesn’t change your plan."
           }
         }
       }
@@ -1481,7 +1481,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "At a steady pace."
+            "value": "Assumes a steady pace."
           }
         }
       }
@@ -1602,7 +1602,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” is pinned now. It stays in Saved either way."
+            "value": "“%@” is pinned now. It stays in Saved if you pin another plan."
           }
         }
       }
@@ -1679,7 +1679,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Close, but not the same pool"
+            "value": "Similar pool lengths"
           }
         }
       }
@@ -1767,7 +1767,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deleting a pool keeps saved workouts as they are."
+            "value": "Deleting a pool won’t change saved workouts."
           }
         }
       }
@@ -1822,7 +1822,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This pool is only for your pace. Convert keeps its own."
+            "value": "This pool is for Pace only. The pool in Convert stays the same."
           }
         }
       }
@@ -1833,7 +1833,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switching pools recalculates from your original sets."
+            "value": "When you change pools, OddPool converts the original sets again."
           }
         }
       }
@@ -1888,7 +1888,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download totals, and crash reports from people who share them with developers. You can turn that sharing off in your iPhone settings."
+            "value": "Apple can show us download totals and crash reports from people who share them with developers. You can turn off crash report sharing in your iPhone settings."
           }
         }
       }
@@ -1910,7 +1910,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It has no accounts, ads, tracking or analytics, and it makes no network calls. It asks for no permissions and shares your data with no one."
+            "value": "OddPool has no accounts, ads, tracking or analytics. It makes no network requests, asks for no permissions and shares your data with no one."
           }
         }
       }
@@ -1932,7 +1932,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erase all data in Settings deletes everything OddPool stored on this phone. Deleting the app does too. Neither changes backups, or pictures you already sent."
+            "value": "Using Erase all data in Settings or deleting the app removes all OddPool data from this phone. Backups and pictures you’ve already sent stay unchanged."
           }
         }
       }
@@ -1954,7 +1954,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We get your address and your message, and use them only to help you. Our email is Gmail, so Google stores them for us. To have them deleted, ask with Email support in Settings."
+            "value": "We receive your email address and message and use them only to help you. We use Gmail, so Google stores both for us. To ask us to delete them, tap Email support in Settings."
           }
         }
       }
@@ -1998,7 +1998,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "While you use Deck, the current set can show on your Lock Screen, in the Dynamic Island and on a paired Apple Watch. You can turn that off or hide set names in Settings. The widget shows your pinned plan’s totals, not its name. Pictures you share include the workout’s name and set names. None of these show pool names."
+            "value": "After you start a workout, your current set can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide set names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and set names. None of these show pool names."
           }
         }
       }
@@ -2042,7 +2042,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every rep ends where it started."
+            "value": "Each swim ends at the wall where it began."
           }
         }
       }
@@ -2053,7 +2053,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Return after each rep"
+            "value": "Same wall each swim"
           }
         }
       }
@@ -2075,7 +2075,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back"
+            "value": "Backstroke"
           }
         }
       }
@@ -2097,7 +2097,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free"
+            "value": "Freestyle"
           }
         }
       }
@@ -2185,7 +2185,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The original stays as it is. The copy is saved as “%@”."
+            "value": "The copy is saved as “%@”. The original won’t change."
           }
         }
       }
@@ -2218,7 +2218,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It leaves this phone for good. Other workouts stay as they are."
+            "value": "This permanently deletes the workout from this phone. Other workouts won’t change."
           }
         }
       }
@@ -2262,7 +2262,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saved workouts stay on this phone."
+            "value": "In Convert, tap … then Save plan. Saved workouts stay on this phone."
           }
         }
       }
@@ -2328,7 +2328,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens Deck. Hold for more actions."
+            "value": "Opens the workout. Touch and hold for more actions."
           }
         }
       }
@@ -2372,7 +2372,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file is kept on this phone, unchanged. New saves start a fresh list for now."
+            "value": "The original file stays on this phone unchanged. For now, new workouts go into a separate list."
           }
         }
       }
@@ -2383,7 +2383,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your draft on Convert is safe."
+            "value": "Your draft is still in Convert."
           }
         }
       }
@@ -2394,7 +2394,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing else to show yet"
+            "value": "No new workouts saved"
           }
         }
       }
@@ -2592,7 +2592,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Feel"
+            "value": "Touch and motion"
           }
         }
       }
@@ -2680,7 +2680,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you tap Start workout, your current set shows on the Lock Screen and in the Dynamic Island. Locking the phone or switching apps doesn’t end it; finishing or ending the workout does. It can also appear on a paired Apple Watch.\n\nHiding set names shows “Set 2” instead of your label."
+            "value": "After you tap Start workout, your current set appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. The activity continues when you lock your phone or switch apps. It ends when you finish or end the workout.\n\nIf you hide set names, you’ll see a set number such as “Set 2”."
           }
         }
       }
@@ -2691,7 +2691,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your workout stays inside the app."
+            "value": "Your current set won’t appear on the Lock Screen, in the Dynamic Island or on a paired Apple Watch."
           }
         }
       }
@@ -2713,7 +2713,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide set names there"
+            "value": "Hide set names"
           }
         }
       }
@@ -2757,7 +2757,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset sample workout"
+            "value": "Load sample workout"
           }
         }
       }
@@ -2768,7 +2768,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puts the 8 × 50 m sample back. Saved work stays."
+            "value": "Replaces your draft with the 8 × 50 m sample. You can undo it right after. Saved workouts won’t change."
           }
         }
       }
@@ -2855,7 +2855,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New pools and workouts start in metres."
+            "value": "New pools and sets use metres."
           }
         }
       }
@@ -2866,7 +2866,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New pools and workouts start in yards."
+            "value": "New pools and sets use yards."
           }
         }
       }
@@ -2888,7 +2888,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest per break stays as written."
+            "value": "Rest per break is unchanged."
           }
         }
       }
@@ -2899,7 +2899,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share with changed reps?"
+            "value": "Share with changed swim counts?"
           }
         }
       }
@@ -2963,7 +2963,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld pages · PNG image"
+                  "value": "%lld pages · PNG images"
                 }
               }
             }
@@ -2988,7 +2988,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The picture never includes notes or pool names."
+            "value": "The image includes workout and set names. It leaves out notes and pool names."
           }
         }
       }
@@ -3032,7 +3032,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld reps of %2$@, %3$@ each"
+            "value": "%1$lld swims of %2$@, %3$@ per swim"
           }
         }
       }
@@ -3054,7 +3054,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ each rep"
+            "value": "%@ per swim"
           }
         }
       }
@@ -3087,7 +3087,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ less rest"
+            "value": "%@ less rest in total"
           }
         }
       }
@@ -3098,7 +3098,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "matches the plan"
+            "value": "matches the planned distance"
           }
         }
       }
@@ -3109,7 +3109,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ more rest"
+            "value": "%@ more rest in total"
           }
         }
       }
@@ -3120,7 +3120,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ over"
+            "value": "%@ over the planned distance"
           }
         }
       }
@@ -3175,7 +3175,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ short"
+            "value": "%@ short of the planned distance"
           }
         }
       }
@@ -3186,7 +3186,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Planned %1$@, actual %2$@, %3$@, %4$@, ends at %5$@"
+            "value": "Planned distance, %1$@. Converted distance, %2$@. %3$@, %4$@. The workout ends at %5$@."
           }
         }
       }
@@ -3219,7 +3219,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Both strategies agree"
+            "value": "Same result either way"
           }
         }
       }
@@ -3252,7 +3252,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep reps"
+            "value": "Keep swim count"
           }
         }
       }
@@ -3307,7 +3307,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Matches the plan"
+            "value": "Total matches plan"
           }
         }
       }
@@ -3340,7 +3340,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Another pick overrides this set only."
+            "value": "Your choice here applies only to this set."
           }
         }
       }
@@ -3351,7 +3351,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each rep %@ longer"
+            "value": "%@ longer per swim"
           }
         }
       }
@@ -3362,7 +3362,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each rep %@ shorter"
+            "value": "%@ shorter per swim"
           }
         }
       }
@@ -3406,7 +3406,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every set went in as planned."
+            "value": "No sets changed."
           }
         }
       }
@@ -3474,7 +3474,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In all, that adds %@ of rest."
+            "value": "Total rest increases by %@."
           }
         }
       }
@@ -3485,7 +3485,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In all, that’s %@ less rest."
+            "value": "Total rest decreases by %@."
           }
         }
       }
@@ -3562,13 +3562,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rest break"
+                  "value": "%lld more rest break"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rest breaks"
+                  "value": "%lld more rest breaks"
                 }
               }
             }
@@ -3585,13 +3585,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rep"
+                  "value": "%lld more swim"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra reps"
+                  "value": "%lld more swims"
                 }
               }
             }
@@ -3631,13 +3631,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer rep"
+                  "value": "%lld fewer swim"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer reps"
+                  "value": "%lld fewer swims"
                 }
               }
             }
@@ -3918,7 +3918,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One length is %1$@, %2$@ times the plan. Match distance needs reps of %3$@ to %4$@. Showing Keep reps."
+            "value": "One length is %1$@, which is %2$@ times the planned swim. Match distance needs swims of %3$@ to %4$@. Only Keep swim count is available."
           }
         }
       }
@@ -3929,7 +3929,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Return after each rep, every rep is a multiple of %1$@. Match distance needs reps of %2$@ to %3$@. Showing Keep reps."
+            "value": "With “Same wall each swim” on, each swim must be a multiple of %1$@. Match distance needs swims of %2$@ to %3$@. Only Keep swim count is available."
           }
         }
       }
@@ -3951,7 +3951,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This pool is longer than the set"
+            "value": "One length is too long for this set"
           }
         }
       }
@@ -3995,7 +3995,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That adds %@ of rest."
+            "value": "Total rest increases by %@."
           }
         }
       }
@@ -4017,7 +4017,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: %2$lld → %3$lld reps"
+            "value": "%1$@ · Swims %2$lld → %3$lld"
           }
         }
       }
@@ -4028,7 +4028,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rep counts changed"
+            "value": "Swim counts changed"
           }
         }
       }
@@ -4072,7 +4072,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add your first set, or start from the sample."
+            "value": "Add a set or try the sample workout with five sets."
           }
         }
       }
@@ -4105,7 +4105,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set to %@"
+            "value": "This set: %@"
           }
         }
       }
@@ -4127,7 +4127,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hold a set to drag it."
+            "value": "Touch and hold a set, then drag it."
           }
         }
       }
@@ -4149,7 +4149,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Match can’t fit: kept reps"
+            "value": "Can’t match: swim count kept"
           }
         }
       }
@@ -4171,7 +4171,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ rest"
+            "value": "Total rest %@"
           }
         }
       }
@@ -4237,7 +4237,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actual"
+            "value": "Converted"
           }
         }
       }

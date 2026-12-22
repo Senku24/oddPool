@@ -10,12 +10,8 @@
    </BuildAction>
    <TestAction buildConfiguration = "Debug" selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv = "YES" shouldAutocreateTestPlan = "YES">
       <Testables>
-         <TestableReference skipped = "NO" parallelizable = "YES">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "8DCC341679C8F8EE654BEB4F" BuildableName = "OddPoolTests.xctest" BlueprintName = "OddPoolTests" ReferencedContainer = "container:OddPool.xcodeproj">
-</BuildableReference>
-         </TestableReference>
          <TestableReference skipped = "NO" parallelizable = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "3E5AE028C361D6DAFA474A43" BuildableName = "OddPoolUITests.xctest" BlueprintName = "OddPoolUITests" ReferencedContainer = "container:OddPool.xcodeproj">
+            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "8DCC341679C8F8EE654BEB4F" BuildableName = "OddPoolTests.xctest" BlueprintName = "OddPoolTests" ReferencedContainer = "container:OddPool.xcodeproj">
 </BuildableReference>
          </TestableReference>
       </Testables>

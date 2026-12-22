@@ -19,14 +19,14 @@
 | Apple_Guidelines.md | Apple App Review / HIG / widget / privacy rules |
 | toolkit.md | Skills, plugins, MCPs and agents mapped to tasks and phases |
 | design.md | Formal design spec v1.0, owner-approved 2026-12-21 — source of truth #3 |
-| OddPool.xcodeproj | Xcode project: app, widget, unit and UI test targets, shared scheme `OddPool`, local package OddPoolCore |
+| OddPool.xcodeproj | Xcode project: app, widget, unit and UI test targets, shared schemes `OddPool` and `OddPoolScreens` (store pictures only), local package OddPoolCore |
 | .swift-format | swift-format configuration used by scripts/lint.sh |
 | .gitignore | Ignores Xcode build output, local signing config, OS files |
 | design/ | Phase 1 design assets and mockups |
 | App/ | iOS app target source |
 | OddPoolWidgets/ | WidgetKit extension source |
 | Packages/OddPoolCore/ | Pure Swift domain + conversion engine |
-| OddPoolTests/, OddPoolUITests/ | App unit and UI tests |
+| OddPoolTests/, OddPoolUITests/ | Essential app tests; the store picture taker |
 | Configs/ | xcconfig build settings |
 | scripts/ | build/test/lint scripts |
 | docs/ | ADRs, data schema docs, release material |

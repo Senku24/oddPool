@@ -2,7 +2,7 @@ import Foundation
 import OddPoolCore
 import SwiftUI
 
-/// Why only Keep reps is offered (design.md §8, strings.md §13): the pool's length does not allow a
+/// Why only Keep swim count is offered (design.md §8, strings.md §13): the pool's length does not allow a
 /// rep between half and 1.5 × the planned rep. Shown with the puzzled Flip.
 struct MatchUnavailableNotice: View {
     let set: SourceSet

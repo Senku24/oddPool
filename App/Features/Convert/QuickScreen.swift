@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Quick mode: the set as written, the lane, both strategies and Return after each rep.
+/// Quick mode: the set as written, the lane, both strategies and Same wall each swim.
 struct QuickScreen: View {
     let app: AppModel
     let text: DistanceText

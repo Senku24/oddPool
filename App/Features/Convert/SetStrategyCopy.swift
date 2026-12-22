@@ -2,7 +2,7 @@ import OddPoolCore
 
 /// What the set editor says about one strategy for the set being edited.
 struct SetStrategyCopy: Equatable {
-    /// "10 × 2 lengths · 40 m each · 400 m · Matches the plan", or why Match distance is not available.
+    /// "10 × 2 lengths · 40 m each · 400 m · Total matches plan", or why Match distance is not available.
     let shown: String
     let spoken: String
 

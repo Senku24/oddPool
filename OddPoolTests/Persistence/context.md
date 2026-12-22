@@ -9,8 +9,6 @@
 | ---- | ---------- |
 | `LibraryStoreTests.swift` | Round trips, damaged and newer files, recovery, blocked writes |
 | `FakeStore.swift` | In-memory `PlanStoring` whose writes can fail; used by `Root` tests |
-| `PlanSpeechTests.swift` | What VoiceOver says for a saved plan |
-| `SavedDateTests.swift` | Today, Yesterday, weekday and date wording |
 
 ## Rules for this folder
 - File tests write only to their own temporary directory.

@@ -2,7 +2,7 @@
 
 A free, offline iPhone app that turns a swim workout written for one pool into whole lengths of the pool you have, and tells you which wall you finish at.
 
-> The plan says 8 × 50 m. Your pool is 20 m, so every 50 ends mid-pool. OddPool gives you two ways to swim it: **8 × 40 m** (keep the reps, 80 m short) or **10 × 40 m** (match the 400 m).
+> The plan says 8 × 50 m. Your pool is 20 m, so every 50 ends mid-pool. OddPool gives you two ways to swim it: **8 × 40 m** (the same number of swims, 80 m short) or **10 × 40 m** (match the 400 m).
 
 Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https://oddpool.paulnixon.in/privacy.html) · [Support](https://oddpool.paulnixon.in/support.html)
 
@@ -10,7 +10,7 @@ Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https
 
 ## What it does
 
-- **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to reps, distance or rest is shown.
+- **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to the number of swims, the distance or the rest is shown.
 - **Deck:** one set at a time in large type, with the lane drawn and the wall you end at.
 - **Pace:** time per 100 and per length of your pool.
 - **Save, pin and share:** saved plans, Home and Lock Screen widgets, a Live Activity, and a picture of the workout to send.
@@ -71,7 +71,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 ├── Packages/
 │   └── OddPoolCore/        Pure Swift domain + conversion engine (+ Tests)
 ├── OddPoolTests/           App unit tests
-├── OddPoolUITests/         UI tests
+├── OddPoolUITests/         Takes the App Store pictures
 ├── site/                   Website (static), live at oddpool.paulnixon.in
 ├── Configs/                xcconfig files (signing values untracked)
 ├── scripts/                build / test / lint scripts
@@ -88,7 +88,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 | Task | Command |
 | ---- | ------- |
 | Core engine tests | `scripts/test-core.sh` |
-| App unit and UI tests | `scripts/test-app.sh` (or `scripts/test-app.sh "iPhone SE (3rd generation)"`) |
+| Essential app tests | `scripts/test-app.sh` (one Simulator, low priority) |
 | Build (Debug / Release) | `scripts/build.sh` / `scripts/build.sh Release` |
 | Lint (and format) | `scripts/lint.sh` (`scripts/lint.sh --fix`) |
 | Website | `python3 site/build.py --prelaunch`, then `python3 scripts/check-site.py --prelaunch` |

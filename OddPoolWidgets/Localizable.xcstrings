@@ -52,7 +52,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to see the summary. This clears in 15 minutes."
+            "value": "Tap for summary. This disappears in 15 minutes."
           }
         }
       }
@@ -286,13 +286,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rest break"
+                  "value": "%lld more rest break"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rest breaks"
+                  "value": "%lld more rest breaks"
                 }
               }
             }
@@ -309,13 +309,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra rep"
+                  "value": "%lld more swim"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld extra reps"
+                  "value": "%lld more swims"
                 }
               }
             }
@@ -355,13 +355,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer rep"
+                  "value": "%lld fewer swim"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer reps"
+                  "value": "%lld fewer swims"
                 }
               }
             }
@@ -627,7 +627,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lengths and total for the plan you pinned."
+            "value": "Lengths and distance for your pinned plan."
           }
         }
       }

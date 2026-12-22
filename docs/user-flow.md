@@ -40,8 +40,8 @@ There is no intro, sign-in, question or permission prompt. The app opens on a sa
 
 1. **See the problem.** Convert shows 8 × 50 m in a 20 m pool. The lane shows that 50 m ends mid-pool.
 2. **See two answers.**
-   - **Keep reps:** 8 × 2 lengths, 40 m each. 320 m, 80 m short.
-   - **Match distance:** 10 × 2 lengths, 40 m each. 400 m, with 2 extra reps and their rest.
+   - **Keep swim count:** 8 × 2 lengths, 40 m each. 320 m, 80 m short.
+   - **Match distance:** 10 × 2 lengths, 40 m each. 400 m, with 2 more swims and their rest.
 3. **Pick one.** The lane draws the route to the finish wall: "Set ends at Start". Swim and Share switch on.
 4. **Make it yours.** A hint says to tap Edit or the pool. It shows once.
 
@@ -50,7 +50,7 @@ There is no intro, sign-in, question or permission prompt. The app opens on a sa
 ## 2. Convert one set (Quick)
 
 1. Tap the **pool** and choose 20 m, 25 m, 50 m, 25 yd or a pool of your own. Tap Done.
-2. Tap **Edit**. Enter label, reps, distance, unit and rest. Type a number, or pull the lane rope under it. Tap Done.
+2. Tap **Edit**. Enter a set name, swims, distance, unit and rest. Type a number, or pull the lane rope under it. Tap Done.
 3. Read the result. It leads with lengths, then the distance in the pool's unit.
 4. Pick a strategy, if there is a choice:
 
@@ -59,9 +59,9 @@ There is no intro, sign-in, question or permission prompt. The app opens on a sa
 | The set fits the pool | "Exact fit", already selected |
 | Both strategies give the same answer | "Both strategies agree", already selected |
 | The two differ | Both, side by side. Nothing is selected until they tap |
-| Match distance cannot fit | A notice says why. Keep reps is offered and waits for a tap |
+| Match distance cannot fit | A notice says why. Keep swim count is offered and waits for a tap |
 
-5. Turn on **Return after each rep** if every rep must end where it started.
+5. Turn on **Same wall each swim** if each swim must end where it started.
 6. **Swim**, **Share**, or **Add a set** to grow it into a workout.
 
 ## 3. Convert a whole workout
@@ -70,7 +70,7 @@ There is no intro, sign-in, question or permission prompt. The app opens on a sa
 2. With no sets yet: **Add a set** or **Try the sample** (five sets).
 3. Add sets one by one. Each starts at the wall where the one before ends.
 4. The totals stay on screen: planned, actual, difference and finish wall.
-5. Choose **Keep reps** or **Match distance** for the whole workout. Tap a set to change it, or to give it its own strategy.
+5. Choose **Keep swim count** or **Match distance** for the whole workout. Tap a set to change it, or to give it its own strategy.
 6. Hold a set to drag it. Delete is inside the set, and offers Undo.
 7. **Swim** or **Share**.
 
@@ -80,7 +80,7 @@ There is no intro, sign-in, question or permission prompt. The app opens on a sa
 
 1. Tap **Swim**. Deck opens full screen on the first set. This is only a look: nothing is on the Lock Screen, and Close asks nothing.
 2. Check it on dry land, then tap **Start workout**. From now on the screen stays on, the place is remembered, and the set shows on the Lock Screen and in the Dynamic Island.
-3. Each card shows reps × lengths in large type, the rest, the lane, the end wall, and the sets before and next.
+3. Each card shows swims × lengths in large type, the rest, the lane, the end wall, and the sets before and next.
 4. Tap **Next set** after each one, in the app or on the Lock Screen. **Previous set** goes back.
 5. On the last set tap **Done**. The Summary shows the totals and everything that changed from the plan.
 6. Tapped Done too early? **Back to last set**.
@@ -107,7 +107,7 @@ Saving is never needed to swim or to share.
 
 ## 6. Widgets
 
-1. In Saved: "…", **Pin plan**. If rep counts changed, or another plan is pinned, the app asks first.
+1. In Saved: "…", **Pin plan**. If swim counts changed, or another plan is pinned, the app asks first.
 2. The first time, three steps show how to add the widget.
 3. The widget shows pool, lengths, distance and, where there is room, the finish wall. It never shows the workout's name or the pool's name.
 4. A tap on the Home Screen widget opens Deck. A tap on a Lock Screen widget opens the Summary, with Swim.
@@ -115,7 +115,7 @@ Saving is never needed to swim or to share.
 
 ## 7. Share
 
-1. Tap **Share** in Convert, Saved or the Summary. If rep counts changed, the app asks first.
+1. Tap **Share** in Convert, Saved or the Summary. If swim counts changed, the app asks first.
 2. The exact picture shows before anything leaves the phone. Long workouts take several pages, split between sets.
 3. **Share image** opens the iPhone's share sheet. Notes and pool names are never in the picture. The workout's name and set names are.
 
@@ -126,10 +126,10 @@ Enter a distance and a time. The result is the pace per 100 and per length of th
 ## 9. Settings
 
 - **Units** for new sets and pools.
-- **Feel:** haptics, reduced effects.
-- **Lock Screen:** show the workout there, hide set names there.
+- **Touch and motion:** haptics, reduced effects.
+- **Lock Screen:** show the workout there, hide set names.
 - **Hints:** on or off, show again.
-- **Reset sample workout,** with Undo for your own draft.
+- **Load sample workout,** with Undo for your own draft.
 - **About:** privacy, Email support (a button, no address shown).
 - **Erase all data:** asks first, then the app is as on day one.
 

@@ -6,9 +6,9 @@ struct QuickLaneContent: Equatable {
     let route: LaneRoute
     /// Always the whole set's finish ("Set ends at Start"), or the problem before a pick.
     let title: String
-    /// "Showing 1 rep of 8" when more than one rep.
+    /// "First of 8 swims" when more than one rep.
     let note: String?
-    /// "Every rep ends at Start" / "Reps alternate walls" for more than one rep.
+    /// "Each swim ends at Start" / "Swims alternate walls" for more than one rep.
     let detail: String?
     /// The leftover distance at the ghost marker, e.g. "10 m".
     let marker: String?

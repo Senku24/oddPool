@@ -13,7 +13,7 @@ take() { # <large|medium> <simulator>
   xcrun simctl status_bar "$2" override --time 9:41 --dataNetwork wifi --wifiBars 3 --cellularBars 4 \
     --batteryState charged --batteryLevel 100
   rm -rf "$WORK/$1.xcresult" "$WORK/$1" "$WORK/$1-raw"
-  TEST_RUNNER_ODDPOOL_STORE_SHOTS=1 xcodebuild test -project OddPool.xcodeproj -scheme OddPool \
+  TEST_RUNNER_ODDPOOL_STORE_SHOTS=1 xcodebuild test -project OddPool.xcodeproj -scheme OddPoolScreens \
     -destination "platform=iOS Simulator,name=$2" -parallel-testing-enabled NO -derivedDataPath "$WORK/dd" \
     -resultBundlePath "$WORK/$1.xcresult" -only-testing:OddPoolUITests/StoreScreenshotTests -quiet
   xcrun simctl status_bar "$2" clear

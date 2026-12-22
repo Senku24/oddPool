@@ -13,7 +13,7 @@
 | gen-xcodeproj.py | Regenerates OddPool.xcodeproj; run after adding a folder with a context.md, or a file shared with the widget (`SHARED_FILES`) |
 | gen-flip.py | Regenerates the FlipArt+*.swift poses from the design SVGs |
 | test-core.sh | `swift test` in Packages/OddPoolCore |
-| test-app.sh | App unit + UI tests in the Simulator (default iPhone 18 Pro) |
+| test-app.sh | The essential app tests in one Simulator (default iPhone 18 Pro), at low priority; shuts it down again |
 | build.sh | Simulator build, Debug or Release |
 | lint.sh | swift-format lint --strict with the repo `.swift-format`; `--fix` formats first |
 | store-screenshots.sh | Takes App Store screenshots 1 to 4 from the app in two Simulators and frames all five into docs/release/screenshots. Slow: it builds and runs UI tests |

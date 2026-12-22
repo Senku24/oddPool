@@ -7,9 +7,6 @@
 ## Contents
 | Path | What it is |
 | ---- | ---------- |
-| `WidgetSnapshotWriterTests.swift` | Writing, removing and reloading only on change, with real temporary files |
-| `WidgetSyncTests.swift` | Pin, rename, delete, failed writes and damaged libraries |
-| `PinnedPlanSmallViewTests.swift` | Everything fits a 148 pt widget |
 | `FakeWidgetWriter.swift` | Records snapshots and can fail |
 
 ## Rules for this folder

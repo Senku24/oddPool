@@ -42,7 +42,7 @@ enum SetText {
 
     // MARK: Changes
 
-    /// "Each rep 10 m shorter", or `nil` when unchanged.
+    /// "10 m shorter per swim", or `nil` when unchanged.
     /// Long units when `isSpoken`.
     static func repDistanceChange(
         from: Distance, to: Distance, unit: LengthUnit, text: DistanceText, isSpoken: Bool = false
@@ -55,12 +55,12 @@ enum SetText {
             ? String(localized: "strategy.repShorter \(amount)") : String(localized: "strategy.repLonger \(amount)")
     }
 
-    /// "2 extra reps" / "1 fewer rep".
+    /// "2 more swims" / "1 fewer swim".
     static func repChange(_ change: Int) -> String {
         change > 0 ? String(localized: "unit.extraRep \(change)") : String(localized: "unit.fewerRep \(-change)")
     }
 
-    /// "2 extra rest breaks" / "1 fewer rest break".
+    /// "2 more rest breaks" / "1 fewer rest break".
     static func breakChange(_ change: Int) -> String {
         change > 0 ? String(localized: "unit.extraBreak \(change)") : String(localized: "unit.fewerBreak \(-change)")
     }

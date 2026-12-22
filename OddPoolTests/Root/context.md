@@ -8,6 +8,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | `AppFixtures.swift` | Builds an app model on fakes |
+| `HintFixtures.swift` | Hint storage of its own for a test |
 | `AppLinkTests.swift` | What each link opens, and links that lead nowhere |
 | `AppModelTests.swift` | Runs the app model against `FakeStore` with a fixed clock |
 

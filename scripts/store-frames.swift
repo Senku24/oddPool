@@ -14,7 +14,7 @@ let water: UInt32 = 0x56DFF6, cap: UInt32 = 0xFFDA44, paper: UInt32 = 0xFFF8E8, 
 let ink: UInt32 = 0x101C34, mist: UInt32 = 0xB8C4E0
 let frames = [
     Frame(name: "01-pool", caption: ["Your pool is 20 m.", "Now what?"], background: water, text: ink, edge: ink),
-    Frame(name: "02-strategies", caption: ["Keep reps or", "match distance"], background: cap, text: ink, edge: ink),
+    Frame(name: "02-strategies", caption: ["Keep the count or", "match distance"], background: cap, text: ink, edge: ink),
     Frame(name: "03-walls", caption: ["Know which wall", "you finish at"], background: paper, text: ink, edge: ink),
     Frame(name: "04-deck", caption: ["Read it", "from the deck"], background: night, text: paper, edge: mist),
     Frame(name: "05-widgets", caption: ["Your plan on your", "Home Screen"], background: water, text: ink, edge: ink),

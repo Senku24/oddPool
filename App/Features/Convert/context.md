@@ -1,6 +1,6 @@
 # Convert — context
 
-**Purpose:** Default tab. Quick mode (one set) and Workout mode (editable rows), Keep reps / Match distance panels, return-after-each-rep toggle, lane animation, sticky summary, draft autosave.
+**Purpose:** Default tab. Quick mode (one set) and Workout mode (editable rows), Keep swim count / Match distance panels, return-after-each-rep toggle, lane animation, sticky summary, draft autosave.
 **Status:** in progress
 **Owner phase:** P4–P5 (see plan.md)
 
@@ -27,7 +27,7 @@
 | StrategySquarePanel.swift, StrategyChangesPanel.swift, SelectedStrategyPanel.swift, StrategyFigure.swift | Strategy views: one of the pair, what the picked one changes, one alone |
 | StrategyCopy.swift | All strategy words, visible and spoken |
 | MatchUnavailableNotice.swift, ConversionErrorNotice.swift | Why something is not offered |
-| ReturnToggleRow.swift | Return after each rep |
+| ReturnToggleRow.swift | Same wall each swim |
 | WorkoutScreen.swift, WorkoutEmptyView.swift | Workout list and its empty state |
 | WorkoutModel.swift | Rows, default strategy, converted summary |
 | SetOutline.swift | A set as Deck counts it, to notice when a place in Deck no longer fits |

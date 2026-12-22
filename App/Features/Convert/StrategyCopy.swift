@@ -33,13 +33,13 @@ struct StrategyCopy: Equatable {
     let difference: Difference
     /// Every change, in display order.
     let badges: [String]
-    /// The changed rep count in a compact panel: "2 extra reps".
+    /// The changed rep count in a compact panel: "2 more swims".
     let compactBadge: String?
-    /// The changed total rest in a compact panel: "+30 s rest".
+    /// The changed total rest in a compact panel: "Total rest +30 s".
     let restBadge: String?
     /// One sentence for VoiceOver.
     let spokenSummary: String
-    /// Announced when this strategy is picked: "Match distance. 10 times 2 lengths, 2 extra reps."
+    /// Announced when this strategy is picked: "Match distance. 10 times 2 lengths, 2 more swims."
     let announcement: String
 
     /// - Parameters:

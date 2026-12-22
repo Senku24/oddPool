@@ -17,6 +17,7 @@
 | 0005-yard-hundredths-must-be-exact.md | Yard values whose hundredths are not whole ticks are rejected, not rounded (deviation D5) |
 | 0006-lap-in-hidden-keywords.md | "lap" is allowed in the hidden App Store keyword field only (deviation D6) |
 | 0007-swim-and-share-first.md | Swim and Share are the main buttons, "Start workout" starts Deck and the Live Activity, results lead with lengths in the pool's unit (deviation D7) |
+| 0008-sets-not-reps.md | "Set" is one line of the workout, "swim" is one effort in it, "rep" is not shown anywhere (deviation D8) |
 
 ## Rules for this folder
 - File name: NNNN-kebab-title.md, never renumber.

@@ -6,7 +6,7 @@ An attempt to break OddPool: wrong numbers, lost work, leaks, crashes. The quest
 
 ## Result
 
-Four problems, all fixed with a regression test that failed first. No crash, no wrong conversion and no leak was found.
+Five problems, all fixed with a regression test that failed first. No crash, no wrong conversion and no leak was found. The fifth turned up later the same day, on the iPhone SE screens.
 
 | # | Severity | What went wrong | Fix |
 | - | -------- | --------------- | --- |
@@ -14,6 +14,7 @@ Four problems, all fixed with a regression test that failed first. No crash, no 
 | 2 | Medium | **Done card shows another workout.** Swim an unsaved workout, change Convert, then tap the finished card on the Lock Screen: the Summary showed the changed totals as "done" | Deck keeps the workout as it was swum. If only the current draft is known, it opens as a plan, not as done |
 | 3 | Medium | **Picked pool lost without Undo.** Pick a pool or turn on Return, then load the sample: both went back, with no Undo | Both now count as the swimmer's own change |
 | 4 | Low | **Damaged file could show the wrong wall.** A saved plan whose finish wall did not match its lengths was accepted | Such a file is set aside unchanged, like any other damaged file |
+| 5 | High | **The swim count was cut to "…".** In the narrow Match distance panel, "10 × 2 lengths" lost its 10 on an iPhone SE, and counts of three digits were lost on every phone | "lengths" goes under the numbers when the line is too long |
 
 ## What was attacked
 
@@ -42,4 +43,4 @@ Four problems, all fixed with a regression test that failed first. No crash, no 
 
 ## Run it again
 
-The four regression tests run with `scripts/test-app.sh`. The random attacks were one-off programs and are not in the repository. The lasting versions are the property tests in `Packages/OddPoolCore/Tests`.
+The regression tests run with `scripts/test-app.sh`. The random attacks were one-off programs and are not in the repository. The lasting versions are the property tests in `Packages/OddPoolCore/Tests`.

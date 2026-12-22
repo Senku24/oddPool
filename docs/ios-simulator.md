@@ -129,7 +129,7 @@ From Phase 2 on, the project builds and tests with (plan.md P2-08, P2-09):
 xcodebuild test -scheme OddPool -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
-`scripts/test-app.sh` wraps this. Phase 2 checked it on 2026-12-21: 5 tests pass on iPhone 18 Pro.
+`scripts/test-app.sh` wraps this, with one Simulator and low priority.
 
 **For agents:** MobileBuildMCP resolves a relative `projectPath` against the main checkout, not a worktree. In a worktree, set an absolute `projectPath` and do not persist the defaults (persisting writes `.mobilebuildmcp/` into the main checkout).
 

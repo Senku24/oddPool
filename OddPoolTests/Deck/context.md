@@ -11,7 +11,6 @@
 | ---- | ---------- |
 | context.md | This file |
 | DeckModelTests.swift | Next, previous, done, resume, saved position, Lock Screen button, relaunch |
-| DeckCopyTests.swift | Card and summary wording, visible and spoken |
 | DeckFixtures.swift | Plans used by these tests |
 
 ## Rules for this folder

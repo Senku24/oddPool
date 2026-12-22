@@ -11,13 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | ConvertFixtures.swift | Shared pools, sets and en_GB text |
-| QuickConvertModelTests.swift | Sample, choice, exact fit, match unavailable, return toggle, no haptics on input |
-| StrategyCopyTests.swift | Badges, spoken sentences, announcements |
-| QuickLaneContentTests.swift | Lane titles, notes and VoiceOver text |
+| StrategyFigureTests.swift | The big numbers are never cut to "…" in a narrow panel |
 | ConvertModelTests.swift | Mode switch, workout edits, totals, draft round trip |
-| WorkoutSlotTests.swift | Row identity is stable, and renewed after a drop |
-| SetDraftTests.swift | Editor validation messages |
-| PoolPresetsTests.swift | Every preset is valid |
 
 ## Rules for this folder
 - Expected strings come from design/copy/strings.md.

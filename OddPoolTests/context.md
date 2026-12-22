@@ -1,6 +1,6 @@
 # OddPoolTests — context
 
-**Purpose:** App-level unit tests: view models, persistence store (temp directories), hints, widget sync, links.
+**Purpose:** The essential app tests: saved data, undo, the main path through a workout, links and the shared picture.
 **Status:** in progress
 **Owner phase:** P4+ (see plan.md)
 
@@ -10,19 +10,15 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| DesignSystem/ | Lane, motion and SVG parser tests |
-| Convert/ | Quick and Workout tests |
-| Persistence/ | Store, draft and date tests; the fake store |
-| Pools/ | Custom pool form tests |
+| Convert/ | The demo from app.md §03, mode switch, pool, changes disclosed |
+| Persistence/ | Store tests; the fake store |
 | Root/ | App model, link and overview tests; the shared `AppFixtures` |
-| Hints/ | Once-only hint rules |
-| Pace/ | Pace input and text |
-| Settings/ | Stored switches, Reset sample, Erase all data |
-| Widget/ | Snapshot writer, widget sync and small widget layout |
-| Deck/, Share/, LiveActivity/ | Phase 6 tests; the fake activity host |
+| Widget/ | The fake widget writer |
+| Deck/, Share/, LiveActivity/ | Moving through a workout, the picture; the fake activity host |
 | AppConfigurationTests.swift | Swift Testing: URL scheme, encryption flag, no permissions, no background modes |
 
 ## Rules for this folder
+- **Keep it small** (owner, 2026-12-23: long runs crashed the Mac). Add a test for lost data, wrong numbers or a broken main path, or when the owner asks; not for wording, layout or animation.
 - Inject fakes for store/clock/haptics/widget reloader.
 
 ## Depends on / used by

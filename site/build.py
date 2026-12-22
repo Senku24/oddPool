@@ -99,7 +99,7 @@ def sets_table(caption, keys, pool, delta_key="delta"):
     for key in keys:
         both = NUMBERS["sets"][f"{key}@{pool}"]
         rows.append([both["match"]["source"], cell(both["keep"]), cell(both["match"])])
-    return table(caption, ["Written as", "Keep reps", "Match distance"], rows)
+    return table(caption, ["Written as", "Keep swim count", "Match distance"], rows)
 
 
 def pools_table(caption, key, pools):
@@ -262,7 +262,7 @@ def app_data(stage):
         "author": {"@type": "Person", "name": config.PUBLISHER},
         "featureList": [
             "Converts swim sets to whole lengths of any pool from 5 m to 100 m",
-            "Keep reps or match distance",
+            "Keep the number of swims or match the total distance",
             "Shows the wall each set ends at",
             "Works in metres and yards",
             "Shares the converted workout as a picture",
@@ -421,8 +421,8 @@ def llms(stage, pages):
 {status}
 
 - A length is one crossing of the pool, wall to wall. The walls are called Start and Far.
-- Keep reps holds the number of reps and changes each rep. Match distance changes the number of reps to stay near the total.
-- Example: 8 × 50 m in a 20 m pool becomes 8 × 40 m (320 m, 80 m short) with Keep reps, or 10 × 40 m (400 m) with Match distance.
+- A set is one line of a workout, such as 8 × 50 m. Keep swim count keeps the 8 and changes how far each swim is. Match distance changes the number of swims to stay near the total.
+- Example: 8 × 50 m in a 20 m pool becomes 8 × 40 m (320 m, 80 m short) with Keep swim count, or 10 × 40 m (400 m) with Match distance.
 - An even number of lengths ends at Start. An odd number ends at Far.
 - No accounts, ads, tracking or network calls. The privacy label is Data Not Collected.
 - OddPool converts distances. It does not coach or claim an equal training effect.

@@ -21,14 +21,14 @@ Start the watch when they take the phone. Stop it when they have said both answe
 
 | They picked | Total | Finish |
 | ----------- | ----- | ------ |
-| Keep reps | 320 m | Start |
+| Keep swim count | 320 m | Start |
 | Match distance | 400 m | Start |
 
 Either choice is fine. If they say 40 m, ask once: "And in total?" The watch keeps running.
 
 ## Then ask
-1. "What changed from the workout you were given?" They should name the shorter reps, and the extra reps and rest for Match distance.
-2. "What does Return after each rep do?"
+1. "What changed from the workout you were given?" They should name the shorter swims, and the extra swims and rest for Match distance.
+2. "What does Same wall each swim do?"
 3. "Put your own next workout in." Watch where they stop. No time limit.
 4. "Which step would you still do by hand?"
 5. "Was anything on the screen in your way?"
