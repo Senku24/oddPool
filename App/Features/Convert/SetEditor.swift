@@ -37,16 +37,8 @@ struct SetEditor: View {
                     LabeledContent("editor.label") {
                         TextField("editor.label.placeholder", text: $draft.label).multilineTextAlignment(.trailing)
                     }
-                    field(.reps, title: "editor.reps", text: $draft.repsText, keyboard: .numberPad)
-                    field(.distancePerRep, title: "editor.distance", text: $draft.distanceText, keyboard: .decimalPad)
-                    Picker("editor.unit", selection: $draft.unit) {
-                        Text("unit.metre.short").tag(LengthUnit.metres)
-                        Text("unit.yard.short").tag(LengthUnit.yards)
-                    }
-                    .pickerStyle(.segmented)
-                    .onChange(of: draft.unit) { errors[.distancePerRep] = nil }
-                    field(.rest, title: "editor.rest", text: $draft.restText, keyboard: .numberPad)
                 }
+                numbers
                 if case .workout(let pool, let strategy, let returns) = context {
                     SetStrategySection(
                         set: draft.validate().set, pool: pool, workoutStrategy: strategy, returnAfterEachRep: returns,
@@ -54,6 +46,7 @@ struct SetEditor: View {
                 }
                 actions
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -64,6 +57,32 @@ struct SetEditor: View {
                     Button("action.done", action: save)
                 }
             }
+        }
+    }
+
+    /// Comic panels on the form's own background, with room for their shadows.
+    private var numbers: some View {
+        Section {
+            Group {
+                field(.reps, title: "editor.reps", scale: .reps, text: $draft.repsText)
+                VStack(spacing: Space.gutter) {
+                    field(
+                        .distancePerRep, title: "editor.distance", unit: DistanceText.shortUnit(draft.unit),
+                        scale: .swimDistance(draft.unit), keyboard: .decimalPad, text: $draft.distanceText)
+                    Picker("editor.unit", selection: $draft.unit) {
+                        Text("unit.metre.short").tag(LengthUnit.metres)
+                        Text("unit.yard.short").tag(LengthUnit.yards)
+                    }
+                    .pickerStyle(.segmented)
+                    .onChange(of: draft.unit) { errors[.distancePerRep] = nil }
+                }
+                field(
+                    .rest, title: "editor.rest", unit: String(localized: "unit.second.unit"), scale: .restSeconds,
+                    text: $draft.restText)
+            }
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: Space.rhythm, leading: 0, bottom: Space.gutter, trailing: Space.shadow))
         }
     }
 
@@ -86,19 +105,20 @@ struct SetEditor: View {
         }
     }
 
-    private func field(_ field: InputField, title: LocalizedStringKey, text: Binding<String>, keyboard: UIKeyboardType)
-        -> some View
-    {
-        VStack(alignment: .leading, spacing: Space.rhythm / 2) {
-            LabeledContent(title) {
-                // The visible title is beside the field; a dash marks it as empty.
-                TextField(title, text: text, prompt: Text(verbatim: "–"))
-                    .keyboardType(keyboard)
-                    .multilineTextAlignment(.trailing)
-                    .focused($focusedField, equals: field)
-                    // An error describes the text it was found in, so it goes once that text changes.
-                    .onChange(of: text.wrappedValue) { errors[field] = nil }
-            }
+    private func field(
+        _ field: InputField, title: LocalizedStringKey, unit: String? = nil, scale: NumberScale,
+        keyboard: UIKeyboardType = .numberPad, text: Binding<String>
+    ) -> some View {
+        VStack(alignment: .leading, spacing: Space.gutter) {
+            // A dash marks an empty field.
+            NumberField(
+                title: title, prompt: Text(verbatim: "–"), unit: unit, scale: scale, isInvalid: errors[field] != nil,
+                showsTitle: true, text: text
+            )
+            .keyboardType(keyboard)
+            .focused($focusedField, equals: field)
+            // An error describes the text it was found in, so it goes once that text changes.
+            .onChange(of: text.wrappedValue) { errors[field] = nil }
             if let message = errors[field] { FieldError(message: message) }
         }
     }

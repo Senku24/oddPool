@@ -12,6 +12,7 @@
 | context.md | This file |
 | Tokens/ | Colours, type, spacing, motion |
 | Haptics/ | Success-only haptics |
+| Number/ | The number field and its lane-rope ruler |
 | Components/ | Panels, buttons, badges, chip, sticker |
 | Formatting/ | Distance and wall text |
 | Flip/ | Mascot art and view |

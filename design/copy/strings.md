@@ -37,6 +37,7 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | placeholder.body | This screen is built in a later phase. (Phase 2 shell only; removed before release) |
 | convert.mode.quick / workout | Quick / Workout |
 | convert.sample.sticker | SAMPLE |
+| convert.set.edit | Edit |
 | convert.sample.subtitle | Freestyle · 15 s rest |
 | convert.lane.midPool | %@ ends mid-pool |
 | convert.lane.backAtStart | Back at start |
@@ -131,7 +132,9 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | Key | String |
 | --- | ------ |
 | saved.title | Saved |
-| saved.pinned / recent | Pinned / Recent |
+| saved.recent | Recent |
+| saved.actual | Swim %@ (above card.planned, when the two differ) |
+| saved.menu.more | More actions for %@ (VoiceOver, the … button) |
 | saved.pinned.note | Your widgets show this plan. |
 | saved.openDeck | Open deck |
 | saved.empty.title | Nothing saved yet |
@@ -324,7 +327,6 @@ All inline under the field, with a warning glyph. The field keeps the typed valu
 | warning.matchImpossible.body | One length is %@, %@ times the plan. Match distance needs reps of %@ to %@. Showing Keep reps. |
 | warning.matchImpossible.returnTitle | Match distance can’t fit this set |
 | warning.matchImpossible.returnBody | With Return after each rep, every rep is a multiple of %@. Match distance needs reps of %@ to %@. Showing Keep reps. |
-| warning.largeChange | Changes over 10% are flagged for review. |
 
 ## 14 / VoiceOver
 
@@ -413,9 +415,9 @@ Hint wording was approved with the onboarding plan on 2026-12-22. The rest await
 
 | Key | String |
 | --- | ------ |
-| hint.makeItYours | That was the sample. Tap the target or the pool to use your own. |
+| hint.makeItYours | That was the sample. Tap Edit or the pool to use your own. |
 | hint.walls | %1$@ is the wall you start at. %2$@ is the other end. |
-| hint.savedMenu (replaces saved.menu.tip) | Touch and hold a workout to rename, copy, pin or share it. |
+| hint.savedMenu (replaces saved.menu.tip) | Tap … on a workout to rename, copy, pin or share it. |
 | hint.dismiss | Dismiss (button at AX3 and up; also on the missing-link notice) |
 | hint.dismiss.a11y (VoiceOver) | Dismiss hint |
 | pin.done.showSteps | How to add the widget |
@@ -425,3 +427,10 @@ Hint wording was approved with the onboarding plan on 2026-12-22. The rest await
 | summary.planned | 1 set planned / %d sets planned |
 | widget.small.length | length (for a plan of one length) |
 | widget.rect.ends | %@ · ends |
+
+## Added after Phase 8
+
+| Key | String |
+| --- | ------ |
+| number.blank | Not set (VoiceOver, a number ruler with nothing entered) |
+| spoken.moreRest / lessRest | %@ more rest / %@ less rest |

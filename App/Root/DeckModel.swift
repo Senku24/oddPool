@@ -114,7 +114,17 @@ final class DeckModel {
         updateActivity()
     }
 
+    /// The screen stays on while a set is showing, so it can be read from the water.
+    var keepsScreenOn: Bool { session?.isSwimming == true }
+
     // MARK: Remembering the set
+
+    /// Forgets the place in one workout when `isStale` says so of the set it was left on (0-based).
+    func forgetPosition(for planId: UUID, where isStale: (Int) -> Bool) {
+        guard let index = positions.index(for: planId, count: .max), isStale(index) else { return }
+        positions.remove(planId)
+        persist()
+    }
 
     /// Forgets workouts that no longer exist.
     func keepPositions(for planIds: Set<UUID>) {

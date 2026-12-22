@@ -12,6 +12,8 @@ struct PinnedPlanCard: View {
                 Text(plan.title).oddFont(.heading)
                 Sticker(text: String(localized: "pin.stamp"))
             }
+            // For the … button.
+            .padding(.trailing, Space.hit - Space.gutter)
             Badge(
                 text: String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))"),
                 fill: Palette.action)

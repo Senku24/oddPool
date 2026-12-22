@@ -227,4 +227,113 @@ struct AppModelTests {
         #expect(app.deck.session?.index == 2 && host.events == [.show(set: 3)])
         #expect(await store.deckPositions.index(for: plan.id, count: 5) == 2)
     }
+
+    @Test("Opening a workout for another pool leaves no Quick set tied to a plan for the old pool")
+    func quickPlanFollowsPool() async throws {
+        let app = try await model()
+        app.convert.quick.choose(.keepReps)
+        app.savePlan(text: text)
+        let saved = app.library.plans[0]
+        let pool = try ConvertFixtures.pool(25)
+        app.editCopy(of: try #require(app.copy(of: saved, for: pool, text: text)))
+        app.convert.setMode(.quick)
+        #expect(app.currentPlan == nil)
+        #expect(app.workoutToSwim(text: text)?.pool == pool)
+
+        app.convert.update(pool: pool)
+        app.savePlan(text: text)
+        app.loadDemo()
+        app.convert.setMode(.quick)
+        #expect(app.workoutToSwim(text: text)?.pool == app.convert.pool)
+    }
+
+    /// The demo, unsaved, left on its third set (index 2).
+    private func leftOnThirdSet() async throws -> AppModel {
+        let app = try await model()
+        app.loadDemo()
+        app.draftChanged()
+        app.deck.open(try #require(app.workoutToSwim(text: text)))
+        app.deck.next()
+        app.deck.next()
+        app.deck.close()
+        return app
+    }
+
+    private func resumeIndex(_ app: AppModel) throws -> Int? {
+        app.draftChanged()
+        app.deck.open(try #require(app.workoutToSwim(text: text)))
+        return app.deck.resumeIndex
+    }
+
+    @Test("Changing an unsaved workout up to the set it was left on forgets the place")
+    func changedWorkoutForgetsPlace() async throws {
+        let changes: [(AppModel) throws -> Void] = [
+            { app in app.convert.editWorkout { $0.move(from: IndexSet(integer: 1), to: 3) } },
+            { app in app.convert.editWorkout { $0.delete($0.rows[1].id) } },
+            { app in app.convert.workout.setStrategy(.keepReps) },
+            { app in try app.convert.update(pool: ConvertFixtures.pool(25)) },
+        ]
+        for change in changes {
+            let app = try await leftOnThirdSet()
+            try change(app)
+            #expect(try resumeIndex(app) == nil)
+        }
+        // Moving the first set away and back must not bring the old place back either.
+        let app = try await leftOnThirdSet()
+        let first = app.convert.workout.rows[0].id
+        app.convert.editWorkout { $0.move(first, by: 1) }
+        app.draftChanged()
+        app.convert.editWorkout { $0.move(first, by: -1) }
+        #expect(try resumeIndex(app) == nil)
+    }
+
+    @Test("Adding a set at the end keeps the place")
+    func addedSetKeepsPlace() async throws {
+        let app = try await leftOnThirdSet()
+        #expect(try resumeIndex(app) == 2)
+        app.deck.close()
+        app.convert.editWorkout { $0.duplicate($0.rows[4].id) }
+        #expect(try resumeIndex(app) == 2)
+    }
+
+    @Test("Pinned is claimed only once the widget has the plan, and Try again finishes the pin")
+    func pinWaitsForWidget() async throws {
+        let widget = FakeWidgetWriter()
+        let app = try await AppFixtures.model(store: store, widget: widget, haptics: haptics, host: host)
+        app.convert.quick.choose(.keepReps)
+        app.savePlan(text: text)
+        await app.finishWriting()
+        app.clearStamp()
+        await widget.setFailsWrites(true)
+        app.pin(app.library.plans[0].id)
+        await app.finishWriting()
+        #expect(app.writeFailed && app.pinDone == nil && app.stamp == nil && haptics.count == 1)
+        await widget.setFailsWrites(false)
+        await app.retryWrites()
+        #expect(!app.writeFailed && app.pinDone != nil && app.stamp == .pinned && haptics.count == 2)
+    }
+
+    @Test("Saving the same workout again takes the next free name")
+    func uniqueNames() async throws {
+        let app = try await model()
+        let set = try ConvertFixtures.set(reps: 6, metres: 50)
+        app.convert.updateQuick(set: set, label: nil)
+        app.convert.quick.choose(.keepReps)
+        app.savePlan(text: text)
+        app.convert.quick.choose(.matchDistance)
+        app.savePlan(text: text)
+        #expect(app.library.plans.map(\.title) == ["6 × 50\u{00A0}m", "6 × 50\u{00A0}m 2"])
+    }
+
+    @Test("An edited copy keeps the plan's name")
+    func copyKeepsName() async throws {
+        let app = try await model()
+        app.loadDemo()
+        app.savePlan(text: text)
+        app.rename(app.library.plans[0].id, to: "Long Sunday")
+        app.editCopy(of: app.library.plans[0])
+        app.convert.editWorkout { $0.delete($0.rows[0].id) }
+        app.savePlan(text: text)
+        #expect(app.library.plans.map(\.title) == ["Long Sunday", "Long Sunday 2"])
+    }
 }

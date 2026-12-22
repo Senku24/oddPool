@@ -8,6 +8,7 @@ extension AppModel {
         let rows: [WorkoutRow]
         let strategy: Strategy
         let isSample: Bool
+        var title: String?
         switch convert.mode {
         case .quick:
             guard convert.quick.canSave else { return nil }
@@ -18,9 +19,11 @@ extension AppModel {
             rows = convert.workout.rows
             strategy = convert.workout.strategy
             isSample = convert.workout.isSample
+            title = convert.workout.title
         }
         return try? SavedPlan(
-            id: id, title: PlanTitle.suggested(rows: rows, pool: convert.pool, isSample: isSample, text: text),
+            id: id,
+            title: title ?? PlanTitle.suggested(rows: rows, pool: convert.pool, isSample: isSample, text: text),
             pool: convert.pool, rows: rows, strategy: strategy, returnAfterEachRep: convert.returnAfterEachRep,
             now: now())
     }
@@ -48,6 +51,15 @@ extension AppModel {
         await load()
         deck.finishSet(setNumber, of: workoutId)
         await deck.finishWriting()
+    }
+
+    /// Call after a change on Convert. An unsaved workout keeps the place it was left at only while
+    /// every set up to there is the same; otherwise Deck would resume on another set.
+    func forgetChangedDeckPosition() {
+        let (old, new) = (checkedOutline, convert.workout.outline)
+        checkedOutline = new
+        guard old != new, let id = old.first?.rowId else { return }
+        deck.forgetPosition(for: id) { index in old.prefix(index + 1) != new.prefix(index + 1) }
     }
 
     /// Keeps Deck places for workouts that still exist. Skipped while a library file cannot be

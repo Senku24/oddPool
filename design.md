@@ -1,7 +1,7 @@
 # design.md — OddPool visual and interaction spec
 
-**Version:** 1.2 (2026-12-22)
-**Status:** v1.0 approved by the owner on 2026-12-21 (plan.md P1-14); 1.1 adds the approved first-run hints and Phase 7 details; 1.2 the plain top of the screen and the green Deck buttons the owner asked for, and the built Pace and Settings. Changes go through the owner and bump the version (§19).
+**Version:** 1.3 (2026-12-22)
+**Status:** v1.0 approved by the owner on 2026-12-21 (plan.md P1-14); 1.1 adds the approved first-run hints and Phase 7 details; 1.2 the plain top of the screen and the green Deck buttons the owner asked for, and the built Pace and Settings; 1.3 the number ruler the owner asked for and the fixes they approved after the design council. Changes go through the owner and bump the version (§19).
 **Direction:** A · Comic Print (owner choice, round 2)
 
 > This is the source of truth for **how OddPool looks, reads and moves**.
@@ -146,7 +146,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | Component | Anatomy and sizes | States | Accessibility |
 | --------- | ----------------- | ------ | ------------- |
 | **Panel** | Surface fill, 2.5 pt outline, 14 pt corner, 4 pt shadow | Default · Selected (Water) · Pressed (sinks 3 pt, shadow 1 pt) · Disabled (no colour, secondary outline and text, 60% opacity, never faded yellow) | Button trait when tappable. Pressed in Reduce Motion: outline 2.5 → 4 pt, no movement |
-| **StrategyPanel** | Title ("Keep reps" / "Match distance"), `panelHero` reps × distance, "N lengths each · ends at X", total, signed difference, badges | Unchosen pair (two squares side by side) · Selected (full-width Water, every change listed) · Other strategy as a one-line ⇄ tile (a ⇄ pill on 375 pt) · Single-swim ("One continuous swim · Both strategies agree") | Reads as one element: "Keep reps, 8 times 40 metres, 2 lengths each, ends at Start, 320 metres, 80 metres short" |
+| **StrategyPanel** | Title ("Keep reps" / "Match distance"), `panelHero` reps × distance, "N lengths each · ends at X", total, signed difference, badges | Pair (two squares side by side, before and after the pick; the picked one is Water with a check on its corner, and a Water panel under both lists its rest and every change) · Each square shows its finish wall, extra reps and extra rest · Alone at full width (exact fit, or only one possible) · Single-swim ("One continuous swim · Both strategies agree") | Reads as one element: "Keep reps, 8 times 40 metres, 2 lengths each, ends at Start, 320 metres, 80 metres short" |
 | **StatTile** | Label over value, value in `bodyStrong` or `hero` | Default · Changed (Punch marker behind the value) | Label and value read together |
 | **PoolChip** | Cap pill, 32 pt high, "20 m pool" + chevron | Default · Pressed | "Pool, 20 metres. Change pool" |
 | **LaneView** | Start wall left, Far wall right, Water lane, Flip, route line, end arrow; title above, note below | Static · Animating · Reduce Motion endpoint · Compressed route with count pill (more than 3 lengths) · Mid-pool ghost marker · Finish Start / Far | Text equivalent always present: "Set ends at Far. Reps alternate walls." |
@@ -156,6 +156,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Go (green, opens Deck) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Save plan", "Next set") |
 | **Row cell** (Workout) | Label and stroke, reps × distance → result, rest, finish wall; a badge line below | Default · Changed · Review flag · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
 | **Summary bar** | Sticky bottom bar: requested, actual, signed difference, finish wall, all with units | Positive · negative · zero difference | "Planned 1,200 metres, actual 1,200 metres, no difference, ends at Start" |
+| **NumberField** | Every number the swimmer enters. `panelHero` number with its unit over a ruler drawn as a lane rope on Water: a float per step, larger ones numbered, a Cap float in the middle under Flip, walls at both ends | Set · Blank (paper float in the middle, prompt in the field) · Being pulled (Flip pushes off, facing the new number) · Between two floats (a typed 33.3) · Error (Punch). Pull, flick or tap a float, or tap the number to type any allowed value. A typed value changes only when the ruler is pulled half a step or more | The number is a text field; the ruler is a separate adjustable control with the same name and a spoken value ("150 metres") |
 | **Error field** | Punch fill, 3 pt Ink outline, 12 pt corner, warning triangle, one-line message under the field. The typed value stays | Shown only after input | Focus moves to the field; message read after the label |
 | **Hint strip** | `hint` fill, 2.5 pt outline, 14 pt corner, no shadow, 17 pt text, 44 pt X at the end. Beside what it explains, never over it | Shown once · AX3 and up: a "Dismiss" button below the text | Reads its text; "Dismiss hint" is a button and a custom action. Not announced by itself |
 | **Toast** | Surface pill above the tab bar with an optional action | Plain (3.2 s) · With Undo (6 s) | Announced; the action is reachable with VoiceOver |
@@ -166,7 +167,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 
 - **Tabs (native `TabView`):** Convert, Saved, Pace. Settings is a toolbar gear that opens a sheet.
 - **No visible top bar (owner, 2026-12-22):** only the controls show (the Quick / Workout toggle, the gear, a title), on the page itself. The Saved and Pace titles are the first line of the page and scroll with it. Scrolled content goes under plain paper that repeats the page's halftone corner. Nothing blurs, fades or tints there. This holds on every screen and sheet with comic content; the generated mockups still draw the older fade.
-- **Convert** has a native segmented control, Quick / Workout, in the toolbar. Quick → Workout keeps the input and the chosen strategy.
+- **Convert** has a native segmented control, Quick / Workout, in the toolbar. Quick → Workout keeps the input and the chosen strategy, except the untouched sample.
 - **Sheets:** Pools, Settings, Share preview, row editor, pin done. **Full screen:** Deck. **Alerts:** confirms only.
 - **Canvas sizes designed:** 375 × 667 (SE), 393 × 852, 440 × 956 (Pro Max), plus Deck landscape at 852 × 393.
 - **Quick at standard size (app.md §06):** the top third holds the pool chip, the lane and its title. The middle holds two square strategy panels. The bottom holds the summary and the primary action.
@@ -192,20 +193,21 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | Screen | States designed | Sizes | Key rules |
 | ------ | --------------- | ----- | --------- |
 | **Convert · Quick** | sample with SAMPLE sticker, choose strategy, Keep reps selected, Match selected, exact hit, mid-pool, 17.5 m return off and on, 33⅓ m, Match impossible, invalid input | 375 / 393 / 440 | No strategy pre-selected on first load: Save stays disabled until the swimmer picks one. Match impossible shows the warning title and body (strings §13) and offers Keep reps only |
-| **Convert · Workout** | empty, one set, 5-set demo, expanded row with both results, row error, reorder, per-set override, delete + Undo, confirm changed reps, sticky summary (+ / − / 0) | 393 (fixture at 375 / 440) | A strategy chip beside the pool chip sets the workout default. A row's sheet shows Keep reps and Match distance as a radio choice; picking the other one overrides that set only. Rows show the signed difference, rest change and flags |
-| **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
-| **Saved** | empty ("Try a 20 m pool"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker. Row actions are in the long-press menu; no swipe-to-delete |
+| **Convert · Workout** | empty, one set, 5-set demo, expanded row with both results, row error, reorder, per-set override, delete + Undo, confirm changed reps, sticky summary (+ / − / 0) | 393 (fixture at 375 / 440) | The untouched sample never joins a workout. A strategy chip beside the pool chip sets the workout default. A row's sheet shows Keep reps and Match distance as a radio choice; picking the other one overrides that set only. Rows show the signed difference, rest change and flags |
+| **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | The length is a NumberField, 5–100 m in whole steps; 33⅓ has its shortcut and decimals are typed. Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
+| **Saved** | empty ("Try a 20 m pool"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker. Actions are in a "…" button on each plan and in the same long-press menu; no swipe-to-delete. When a plan swims a different distance than planned, both are named: "Swim 1,120 m", "Planned 1,200 m". Copies get a name of their own |
 | **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | Changed reps are confirmed first ("Pin with changed reps?"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
 | **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: set count and progress, "Changed from …", hero reps × lengths, facts (each rep, rest, ends at), lane, Before / Next. Buttons "Previous set" / "Next set" / "Done", 56 pt. The first card says "Check the plan on dry land first." |
 | **Summary** | totals and what changed, after Done | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
 | **Share** | preview 1 page, preview 2 pages, system share sheet | 375 / 393 / 440 | "Share with changed reps?" first when reps changed. Notes and pool names are off unless the user turns them on |
-| **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | The result updates as you type; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
+| **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | Distance, minutes and seconds are NumberFields. The result updates as they change; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only, and a pool picked here stays when Convert's changes. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
 | **Settings** | list, erase confirm | 375 / 393 / 440 | Default units, Haptics, Reduced effects, Show workout on Lock Screen, Hide set names there, Show hints, Show hints again, Reset sample, Privacy, Support, Erase all data. Changes apply at once, so there is only Done. Privacy opens inside the app; Support is an email with its address shown. After Erase the app is as on first launch; if something could not be deleted it says so |
 | **Launch** | canvas, halftone corners, empty tab bar | 375 / 393 / 440 | No splash art (HIG) |
 
 **Cross-screen behaviours (prototype round 10, extended in Phase 7):**
 - **Draft safety:** loading the demo or sample, "Try a 20 m pool" and "Edit a copy" replace the draft. Once the draft holds the user's edits, a toast offers Undo for 6 s ("Your earlier draft was replaced").
-- **Deck resume:** End workout remembers the set. Reopening asks "Pick up where you left off?" with Start over / Resume.
+- **Deck resume:** End workout remembers the set. Reopening asks "Pick up where you left off?" with Start over / Resume. The place is forgotten when an earlier set changed.
+- **Screen on:** the display stays on while a set shows in Deck, not on the Summary.
 - **First-run hints:** see §12.4.
 - **Links:** one that is broken, or names a workout that is gone, opens Saved with "That plan isn't here anymore". Deck opens over an editor, and the typed text is still there afterwards.
 - **Summary before swimming:** Lock Screen widgets open the Summary as "5 sets planned", with Share and Open deck.
@@ -238,6 +240,7 @@ Rules (all motion):
 ## 10 / Haptics
 
 - One success haptic on Save, Pin and Done (with the stamp).
+- One light selection tick per float while a number ruler is pulled by hand (owner request, 2026-12-22). None when the value is typed.
 - None per keystroke, none on Next set in Deck, none from the Live Activity.
 - The Haptics setting turns all of them off.
 
@@ -284,9 +287,9 @@ No onboarding screens. Four hints, each shown once, inline, one at a time on Con
 
 | Hint | Where | Shown when | Gone after |
 | ---- | ----- | ---------- | ---------- |
-| "That was the sample…" | Under the picked strategy | A strategy is picked on the sample | Dismiss, any edit, pool change, save or opening Deck |
+| "That was the sample…" | Under both strategies | A strategy is picked on the sample | Dismiss, any edit, pool change, save or opening Deck |
 | "Start is the wall you start at…" | Under the lane or the workout totals | A result first ends at Far | Dismiss or the next change |
-| "Touch and hold a workout…" | Under the Saved list | There is a saved workout | Dismiss, using the menu, or leaving Saved |
+| "Tap … on a workout…" | Under the Saved list | There is a saved workout | Dismiss, using the menu, or leaving Saved |
 | Three widget steps | Pin done sheet | First pin | Closing the sheet |
 
 A phone that already holds saved work (restored from a backup) sees none. The strip had no mockup round; its look follows §5.
@@ -351,7 +354,8 @@ The source is `design/export/`.
 | LaneView | `LaneView` + `LaneRoute` (pure model of walls and turns) | Route model is testable without UI |
 | Flip | `FlipShape` (`Shape`), `FlipPose` enum | Same paths as `design/flip/` |
 | §9 motion | `MotionPolicy` + `Motion` tokens from motion.json | Reads Reduce Motion and Reduced effects |
-| §10 haptics | `Haptics` protocol injected | Fake in tests |
+| §5 NumberField | `NumberField` over `NumberRuler`; `NumberScale` holds the values, `RulerDrag` what a pull picks | Both pure and tested. Scrolling itself is a `UIScrollView` |
+| §10 haptics | `Haptics` protocol injected; the ruler reads `playsHaptics` from the environment | Fake in tests |
 
 No literal hex values or magic numbers in feature code (agents.md §5).
 
@@ -397,6 +401,7 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 
 | Version | Date | Change |
 | ------- | ---- | ------ |
+| 1.3 | 2026-12-22 | Owner request: numbers are set by pulling a lane rope (NumberField, §5, §10). After the design council: both strategies stay side by side, Edit chip on the set, "…" on saved plans, planned and swum distance named (§5, §8, §12.4). The mockups still show the older panels and fields |
 | 1.2 | 2026-12-22 | Owner requests: `go` green for buttons that open Deck (§2, §5), no visible top bar (§6). Phase 8: Pace and Settings as built (§8) |
 | 1.1 | 2026-12-22 | Phase 7: first-run hints (§5, §8, §9, §12.4, `hint` colour), pin sheet steps, summary before swimming, link behaviour, widget text rules (§13) |
 | 1.0 | 2026-12-21 | First full spec after review rounds 1–10. Approved by the owner the same day |

@@ -12,13 +12,12 @@
 | context.md | This file |
 | PaceScreen.swift | The tab: distance, time, result or what is missing |
 | PaceDraft.swift | What was typed, checked, and the pace it gives |
-| PaceField.swift | One large number with its unit |
 | PaceResultPanel.swift | Pace per 100 m or yd and per pool length, with the pool chip |
 
 ## Rules for this folder
 - Never changes prescribed rest.
 - Reject zero/invalid seconds. Show no result while anything is wrong.
-- The pool picked here is only for this pace; Convert keeps its own.
+- The pool picked here is only for this pace; Convert keeps its own, and changing that one does not change this.
 - Nothing typed here is stored.
 
 ## Depends on / used by

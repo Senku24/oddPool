@@ -14,6 +14,7 @@
 | LaneRouteGeometryTests.swift | Points and headings |
 | LaneMotionTests.swift | Easing and finish pose |
 | SVGPathParserTests.swift | Path commands and errors |
+| NumberScaleTests.swift | Steps and limits of the number rulers, and what a drag picks |
 | MotionPolicyTests.swift | Reduce Motion fallbacks |
 
 ## Rules for this folder

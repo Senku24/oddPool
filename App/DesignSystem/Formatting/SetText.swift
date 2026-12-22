@@ -14,6 +14,18 @@ enum SetText {
         return String(localized: "convert.rest \(duration)")
     }
 
+    /// The rest in a set of `reps`: rest comes between reps only, so one rep has none (app.md §05).
+    /// The typed rest is kept for editing.
+    static func restBetween(reps: Int, seconds: Int) -> Int { reps > 1 ? seconds : 0 }
+
+    /// "15 seconds rest" or "no rest", for VoiceOver.
+    static func spokenRest(seconds: Int) -> String {
+        seconds > 0
+            ? String(localized: "convert.rest \(spokenSeconds(seconds))") : String(localized: "workout.row.noRest")
+    }
+
+    static func spokenSeconds(_ seconds: Int) -> String { String(localized: "unit.second.long \(seconds)") }
+
     /// Where each rep ends, for sets of more than one rep (design.md §7).
     static func repDetail(reps: Int, lengthsPerRep: Int, startingAt start: Wall) -> String? {
         guard reps > 1 else { return nil }
@@ -31,11 +43,14 @@ enum SetText {
     // MARK: Changes
 
     /// "Each rep 10 m shorter", or `nil` when unchanged.
-    static func repDistanceChange(from: Distance, to: Distance, unit: LengthUnit, text: DistanceText) -> String? {
+    /// Long units when `isSpoken`.
+    static func repDistanceChange(
+        from: Distance, to: Distance, unit: LengthUnit, text: DistanceText, isSpoken: Bool = false
+    ) -> String? {
         guard let change = try? to.subtracting(from), change != .zero, let magnitude = try? change.magnitude else {
             return nil
         }
-        let amount = text.short(magnitude, in: unit)
+        let amount = isSpoken ? text.spoken(magnitude, in: unit) : text.short(magnitude, in: unit)
         return change.ticks < 0
             ? String(localized: "strategy.repShorter \(amount)") : String(localized: "strategy.repLonger \(amount)")
     }

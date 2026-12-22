@@ -19,6 +19,8 @@ struct RecentPlanRow: View {
         }
         .multilineTextAlignment(.leading)
         .padding(Space.gutter)
+        // For the … button.
+        .padding(.trailing, Space.hit - Space.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
@@ -37,11 +39,8 @@ struct RecentPlanRow: View {
     private func totals(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: Space.rhythm / 2) {
             Text("unit.length \(plan.totalLengths)").oddFont(.bodyStrong)
-            HStack(spacing: Space.gutter) {
-                Text(text.short(plan.actualDistance, in: plan.totalsUnit))
-                Text(plan.finishWall == .start ? "wall.arrow.start" : "wall.arrow.far")
-            }
-            .oddFont(.caption)
+            PlanDistance(plan: plan, text: text, alignment: alignment).oddFont(.caption)
+            Text(plan.finishWall == .start ? "wall.arrow.start" : "wall.arrow.far").oddFont(.caption)
         }
     }
 }

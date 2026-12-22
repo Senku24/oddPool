@@ -15,6 +15,8 @@ final class WorkoutModel {
     private(set) var isSample: Bool
     /// The saved plan holding exactly this content; cleared by any change.
     private(set) var savedPlanId: UUID?
+    /// The name of the plan these rows were copied from. Goes with the last row.
+    private(set) var title: String?
     /// `nil` when there are no rows or conversion failed.
     private(set) var summary: PlanSummary?
     private(set) var conversionError: ValidationError?
@@ -25,12 +27,21 @@ final class WorkoutModel {
         rows = draft.rows
         strategy = draft.strategy
         isSample = draft.isSample
+        title = draft.title
         recompute()
         savedPlanId = draft.savedPlanId
     }
 
     var draft: ConvertDraft.Workout {
-        ConvertDraft.Workout(rows: rows, strategy: strategy, isSample: isSample, savedPlanId: savedPlanId)
+        ConvertDraft.Workout(rows: rows, strategy: strategy, isSample: isSample, savedPlanId: savedPlanId, title: title)
+    }
+
+    /// What Deck's place in the workout depends on, set by set.
+    var outline: [SetOutline] {
+        zip(rows, summary?.rows ?? []).map { row, result in
+            SetOutline(
+                rowId: row.id, reps: result.converted.reps, lengthsPerRep: result.converted.lengthsPerRep)
+        }
     }
 
     /// A workout holds up to 50 sets (plan.md §7.2).
@@ -80,10 +91,11 @@ final class WorkoutModel {
     }
 
     /// Replaces all rows with one carried over from Quick mode.
-    func carry(_ row: WorkoutRow, strategy: Strategy, isSample: Bool) {
+    func carry(_ row: WorkoutRow, strategy: Strategy) {
         rows = [row]
         self.strategy = strategy
-        self.isSample = isSample
+        isSample = false
+        title = nil
         recompute()
     }
 
@@ -107,6 +119,7 @@ final class WorkoutModel {
 
     private func contentChanged() {
         isSample = false
+        if rows.isEmpty { title = nil }
         recompute()
     }
 

@@ -24,6 +24,9 @@ struct WorkoutActivityAttributes: ActivityAttributes, Hashable {
         let lengthsDone: Int
         /// "Back 4 × 100 m"; `nil` on the last set.
         let next: String?
+
+        /// The whole set as a lane, shortened as always, so it ends at `finishWall`.
+        var lane: LaneRoute { LaneRoute(lengths: reps * lengthsPerRep, startingAt: startWall) }
     }
 
     struct ContentState: Codable, Hashable, Sendable {

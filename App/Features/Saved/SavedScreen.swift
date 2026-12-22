@@ -66,15 +66,19 @@ struct SavedScreen: View {
 
     @ViewBuilder private var plans: some View {
         if let pinned = app.library.pinnedPlan {
-            heading("saved.pinned")
             menu(for: pinned) { PinnedPlanCard(plan: pinned, text: text) }
                 .buttonStyle(PanelButtonStyle(isSelected: true))
+                .overlay(alignment: .topTrailing) { moreButton(for: pinned, color: Palette.onFill) }
+                .accessibilityElement(children: .contain)
             Button("saved.openDeck") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
         }
         if !app.library.recentPlans.isEmpty {
             heading("saved.recent")
             ForEach(app.library.recentPlans) { plan in
-                menu(for: plan) { RecentPlanRow(plan: plan, text: text) }.buttonStyle(PanelButtonStyle())
+                menu(for: plan) { RecentPlanRow(plan: plan, text: text) }
+                    .buttonStyle(PanelButtonStyle())
+                    .overlay(alignment: .topTrailing) { moreButton(for: plan, color: Palette.text) }
+                    .accessibilityElement(children: .contain)
             }
         }
         HintSlot(text: String(localized: "hint.savedMenu"), isShown: app.showsSavedHint) {
@@ -96,30 +100,52 @@ struct SavedScreen: View {
         Text(title).oddFont(.callout).foregroundStyle(Palette.textSecondary).accessibilityAddTraits(.isHeader)
     }
 
-    /// Tapping a plan opens Deck; holding it shows its actions.
+    /// Tapping a plan opens Deck; holding it shows its actions, like the … button.
     private func menu(for plan: SavedPlan, @ViewBuilder label: () -> some View) -> some View {
         Menu {
-            item("saved.openDeck", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
-            Divider()
-            item("saved.menu.rename", "pencil") {
-                newTitle = plan.title
-                planToRename = plan
-            }
-            item("saved.menu.duplicate", "plus.square.on.square") { app.duplicate(plan.id) }
-            item("saved.menu.edit", "square.and.pencil") { app.editCopy(of: plan) }
-            item("saved.menu.copy", "water.waves") { planToCopy = plan }
-            if plan.id != app.library.pinnedPlanId {
-                item("action.pinPlan", "pin") { pinRequest = plan }
-            }
-            item("share.title", "square.and.arrow.up") { shareRequest = plan }
-            Divider()
-            item("saved.menu.delete", "trash", role: .destructive) { planToDelete = plan }
+            actions(for: plan)
         } label: {
             label()
         } primaryAction: {
             app.deck.open(plan)
         }
         .accessibilityHint(Text("saved.menu.hint"))
+    }
+
+    /// "…" in the corner. The cards keep `Space.hit` free for it.
+    private func moreButton(for plan: SavedPlan, color: Color) -> some View {
+        Menu {
+            actions(for: plan)
+        } label: {
+            Image(systemName: "ellipsis")
+                .oddFont(.bodyStrong)
+                // Larger would not fit its 44 points.
+                .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                .foregroundStyle(color)
+                .frame(width: Space.hit, height: Space.hit)
+                .contentShape(.rect)
+        }
+        .accessibilityLabel(Text("saved.menu.more \(plan.title)"))
+        // Read after the plan itself.
+        .accessibilitySortPriority(-1)
+    }
+
+    @ViewBuilder private func actions(for plan: SavedPlan) -> some View {
+        item("saved.openDeck", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
+        Divider()
+        item("saved.menu.rename", "pencil") {
+            newTitle = plan.title
+            planToRename = plan
+        }
+        item("saved.menu.duplicate", "plus.square.on.square") { app.duplicate(plan.id) }
+        item("saved.menu.edit", "square.and.pencil") { app.editCopy(of: plan) }
+        item("saved.menu.copy", "water.waves") { planToCopy = plan }
+        if plan.id != app.library.pinnedPlanId {
+            item("action.pinPlan", "pin") { pinRequest = plan }
+        }
+        item("share.title", "square.and.arrow.up") { shareRequest = plan }
+        Divider()
+        item("saved.menu.delete", "trash", role: .destructive) { planToDelete = plan }
     }
 
     /// A menu action. Using one shows the swimmer found the menu, so its hint has done its job.

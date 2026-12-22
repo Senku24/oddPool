@@ -85,7 +85,7 @@ struct DeckCardCopy: Equatable {
 
     private static func facts(for set: PlanSet, text: DistanceText) -> [Fact] {
         let distance = text.short(set.distancePerRep, in: set.source.unit)
-        let rest = set.source.restSeconds
+        let rest = set.restSeconds
         return [
             Fact(
                 id: .distance,
@@ -134,11 +134,7 @@ struct DeckCardCopy: Equatable {
         let swim =
             set.reps == 1
             ? "\(lengths), \(distance)" : String(localized: "spoken.deck.reps \(set.reps) \(lengths) \(distance)")
-        let rest = set.source.restSeconds
-        let restText =
-            rest > 0
-            ? String(localized: "convert.rest \(String(localized: "unit.second.long \(rest)"))")
-            : String(localized: "workout.row.noRest")
+        let restText = SetText.spokenRest(seconds: set.restSeconds)
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(set.finishWall))")
         let walls = [detail, ends].compactMap { $0 }.joined(separator: ", ")
         return "\(heading.joined(separator: ", ")). \(swim), \(restText). \(walls)."

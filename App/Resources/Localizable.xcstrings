@@ -441,6 +441,17 @@
         }
       }
     },
+    "convert.set.edit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
     "convert.set.editHint": {
       "extractionState": "manual",
       "localizations": {
@@ -1173,7 +1184,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "That was the sample. Tap the target or the pool to use your own."
+            "value": "That was the sample. Tap Edit or the pool to use your own."
           }
         }
       }
@@ -1184,7 +1195,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touch and hold a workout to rename, copy, pin or share it."
+            "value": "Tap … on a workout to rename, copy, pin or share it."
           }
         }
       }
@@ -1262,6 +1273,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workout"
+          }
+        }
+      }
+    },
+    "number.blank": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not set"
           }
         }
       }
@@ -2025,6 +2047,17 @@
         }
       }
     },
+    "saved.actual %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swim %@"
+          }
+        }
+      }
+    },
     "saved.copy.action": {
       "extractionState": "manual",
       "localizations": {
@@ -2223,6 +2256,17 @@
         }
       }
     },
+    "saved.menu.more %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More actions for %@"
+          }
+        }
+      }
+    },
     "saved.menu.rename": {
       "extractionState": "manual",
       "localizations": {
@@ -2241,17 +2285,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open deck"
-          }
-        }
-      }
-    },
-    "saved.pinned": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pinned"
           }
         }
       }
@@ -2971,6 +3004,17 @@
         }
       }
     },
+    "spoken.lessRest %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ less rest"
+          }
+        }
+      }
+    },
     "spoken.matches": {
       "extractionState": "manual",
       "localizations": {
@@ -2978,6 +3022,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "matches the plan"
+          }
+        }
+      }
+    },
+    "spoken.moreRest %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ more rest"
           }
         }
       }
@@ -3198,17 +3253,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ short"
-          }
-        }
-      }
-    },
-    "strategy.switchTo %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch to %@"
           }
         }
       }
@@ -3710,17 +3754,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "the start wall"
-          }
-        }
-      }
-    },
-    "warning.largeChange": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes over 10% are flagged for review."
           }
         }
       }

@@ -1,9 +1,16 @@
-/// The only haptic OddPool plays: one success on Save, Pin and Done (design.md §10).
+import SwiftUI
+
+/// One success on Save, Pin and Done (design.md §10).
 ///
 /// Never per keystroke, never on Next set, never from the Live Activity. Injected so tests
-/// can count calls.
+/// can count calls. The only other haptic is the light tick of a number ruler (`NumberRuler`).
 @MainActor
 protocol Haptics {
     /// One success haptic, if the user has haptics on.
     func success()
+}
+
+extension EnvironmentValues {
+    /// The Haptics setting, for the tick of a number ruler.
+    @Entry var playsHaptics = true
 }

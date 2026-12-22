@@ -13,13 +13,14 @@
 | SavedScreen.swift | Pinned and recent plans, menu, rename, delete, empty state, the hold hint and the missing-link notice |
 | PinnedPlanCard.swift, RecentPlanRow.swift | The two plan views |
 | PlanTotals.swift | Lengths, distance and finish wall in words |
+| PlanDistance.swift | Distance swum, with the planned one when it differs |
 | SavedDate.swift | Today, Yesterday, weekday or date |
 | CopyForPoolSheet.swift | Converts a plan for another pool and saves it as a new plan |
 | RecoveryNotice.swift | Damaged-file banner: Try again, Share file |
 
 ## Rules for this folder
 - Never silently overwrite a saved plan.
-- A tap opens Deck; holding a plan opens its menu.
+- A tap opens Deck; holding it, or its "…" button, opens the menu.
 
 ## Depends on / used by
 - Depends on: App/DesignSystem, App/Persistence, App/Root/AppModel.swift, OddPoolCore

@@ -24,7 +24,7 @@
 | LaunchStorage.swift | Where files go; Debug builds let UI tests ask for storage of their own |
 | DeckCover.swift | Shows Deck full screen, over an open Convert sheet too |
 | PinDone.swift, PinDoneSheet.swift | The sheet after a pin: widget preview and how to add it |
-| DeckModel.swift, DeckSession.swift | Place in the workout, resume, saved position, Live Activity updates |
+| DeckModel.swift, DeckSession.swift | Place in the workout, resume, saved position, keeping the screen on, Live Activity updates |
 | RootView.swift | Native TabView: Convert, Saved, Pace; stamp; Settings sheet; Deck cover; links |
 | ShareFlow.swift | Asks about changed reps, then shows the share preview |
 | DraftAutosave.swift | Watches the draft in its own view, so an edit does not redraw the tabs |
@@ -35,7 +35,7 @@
 ## Rules for this folder
 - Composition, wiring and shared state only; screen logic stays in its feature.
 - `DeckCover` exists because SwiftUI closes an open sheet, and loses its typed text, when the view below it presents.
-- Show the SAVED and PINNED stamps only after the write succeeded.
+- Show the SAVED and PINNED stamps only after the write succeeded; for a pin, the widget's file too.
 
 ## Depends on / used by
 - Depends on: Features, Persistence, Navigation, LiveActivity

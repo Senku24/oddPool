@@ -23,15 +23,17 @@ struct QuickHeaderView: View {
             }
             Button(action: onEdit) {
                 VStack(alignment: .leading, spacing: Space.rhythm / 2) {
-                    HStack(alignment: .firstTextBaseline, spacing: Space.rhythm) {
-                        Text(
-                            verbatim:
-                                "\(model.set.reps.formatted(.number.locale(text.locale))) × \(text.number(model.set.distancePerRep, in: model.set.unit))"
-                        )
-                        .oddFont(.hero)
-                        Text(DistanceText.shortUnit(model.set.unit)).oddFont(.heading)
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: Space.rhythm) {
+                            figure
+                            Spacer(minLength: 0)
+                            editChip
+                        }
+                        VStack(alignment: .leading, spacing: Space.rhythm / 2) {
+                            figure
+                            editChip
+                        }
                     }
-                    .foregroundStyle(Palette.text)
                     Text(subtitle).oddFont(.callout).foregroundStyle(Palette.textSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -41,6 +43,30 @@ struct QuickHeaderView: View {
             .accessibilityLabel(spokenSet)
             .accessibilityHint(Text("convert.set.editHint"))
         }
+    }
+
+    private var figure: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.rhythm) {
+            Text(
+                verbatim:
+                    "\(model.set.reps.formatted(.number.locale(text.locale))) × \(text.number(model.set.distancePerRep, in: model.set.unit))"
+            )
+            .oddFont(.hero)
+            Text(DistanceText.shortUnit(model.set.unit)).oddFont(.heading)
+        }
+        .foregroundStyle(Palette.text)
+    }
+
+    /// Shows that the figure is a button; the whole block is the target.
+    private var editChip: some View {
+        Label("convert.set.edit", systemImage: "pencil")
+            .oddFont(.callout)
+            .foregroundStyle(Palette.text)
+            .padding(.horizontal, Space.gutter)
+            .frame(minHeight: Space.chipHeight)
+            .comicSurface(cornerRadius: Space.chipHeight / 2)
+            .fixedSize()
+            .padding(.trailing, Space.shadow)
     }
 
     private var poolMenu: some View {
@@ -54,22 +80,19 @@ struct QuickHeaderView: View {
         }
     }
 
-    private var restText: String {
-        SetText.rest(seconds: model.set.restSeconds)
+    private var restSeconds: Int {
+        SetText.restBetween(reps: model.set.reps, seconds: model.set.restSeconds)
     }
 
     /// "Freestyle · 15 s rest", or the rest alone without a label.
     private var subtitle: String {
-        [model.row.label, restText].compactMap { $0 }.joined(separator: " · ")
+        [model.row.label, SetText.rest(seconds: restSeconds)].compactMap { $0 }.joined(separator: " · ")
     }
 
     private var spokenSet: String {
         let distance = text.spoken(model.set.distancePerRep, in: model.set.unit)
         let times = String(localized: "spoken.times \(model.set.reps) \(distance)")
-        let rest =
-            model.set.restSeconds == 0
-            ? String(localized: "workout.row.noRest")
-            : String(localized: "convert.rest \(String(localized: "unit.second.long \(model.set.restSeconds)"))")
-        return [times, model.row.label, rest].compactMap { $0 }.joined(separator: ", ")
+        return [times, model.row.label, SetText.spokenRest(seconds: restSeconds)].compactMap { $0 }.joined(
+            separator: ", ")
     }
 }

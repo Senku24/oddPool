@@ -24,6 +24,11 @@ enum PlanTitle {
         String(localized: "saved.copy.name \(title) \(text.short(pool.length, in: pool.unit))")
     }
 
+    /// The title itself, or with the next free number when a saved plan already has it.
+    static func unique(_ title: String, existing: [String]) -> String {
+        existing.contains(title) ? duplicate(of: title, existing: existing) : title
+    }
+
     /// "Long Sunday 2", or the next number not in use.
     static func duplicate(of title: String, existing: [String]) -> String {
         var number = 2

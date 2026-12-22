@@ -23,9 +23,9 @@ struct WorkoutRowCopy: Equatable {
         let source = row.set
         title = SetText.name(row.label, position: position)
         figure = StrategyCopy(converted: converted, text: text)
-        let rest =
-            source.restSeconds == 0
-            ? String(localized: "workout.row.noRest") : SetText.rest(seconds: source.restSeconds)
+        // The rest as planned, so one planned rep has none.
+        let seconds = SetText.restBetween(reps: source.reps, seconds: source.restSeconds)
+        let rest = seconds == 0 ? String(localized: "workout.row.noRest") : SetText.rest(seconds: seconds)
         let changed = figure.repsChanged || figure.repDistanceChanged
         detail =
             changed

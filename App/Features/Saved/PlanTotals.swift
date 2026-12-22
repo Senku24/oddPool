@@ -10,7 +10,7 @@ struct PlanTotals: View {
         FlowLayout(spacing: Space.gutter) {
             Text("unit.length \(plan.totalLengths)").oddFont(.panelHero)
             VStack(alignment: .leading, spacing: Space.rhythm / 4) {
-                Text(text.short(plan.actualDistance, in: plan.totalsUnit)).oddFont(.bodyStrong)
+                PlanDistance(plan: plan, text: text).oddFont(.bodyStrong)
                 Text(plan.finishWall == .start ? "wall.arrow.start" : "wall.arrow.far").oddFont(.callout)
             }
         }

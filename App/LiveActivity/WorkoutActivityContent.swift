@@ -21,7 +21,7 @@ enum WorkoutActivityContent {
                 number: set.position, name: SetText.name(hidesSetNames ? nil : set.label, position: set.position),
                 reps: set.reps, distance: text.number(set.distancePerRep, in: unit),
                 unit: DistanceText.shortUnit(unit), spokenDistance: text.spoken(set.distancePerRep, in: unit),
-                lengthsPerRep: set.lengthsPerRep, restSeconds: set.source.restSeconds, startWall: set.startWall,
+                lengthsPerRep: set.lengthsPerRep, restSeconds: set.restSeconds, startWall: set.startWall,
                 finishWall: set.finishWall, lengthsDone: set.lengthsBefore,
                 next: session.next.map { next in
                     let figure = SetText.figure(

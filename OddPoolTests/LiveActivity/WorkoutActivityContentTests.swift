@@ -56,4 +56,30 @@ struct WorkoutActivityContentTests {
             #expect(WorkoutLink(try #require(URL(string: bad))) == nil)
         }
     }
+
+    @Test("One rep shows no rest")
+    func oneRepHasNoRest() throws {
+        let plan = try SavedPlan(
+            title: "One", pool: ConvertFixtures.pool(20),
+            rows: [WorkoutRow(label: nil, set: ConvertFixtures.set(reps: 1, metres: 100, rest: 30))],
+            strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
+        let state = WorkoutActivityContent.state(for: DeckSession(plan: plan), hidesSetNames: false, text: text)
+        #expect(state.current?.restSeconds == 0)
+    }
+
+    @Test("Flip stops at the wall the set ends at, for odd and even counts of odd reps")
+    func laneEndsWhereTheSetEnds() throws {
+        for reps in 1...5 {
+            for metres in [20, 40, 60] as [Int64] {
+                let plan = try SavedPlan(
+                    title: "Lane", pool: ConvertFixtures.pool(20),
+                    rows: [WorkoutRow(label: nil, set: ConvertFixtures.set(reps: reps, metres: metres))],
+                    strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
+                let state = WorkoutActivityContent.state(
+                    for: DeckSession(plan: plan), hidesSetNames: false, text: text)
+                let set = try #require(state.current)
+                #expect(set.lane.finish == .wall(set.finishWall))
+            }
+        }
+    }
 }

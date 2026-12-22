@@ -18,6 +18,8 @@ struct PlanSet: Hashable, Sendable {
     let lengthsBefore: Int
 
     var totalLengths: Int { reps * lengthsPerRep }
+    /// Rest between reps; none for a single rep.
+    var restSeconds: Int { SetText.restBetween(reps: reps, seconds: source.restSeconds) }
     var repsChanged: Bool { reps != source.reps }
     var repDistanceChanged: Bool { distancePerRep != source.distancePerRep }
     var isChanged: Bool { repsChanged || repDistanceChanged }

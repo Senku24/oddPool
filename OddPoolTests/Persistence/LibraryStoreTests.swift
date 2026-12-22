@@ -179,4 +179,13 @@ struct LibraryStoreTests {
         #expect(sets.map(\.lengthsBefore) == [0, 10, 30, 50, 55])
         #expect(sets.map(\.isChanged) == [false, true, false, true, false])
     }
+
+    @Test("A version 1 draft opens unchanged as version 2, which added the workout's name")
+    func draftVersion1() throws {
+        let draft = try ConvertDraft.sample().loadingDemo()
+        let current = String(decoding: try JSONEncoder.store.encode(draft), as: UTF8.self)
+        let old = current.replacingOccurrences(of: #""schemaVersion":2"#, with: #""schemaVersion":1"#)
+        #expect(old != current)
+        #expect(try SchemaMigrator().decode(ConvertDraft.self, from: Data(old.utf8)) == draft)
+    }
 }

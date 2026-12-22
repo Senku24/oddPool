@@ -56,7 +56,6 @@ struct PaceScreen<PoolsSheet: View>: View {
             }
             .sheet(isPresented: $isShowingPools) { poolsSheet(pool) { pickedPool = $0 } }
         }
-        .onChange(of: app.convert.pool) { pickedPool = nil }
         .onChange(of: app.preferences.defaultUnit) { _, unit in
             if draft.distanceText.isEmpty { draft.unit = unit }
         }
@@ -68,21 +67,19 @@ struct PaceScreen<PoolsSheet: View>: View {
     private func distance(_ outcome: PaceDraft.Outcome) -> some View {
         VStack(alignment: .leading, spacing: Space.rhythm) {
             label("pace.distance")
-            stack {
-                PaceField(
-                    title: "pace.distance", prompt: Text("pace.placeholder"), unit: DistanceText.shortUnit(draft.unit),
-                    isInvalid: message(outcome, .distance) != nil, text: $draft.distanceText
-                )
-                .keyboardType(.decimalPad)
-                .focused($focus, equals: .distance)
-                Picker("editor.unit", selection: $draft.unit) {
-                    Text("unit.metre.short").tag(LengthUnit.metres)
-                    Text("unit.yard.short").tag(LengthUnit.yards)
-                }
-                .pickerStyle(.segmented)
-                .fixedSize()
-                .frame(minHeight: Space.hit)
+            NumberField(
+                title: "pace.distance", prompt: Text("pace.placeholder"), unit: DistanceText.shortUnit(draft.unit),
+                scale: .swimDistance(draft.unit), isInvalid: message(outcome, .distance) != nil,
+                text: $draft.distanceText
+            )
+            .keyboardType(.decimalPad)
+            .focused($focus, equals: .distance)
+            Picker("editor.unit", selection: $draft.unit) {
+                Text("unit.metre.short").tag(LengthUnit.metres)
+                Text("unit.yard.short").tag(LengthUnit.yards)
             }
+            .pickerStyle(.segmented)
+            .padding(.top, Space.rhythm)
             if let message = message(outcome, .distance) { FieldError(message: message) }
         }
     }
@@ -91,18 +88,18 @@ struct PaceScreen<PoolsSheet: View>: View {
         VStack(alignment: .leading, spacing: Space.rhythm) {
             label("pace.time")
             stack {
-                PaceField(
+                NumberField(
                     title: "pace.minutes", prompt: Text(0, format: .number),
-                    unit: String(localized: "unit.minute.short"),
+                    unit: String(localized: "unit.minute.short"), scale: .minutes,
                     isInvalid: message(outcome, .minutes) != nil, text: $draft.minutesText
                 )
                 .focused($focus, equals: .minutes)
                 if !dynamicTypeSize.isAccessibilitySize {
                     Text(verbatim: ":").oddFont(.panelHero).foregroundStyle(Palette.text).accessibilityHidden(true)
                 }
-                PaceField(
+                NumberField(
                     title: "pace.seconds", prompt: Text(verbatim: "00"), unit: String(localized: "unit.second.unit"),
-                    isInvalid: message(outcome, .seconds) != nil, text: $draft.secondsText
+                    scale: .seconds, isInvalid: message(outcome, .seconds) != nil, text: $draft.secondsText
                 )
                 .focused($focus, equals: .seconds)
             }

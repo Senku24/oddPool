@@ -40,6 +40,8 @@ final class AppModel {
     var isLinkMissing = false
     /// The draft the walls hint appeared with.
     var wallsHintDraft: ConvertDraft?
+    /// The workout on Convert when Deck's place in it was last checked.
+    var checkedOutline: [SetOutline] = []
     var selectedTab = Tab.convert {
         didSet {
             guard oldValue == .saved, selectedTab != .saved else { return }
@@ -52,8 +54,15 @@ final class AppModel {
     private let haptics: any Haptics
     let now: () -> Date
     private var libraryWrite: Task<Void, Never>?
+    /// Announced once everything it claims is stored; kept after a failed write for Try again.
+    private var announcement: Announcement?
     private var draftWrite: Task<Void, Never>?
     private var loading: Task<Void, Never>?
+
+    private struct Announcement {
+        let stamp: StampKind
+        let pinDone: PinDone?
+    }
 
     /// Waits for typing and dragging to settle before writing the draft.
     private static let draftDelay = Duration.milliseconds(300)
@@ -91,6 +100,7 @@ final class AppModel {
         case .unreadable: toast = Toast(message: String(localized: "draft.unreadable"))
         case .none: break
         }
+        checkedOutline = convert.workout.outline
         await deck.load()
         await deck.restoreRunning(plan: plan(withId:))
         startHints()
@@ -103,6 +113,7 @@ final class AppModel {
         if let toast, let expected = toast.draft, expected != convert.draft { self.toast = nil }
         guard isLoaded else { return }
         retireConvertHints()
+        forgetChangedDeckPosition()
         draftWrite?.cancel()
         draftWrite = Task {
             try? await Task.sleep(for: Self.draftDelay)
@@ -129,6 +140,7 @@ final class AppModel {
         }
         await deck.retryWrite()
         await widget.retryWrite()
+        if !libraryWriteFailed, !widget.writeFailed { announce() }
     }
 
     /// Waits for library writes already started.
@@ -160,7 +172,8 @@ final class AppModel {
         await deck.erase()
         show(LibraryLoad(library: Library()))
         if let sample = try? ConvertDraft.sample() { convert.replace(with: sample) }
-        (toast, stamp, pinDone, wallsHintDraft) = (nil, nil, nil, nil)
+        (toast, stamp, pinDone, wallsHintDraft, announcement) = (nil, nil, nil, nil, nil)
+        checkedOutline = convert.workout.outline
         (libraryWriteFailed, draftWriteFailed, isLinkMissing) = (false, false, false)
         selectedTab = .convert
         hints.erase()
@@ -186,20 +199,25 @@ final class AppModel {
         stamping kind: StampKind? = nil, pinDone: PinDone? = nil, _ change: (inout Library) -> Void
     ) {
         change(&library)
-        persistLibrary(stamping: kind, pinDone: pinDone)
+        if let kind { announcement = Announcement(stamp: kind, pinDone: pinDone) }
+        persistLibrary()
     }
 
     /// Writes run one after another and always write the latest library.
-    /// The stamp waits for the write, so "Saved" is never shown for something that was not stored.
-    private func persistLibrary(stamping kind: StampKind? = nil, pinDone: PinDone? = nil) {
+    /// The stamp waits for the write, so "Saved" is never shown for something that was not stored,
+    /// and "Pinned" also waits until the widget has the plan.
+    private func persistLibrary() {
         libraryWrite = Task { [previous = libraryWrite] in
             await previous?.value
             do {
                 try await store.saveLibrary(library)
                 libraryWriteFailed = false
                 updateWidget()
-                if let kind { celebrate(kind) }
-                if let pinDone { self.pinDone = pinDone }
+                if announcement?.stamp == .pinned {
+                    await widget.finishWriting()
+                    guard !widget.writeFailed else { return }
+                }
+                announce()
             } catch {
                 libraryWriteFailed = true
             }
@@ -222,7 +240,9 @@ final class AppModel {
     func savePlan(text: DistanceText) {
         guard canSave, currentPlan == nil else { return }
         // `canSave` means these rows already converted, so this cannot fail; if it did, nothing is stamped.
-        guard let plan = shownWorkout(id: UUID(), text: text) else { return }
+        guard let shown = shownWorkout(id: UUID(), text: text) else { return }
+        let plan = shown.renamed(
+            PlanTitle.unique(shown.title, existing: library.plans.map(\.title)), now: shown.updatedAt)
         changeLibrary(stamping: .saved) { $0.plans.append(plan) }
         if convert.mode == .quick {
             convert.quick.markSaved(as: plan.id)
@@ -245,8 +265,13 @@ final class AppModel {
 
     func clearStamp() { stamp = nil }
 
-    private func celebrate(_ kind: StampKind) {
-        stamp = kind
+    private func announce() {
+        guard let announcement else { return }
+        self.announcement = nil
+        // Deleted, or another plan pinned, while the write was waiting.
+        if let pinDone = announcement.pinDone, pinDone.plan.id != library.pinnedPlanId { return }
+        stamp = announcement.stamp
+        if let pinDone = announcement.pinDone { self.pinDone = pinDone }
         haptics.success()
     }
 }

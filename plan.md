@@ -456,6 +456,8 @@ Notes:
 | ----- | ---- |
 | P8-01 ✅ | Pace screen + validation |
 | P8-02 ✅ | Settings: units, haptics, reduced effects, Lock Screen workout toggle + hide set names (ADR 0004), show hints + show hints again, reset sample, privacy/support links, erase data |
+| P8-03 ✅ | Fixes from the design council (Claude and GPT delegates) after Phase 8 |
+| P8-04 ✅ | Numbers set by pulling a lane rope, in every form (owner request; design.md §5 NumberField) |
 
 **Status: done in code, tests and Simulator (2026-12-22).**
 
@@ -464,7 +466,16 @@ Notes:
 - Erase all data clears files (recovery copies too), widget, Live Activity, settings and hints. If a file cannot be deleted, nothing disappears and the app says so.
 - Privacy is readable in the app without a connection. The link to the full policy waits for the domain (P10-02).
 - Owner requests, same day: buttons that open Deck are green (`go`), and no screen shows a top bar any more (design.md §2, §6).
-- Checks: lint, 52 core tests, Release build with warnings as errors. 171 app unit tests (iPhone 18 Pro Simulator) and 14 UI tests (iPhone SE Simulator) passed before the last visual fixes: Saved and Pace titles moved into the page, switch and Settings text colours. **Still to do:** one full unit and UI run on the committed code. Large text and Privacy were not looked at on screen.
+- Checks: lint, 52 core tests, Release build with warnings as errors. 171 app unit tests (iPhone 18 Pro Simulator) and 14 UI tests (iPhone SE Simulator) passed before the last visual fixes: Saved and Pace titles moved into the page, switch and Settings text colours.
+
+**P8-03, wrong or missing instructions, each with a regression test:** a Quick plan no longer keeps its saved mark when a copy or the demo changes the pool; Deck forgets its place in an unsaved workout when a set up to there changes; "Add a set" keeps the strategy picked in Quick; the untouched sample never joins the swimmer's workout; one rep shows no rest; the Lock Screen lane ends at the set's wall; VoiceOver hears rest and every change; the screen stays on in Deck (Simulator cannot show it: check on an iPhone); PINNED waits for the widget's file. A copy keeps its plan's name, and saved names are unique (`draft.json` version 2).
+
+**P8-03, clarity:** both strategies stay side by side after a pick, with finish wall and extra rest; an Edit chip on the set; a "…" button on saved plans; planned and swum distance named; Pace keeps the pool picked there.
+
+**P8-04:** reps, distance, rest, pool length, minutes and seconds. Typing still takes every allowed value. Sizes and feel need a real iPhone (Phase 9), as does the tick haptic.
+
+- Looked at in the Simulator: iPhone 18 Pro in light, dark and very large text; iPhone SE at standard size. On the SE both strategies need a short scroll.
+- Checks: @@CHECKS@@
 
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |

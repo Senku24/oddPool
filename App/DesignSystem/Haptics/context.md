@@ -1,6 +1,6 @@
 # Haptics — context
 
-**Purpose:** Haptics policy: success only, on Save, Pin and Done; never per keystroke.
+**Purpose:** Haptics policy: success on Save, Pin and Done, and a light tick from a number ruler; never per keystroke.
 **Status:** in progress
 **Owner phase:** P4-07 (see plan.md)
 
@@ -10,11 +10,11 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| Haptics.swift | `Haptics` protocol, injected so tests can count calls |
+| Haptics.swift | `Haptics` protocol, injected so tests can count calls; `playsHaptics` in the environment for `NumberRuler` |
 | SystemHaptics.swift | UIKit implementation with an on/off setting |
 
 ## Rules for this folder
-- Call sites are Save (P5), Done (P6) and Pin (P7). Convert input never holds a `Haptics`.
+- Call sites are Save (P5), Done (P6) and Pin (P7). Convert input never holds a `Haptics`; its ruler tick is SwiftUI's `sensoryFeedback`.
 
 ## Depends on / used by
 - Depends on: UIKit

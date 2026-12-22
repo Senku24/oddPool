@@ -3,7 +3,9 @@ import OddPoolCore
 
 /// Everything on the Convert tab, in `draft.json`, restored on a cold start.
 struct ConvertDraft: Hashable, Codable, Sendable, VersionedFile {
-    static let currentSchemaVersion = 1
+    static let currentSchemaVersion = 2
+    /// Version 2 added `workout.title`, which may be missing.
+    static let migrations: [Int: SchemaMigrator.Step] = [1: SchemaMigrator.renumbered(to: 2)]
 
     enum Mode: String, Codable, Sendable, CaseIterable {
         case quick, workout
@@ -24,6 +26,8 @@ struct ConvertDraft: Hashable, Codable, Sendable, VersionedFile {
         var strategy: Strategy
         var isSample: Bool
         var savedPlanId: UUID?
+        /// The name of the plan this is a copy of; saving uses it.
+        var title: String?
     }
 
     private(set) var schemaVersion = ConvertDraft.currentSchemaVersion

@@ -134,6 +134,7 @@
 				DesignSystem/Formatting/context.md,
 				DesignSystem/Haptics/context.md,
 				DesignSystem/Lane/context.md,
+				DesignSystem/Number/context.md,
 				DesignSystem/PinnedPlan/context.md,
 				DesignSystem/Tokens/context.md,
 				DesignSystem/context.md,

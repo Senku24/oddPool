@@ -85,7 +85,7 @@ struct ShareCard: Equatable {
     private static func row(_ set: PlanSet, text: DistanceText) -> Row {
         let unit = set.source.unit
         let locale = text.locale
-        let rest = set.source.restSeconds
+        let rest = set.restSeconds
         return Row(
             id: set.position, name: SetText.name(set.label, position: set.position),
             was: set.isChanged ? String(localized: "card.was \(PlanTitle.figure(set.source, text: text))") : nil,

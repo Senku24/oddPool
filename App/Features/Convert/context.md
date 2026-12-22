@@ -23,12 +23,13 @@
 | ConvertHintView.swift | Shows a Convert hint while it is due |
 | OpenDeckRow.swift | Open deck, without saving first |
 | StrategySection.swift | Chooses which strategy views show |
-| StrategySquarePanel.swift, SelectedStrategyPanel.swift, OtherStrategyTile.swift, StrategyFigure.swift | Strategy views |
+| StrategySquarePanel.swift, StrategyChangesPanel.swift, SelectedStrategyPanel.swift, StrategyFigure.swift | Strategy views: one of the pair, what the picked one changes, one alone |
 | StrategyCopy.swift | All strategy words, visible and spoken |
 | MatchUnavailableNotice.swift, ConversionErrorNotice.swift | Why something is not offered |
 | ReturnToggleRow.swift | Return after each rep |
 | WorkoutScreen.swift, WorkoutEmptyView.swift | Workout list and its empty state |
 | WorkoutModel.swift | Rows, default strategy, converted summary |
+| SetOutline.swift | A set as Deck counts it, to notice when a place in Deck no longer fits |
 | WorkoutRowCell.swift, WorkoutRowCopy.swift | One set and its words |
 | WorkoutSlot.swift | Row identity for the list, renewed after each drop |
 | WorkoutStrategyMenu.swift | Default strategy menu |
@@ -37,6 +38,7 @@
 
 ## Rules for this folder
 - Results appear immediately; motion never delays values.
+- The untouched sample never joins the swimmer's workout.
 - Cancel outdated motion on input change.
 - `WorkoutSlot` renews row identity after a drop: SwiftUI's `List` can otherwise keep drawing the old order.
 - An input error clears when its text changes.

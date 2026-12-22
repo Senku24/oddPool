@@ -5,7 +5,7 @@ struct SchemaMigrator: Sendable {
     /// Rewrites version `key` bytes as version `key + 1` bytes.
     typealias Step = @Sendable (Data) throws -> Data
 
-    /// Empty at version 1. Add one step per bump, with a test (agents.md §8).
+    /// Steps that take the place of a file's own `migrations`, for tests.
     var steps: [Int: Step] = [:]
 
     private struct Header: Decodable { let schemaVersion: Int }
@@ -15,13 +15,24 @@ struct SchemaMigrator: Sendable {
         var data = data
         var version = try JSONDecoder.store.decode(Header.self, from: data).schemaVersion
         while version != File.currentSchemaVersion {
-            guard version < File.currentSchemaVersion, let step = steps[version] else {
+            guard version < File.currentSchemaVersion, let step = steps[version] ?? File.migrations[version] else {
                 throw StoreError.unsupportedVersion(version)
             }
             data = try step(data)
             version += 1
         }
         return try JSONDecoder.store.decode(type, from: data)
+    }
+
+    /// A step for a version that only added optional fields: the same document with a new number.
+    static func renumbered(to version: Int) -> Step {
+        { data in
+            guard var document = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+                throw StoreError.unsupportedVersion(version - 1)
+            }
+            document["schemaVersion"] = version
+            return try JSONSerialization.data(withJSONObject: document)
+        }
     }
 }
 

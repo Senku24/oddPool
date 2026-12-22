@@ -85,7 +85,7 @@ struct NextSetButton: View {
     }
 }
 
-/// One rep as a thin lane: Start on the left, Far on the right, Flip where it ends.
+/// The set as a thin lane: Start on the left, Far on the right, Flip at the wall where the set ends.
 struct WorkoutLaneStrip: View {
     let set: WorkoutActivityAttributes.CurrentSet
     let onBlack: Bool
@@ -96,7 +96,7 @@ struct WorkoutLaneStrip: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let route = LaneRoute(lengths: set.lengthsPerRep, startingAt: set.startWall)
+            let route = set.lane
             let area = CGRect(origin: .zero, size: proxy.size)
             let geometry = LaneRouteGeometry(route: route, in: area.insetBy(dx: Self.inset, dy: Self.height * 0.27))
             let end = geometry.point(at: 1)

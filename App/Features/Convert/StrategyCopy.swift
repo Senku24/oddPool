@@ -28,8 +28,10 @@ struct StrategyCopy: Equatable {
     let difference: Difference
     /// Every change, in display order.
     let badges: [String]
-    /// The one change shown in a compact panel when the total matches: "2 extra reps".
+    /// The changed rep count in a compact panel: "2 extra reps".
     let compactBadge: String?
+    /// The changed total rest in a compact panel: "+30 s rest".
+    let restBadge: String?
     /// One sentence for VoiceOver.
     let spokenSummary: String
     /// Announced when this strategy is picked: "Match distance. 10 times 40 metres, 2 extra reps."
@@ -47,12 +49,16 @@ struct StrategyCopy: Equatable {
         let lengths = String(localized: "unit.length \(converted.lengthsPerRep)")
         lengthsEach = String(localized: "strategy.lengthsEach \(lengths)")
         finishWall = converted.finishWall(startingAt: .start)
-        restText = SetText.rest(seconds: source.restSeconds)
+        restText = SetText.rest(
+            seconds: SetText.restBetween(reps: converted.reps, seconds: source.restSeconds))
         total = text.short(converted.actualDistance, in: unit)
         difference = Self.difference(converted, text: text)
         badges = Self.badges(converted, text: text)
         let repChange = converted.reps - source.reps
         compactBadge = repChange == 0 ? nil : SetText.repChange(repChange)
+        let restChange = repChange * source.restSeconds
+        restBadge =
+            restChange == 0 ? nil : String(localized: "workout.row.restDelta \(SetText.signedSeconds(restChange))")
         spokenSummary = Self.spoken(converted, title: title, lengthsEach: lengthsEach, text: text)
         let times = String(
             localized: "spoken.times \(converted.reps) \(text.spoken(converted.distancePerRep, in: unit))")
@@ -121,11 +127,33 @@ struct StrategyCopy: Equatable {
         } else {
             outcome = ""
         }
-        var sentence = "\(title). \(reps), \(lengthsEach), \(ends). \(total), \(outcome)."
-        let repChange = converted.reps - converted.source.reps
+        let rest = SetText.spokenRest(
+            seconds: SetText.restBetween(reps: converted.reps, seconds: converted.source.restSeconds))
+        let changes = spokenChanges(converted, text: text)
+        return "\(title). \(reps), \(lengthsEach), \(rest), \(ends). \(total), \(outcome)."
+            + (changes.isEmpty ? "" : " \(changes.joined(separator: ", ")).")
+    }
+
+    /// The same changes as `badges`, with long units.
+    private static func spokenChanges(_ converted: ConvertedSet, text: DistanceText) -> [String] {
+        let source = converted.source
+        var changes = [
+            SetText.repDistanceChange(
+                from: source.distancePerRep, to: converted.distancePerRep, unit: source.unit, text: text,
+                isSpoken: true)
+        ].compactMap { $0 }
+        let repChange = converted.reps - source.reps
         if repChange != 0 {
-            sentence += " \(SetText.repChange(repChange)), \(SetText.breakChange(repChange))."
+            changes += [SetText.repChange(repChange), SetText.breakChange(repChange)]
+            if source.restSeconds > 0 {
+                let seconds = SetText.spokenSeconds(abs(repChange) * source.restSeconds)
+                changes.append(
+                    repChange > 0
+                        ? String(localized: "spoken.moreRest \(seconds)")
+                        : String(localized: "spoken.lessRest \(seconds)"))
+            }
         }
-        return sentence
+        if converted.warnings.contains(.largeChange) { changes.append(String(localized: "badge.review")) }
+        return changes
     }
 }

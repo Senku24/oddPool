@@ -1,13 +1,13 @@
 import OddPoolCore
 import SwiftUI
 
-/// The strategy area under the lane (design.md §8): an exact fit; two square panels to pick from;
-/// or the picked strategy in full with the other as a one-line tile.
+/// The strategy area under the lane (design.md §8): an exact fit; or both strategies side by side, before
+/// and after the pick, with what the picked one changes underneath.
 struct StrategySection<Hint: View>: View {
     let model: QuickConvertModel
     let result: QuickConvertResult
     let text: DistanceText
-    /// Goes directly under the picked strategy.
+    /// Goes under both strategies, so they stay side by side for comparing.
     @ViewBuilder let hint: Hint
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -16,63 +16,57 @@ struct StrategySection<Hint: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.gutter) {
-            if let selected = model.selected {
+            if offersBoth {
+                pair
+                if let selected = model.selected {
+                    StrategyChangesPanel(copy: StrategyCopy(converted: selected, text: text))
+                    hint
+                } else {
+                    Text("convert.pick.hint")
+                        .oddFont(.callout)
+                        .foregroundStyle(Palette.textSecondary)
+                        .frame(maxWidth: .infinity)
+                }
+            } else if let selected = model.selected {
                 SelectedStrategyPanel(
                     copy: StrategyCopy(converted: selected, text: text), isExactFit: result.fitsExactly)
                 hint
-                if let other = otherStrategy {
-                    OtherStrategyTile(copy: StrategyCopy(converted: other.converted, text: text)) {
-                        choose(other.strategy)
-                    }
-                }
             } else {
-                choices
+                panel(.keepReps)
+                if result.strategiesAgree {
+                    Text("strategy.agree").oddFont(.callout).foregroundStyle(Palette.textSecondary)
+                }
             }
             if result.matchUnavailable {
                 MatchUnavailableNotice(
                     set: model.set, pool: model.pool, returnAfterEachRep: model.returnAfterEachRep, text: text)
             }
-            if showsLargeChangeNote {
-                Text("warning.largeChange").oddFont(.caption).foregroundStyle(Palette.textSecondary)
-            }
         }
     }
 
-    @ViewBuilder private var choices: some View {
-        let keep = StrategyCopy(converted: result.keep, text: text)
-        if result.matchUnavailable || result.strategiesAgree {
-            StrategySquarePanel(copy: keep) { choose(.keepReps) }
-            if result.strategiesAgree {
-                Text("strategy.agree").oddFont(.callout).foregroundStyle(Palette.textSecondary)
-            }
-        } else {
-            let layout =
-                dynamicTypeSize.isAccessibilitySize
-                ? AnyLayout(VStackLayout(spacing: Space.gutter))
-                : AnyLayout(HStackLayout(alignment: .top, spacing: Space.gutter))
-            layout {
-                StrategySquarePanel(copy: keep) { choose(.keepReps) }
-                StrategySquarePanel(copy: StrategyCopy(converted: result.match, text: text)) { choose(.matchDistance) }
-            }
-            Text("convert.pick.hint")
-                .oddFont(.callout)
-                .foregroundStyle(Palette.textSecondary)
-                .frame(maxWidth: .infinity)
-        }
+    /// Both can be picked and give different results.
+    private var offersBoth: Bool {
+        !result.fitsExactly && !result.matchUnavailable && !result.strategiesAgree
     }
 
-    /// The strategy not picked, when it differs and is available.
-    private var otherStrategy: (strategy: Strategy, converted: ConvertedSet)? {
-        guard !result.fitsExactly, !result.matchUnavailable, !result.strategiesAgree, let choice = model.choice else {
-            return nil
+    /// Stays in place when the pick changes, so the two can be compared by tapping back and forth.
+    private var pair: some View {
+        let layout =
+            dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(spacing: Space.gutter)) : AnyLayout(HStackLayout(spacing: Space.gutter))
+        return layout {
+            panel(.keepReps)
+            panel(.matchDistance)
         }
-        let other: Strategy = choice == .keepReps ? .matchDistance : .keepReps
-        return (other, result.converted(for: other))
+        // Equal heights.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// Explains the "Review: over 10%" badge, so it appears only with it.
-    private var showsLargeChangeNote: Bool {
-        model.selected?.warnings.contains(.largeChange) ?? false
+    private func panel(_ strategy: Strategy) -> some View {
+        StrategySquarePanel(
+            copy: StrategyCopy(converted: result.converted(for: strategy), text: text),
+            isSelected: offersBoth && model.choice == strategy
+        ) { choose(strategy) }
     }
 
     private func choose(_ strategy: Strategy) {

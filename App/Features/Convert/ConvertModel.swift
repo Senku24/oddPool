@@ -39,22 +39,33 @@ final class ConvertModel {
             pool: draft.pool, returnAfterEachRep: draft.returnAfterEachRep, draft: draft.workout)
     }
 
-    /// Switches mode. Quick → Workout keeps the input (app.md §04) unless the workout already has
-    /// rows of its own.
+    /// Switches mode. Quick → Workout keeps the swimmer's set (app.md §04) unless the workout already
+    /// has rows of its own. The untouched sample is not theirs, so it stays behind.
     func setMode(_ newMode: ConvertDraft.Mode) {
         guard newMode != mode else { return }
         if newMode == .workout { carryQuickIfUnused() }
         mode = newMode
     }
 
-    /// "Add a set" in Quick mode: the quick set joins the workout, ready for another.
+    /// "Add a set" in Quick mode: the swimmer's quick set joins the workout, ready for another.
     func addQuickSetToWorkout() {
         carryQuickIfUnused()
-        if !workout.rows.contains(where: { $0.id == quick.row.id }) {
-            workout.append(quick.row)
+        if !quick.isSample, !workout.rows.contains(where: { $0.id == quick.row.id }) {
+            workout.append(quickRowForWorkout)
             isEdited = true
         }
         mode = .workout
+    }
+
+    /// The quick set with its picked strategy, where following the workout would change the result.
+    private var quickRowForWorkout: WorkoutRow {
+        let row = quick.row
+        guard let picked = quick.selected, let result = quick.result else { return row }
+        let followed = result.converted(for: workout.strategy)
+        guard (picked.reps, picked.lengthsPerRep) != (followed.reps, followed.lengthsPerRep),
+            let set = try? row.set.following(picked.strategy)
+        else { return row }
+        return WorkoutRow(id: row.id, label: row.label, set: set)
     }
 
     func update(pool: Pool) {
@@ -88,8 +99,17 @@ final class ConvertModel {
     private var lastCarried: WorkoutRow?
 
     private func carryQuickIfUnused() {
-        guard workoutIsUnused else { return }
-        workout.carry(quick.row, strategy: quick.choice ?? .keepReps, isSample: quick.isSample)
+        guard workoutIsUnused, !quick.isSample else { return }
+        workout.carry(quick.row, strategy: quick.choice ?? .keepReps)
         lastCarried = quick.row
+    }
+}
+
+extension SourceSet {
+    /// The same set with its own strategy.
+    fileprivate func following(_ strategy: Strategy) throws(ValidationError) -> SourceSet {
+        try SourceSet(
+            reps: reps, distancePerRep: distancePerRep, unit: unit, restSeconds: restSeconds,
+            strategyOverride: strategy)
     }
 }

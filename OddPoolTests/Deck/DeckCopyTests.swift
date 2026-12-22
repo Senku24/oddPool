@@ -55,4 +55,19 @@ struct DeckCopyTests {
         #expect(
             copy.notes == ["In all, that adds 1 minute of rest.", "Warm-up, Back and Easy are as planned."])
     }
+
+    /// A workout of 1 × 100 m with rest typed in.
+    private func oneRep() throws -> SavedPlan {
+        try SavedPlan(
+            title: "One", pool: ConvertFixtures.pool(20),
+            rows: [WorkoutRow(label: nil, set: ConvertFixtures.set(reps: 1, metres: 100, rest: 30))],
+            strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
+    }
+
+    @Test("One rep shows no rest, on screen and in VoiceOver")
+    func oneRepHasNoRest() throws {
+        let card = try #require(DeckCardCopy(session: DeckSession(plan: oneRep()), text: text))
+        #expect(card.facts.first { $0.id == .rest }?.value == "None")
+        #expect(card.spoken.contains("no rest"))
+    }
 }

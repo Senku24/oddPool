@@ -171,4 +171,20 @@ struct DeckModelTests {
         await deck.restoreRunning { _ in nil }
         #expect(host.events == [.clear])
     }
+
+    @Test("The screen stays on while a set is showing, and not on the summary, an overview or after closing")
+    func screenStaysOn() async {
+        let deck = await model()
+        #expect(!deck.keepsScreenOn)
+        deck.open(plan)
+        #expect(deck.keepsScreenOn)
+        for _ in 1...5 { deck.next() }
+        #expect(!deck.keepsScreenOn)
+        deck.previous()
+        #expect(deck.keepsScreenOn)
+        deck.close()
+        #expect(!deck.keepsScreenOn)
+        deck.openOverview(plan)
+        #expect(!deck.keepsScreenOn)
+    }
 }

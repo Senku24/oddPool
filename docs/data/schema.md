@@ -1,4 +1,4 @@
-# Stored data — schema v1
+# Stored data
 
 **Date:** 2026-12-22 · **Status:** current · Source: `App/Persistence`
 
@@ -85,14 +85,16 @@ A plan is rejected on load, and the file set aside, unless each `rowId` matches 
 
 | Field | Meaning |
 | ----- | ------- |
-| `schemaVersion` | 1 |
+| `schemaVersion` | 2 |
 | `mode` | `"quick"` or `"workout"` |
 | `pool`, `returnAfterEachRep` | Shared by both modes |
 | `isEdited` | True after the first change, so replacing the draft offers Undo |
 | `quick` | `row`, `choice?` (strategy picked), `isSample`, `savedPlanId?` |
-| `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?` |
+| `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?`, `title?` (name of the plan this is a copy of) |
 
-`savedPlanId` is the plan this content was last saved as. Any change clears it.
+`savedPlanId` is the plan this content was last saved as. Any change clears it, a change of pool included.
+
+Version 2 (2026-12-22) added `workout.title`. A version 1 draft opens unchanged, without a title.
 
 ## deck-position.json
 
@@ -103,7 +105,7 @@ A plan is rejected on load, and the file set aside, unless each `rowId` matches 
 
 `setIndex` counts from 0 and is never 0: a workout at its first set, or finished, has no entry.
 `planId` is the saved plan's `id`, or the first row's `id` for a workout that is not saved.
-Entries for workouts that no longer exist are removed at launch.
+Entries for workouts that no longer exist are removed at launch. An entry is also removed when a set before that place, or the set itself, is changed.
 
 ```json
 {"schemaVersion": 1, "positions": [{"planId": "DD5B2F80-670F-4DBC-81E9-1C536501A49F", "setIndex": 3}]}
@@ -147,5 +149,5 @@ Settings › Erase all data deletes `library.*`, `draft.*` and `deck-position.*`
 
 ## Changing the schema
 
-Raise `currentSchemaVersion`, add one step to `SchemaMigrator.steps`, add a migration test and update
+Raise `currentSchemaVersion`, add one step to that file type's `migrations` (keyed by the version it starts from; `SchemaMigrator.renumbered(to:)` when the old file is still valid), add a migration test and update
 this file, all in one commit. A file from a newer version is set aside, not opened.

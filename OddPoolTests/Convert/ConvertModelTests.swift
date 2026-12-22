@@ -18,17 +18,44 @@ struct ConvertModelTests {
         #expect(summary.rows.map(\.finishWall) == [.start, .start, .start, .far, .start])
     }
 
-    @Test("Quick to Workout keeps the set and the strategy, and follows later Quick edits")
+    @Test("Quick to Workout keeps the swimmer's set and strategy, and follows later Quick edits")
     func carry() throws {
         let model = ConvertModel(draft: try .sample())
+        model.updateQuick(set: try ConvertFixtures.set(reps: 4, metres: 50), label: nil)
         model.quick.choose(.matchDistance)
         model.setMode(.workout)
         #expect(model.workout.rows == [model.quick.row] && model.workout.strategy == .matchDistance)
-        #expect(model.workout.isSample)
         model.setMode(.quick)
         model.updateQuick(set: try ConvertFixtures.set(reps: 6, metres: 50), label: nil)
         model.setMode(.workout)
         #expect(model.workout.rows.map(\.set.reps) == [6])
+    }
+
+    @Test("The untouched sample never joins the swimmer's workout")
+    func sampleStaysOut() throws {
+        let model = ConvertModel(draft: try .sample())
+        model.quick.choose(.keepReps)
+        model.setMode(.workout)
+        #expect(model.workout.rows.isEmpty)
+        model.setMode(.quick)
+        model.addQuickSetToWorkout()
+        #expect(model.workout.rows.isEmpty && model.mode == .workout)
+    }
+
+    @Test("Add a set keeps the strategy picked in Quick when the workout's would give another result")
+    func addKeepsChoice() throws {
+        let model = try demo()
+        model.setMode(.quick)
+        model.updateQuick(set: try ConvertFixtures.set(reps: 8, metres: 50), label: nil)
+        model.quick.choose(.keepReps)
+        model.addQuickSetToWorkout()
+        #expect(model.workout.strategy == .matchDistance)
+        #expect(model.workout.rows.last?.set.strategyOverride == .keepReps)
+        #expect(model.workout.summary?.rows.last?.converted.reps == 8)
+
+        model.updateQuick(set: try ConvertFixtures.set(reps: 6, metres: 40), label: nil)
+        model.addQuickSetToWorkout()
+        #expect(model.workout.rows.last?.set.strategyOverride == nil, "Both strategies agree")
     }
 
     @Test("Switching never replaces a workout the swimmer has changed")
@@ -44,6 +71,7 @@ struct ConvertModelTests {
     func addFromQuick() throws {
         let model = try demo()
         model.setMode(.quick)
+        model.updateQuick(set: try ConvertFixtures.set(reps: 8, metres: 50), label: nil)
         model.addQuickSetToWorkout()
         model.addQuickSetToWorkout()
         #expect(model.workout.rows.count == 6 && model.mode == .workout)

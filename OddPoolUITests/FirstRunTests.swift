@@ -55,7 +55,7 @@ final class FirstRunTests: XCTestCase {
         XCTAssertTrue(app.buttons["Pinned"].exists)
 
         app.tabBars.buttons["Saved"].tap()
-        let hint = text("Touch and hold a workout", in: app)
+        let hint = text("Tap … on a workout", in: app)
         XCTAssertTrue(hint.waitForExistence(timeout: 5))
         app.tabBars.buttons["Convert"].tap()
         app.tabBars.buttons["Saved"].tap()

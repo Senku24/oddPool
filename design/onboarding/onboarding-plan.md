@@ -118,9 +118,9 @@ Four hints. Rule for all: inline, one at a time on screen, never a popover, neve
 
 | Key | String |
 | --- | ------ |
-| hint.makeItYours | That was the sample. Tap the target or the pool to use your own. |
+| hint.makeItYours | That was the sample. Tap Edit or the pool to use your own. |
 | hint.walls | %1$@ is the wall you start at. %2$@ is the other end. (args: `wall.start`, `wall.far`) |
-| hint.savedMenu | Touch and hold a workout to rename, copy, pin or share it. |
+| hint.savedMenu | Tap … on a workout to rename, copy, pin or share it. |
 | hint.dismiss | Dismiss (button text at AX3 and up) |
 | hint.dismiss.a11y | Dismiss hint |
 | pin.done.showSteps | How to add the widget |

@@ -28,6 +28,7 @@ struct RootView: View {
         .deckCover(app: app, isActive: !app.isConvertSheetOpen)
         // After the sheets and the cover, so they follow it too.
         .environment(\.reducedEffects, app.preferences.reducesEffects)
+        .environment(\.playsHaptics, app.preferences.playsHaptics)
         .onOpenURL { url in
             isShowingSettings = false
             Task { await app.open(url) }
@@ -38,6 +39,10 @@ struct RootView: View {
             await app.load()
         }
         .background { DraftAutosave(app: app) }
+        // iOS only applies this while the app is in front.
+        .onChange(of: app.deck.keepsScreenOn, initial: true) { _, isOn in
+            UIApplication.shared.isIdleTimerDisabled = isOn
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { Task { await app.writeDraft() } }
         }

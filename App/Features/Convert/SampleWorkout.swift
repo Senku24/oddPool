@@ -45,21 +45,27 @@ extension ConvertDraft {
 
     /// This draft with the five-set demo in Workout mode.
     func loadingDemo() throws(ValidationError) -> ConvertDraft {
-        var draft = self
-        draft.mode = .workout
-        draft.pool = try SampleWorkout.pool()
-        draft.returnAfterEachRep = false
-        draft.workout = Workout(rows: try SampleWorkout.demoRows(), strategy: .matchDistance, isSample: true)
-        return draft
+        replacingWorkout(
+            with: Workout(rows: try SampleWorkout.demoRows(), strategy: .matchDistance, isSample: true),
+            pool: try SampleWorkout.pool(), returnAfterEachRep: false)
     }
 
     /// This draft with a saved plan's rows and settings as a new, unsaved workout.
     func loadingCopy(of plan: SavedPlan) -> ConvertDraft {
+        replacingWorkout(
+            with: Workout(rows: plan.sourceRows, strategy: plan.strategy, isSample: false, title: plan.title),
+            pool: plan.pool, returnAfterEachRep: plan.returnAfterEachRep)
+    }
+
+    /// Both modes share the pool and the return setting, so the Quick set may convert differently now:
+    /// it then no longer matches the plan it was saved as.
+    private func replacingWorkout(with workout: Workout, pool: Pool, returnAfterEachRep: Bool) -> ConvertDraft {
         var draft = self
+        if draft.pool != pool || draft.returnAfterEachRep != returnAfterEachRep { draft.quick.savedPlanId = nil }
         draft.mode = .workout
-        draft.pool = plan.pool
-        draft.returnAfterEachRep = plan.returnAfterEachRep
-        draft.workout = Workout(rows: plan.sourceRows, strategy: plan.strategy, isSample: false)
+        draft.pool = pool
+        draft.returnAfterEachRep = returnAfterEachRep
+        draft.workout = workout
         return draft
     }
 }

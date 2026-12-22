@@ -67,4 +67,13 @@ struct ShareCardTests {
         #expect(!keys.isEmpty && !keys.contains { $0.hasPrefix("NSPhotoLibrary") })
         #expect(Bundle.main.object(forInfoDictionaryKey: "NSSupportsLiveActivities") as? Bool == true)
     }
+
+    @Test("One rep shows no rest in the picture")
+    func oneRepHasNoRest() throws {
+        let plan = try SavedPlan(
+            title: "One", pool: ConvertFixtures.pool(20),
+            rows: [WorkoutRow(label: nil, set: ConvertFixtures.set(reps: 1, metres: 100, rest: 30))],
+            strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
+        #expect(ShareCard(plan: plan, text: ConvertFixtures.english).pages[0].rows[0].rest == "—")
+    }
 }

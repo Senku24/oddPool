@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// Type a pool length, with a 33⅓ m shortcut and an optional private name.
+/// Scroll to or type a pool length, with a 33⅓ m shortcut and an optional private name.
 struct CustomPoolScreen: View {
     let onSave: (Pool, _ name: String) -> Void
 
@@ -20,14 +20,12 @@ struct CustomPoolScreen: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.gutter) {
-                Text("pools.length").oddFont(.callout).foregroundStyle(Palette.textSecondary)
-                TextField("pools.length", text: $draft.lengthText, prompt: Text(verbatim: "25"))
-                    .oddFont(.panelHero)
-                    .foregroundStyle(Palette.text)
-                    .keyboardType(.decimalPad)
-                    .focused($isLengthFocused)
-                    .padding(Space.gutter)
-                    .comicSurface()
+                NumberField(
+                    title: "pools.length", prompt: Text(verbatim: "–"), unit: DistanceText.shortUnit(draft.unit),
+                    scale: .poolLength(draft.unit), isInvalid: error != nil, showsTitle: true, text: $draft.lengthText
+                )
+                .keyboardType(.decimalPad)
+                .focused($isLengthFocused)
                 if let error { FieldError(message: error.message) }
                 Picker("editor.unit", selection: $draft.unit) {
                     Text("unit.metre.short").tag(LengthUnit.metres)
@@ -63,7 +61,6 @@ struct CustomPoolScreen: View {
         .toolbar {
             ToolbarItem(placement: .confirmationAction) { Button("action.add", action: save) }
         }
-        .onAppear { isLengthFocused = true }
         // An error describes the text it was found in, so it goes once that text changes.
         .onChange(of: draft) { error = nil }
     }
