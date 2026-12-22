@@ -475,7 +475,7 @@ Notes:
 **P8-04:** reps, distance, rest, pool length, minutes and seconds. Typing still takes every allowed value. Sizes and feel need a real iPhone (Phase 9), as does the tick haptic.
 
 - Looked at in the Simulator: iPhone 18 Pro in light, dark and very large text; iPhone SE at standard size. On the SE both strategies need a short scroll.
-- Checks: @@CHECKS@@
+- Checks: lint, 52 core tests, Release build with warnings as errors, 178 app unit tests (iPhone 18 Pro Simulator) and 16 UI tests (iPhone SE Simulator), all passed on this code.
 
 ### Phase 9 — Polish, accessibility, QA
 | ID    | Task |
