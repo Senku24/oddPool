@@ -12,10 +12,11 @@
 | context.md | This file |
 | SettingsScreen.swift | The sheet: units, feel, Lock Screen, hints, sample, about, erase |
 | PrivacyScreen.swift | The short privacy policy, readable offline |
-| SupportRow.swift | Opens an email to support; shows and copies the address |
+| SupportRow.swift | Opens an email to support. Never shows the address; without a mail app it offers the support page |
+| Website.swift | Addresses of the privacy policy and the support page |
 
 ## Rules for this folder
-- Privacy policy link is required in-app (Guideline 5.1.1). The full policy is on the website; add the link here once the domain exists (P10-02).
+- Privacy policy link is required in-app (Guideline 5.1.1). PrivacyScreen ends with the link to the full policy on the website.
 - PrivacyScreen and site/pages/privacy.html must say the same.
 - Every change applies at once.
 

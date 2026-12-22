@@ -1893,13 +1893,13 @@
         }
       }
     },
-    "privacy.email.body %@": {
+    "privacy.email.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "We get your address and your message, and use them only to help you. Our email is Gmail, so Google stores them for us. To have them deleted, write to %@."
+            "value": "We get your address and your message, and use them only to help you. Our email is Gmail, so Google stores them for us. To have them deleted, ask with Email support in Settings."
           }
         }
       }
@@ -1911,6 +1911,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "If you email us"
+          }
+        }
+      }
+    },
+    "privacy.full": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the full policy"
+          }
+        }
+      }
+    },
+    "privacy.full.hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the website"
           }
         }
       }
@@ -2713,18 +2735,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Support"
-          }
-        }
-      }
-    },
-    "settings.support.copy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy address"
+            "value": "Email support"
           }
         }
       }
@@ -2735,7 +2746,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens an email to support"
+            "value": "Opens a new email"
           }
         }
       }
@@ -2747,6 +2758,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "No mail app is set up"
+          }
+        }
+      }
+    },
+    "settings.support.noMail.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our contact details are on the support page."
+          }
+        }
+      }
+    },
+    "settings.support.page": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open support page"
           }
         }
       }

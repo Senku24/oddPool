@@ -9,7 +9,7 @@ struct PrivacyScreen: View {
         ("privacy.others.title", "privacy.others.body"),
         ("privacy.delete.title", "privacy.delete.body"),
         ("privacy.apple.title", "privacy.apple.body"),
-        ("privacy.email.title", "privacy.email.body \(SupportRow.address)"),
+        ("privacy.email.title", "privacy.email.body"),
     ]
 
     var body: some View {
@@ -20,6 +20,13 @@ struct PrivacyScreen: View {
                         Text(sections[index].title).oddFont(.heading).accessibilityAddTraits(.isHeader)
                         Text(sections[index].text).oddFont(.body).textSelection(.enabled)
                     }
+                }
+                if let policy = Website.privacyPolicy {
+                    Link(destination: policy) {
+                        Label("privacy.full", systemImage: "arrow.up.right").oddFont(.bodyStrong).underline()
+                            .frame(minHeight: Space.hit).contentShape(.rect)
+                    }
+                    .accessibilityHint(Text("privacy.full.hint"))
                 }
             }
             .foregroundStyle(Palette.text)

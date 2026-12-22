@@ -261,7 +261,9 @@ Every user-facing string, VoiceOver label and error. Keys become `Localizable.xc
 | settings.hints.replay / replayed | Show hints again / Hints will show again. |
 | settings.privacy | Privacy |
 | privacy.* | The policy in six short parts; must match site/pages/privacy.html |
-| settings.support / noMail / copy | Support / No mail app is set up / Copy address |
+| settings.support / hint | Email support / Opens a new email |
+| settings.support.noMail / body / page | No mail app is set up / Our contact details are on the support page. / Open support page |
+| privacy.full / hint | Read the full policy / Opens the website |
 | settings.erase | Erase all data |
 | settings.erase.title | Erase all data? |
 | settings.erase.body | Deletes saved workouts, pools and the pinned plan, and resets settings and hints. Widgets go blank. This can't be undone. |

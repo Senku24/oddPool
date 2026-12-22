@@ -1,6 +1,6 @@
 # Privacy policy against Apple's rules (P10-02)
 
-**Date:** 2026-12-22. **Status:** policy rewritten and checked. The items under "Not met yet" and "To confirm" are open.
+**Date:** 2026-12-22. **Status:** policy rewritten and checked. The policy is live. The items under "To confirm" are open.
 
 The policy is `site/pages/privacy.html`. This is a check against Apple's published pages, not legal advice, and it does not claim that OddPool complies with any privacy law.
 
@@ -21,8 +21,8 @@ The policy is `site/pages/privacy.html`. This is a check against Apple's publish
 
 | Requirement, in short | Apple page | Where we answer it | Met |
 | --------------------- | ---------- | ------------------ | --- |
-| Link to the policy in App Store Connect | Guidelines 5.1.1(i), Manage privacy | Needs a public URL | **No**, needs a domain |
-| Link to the policy in the app, easy to reach | Guidelines 5.1.1(i) | Settings, Privacy | **Partly.** See "Not met yet" |
+| Link to the policy in App Store Connect | Guidelines 5.1.1(i), Manage privacy | Needs a public URL | Yes, `https://oddpool.paulnixon.in/privacy.html`; to be entered there |
+| Link to the policy in the app, easy to reach | Guidelines 5.1.1(i) | Settings, Privacy | Yes |
 | Say what data is collected, if any | Guidelines 5.1.1(i) | "What the app collects": nothing | Yes |
 | Say how it is collected | Guidelines 5.1.1(i) | Nothing from the app. "If you email us" says what an email gives us | Yes |
 | Say all uses of it | Guidelines 5.1.1(i) | "What the app collects", "What Apple can show us", "If you email us" | Yes |
@@ -36,7 +36,7 @@ The policy is `site/pages/privacy.html`. This is a check against Apple's publish
 | Do not reuse data for another purpose | Guidelines 5.1.2(ii) | Emails are used only to reply and sort out the problem | Yes, if the owner keeps to it |
 | Do not build profiles, or identify people from Apple's totals | Guidelines 5.1.2(iii) | "What Apple can show us" gives the only uses | Yes |
 | Care with children's data | Guidelines 5.1.4 | "Children". The app is not in the Kids Category and no text says it is for children | Yes |
-| Easy way to contact the developer, in the app and at the Support URL | Guidelines 1.5, Version info | Email on the Support and Privacy pages, and in Settings | Yes, once the site is live |
+| Easy way to contact the developer, in the app and at the Support URL | Guidelines 1.5, Version info | The address is on the website's Support and Privacy pages. Settings has an "Email support" button that opens an email and does not show the address | Yes |
 | Metadata, including privacy information, must be accurate | Guidelines 2.3 | Policy, store text and label say the same | Check against the final build |
 | "Collect" means sending data off the device and keeping it longer than needed to answer the request | Privacy details | Data processed only on the device is not collected. OddPool sends nothing | Yes |
 | Answer for the label | Manage privacy | Choose "No, we do not collect data from this app". The label is then Data Not Collected | Owner enters it |
@@ -63,10 +63,10 @@ Read on 2026-12-22, while Settings was still being finished. Read these again on
 | A shared picture has the workout name and set names, but no pool name or notes | `App/Features/Share/ShareCard.swift` |
 | No network code and no outside packages | Search of `App`, `OddPoolWidgets` and `Packages`: only Apple frameworks are imported |
 
-## Not met yet
+## Fixed since the first check
 
-1. **A public policy URL.** App Store Connect requires one. It needs the domain.
-2. **The link in the app.** Settings has a Privacy screen that works offline. It is a short version, not this policy, and does not link to it yet. Apple asks for a link to the policy. Add the link once the domain exists.
+1. ~~A public policy URL.~~ Live since 2026-12-22.
+2. ~~The link in the app.~~ The Privacy screen ends with a link to the full policy.
 3. ~~The short version in the app left things out.~~ Fixed the same day: it now covers email, deletion, Apple's reports and sharing.
 
 ## To confirm

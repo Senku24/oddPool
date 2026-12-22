@@ -1,7 +1,7 @@
 # docs/release — context
 
 **Purpose:** App Store release material: metadata copy, search plan, review notes, screenshot captions. The support and privacy pages are in `site/`.
-**Status:** in progress (P10-02 and P10-03 drafted 2026-12-22; waiting for the owner's OK to publish the site, and the App Store link)
+**Status:** in progress (P10-02 and P10-03 drafted 2026-12-22; the site is live; waiting for the App Store link)
 **Owner phase:** P10 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

@@ -67,7 +67,7 @@ Not targeted: race time conversion between pools (OddPool does not do it), swim 
 1. Owner sets the domain in `site/config.py`. The contact address and publisher are set.
 2. Read the privacy policy against the build you will submit, using the tables in `privacy-check.md`. It now covers widgets, Erase all data and the Lock Screen switches.
 3. Run `python3 site/build.py --prelaunch`, then `python3 scripts/check-site.py --prelaunch`. These pages say "Coming to the App Store" and carry no store link. Apple needs working Support and Privacy URLs at review, before the app is on sale.
-4. Publish `site/dist` (owner only). Enter the URLs in App Store Connect, and add the policy and support links to the app's Settings.
+4. Publish `site/dist` (owner only). Done 2026-12-22, with the policy and support links in the app. Still to do: enter the URLs in App Store Connect.
 
 ### Only after the app is on sale
 1. Set `APP_STORE_URL`, then build and check with `--release`. This adds the store link and Safari's app banner.

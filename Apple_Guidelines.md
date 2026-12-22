@@ -34,7 +34,7 @@ Primary sources:
 | Guideline | What it says (summary) | What we do |
 | --------- | ---------------------- | ---------- |
 | **1.4.1 / 1.4.5** Physical harm | Health/fitness claims get scrutiny; don't urge activities that risk harm | No exercise prescription, no intensity-equivalence claims. Deck advises reviewing before swimming; no use of phone in water |
-| **1.5** Developer information | Support URL with an easy way to contact you | Static support page with contact email (P10-02) |
+| **1.5** Developer information | Support URL with an easy way to contact you | Static support page with contact email (P10-02). In the app, Settings has an "Email support" button: 1.5 asks for a way to get in touch, not for the address to be shown (read 2026-12-22) |
 | **2.1** App completeness | Final build, no placeholder text/art, working URLs, tested on device | Definition of done in `plan.md` §11 |
 | **2.3** Accurate metadata | Description, screenshots, previews reflect the real app | Screenshots from the real app only |
 | **2.3.3** Screenshots | Show the app in use, not just title art/splash | 5-frame sequence from `app.md` §09 |

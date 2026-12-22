@@ -1,6 +1,8 @@
 # Putting the website live (P10-02)
 
-**Address:** `https://oddpool.paulnixon.in`, a subdomain of the owner's domain. **Status:** built and checked, not published.
+**Address:** `https://oddpool.paulnixon.in`, a subdomain of the owner's domain. **Status:** live since 2026-12-22. Steps 1 to 4 are done; step 5 waits for the App Store.
+
+**To update it:** build and check as in step 1, copy `site/dist` to an empty folder outside the repo, then there run `vercel link --project oddpool --yes`, delete the `.env.local` it creates, and run `vercel deploy --prod`.
 
 App Store Connect asks for two addresses:
 
@@ -26,7 +28,7 @@ The home page can go in the optional Marketing URL field.
 4. **Agent:** add the link to the full policy in Settings, Privacy. Apple asks for it in the app.
 5. **When the app is on sale:** set `APP_STORE_URL` in `site/config.py`, build with `--release` and upload again.
 
-## Before step 1, the owner agrees to these promises in the policy
+## Promises the policy makes in the owner's name
 - Support emails are used only to reply, and are not passed on.
 - On request, the messages are deleted from the mailbox, by hand and from the bin too.
 - If a later version collects data, the app asks first.

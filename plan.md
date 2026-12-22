@@ -464,7 +464,7 @@ Notes:
 - Pace waits quietly while something is blank, and fills the wrong field when a value is not valid. Its pool chip changes the pool for that pace only.
 - Default units apply to new pools, new workouts and Pace. Stored plans and the sample never change.
 - Erase all data clears files (recovery copies too), widget, Live Activity, settings and hints. If a file cannot be deleted, nothing disappears and the app says so.
-- Privacy is readable in the app without a connection. The link to the full policy waits for the domain (P10-02).
+- Privacy is readable in the app without a connection. It ends with a link to the full policy (P10-02).
 - Owner requests, same day: buttons that open Deck are green (`go`), and no screen shows a top bar any more (design.md §2, §6).
 - Checks: lint, 52 core tests, Release build with warnings as errors. 171 app unit tests (iPhone 18 Pro Simulator) and 14 UI tests (iPhone SE Simulator) passed before the last visual fixes: Saved and Pace titles moved into the page, switch and Settings text colours.
 
@@ -517,7 +517,7 @@ Notes:
 | ID     | Task |
 | ------ | ---- |
 | P10-01 | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected" |
-| P10-02 | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Ready for `oddpool.paulnixon.in` on Vercel; steps in `docs/release/website-launch.md`. Waiting on the owner: OK to publish, and one DNS record. Then add the policy link in Settings |
+| P10-02 ✅ | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Live at `https://oddpool.paulnixon.in` since 2026-12-22 (`docs/release/website-launch.md`). Privacy in the app links to the full policy. Settings has an "Email support" button and shows no address (owner request) |
 | P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability, App Store link |
 | P10-04 | Screenshots (5 frames), accessibility nutrition labels, age rating questionnaire |
 | P10-05 | Review notes with sample steps |

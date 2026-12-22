@@ -15,6 +15,36 @@ final class SettingsTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["OddPool collects no data"].waitForExistence(timeout: 5))
     }
 
+    /// The owner's address is behind the button, never on a screen (Guideline 1.5 asks for a way to get
+    /// in touch, not for the address). The Simulator has no mail app, so the fallback shows here.
+    @MainActor
+    func testSupportNeverShowsTheAddress() throws {
+        let app = TestStorage().launch()
+        openSettings(app)
+        let support = app.buttons["Email support"]
+        scroll(app, to: support)
+        XCTAssertFalse(showsAnAddress(app))
+        support.tap()
+        let alert = app.alerts["No mail app is set up"]
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        XCTAssertTrue(alert.buttons["Open support page"].exists)
+        XCTAssertFalse(showsAnAddress(app))
+        alert.buttons["Close"].tap()
+
+        app.swipeDown()
+        scroll(app, to: app.buttons["Privacy"])
+        app.buttons["Privacy"].tap()
+        XCTAssertTrue(app.staticTexts["OddPool collects no data"].waitForExistence(timeout: 5))
+        XCTAssertFalse(showsAnAddress(app))
+        scroll(app, to: app.descendants(matching: .any)["Read the full policy"].firstMatch)
+    }
+
+    @MainActor
+    private func showsAnAddress(_ app: XCUIApplication) -> Bool {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '@' OR value CONTAINS '@'"))
+            .firstMatch.exists
+    }
+
     @MainActor
     func testDefaultUnitReachesPace() throws {
         let app = TestStorage().launch()
