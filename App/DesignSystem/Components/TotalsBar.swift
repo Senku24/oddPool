@@ -9,7 +9,10 @@ struct TotalsBar: View {
     let delta: Distance
     let totalLengths: Int
     let finishWall: Wall
-    let unit: LengthUnit
+    /// The unit the workout was written in; the difference is in it too.
+    let plannedUnit: LengthUnit
+    /// The unit of what is swum.
+    let poolUnit: LengthUnit
     let text: DistanceText
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -17,11 +20,32 @@ struct TotalsBar: View {
     var body: some View {
         Group {
             if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Space.rhythm) { items }
+                VStack(alignment: .leading, spacing: Space.rhythm) {
+                    plannedItem
+                    actualItem
+                    differenceItem
+                    finishItem
+                }
             } else {
                 ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: Space.gutter) { items }
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading) { items }
+                    // Each as wide as it needs: in four equal columns a long difference was cut off.
+                    HStack(alignment: .top, spacing: 0) {
+                        plannedItem.fixedSize()
+                        Spacer(minLength: Space.gutter)
+                        actualItem.fixedSize()
+                        Spacer(minLength: Space.gutter)
+                        differenceItem.fixedSize()
+                        Spacer(minLength: Space.gutter)
+                        finishItem.fixedSize()
+                    }
+                    LazyVGrid(columns: [
+                        GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading),
+                    ]) {
+                        plannedItem
+                        actualItem
+                        differenceItem
+                        finishItem
+                    }
                 }
             }
         }
@@ -32,10 +56,19 @@ struct TotalsBar: View {
         .accessibilityLabel(spoken)
     }
 
-    @ViewBuilder private var items: some View {
-        item("workout.summary.planned") { Text(text.short(planned, in: unit)) }
-        item("workout.summary.actual") { Text(text.short(actual, in: unit)) }
+    private var plannedItem: some View {
+        item("workout.summary.planned") { Text(text.short(planned, in: plannedUnit)) }
+    }
+
+    private var actualItem: some View {
+        item("workout.summary.actual") { Text(text.short(actual, in: poolUnit)) }
+    }
+
+    private var differenceItem: some View {
         item("workout.summary.difference") { difference }
+    }
+
+    private var finishItem: some View {
         item("workout.summary.finish") {
             Label(
                 WallText.name(finishWall),
@@ -46,7 +79,7 @@ struct TotalsBar: View {
     }
 
     @ViewBuilder private var difference: some View {
-        let amount = text.short(delta, in: unit, signed: true)
+        let amount = text.short(delta, in: plannedUnit, signed: true)
         if delta == .zero {
             HStack(spacing: Space.rhythm / 2) {
                 Text(amount)
@@ -62,15 +95,14 @@ struct TotalsBar: View {
             Text(title).oddFont(.caption).foregroundStyle(Palette.textSecondary)
             value().oddFont(.bodyStrong).foregroundStyle(Palette.text).lineLimit(1)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var spoken: String {
-        let plannedText = text.spoken(planned, in: unit)
-        let actualText = text.spoken(actual, in: unit)
+        let plannedText = text.spoken(planned, in: plannedUnit)
+        let actualText = text.spoken(actual, in: poolUnit)
         let wall = WallText.spoken(finishWall)
         let lengths = String(localized: "unit.length \(totalLengths)")
-        let difference = SetText.spokenDifference(delta, unit: unit, text: text)
+        let difference = SetText.spokenDifference(delta, unit: plannedUnit, text: text)
         return String(localized: "spoken.summary \(plannedText) \(actualText) \(difference) \(lengths) \(wall)")
     }
 }

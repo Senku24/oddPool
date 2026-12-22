@@ -18,7 +18,8 @@ struct SummaryView: View {
                 header
                 TotalsBar(
                     planned: plan.plannedDistance, actual: plan.actualDistance, delta: plan.delta,
-                    totalLengths: plan.totalLengths, finishWall: plan.finishWall, unit: plan.totalsUnit, text: text)
+                    totalLengths: plan.totalLengths, finishWall: plan.finishWall,
+                    plannedUnit: plan.plannedUnit, poolUnit: plan.pool.unit, text: text)
                 changes
                 if dynamicTypeSize.isAccessibilitySize { actions }
             }
@@ -95,7 +96,7 @@ struct SummaryView: View {
 
     @ViewBuilder private var primary: some View {
         if session.isOverview {
-            Button("saved.openDeck") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle(kind: .go))
+            Button("action.swim") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle(kind: .go))
         } else {
             Button("action.done", action: app.deck.close).buttonStyle(ComicButtonStyle())
         }

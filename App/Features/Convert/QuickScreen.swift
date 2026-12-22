@@ -29,10 +29,10 @@ struct QuickScreen: View {
                         }
                     }
                 }
-                OpenDeckRow(app: app, text: text)
                 ReturnToggleRow(app: app)
+                AddSetButton(app: app, sheet: $sheet)
                 // Below this size the actions stay on screen, in ConvertScreen.
-                if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }
+                if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text) }
             }
             .padding(.horizontal, Space.margin)
             .padding(.bottom, Space.margin)

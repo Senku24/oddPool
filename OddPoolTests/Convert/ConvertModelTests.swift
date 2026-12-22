@@ -112,15 +112,20 @@ struct ConvertModelTests {
         let summary = try #require(model.summary)
         let copy = { (index: Int) in
             WorkoutRowCopy(
-                row: model.rows[index], position: index + 1, result: summary.rows[index], text: ConvertFixtures.english)
+                row: model.rows[index], position: index + 1, result: summary.rows[index], pool: model.pool,
+                text: ConvertFixtures.english)
         }
-        #expect(copy(0).detail == "Unchanged · no rest" && copy(0).lengths == "10 lengths")
+        #expect(
+            copy(0).detail == "Unchanged · no rest" && copy(0).figure.figure == "10\u{00A0}lengths"
+                && copy(0).distance == "200\u{00A0}m")
         #expect(copy(1).detail == "Was 8 × 50\u{00A0}m · 15 s rest" && copy(1).badges == ["+30 s rest"])
-        #expect(copy(3).lengths == "1 length each" && copy(3).finishWall == .far)
+        #expect(
+            copy(3).figure.figure == "5 × 1\u{00A0}length" && copy(3).distance == "20\u{00A0}m each"
+                && copy(3).finishWall == .far)
         model.setStrategy(.keepReps)
         let keep = try #require(model.summary)
         let free = WorkoutRowCopy(
-            row: model.rows[1], position: 2, result: keep.rows[1], text: ConvertFixtures.english)
+            row: model.rows[1], position: 2, result: keep.rows[1], pool: model.pool, text: ConvertFixtures.english)
         #expect(free.badges == ["\u{2212}80\u{00A0}m", "Review: over 10%"])
     }
 
@@ -134,7 +139,8 @@ struct ConvertModelTests {
         model.update(WorkoutRow(id: row.id, label: row.label, set: set))
         let result = try #require(model.summary?.rows[1])
         #expect(result.converted.reps == 8)
-        let copy = WorkoutRowCopy(row: model.rows[1], position: 2, result: result, text: ConvertFixtures.english)
+        let copy = WorkoutRowCopy(
+            row: model.rows[1], position: 2, result: result, pool: model.pool, text: ConvertFixtures.english)
         #expect(copy.overrideBadge == "Set to Keep reps")
     }
 }

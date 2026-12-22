@@ -50,12 +50,13 @@ struct AppLinkTests {
         #expect(app.deck.session == nil && host.events.isEmpty)
     }
 
-    @Test("Open deck from the overview starts the workout")
+    @Test("Swim from the overview opens the first set, ready to start")
     func overviewToDeck() async throws {
         let app = try await model()
         await app.open(try url(.summary(plan.id)))
         await app.open(try url(.deck(plan.id)))
         #expect(app.deck.session?.isOverview == false && app.deck.session?.index == 0)
+        #expect(app.deck.session?.isStarted == false)
     }
 
     @Test("The Lock Screen's done card opens the finished summary, with no second haptic")
@@ -69,6 +70,7 @@ struct AppLinkTests {
     func keepsPlace() async throws {
         let app = try await model()
         app.deck.open(plan)
+        app.deck.start()
         app.deck.next()
         for link in [WorkoutLink.deck(plan.id), .summary(plan.id)] {
             await app.open(try url(link))

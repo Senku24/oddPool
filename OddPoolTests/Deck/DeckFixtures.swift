@@ -13,4 +13,15 @@ enum DeckFixtures {
             title: "Sample workout", pool: ConvertFixtures.pool(metres), rows: SampleWorkout.demoRows(),
             strategy: strategy, returnAfterEachRep: false, now: now)
     }
+
+    /// 8 × 100 m swum in a 25 yd pool: 8 × 4 lengths, 100 yd each.
+    static func yardPoolPlan() throws -> SavedPlan {
+        try SavedPlan(
+            title: "Coach", pool: ConvertFixtures.yardPool(),
+            rows: [
+                WorkoutRow(label: "Free", set: ConvertFixtures.set(reps: 8, metres: 100)),
+                WorkoutRow(label: "Easy", set: ConvertFixtures.set(reps: 2, metres: 100)),
+            ],
+            strategy: .keepReps, returnAfterEachRep: false, now: now)
+    }
 }

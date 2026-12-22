@@ -17,6 +17,18 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(ScreenTour(app: TestStorage().launch(arguments: TestStorage.largestText)))
     }
 
+    /// In the workout list, Share once shrank to its icon at the largest text size.
+    @MainActor
+    func testShareKeepsItsWordInAWorkoutAtTheLargestText() throws {
+        let app = TestStorage().launch(arguments: TestStorage.largestText)
+        app.buttons["Workout"].firstMatch.tap()
+        app.reveal(app.buttons["Try the sample"])
+        app.buttons["Try the sample"].tap()
+        let share = app.buttons["Share"]
+        app.reveal(share)
+        XCTAssertGreaterThan(share.frame.width, share.frame.height * 2, "Room for the word beside the icon")
+    }
+
     @MainActor
     private func audit(_ tour: ScreenTour) throws {
         // One bad screen should not hide the next.

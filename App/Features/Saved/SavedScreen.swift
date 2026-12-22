@@ -70,7 +70,7 @@ struct SavedScreen: View {
                 .buttonStyle(PanelButtonStyle(isSelected: true))
                 .overlay(alignment: .topTrailing) { moreButton(for: pinned, color: Palette.onFill) }
                 .accessibilityElement(children: .contain)
-            Button("saved.openDeck") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
+            Button("action.swim") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
         }
         if !app.library.recentPlans.isEmpty {
             heading("saved.recent")
@@ -131,7 +131,7 @@ struct SavedScreen: View {
     }
 
     @ViewBuilder private func actions(for plan: SavedPlan) -> some View {
-        item("saved.openDeck", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
+        item("action.swim", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
         Divider()
         item("saved.menu.rename", "pencil") {
             newTitle = plan.title

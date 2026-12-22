@@ -6,8 +6,10 @@ struct PlanSet: Hashable, Sendable {
     /// 1-based place in the workout.
     let position: Int
     let label: String?
-    /// The row as written; its unit is used for display.
+    /// The row as written. What was planned, and how far the set is from it, show in its unit.
     let source: SourceSet
+    /// The pool's unit. What is swum shows in it.
+    let poolUnit: LengthUnit
     let reps: Int
     let lengthsPerRep: Int
     let distancePerRep: Distance
@@ -33,8 +35,8 @@ extension SavedPlan {
         return zip(sourceRows, confirmedResults).enumerated().map { index, pair in
             let (row, result) = pair
             let set = PlanSet(
-                position: index + 1, label: row.label, source: row.set, reps: result.reps,
-                lengthsPerRep: result.lengthsPerRep,
+                position: index + 1, label: row.label, source: row.set, poolUnit: pool.unit,
+                reps: result.reps, lengthsPerRep: result.lengthsPerRep,
                 // Checked when the plan was converted or decoded.
                 distancePerRep: Distance(ticks: pool.length.ticks &* Int64(result.lengthsPerRep)),
                 actual: result.actual, startWall: wall, finishWall: result.finishWall, lengthsBefore: lengths)
@@ -50,6 +52,6 @@ extension SavedPlan {
     /// Actual minus planned.
     var delta: Distance { Distance(ticks: actualDistance.ticks &- plannedDistance.ticks) }
 
-    /// The unit totals are shown in: the one all rows share, else the pool's.
-    var totalsUnit: LengthUnit { sourceRows.sharedUnit ?? pool.unit }
+    /// The unit the planned total is shown in: the one all rows share, else the pool's.
+    var plannedUnit: LengthUnit { sourceRows.sharedUnit ?? pool.unit }
 }

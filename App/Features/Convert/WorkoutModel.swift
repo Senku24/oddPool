@@ -47,8 +47,15 @@ final class WorkoutModel {
     /// A workout holds up to 50 sets (plan.md §7.2).
     var isFull: Bool { rows.count >= InputLimits.rows.upperBound }
 
-    /// The rows' unit when they share one, else the pool's; used for totals.
-    var totalsUnit: LengthUnit { rows.sharedUnit ?? pool.unit }
+    /// The rows' unit when they share one, else the pool's; used for the planned total.
+    var plannedUnit: LengthUnit { rows.sharedUnit ?? pool.unit }
+
+    /// The wall a set begins at. `nil` asks for a new set at the end.
+    func startWall(of id: WorkoutRow.ID?) -> Wall {
+        guard let summary else { return .start }
+        guard let index = rows.firstIndex(where: { $0.id == id }) else { return summary.finishWall }
+        return summary.rows[index].startWall
+    }
 
     func markSaved(as planId: UUID) { savedPlanId = planId }
 

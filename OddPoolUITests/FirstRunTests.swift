@@ -16,13 +16,13 @@ final class FirstRunTests: XCTestCase {
     func testSampleHintShowsOnceAndStaysDismissed() throws {
         let storage = TestStorage()
         let app = storage.launch()
-        XCTAssertTrue(app.buttons["Save plan"].waitForExistence(timeout: 10))
-        XCTAssertFalse(app.buttons["Save plan"].isEnabled)
+        XCTAssertTrue(app.buttons["Swim"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["Swim"].isEnabled || app.buttons["Share"].isEnabled)
         XCTAssertEqual(app.alerts.count + app.sheets.count, 0)
         XCTAssertFalse(text("That was the sample", in: app).exists)
 
         app.pickKeepReps()
-        XCTAssertTrue(app.buttons["Save plan"].isEnabled)
+        XCTAssertTrue(app.buttons["Swim"].isEnabled && app.buttons["Share"].isEnabled)
         XCTAssertTrue(text("That was the sample", in: app).waitForExistence(timeout: 3))
         let dismiss = app.buttons["Dismiss hint"]
         XCTAssertEqual(app.buttons.matching(identifier: "Dismiss hint").count, 1, "One hint at a time")
@@ -35,8 +35,8 @@ final class FirstRunTests: XCTestCase {
         XCUIDevice.shared.press(.home)
         app.terminate()
         let later = storage.launch()
-        XCTAssertTrue(later.buttons["Save plan"].waitForExistence(timeout: 10))
-        XCTAssertTrue(later.buttons["Save plan"].isEnabled)
+        XCTAssertTrue(later.buttons["Swim"].waitForExistence(timeout: 10))
+        XCTAssertTrue(later.buttons["Swim"].isEnabled)
         XCTAssertFalse(text("That was the sample", in: later).exists)
     }
 
@@ -44,22 +44,35 @@ final class FirstRunTests: XCTestCase {
     func testFirstPinShowsTheWidgetSteps() throws {
         let app = TestStorage().launch()
         app.pickKeepReps()
-        app.buttons["Save plan"].tap()
-        let pin = app.buttons["Pin plan"]
-        XCTAssertTrue(pin.waitForExistence(timeout: 5))
-        pin.tap()
-        XCTAssertTrue(app.staticTexts["Pinned to widgets"].waitForExistence(timeout: 5))
-        XCTAssertTrue(text("3, Choose OddPool", in: app).exists || app.staticTexts["Choose OddPool."].exists)
-        app.buttons["Done"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Pinned to widgets"].waitForNonExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Pinned"].exists)
-
+        app.savePlan()
         app.tabBars.buttons["Saved"].tap()
         let hint = text("Tap … on a workout", in: app)
         XCTAssertTrue(hint.waitForExistence(timeout: 5))
-        app.tabBars.buttons["Convert"].tap()
-        app.tabBars.buttons["Saved"].tap()
-        XCTAssertTrue(app.buttons["Open deck"].firstMatch.waitForExistence(timeout: 5))
-        XCTAssertFalse(hint.exists)
+        app.pinPlan("Sample workout")
+        XCTAssertTrue(text("3, Choose OddPool", in: app).exists || app.staticTexts["Choose OddPool."].exists)
+        app.buttons["Done"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Pinned to widgets"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.button(startingWith: "Sample workout, Pinned").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Swim"].firstMatch.exists)
+        XCTAssertFalse(hint.exists, "Using the menu shows the swimmer found it")
+    }
+
+    /// "…" on Convert starts over without losing the old workout by accident.
+    @MainActor
+    func testNewWorkoutCanBeUndone() throws {
+        let app = TestStorage().launch()
+        app.buttons["Workout"].firstMatch.tap()
+        let sample = app.buttons["Try the sample"]
+        XCTAssertTrue(sample.waitForExistence(timeout: 10))
+        sample.tap()
+        let warmUp = app.button(startingWith: "Warm-up")
+        XCTAssertTrue(warmUp.waitForExistence(timeout: 5))
+
+        app.buttons["More actions"].tap()
+        app.buttons["New workout"].tap()
+        XCTAssertTrue(app.staticTexts["No sets yet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Pool, 20 metres"].exists)
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(warmUp.waitForExistence(timeout: 5))
     }
 }

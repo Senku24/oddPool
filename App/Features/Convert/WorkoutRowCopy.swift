@@ -7,8 +7,8 @@ struct WorkoutRowCopy: Equatable {
     let title: String
     /// "Was 8 × 50 m · 15 s rest" or "Unchanged · no rest".
     let detail: String
-    /// "2 lengths each", or "10 lengths" for one rep.
-    let lengths: String
+    /// "40 m each", or "200 m" for one rep.
+    let distance: String
     /// Numbers for the figure.
     let figure: StrategyCopy
     let finishWall: Wall
@@ -18,36 +18,34 @@ struct WorkoutRowCopy: Equatable {
     let overrideBadge: String?
     let spokenSummary: String
 
-    init(row: WorkoutRow, position: Int, result: ConvertedRow, text: DistanceText) {
+    init(row: WorkoutRow, position: Int, result: ConvertedRow, pool: Pool, text: DistanceText) {
         let converted = result.converted
         let source = row.set
         title = SetText.name(row.label, position: position)
-        figure = StrategyCopy(converted: converted, text: text)
+        figure = StrategyCopy(converted: converted, pool: pool, startingAt: result.startWall, text: text)
         // The rest as planned, so one planned rep has none.
         let seconds = SetText.restBetween(reps: source.reps, seconds: source.restSeconds)
         let rest = seconds == 0 ? String(localized: "workout.row.noRest") : SetText.rest(seconds: seconds)
-        let changed = figure.repsChanged || figure.repDistanceChanged
+        let changed = figure.repsChanged || figure.lengthsChanged
         detail =
             changed
             ? String(localized: "workout.row.was \(PlanTitle.figure(source, text: text)) \(rest)")
             : String(localized: "workout.row.unchanged \(rest)")
-        let count = String(localized: "unit.length \(converted.lengthsPerRep)")
-        lengths = converted.reps == 1 ? count : String(localized: "strategy.lengthsEach \(count)")
+        distance = figure.distanceEach
         finishWall = result.finishWall
         badges = Self.badges(converted, text: text)
         overrideBadge = source.strategyOverride.map {
             String(localized: "workout.override.badge \(StrategyCopy.title(for: $0))")
         }
-        let planned = Self.spokenFigure(
-            reps: source.reps, distance: source.distancePerRep, unit: source.unit, text: text)
-        let now = Self.spokenFigure(
-            reps: converted.reps, distance: converted.distancePerRep, unit: source.unit, text: text)
+        let planned = String(
+            localized: "spoken.times \(source.reps) \(text.spoken(source.distancePerRep, in: source.unit))")
+        let now = StrategyCopy.spokenSwim(converted, pool: pool, text: text)
         let swim =
             changed
             ? String(localized: "spoken.row.changed \(planned) \(now)") : String(localized: "spoken.row.same \(now)")
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(result.finishWall))")
         spokenSummary =
-            ([title, swim, SetText.spokenRest(seconds: seconds), lengths, ends]
+            ([title, swim, SetText.spokenRest(seconds: seconds), ends]
             + Self.badges(converted, text: text, isSpoken: true) + [overrideBadge].compactMap { $0 })
             .joined(separator: ", ")
     }
@@ -75,9 +73,5 @@ struct WorkoutRowCopy: Equatable {
             }
         }
         return badges
-    }
-
-    private static func spokenFigure(reps: Int, distance: Distance, unit: LengthUnit, text: DistanceText) -> String {
-        String(localized: "spoken.times \(reps) \(text.spoken(distance, in: unit))")
     }
 }

@@ -76,4 +76,14 @@ struct ShareCardTests {
             strategy: .keepReps, returnAfterEachRep: false, now: DeckFixtures.now)
         #expect(ShareCard(plan: plan, text: ConvertFixtures.english).pages[0].rows[0].rest == "—")
     }
+
+    @Test("In a yard pool, the picture says yards to swim and metres as planned")
+    func poolUnit() throws {
+        let card = ShareCard(plan: try DeckFixtures.yardPoolPlan(), text: text)
+        #expect(card.distance == "1,000\u{00A0}yd")
+        let page = try #require(card.pages.first)
+        #expect(page.rows[0].distance == "800\u{00A0}yd" && page.rows[0].each == "100\u{00A0}yd each")
+        #expect(page.rows[0].was == "was 8 × 100\u{00A0}m")
+        #expect(page.totals?.planned == "Planned 1,000\u{00A0}m · 2 sets changed")
+    }
 }

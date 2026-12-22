@@ -16,9 +16,10 @@
 | SVGPathParserTests.swift | Path commands and errors |
 | NumberScaleTests.swift | Steps and limits of the number rulers, and what a drag picks |
 | MotionPolicyTests.swift | Reduce Motion fallbacks |
+| TotalsBarTests.swift | The difference badge is never cut off |
 
 ## Rules for this folder
-- Logic only; looks are checked in the Simulator against design/screens.
+- Logic, and clipping that can be measured; other looks are checked in the Simulator against design/screens.
 
 ## Depends on / used by
 - Depends on: App/DesignSystem

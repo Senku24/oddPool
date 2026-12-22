@@ -112,6 +112,34 @@ struct AppModelTests {
         #expect(app.toast?.message == "Your earlier draft is back.")
     }
 
+    @Test("New workout empties the sets, keeps the pool, the strategy, Return and Quick, and can be undone")
+    func newWorkout() async throws {
+        let app = try await model()
+        app.loadDemo()
+        app.convert.update(pool: try ConvertFixtures.pool(25))
+        app.convert.setReturnAfterEachRep(true)
+        app.savePlan(text: text)
+        let before = app.convert.draft
+        app.newWorkout()
+        let workout = app.convert.workout
+        #expect(app.convert.mode == .workout && workout.rows.isEmpty && !workout.isSample && workout.title == nil)
+        #expect(workout.pool == before.pool && workout.returnAfterEachRep && workout.strategy == .matchDistance)
+        #expect(app.convert.draft.quick == before.quick && app.currentPlan == nil)
+        #expect(app.library.plans.count == 1, "The saved plan stays")
+        #expect(app.toast?.message == "New workout started. Your earlier draft was replaced.")
+        app.undo()
+        #expect(app.convert.draft == before)
+    }
+
+    @Test("New workout from Quick opens an empty workout, with nothing to undo when there were no sets")
+    func newWorkoutFromQuick() async throws {
+        let app = try await model()
+        app.convert.updateQuick(set: try ConvertFixtures.set(reps: 6, metres: 50), label: "Free")
+        app.newWorkout()
+        #expect(app.convert.mode == .workout && app.convert.workout.rows.isEmpty && app.toast == nil)
+        #expect(app.convert.quick.set.reps == 6)
+    }
+
     @Test("A failed write keeps the plan in memory and Try again stores it")
     func writeFailure() async throws {
         let app = try await model()
@@ -191,6 +219,7 @@ struct AppModelTests {
         app.loadDemo()
         let workout = try #require(app.workoutToSwim(text: text))
         app.deck.open(workout)
+        app.deck.start()
         app.deck.next()
         app.deck.close()
         await app.writeDraft()
@@ -210,6 +239,7 @@ struct AppModelTests {
         app.savePlan(text: text)
         let plan = app.library.plans[0]
         app.deck.open(plan)
+        app.deck.start()
         app.deck.next()
         app.deck.close()
         app.deletePlan(plan.id)
@@ -253,6 +283,7 @@ struct AppModelTests {
         app.loadDemo()
         app.draftChanged()
         app.deck.open(try #require(app.workoutToSwim(text: text)))
+        app.deck.start()
         app.deck.next()
         app.deck.next()
         app.deck.close()

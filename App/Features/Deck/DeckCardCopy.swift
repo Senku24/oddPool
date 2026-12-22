@@ -84,7 +84,7 @@ struct DeckCardCopy: Equatable {
     }
 
     private static func facts(for set: PlanSet, text: DistanceText) -> [Fact] {
-        let distance = text.short(set.distancePerRep, in: set.source.unit)
+        let distance = text.short(set.distancePerRep, in: set.poolUnit)
         let rest = set.restSeconds
         return [
             Fact(
@@ -121,16 +121,15 @@ struct DeckCardCopy: Equatable {
     /// "Set 4 of 5, Sprint, changed from 4 times 25 metres. 5 reps of 1 length, 20 metres each,
     /// 30 seconds rest. Reps alternate walls, ends at the far wall." (strings.md §13)
     private static func spoken(_ set: PlanSet, count: String, detail: String?, text: DistanceText) -> String {
-        let unit = set.source.unit
         var heading = [count]
         if let label = set.label { heading.append(label) }
         if set.isChanged {
-            let planned = text.spoken(set.source.distancePerRep, in: unit)
+            let planned = text.spoken(set.source.distancePerRep, in: set.source.unit)
             let from = String(localized: "spoken.times \(set.source.reps) \(planned)")
             heading.append(String(localized: "spoken.deck.changedFrom \(from)"))
         }
         let lengths = String(localized: "unit.length \(set.lengthsPerRep)")
-        let distance = text.spoken(set.distancePerRep, in: unit)
+        let distance = text.spoken(set.distancePerRep, in: set.poolUnit)
         let swim =
             set.reps == 1
             ? "\(lengths), \(distance)" : String(localized: "spoken.deck.reps \(set.reps) \(lengths) \(distance)")

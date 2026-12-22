@@ -13,15 +13,18 @@ struct DeckSession: Equatable, Identifiable, Sendable {
     private(set) var isMovingForward = true
 
     var id: SavedPlan.ID { plan.id }
-    /// On a set: neither finished nor only looked at.
-    var isSwimming: Bool { !isDone && !isOverview }
+    /// True from "Start workout". Until then the first set is only shown.
+    private(set) var isStarted: Bool
+    /// Started and on a set: neither finished nor only looked at.
+    var isSwimming: Bool { isStarted && !isDone && !isOverview }
     var current: PlanSet? { sets.indices.contains(index) && !isOverview ? sets[index] : nil }
     var previous: PlanSet? { index > 0 ? sets[index - 1] : nil }
     var next: PlanSet? { index + 1 < sets.count ? sets[index + 1] : nil }
     var isLast: Bool { index == sets.count - 1 }
 
-    init(plan: SavedPlan, index: Int = 0, isOverview: Bool = false) {
+    init(plan: SavedPlan, index: Int = 0, isStarted: Bool = false, isOverview: Bool = false) {
         self.plan = plan
+        self.isStarted = isStarted
         self.isOverview = isOverview
         sets = plan.sets
         self.index = min(max(index, 0), max(sets.count - 1, 0))
@@ -39,5 +42,8 @@ struct DeckSession: Equatable, Identifiable, Sendable {
         if isDone { isDone = false } else { index = max(index - 1, 0) }
     }
 
-    mutating func finish() { isDone = true }
+    mutating func start() { isStarted = true }
+
+    /// Finished, so its last set can be gone back to.
+    mutating func finish() { (isStarted, isDone) = (true, true) }
 }
