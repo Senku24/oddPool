@@ -1,6 +1,6 @@
 # App Store Connect: what to enter (P10-01, P10-04, P10-05, P10-06)
 
-**Date:** 2026-12-24. **Status:** build 1.0.0 (1) uploaded. The owner has filled in App Information, App Privacy, Pricing and App Compliance. Not submitted for review.
+**Date:** 2026-12-24. **Status:** build 1.0.0 (1) uploaded. Every page is filled in, and the 1.0.0 page was read back after saving. Not submitted for review.
 
 The store text is in `store-metadata.md`. This page has everything else, in the order App Store Connect needs it. Apple's pages were read on 2026-12-22.
 
@@ -9,12 +9,12 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | # | Step | Who | Ready |
 | - | ---- | --- | ----- |
 | 1 | Create the app record: iOS, name "OddPool: Swim Converter", primary language English (U.K.), bundle ID `in.paulnixon.oddpool`, SKU `oddpool`. **This is what tells us if the name is free** | Owner | Done 2026-12-24 |
-| 2 | Finish the hands-on checks on the iPhone (list below) | Owner | Yes |
+| 2 | Finish the hands-on checks on the iPhone (list below) | Owner | Done 2026-12-24, the owner reports all fine |
 | 3 | Say yes to the TestFlight upload | Owner | Done 2026-12-24 |
 | 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Uploaded 2026-12-24. Xcode's own privacy report not made; the table below was checked instead |
 | 5 | Run the five-swimmer test (`swimmer-test.md`) with TestFlight | Owner | Yes |
-| 6 | Enter the store text, screenshots and the answers on this page. Pictures 1 to 4 were taken again on 2026-12-23 | Owner, or agent if asked | Yes, except picture 5, which waits for the widget check on a real iPhone |
-| 7 | Enter the review contact, with a phone number | Owner | Phone number needed |
+| 6 | Enter the store text, screenshots and the answers on this page. Pictures 1 to 4 were taken again on 2026-12-23 | Owner, or agent if asked | Done 2026-12-24, with all ten pictures |
+| 7 | Enter the review contact, with a phone number | Owner | Done 2026-12-24 |
 | 8 | Price: free. Availability: all countries, or your choice | Owner | Done 2026-12-24 |
 | 9 | Submit for review | Owner says so | Waiting |
 | 10 | On sale: put the App Store link on the website (`website-launch.md`) | Agent | Waiting |
@@ -58,7 +58,7 @@ Xcode's own privacy report can only be made from its window (Organizer, right-cl
 
 ## EU trader status
 
-Apple [asks](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/) whether you are a trader before you submit a new app. **The owner must decide this one.** It is a legal question about you, not about the app. A trader's address, phone and email are shown on the EU product page. If you are not a trader, choose "This is not a trader account" and no contact details are needed. A free app with no ads or sales points towards not a trader, but that is a reading, not legal advice.
+Apple [asks](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements/) whether you are a trader before you submit a new app. **Decided by the owner on 2026-12-24: trader.** The owner had to decide this one. It is a legal question about you, not about the app. A trader's address, phone and email are shown on the EU product page. If you are not a trader, choose "This is not a trader account" and no contact details are needed. A free app with no ads or sales points towards not a trader, but that is a reading, not legal advice.
 
 ## Age rating
 
