@@ -1,6 +1,6 @@
 # design/export — context
 
-**Purpose:** Share PNG card: opaque, high-contrast, pool size, ordered rows, reps × lengths, distances, rest, totals, change flags, small OddPool signature; paginated at row boundaries.
+**Purpose:** Share PNG card: opaque, high-contrast, pool size, ordered rows, reps × lengths, distances, rest, totals, change flags, small OddPool signature with the web address; paginated at row boundaries.
 **Status:** in progress (round 4)
 **Owner phase:** P1-08 (see plan.md)
 

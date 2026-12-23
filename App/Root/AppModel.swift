@@ -22,6 +22,7 @@ final class AppModel {
     let widget: WidgetModel
     let hints: HintCoordinator
     let preferences: PreferencesModel
+    let rating: RatingPrompt
     private(set) var library = Library()
     /// Set while a library file on this phone cannot be opened.
     private(set) var unopenedLibraryFile: URL?
@@ -73,7 +74,7 @@ final class AppModel {
 
     init(
         draft: ConvertDraft, store: any PlanStoring, haptics: any Haptics, deck: DeckModel, widget: WidgetModel,
-        hints: HintCoordinator, preferences: PreferencesModel,
+        hints: HintCoordinator, preferences: PreferencesModel, rating: RatingPrompt,
         now: @escaping () -> Date = { Date() }
     ) {
         convert = ConvertModel(draft: draft)
@@ -81,6 +82,7 @@ final class AppModel {
         self.widget = widget
         self.hints = hints
         self.preferences = preferences
+        self.rating = rating
         self.store = store
         self.haptics = haptics
         self.now = now
@@ -181,6 +183,7 @@ final class AppModel {
         selectedTab = .convert
         hints.erase()
         preferences.erase()
+        rating.erase()
         isWalkthroughDue = true
         widget.show(nil)
         await widget.finishWriting()

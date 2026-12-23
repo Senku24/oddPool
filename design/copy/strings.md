@@ -289,7 +289,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 
 | Key | Text |
 | --- | ---- |
-| `privacy.apple.body` | Apple can show us download totals and crash reports from people who share them with developers. You can turn off crash report sharing in your iPhone settings. |
+| `privacy.apple.body` | Apple can show us download totals, App Store ratings and reviews, and crash reports from people who share them with developers. You can turn off crash report sharing in your iPhone settings. |
 | `privacy.apple.title` | What Apple can show us |
 | `privacy.collect.body` | OddPool has no accounts, ads, tracking or analytics. It makes no network requests, asks for no permissions and shares your data with no one. |
 | `privacy.collect.title` | OddPool collects no data |
@@ -301,7 +301,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `privacy.full.hint` | Opens the website |
 | `privacy.others.body` | After you start a workout, the current set can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its sets. None of these show pool names. |
 | `privacy.others.title` | What other people can see |
-| `privacy.phone.body` | Your workouts, pools, pool names and settings are stored on this phone. If you back it up, the backup may include them. Apple or your computer holds that backup, not us. |
+| `privacy.phone.body` | Your workouts, pools, pool names and settings are stored on this phone. So is the day you first finished a workout, which decides when OddPool may ask for a rating. If you back up this phone, the backup may include all of it. Apple or your computer holds that backup, not us. |
 | `privacy.phone.title` | What stays on your iPhone |
 
 ### rest

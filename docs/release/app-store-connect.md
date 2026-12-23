@@ -19,6 +19,22 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | 9 | Submit for review | Owner | Done 2026-12-24, Waiting for Review. Release is manual |
 | 10 | On sale: put the App Store link on the website (`website-launch.md`) | Agent | Waiting |
 
+## Next version: 1.0.1
+
+Written on 2026-12-24 (ADR 0012). Not built in Xcode yet, not uploaded. 1.0.0 must be on sale before App Store Connect accepts a new version.
+
+1. Run `scripts/test-app.sh`, then the app in Xcode.
+2. Share a workout with 5 sets and one with 14. The web address must fit on every page.
+3. Finish a workout. No rating window may show. Move the date one day on and finish another: it shows about two seconds after the stamp. Finish a third: it does not show again. Builds from Xcode always show it when the app asks.
+4. Finish, then tap Share, Done or Back to last set at once: no window.
+5. Publish the new privacy page before the upload.
+
+What's New, for review by the owner:
+
+> The picture you share now shows where to find OddPool. After you finish workouts on different days, OddPool may ask you for a rating, at most once per version.
+
+If Apple rejects 1.0.0, build its fix from commit `422a78b`, or drop 1.0.0 and submit this one.
+
 ## Fields
 
 | Field | Value |

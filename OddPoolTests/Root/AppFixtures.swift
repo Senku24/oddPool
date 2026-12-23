@@ -16,6 +16,7 @@ enum AppFixtures {
         let app = AppModel(
             draft: try .sample(), store: store, haptics: haptics, deck: deck, widget: WidgetModel(writer: widget),
             hints: HintCoordinator(defaults: defaults), preferences: preferences,
+            rating: RatingPrompt(defaults: defaults, version: "1.0.1"),
             now: { Date(timeIntervalSince1970: 1_700_000_000) })
         await app.load()
         await app.finishWriting()

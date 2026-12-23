@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 /// Deck, full screen: one set at a time, then the summary (app.md §04, design.md §8).
@@ -8,13 +9,22 @@ struct DeckScreen: View {
 
     @State private var isConfirmingEnd = false
     @State private var shareRequest: SavedPlan?
+    @State private var hasShared = false
     @Environment(\.locale) private var locale
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.scenePhase) private var scenePhase
+
+    /// Time to read the summary first.
+    private static let ratingDelay = Duration.seconds(2)
 
     var body: some View {
         NavigationStack {
             Group {
                 if session.isDone || session.isOverview {
-                    SummaryView(app: app, session: session, text: text) { shareRequest = session.plan }
+                    SummaryView(app: app, session: session, text: text) {
+                        hasShared = true
+                        shareRequest = session.plan
+                    }
                 } else if let copy = DeckCardCopy(session: session, text: text) {
                     DeckCardView(app: app, session: session, copy: copy)
                 }
@@ -49,6 +59,21 @@ struct DeckScreen: View {
             Text(resumeMessage)
         }
         .shareFlow(request: $shareRequest)
+        // Leaving the summary in any way cancels it.
+        .task(id: isRatingMoment) { await askForRating() }
+    }
+
+    /// A finished workout's summary, with nothing else going on.
+    private var isRatingMoment: Bool {
+        session.isDone && !app.deck.isStampShown && !hasShared && !app.writeFailed && scenePhase == .active
+    }
+
+    private func askForRating() async {
+        guard isRatingMoment, app.rating.isDue else { return }
+        try? await Task.sleep(for: Self.ratingDelay)
+        guard !Task.isCancelled else { return }
+        app.rating.asked()
+        requestReview()
     }
 
     private var text: DistanceText { DistanceText(locale: locale) }

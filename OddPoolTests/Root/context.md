@@ -11,6 +11,7 @@
 | `HintFixtures.swift` | Hint storage of its own for a test |
 | `AppLinkTests.swift` | What each link opens, and links that lead nowhere |
 | `AppModelTests.swift` | Runs the app model against `FakeStore` with a fixed clock |
+| `RatingPromptTests.swift` | When a rating may be asked for: a later day, once per version, and erased |
 
 ## Rules for this folder
 - Inject the store, haptics and clock; never touch real files.

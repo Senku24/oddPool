@@ -21,6 +21,7 @@
 | 0009-first-screen-and-plain-words.md | Your sets, your pool, what to keep; "Start workout" starts at once; walkthrough, direct share, no sample; "set" and "part" (deviation D9). "Part" is replaced by 0010 |
 | 0010-workout-made-of-sets.md | A line of a workout is a set; "Add workouts", "No workouts yet"; figures for a changed count (deviation D10) |
 | 0011-website-visit-counter.md | Vercel Web Analytics on the website only, never in the app |
+| 0012-web-address-on-the-picture-and-rating-prompt.md | The web address on the shared picture; when Apple's rating window may be asked for (deviation D11) |
 
 ## Rules for this folder
 - File name: NNNN-kebab-title.md, never renumber.

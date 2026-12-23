@@ -109,7 +109,7 @@ Apple's review time is not known, so the first steps follow events and not dates
 
 | When | Do |
 | ---- | -- |
-| Now | Start the swimmer test. Optional: send the App Launch nomination. Decide on the two app fixes. Read the rules of r/Swimming and r/triathlon |
+| Now | Start the swimmer test. Optional: send the App Launch nomination. Check 1.0.1 in Xcode. Read the rules of r/Swimming and r/triathlon |
 | **Approval day** | Tap release in App Store Connect (release is manual). When the store page opens, set `APP_STORE_URL`, build the site with `--release` and publish it. Then Search Console and Bing |
 | The same week | Give the link to testers and swimming friends, and ask for honest ratings in one country. No public posts yet |
 | By mid-January | 1.0.1: fixes from the test, the web address on the shared picture, the rating prompt |
@@ -192,11 +192,10 @@ Look weekly for the first month, then monthly. There is no baseline, so no downl
 
 ## Owner decides
 
-1. The two app fixes in 1.0.1: web address on the shared picture, and the rating prompt? I would do both.
-2. Web converter: yes only after the February numbers.
-3. One visible "lap" sentence on the website?
+1. Web converter: yes only after the February numbers.
+2. One visible "lap" sentence on the website?
 
-Decided 2026-12-24: release on approval.
+Decided 2026-12-24: release on approval. Both app fixes go in 1.0.1; the code is written (ADR 0012, P10-16), and the steps are in `app-store-connect.md`.
 
 ## Not verified
 

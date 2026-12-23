@@ -10,6 +10,7 @@ from parts import toggle_row, widget_small, wall_arrow
 import workout
 
 CARD_W = 360
+ADDRESS = "oddpool.paulnixon.in"  # App/Root/Website.swift
 SAMPLE = dict(title="Sample workout", pool="20 m pool", total="1,200 m", lengths="60", wall="Start",
               foot="Planned 1,200 m · 2 sets changed", rows=[
                   dict(label="Warm-up", swim="1 × 10", ends="Start", dist="200 m", each="", rest="—"),
@@ -90,8 +91,11 @@ def share_card(w, page=1, pages=1, height=None):
         g += text(20, fy + 26, f"Continues on page {page + 1}", 13, 700, INK)
     g += rect(20, H - 44, W - 40, 1, 0, fill=INK, extra='opacity="0.2"')
     g += text(20, H - 17, f"Page {page} of {pages}", 12, 700, INK)
-    g += flip(W - 98, H - 23, 26, "idle", "right", "light")
-    g += text(W - 20, H - 16, "OddPool", 15, 900, INK, "end")
+    width = tw(ADDRESS, 12, 700)
+    x = W - 20 - width
+    g += flip(x - 21, H - 25, 26, "idle", "right", "light")
+    g += text(x, H - 26, "OddPool", 15, 900, INK)
+    g += text(x, H - 11, ADDRESS, 12, 700, INK, extra=f'textLength="{width:.1f}" lengthAdjust="spacingAndGlyphs"')
     return g, H
 
 

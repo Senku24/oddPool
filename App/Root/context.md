@@ -18,6 +18,9 @@
 | AppModel+Links.swift | What each link opens, and what happens when it leads nowhere. A done link shows the workout as it was swum |
 | AppModel+Settings.swift | The Live Activity switches |
 | PreferencesModel.swift | The switches in Settings (`UserDefaults`) |
+| RatingPrompt.swift | When Apple's rating window may be asked for (`UserDefaults`, ADR 0012). DeckModel reports a finished workout, DeckScreen asks |
+| AppVersion.swift | The version shown in Settings and used by RatingPrompt |
+| Website.swift | The website's address, for the shared picture, and the links to the privacy policy and support page |
 | AppModel+Hints.swift | When the walkthrough and the two hints are due and what retires them |
 | Hint.swift, HintCoordinator.swift | What is shown once, and which was seen (`UserDefaults`) |
 | WidgetModel.swift | Keeps the widget's snapshot in step with the pinned plan |

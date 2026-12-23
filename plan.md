@@ -542,7 +542,8 @@ Notes:
 | P10-12 ✅ Simulator, iPhone pass open | All text reviewed by GPT-6.3 Astra and rewritten; sets and swims instead of reps (owner request 2026-12-23, ADR 0008) |
 | P10-13 ✅ Simulator, iPhone pass open | First screen, words and flow redone after the owner's own test (2026-12-23, ADR 0009) |
 | P10-14 ✅ Simulator, iPhone pass open | A line of a workout is a set; "Add workouts" and "No workouts yet" (owner request 2026-12-23, ADR 0010). The website counts visits, the app does not (ADR 0011) |
-| P10-15 plan written, owner decides | Marketing and user acquisition plan, free options first (owner request 2026-12-24): `docs/release/marketing-plan.md`. Release on approval, decided 2026-12-24. Open: web address on the shared picture, rating prompt (both for 1.0.1), web converter |
+| P10-15 plan written, owner decides | Marketing and user acquisition plan, free options first (owner request 2026-12-24): `docs/release/marketing-plan.md`. Release on approval, decided 2026-12-24. Web address on the shared picture and rating prompt: P10-16. Open: web converter |
+| P10-16 code written, Xcode check open | 1.0.1: web address on the shared picture, and the rating prompt after a workout finished on a later day (owner request 2026-12-24, ADR 0012). Rating rule tested and lint run on Linux; the app has not been built since |
 
 **P10-08 notes (2026-12-22)**
 - Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
@@ -648,6 +649,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D8 | Text never says reps | Owner request 2026-12-23: the app gives sets and tracks no single repetition. ADR 0008 |
 | D9 | "Keep 8 sets" and "Keep 400 m" replace Keep reps and Match distance; a walkthrough; no sample workout; Share without a question; one tap starts the workout | Owner request 2026-12-23 after using the app. ADR 0009 |
 | D10 | A line of a workout is a "set", the Workout screen says "Add workouts" and "No workouts yet" | Owner request 2026-12-23. ADR 0010 |
+| D11 | The shared picture names the website, and the app may ask for an App Store rating once per version | Owner request 2026-12-24, for 1.0.1. ADR 0012 |
 
 ---
 

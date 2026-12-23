@@ -12,7 +12,7 @@
 | context.md | This file |
 | ShareCard.swift | The words on each page; at most 9 sets a page, split between them; no page number on a single page |
 | ShareCardMetrics.swift | Sizes of the drawn page |
-| ShareCardView.swift | The page itself, always light |
+| ShareCardView.swift | The page itself, always light. Its signature has the web address (ADR 0012) |
 | ShareCardRenderer.swift | Page → 1080 px wide opaque PNG in a temporary folder, and its clean-up |
 | ActivityView.swift | `UIActivityViewController` without Save Image (ADR 0003) |
 
@@ -23,7 +23,7 @@
 - Delete the files when sharing ends and at launch.
 
 ## Depends on / used by
-- Depends on: App/DesignSystem, App/Persistence, OddPoolCore
+- Depends on: App/DesignSystem, App/Persistence, App/Root (Website), OddPoolCore
 - Used by: App/Root/ShareFlow.swift
 
 ## Related docs

@@ -96,7 +96,7 @@ Required Reason APIs we expect to touch:
 
 | API category | Why we use it | Reason code |
 | ------------ | ------------- | ----------- |
-| `NSPrivacyAccessedAPICategoryUserDefaults` | Settings (units, haptics, reduced effects) in the app container | `CA92.1` (app-only access) |
+| `NSPrivacyAccessedAPICategoryUserDefaults` | Settings (units, haptics, reduced effects), hints, and when to ask for a rating, in the app container | `CA92.1` (app-only access) |
 | `NSPrivacyAccessedAPICategoryUserDefaults` | Only if we ever use App Group `UserDefaults` (plan prefers a JSON file instead) | `1C8F.1` |
 | `NSPrivacyAccessedAPICategoryFileTimestamp` | Only if we read file modification dates (e.g. recovery file listing) | `C617.1` (files in app container / App Group) |
 
