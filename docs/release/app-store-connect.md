@@ -1,6 +1,6 @@
 # App Store Connect: what to enter (P10-01, P10-04, P10-05, P10-06)
 
-**Date:** 2026-12-24. **Status:** build 1.0.0 (1) uploaded. Every page is filled in, and the 1.0.0 page was read back after saving. Not submitted for review.
+**Date:** 2026-12-24. **Status:** build 1.0.0 (1) uploaded. Every page is filled in. The owner submitted it on 2026-12-24: Waiting for Review.
 
 The store text is in `store-metadata.md`. This page has everything else, in the order App Store Connect needs it. Apple's pages were read on 2026-12-22.
 
@@ -16,7 +16,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | 6 | Enter the store text, screenshots and the answers on this page. Pictures 1 to 4 were taken again on 2026-12-23 | Owner, or agent if asked | Done 2026-12-24, with all ten pictures |
 | 7 | Enter the review contact, with a phone number | Owner | Done 2026-12-24 |
 | 8 | Price: free. Availability: all countries, or your choice | Owner | Done 2026-12-24 |
-| 9 | Submit for review | Owner says so | Waiting |
+| 9 | Submit for review | Owner | Done 2026-12-24, Waiting for Review. Release is manual |
 | 10 | On sale: put the App Store link on the website (`website-launch.md`) | Agent | Waiting |
 
 ## Fields
