@@ -116,4 +116,4 @@ On the iPhone, with a build made after P10-14 (older 1.0.0 builds have other scr
 
 ## The archive
 
-Built on 2026-12-22 with Xcode 27.2: version 1.0.0, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, no warnings from our code. That was before P10-08 to P10-13. It is a rehearsal and was not kept, because the uploaded one must come from the final commit. It was signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.
+Built on 2026-12-23 with Xcode 27.2 from commit b18c5e9: version 1.0.0, build 1, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, a privacy manifest in the app and in the widgets, no warnings from our code. It is in Xcode, Window, Organizer. If the app changes before the upload, archive again. It is signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.
