@@ -13,7 +13,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | 3 | Say yes to the TestFlight upload | Owner | Waiting |
 | 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Yes |
 | 5 | Run the five-swimmer test (`swimmer-test.md`) with TestFlight | Owner | Yes |
-| 6 | Enter the store text, screenshots and the answers on this page. **First take pictures 1 to 4 again and publish the website again:** both still show the older screens and words (ADR 0009) | Owner, or agent if asked | Text yes, pictures and website no |
+| 6 | Enter the store text, screenshots and the answers on this page. **First take pictures 1 to 4 again:** they still show the older screens (ADR 0009) | Owner, or agent if asked | Text and website yes, pictures no |
 | 7 | Enter the review contact, with a phone number | Owner | Phone number needed |
 | 8 | Price: free. Availability: all countries, or your choice | Owner | Yes |
 | 9 | Submit for review | Owner says so | Waiting |

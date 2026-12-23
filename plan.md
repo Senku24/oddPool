@@ -554,7 +554,7 @@ Notes:
 - GPT-6.3 Astra (OpenAI) read all 451 texts of the app and widgets and scored them 5 out of 10. 116 texts were changed. "Match distance" and "Quick" stay, because the owner had settled them.
 - Bug found while checking the new text on an iPhone SE, fixed with a regression test: the Match distance panel showed "…" instead of 10. Counts of three digits were cut on every phone size. "lengths" now goes under the numbers when the line is too long.
 - Also from the review, not done: a finish label for one swim next to the one for the whole set, total rest on the shared picture, and a button in the empty Saved tab that leads to saving.
-- The live website still has the older words until it is published again.
+- The website was published again on 2026-12-23 with the owner's yes, after every page was checked against the app. The live files are identical to the build.
 - Tests cut on 2026-12-23 at the owner's request, because long runs crashed the Mac: 201 app tests became 32, the interface tests are gone, and one light run in one Simulator takes about a minute. The 52 maths tests stay; they run in under a second without a Simulator. Two interface checks (largest text, first-run hint) were changed for the new wording but never run again before they were removed.
 
 **P10-13 notes (2026-12-23)**
@@ -567,7 +567,7 @@ Notes:
 - Looked at in light and dark, at normal and very large text, on the iPhone 18 Pro Simulator, and briefly on the iPhone SE Simulator. Haptics can only be felt on an iPhone.
 
 **What is left (2026-12-23)**
-- Owner: the eight hands-on checks on a new iPhone build, the app record (this shows if the name is free), the EU trader answer, a phone number for App Review, the five-swimmer test, P10-09, the yes to publish the website again (its live pages have the older words), and the yes for the TestFlight upload.
+- Owner: the eight hands-on checks on a new iPhone build, the app record (this shows if the name is free), the EU trader answer, a phone number for App Review, the five-swimmer test, P10-09, and the yes for the TestFlight upload.
 - Then: App Store pictures 1 to 4 again with the new screens and words, archive from the final commit, privacy report, upload, store entries, and the App Store link on the website.
 - The flow of the whole app is written down in `docs/user-flow.md`.
 
