@@ -100,7 +100,7 @@ struct ConvertScreen<PoolsSheet: View>: View {
             ) { label, set in convert.updateQuick(set: set, label: label) }
         case .newSet:
             SetEditor(
-                title: "action.addSet",
+                title: "editor.newSet.title",
                 draft: SetDraft(
                     newSetIn: convert.workout.rows.last?.set.unit ?? app.preferences.defaultUnit, locale: locale),
                 context: workoutContext(startWall: convert.workout.startWall(of: nil))
@@ -109,7 +109,7 @@ struct ConvertScreen<PoolsSheet: View>: View {
             }
         case .row(let row):
             SetEditor(
-                title: "editor.title", draft: SetDraft(row: row, locale: locale),
+                title: "editor.set.title", draft: SetDraft(row: row, locale: locale),
                 context: workoutContext(startWall: convert.workout.startWall(of: row.id)),
                 onSave: { label, set in
                     convert.editWorkout { $0.update(WorkoutRow(id: row.id, label: label, set: set)) }

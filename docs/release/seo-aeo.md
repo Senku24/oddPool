@@ -49,7 +49,7 @@ Not targeted: race time conversion between pools (OddPool does not do it), swim 
 
 | Check | Status |
 | ----- | ------ |
-| Plain HTML and CSS, no JavaScript, cookies, trackers or outside files | Done, checked by script |
+| Plain HTML and CSS. One script, the visit counter (ADR 0011). No cookies or outside files | Done, checked by script |
 | One h1, headings in order, unique titles and descriptions of a sensible length | Done, checked by script |
 | Canonical links, Open Graph tags, one share image (1200 × 630) | Done, checked by script |
 | Structured data parses, and FAQ text matches the page | Done, checked by script. Not run through Google's Rich Results Test, which needs a public page |
@@ -76,10 +76,11 @@ Not targeted: race time conversion between pools (OddPool does not do it), swim 
 4. Answer swimmers' questions in public only as yourself, say you made the app, and give the answer in the post. Do not post the same link around.
 5. Add rating data to the site only if real ratings exist and the page shows them.
 
-## Measuring without analytics in the app or on the site
+## Measuring, with no analytics in the app
 
 | Question | Where to look | How often |
 | -------- | ------------- | --------- |
+| How many people visit, which pages, from where | Vercel, project oddpool, Analytics (ADR 0011) | Monthly |
 | Which searches show the pages | Search Console: queries, impressions, clicks for each page | Monthly |
 | Do Google's AI features show the pages | Search Console's generative AI performance report, named in Google's guide above | Monthly |
 | Do people reach the App Store and download | App Store Connect Analytics, which Apple collects. No code in OddPool | Monthly |

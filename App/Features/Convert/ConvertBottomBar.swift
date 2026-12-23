@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The three things to do with what is on screen: Add set and Save on the left half, Start workout on the
+/// The three things to do with what is on screen: Add sets (Add workouts in Workout) and Save on the left half, Start workout on the
 /// right half.
 ///
 /// A view of its own because it reads the rows and the saved plans: only the bar redraws when they
@@ -41,10 +41,12 @@ struct ConvertBottomBar: View {
     }
 
     private var add: some View {
-        Button(action: addSet) { SmallActionLabel(title: "action.addSet", icon: "plus") }
+        Button(action: addSet) { SmallActionLabel(title: addTitle, icon: "plus") }
             .buttonStyle(PanelButtonStyle())
             .disabled(convert.workout.isFull)
     }
+
+    private var addTitle: LocalizedStringKey { convert.mode == .workout ? "action.addWorkout" : "action.addSet" }
 
     @ViewBuilder private var save: some View {
         if app.currentPlan == nil {
@@ -79,15 +81,15 @@ struct ConvertBottomBar: View {
     }
 }
 
-/// An icon over one short word, for the two smaller buttons.
+/// An icon over one or two short words, which may take two lines, for the two smaller buttons.
 private struct SmallActionLabel: View {
     let title: LocalizedStringKey
     let icon: String
 
     var body: some View {
         VStack(spacing: Space.rhythm / 4) {
-            Image(systemName: icon).oddFont(.bodyStrong)
-            Text(title).oddFont(.caption).lineLimit(1).minimumScaleFactor(0.8)
+            Image(systemName: icon).oddFont(.callout)
+            Text(title).oddFont(.caption).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
         }
         .padding(.horizontal, Space.rhythm / 2)
         .frame(maxWidth: .infinity, minHeight: Space.deckButton, maxHeight: .infinity)

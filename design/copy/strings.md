@@ -11,12 +11,13 @@ Every text a person reads or hears, and how to write new ones. English (UK spell
 - Changes are always said: the number of sets, the distance of each and the rest. Never imply coaching or an equal training effect.
 - Errors say what to enter, with the range, in one line. No blame ("invalid", "wrong").
 
-## Words (ADR 0009)
+## Words (ADR 0009, 0010)
 
 | Word | Meaning | Never |
 | ---- | ------- | ----- |
-| Set | Each of the 8 in 8 × 50 m | rep, swim count |
-| Part | One line of the workout: "Part 2 of 5" | row, set 2 of 5 |
+| Set | One line of a workout: "Set 2 of 5" | part, row |
+| Set, in Quick only | Each of the 8 in 8 × 50 m: "Keep 8 sets" | rep, swim count |
+| 8 × → 10 × | A changed count inside a workout | 2 more sets |
 | Length | One wall to wall crossing | lap |
 | Start, Far | The two walls, always with an arrow or in words | near end, deep end |
 | Plan | What the swimmer brought or saved | |
@@ -46,6 +47,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | --- | ---- |
 | `action.add` | Add |
 | `action.addSet` | Add sets |
+| `action.addWorkout` | Add workouts |
 | `action.cancel` | Cancel |
 | `action.change` | Change |
 | `action.close` | Close |
@@ -68,15 +70,15 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | Key | Text |
 | --- | ---- |
 | `card.column.distance` | Total |
-| `card.column.figure` | Sets |
+| `card.column.figure` | Swim |
 | `card.column.rest` | Rest |
-| `card.column.set` | Part |
+| `card.column.set` | Set |
 | `card.continues %lld` | Continues on page %lld |
 | `card.ends %@` | ends at %@ |
 | `card.noneChanged` | nothing changed |
 | `card.page %lld %lld` | Page %1$lld of %2$lld |
 | `card.planned %@` | Planned %@ |
-| `card.setsChanged %lld` | one: %lld part changed<br>other: %lld parts changed |
+| `card.setsChanged %lld` | one: %lld set changed<br>other: %lld sets changed |
 | `card.signature` | OddPool |
 | `card.total` | Total |
 | `card.was %@` | was %@ |
@@ -104,13 +106,13 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | Key | Text |
 | --- | ---- |
 | `deck.asPlanned` | As planned |
-| `deck.back` | Previous part |
+| `deck.back` | Previous set |
 | `deck.back.short` | Previous |
 | `deck.before` | Previous |
 | `deck.changedFrom %@` | Was %@ |
-| `deck.count %lld %lld` | Part %1$lld of %2$lld |
+| `deck.count %lld %lld` | Set %1$lld of %2$lld |
 | `deck.done.stamp` | Done |
-| `deck.done.undo` | Back to last part |
+| `deck.done.undo` | Back to last set |
 | `deck.end.action` | End workout |
 | `deck.end.body` | OddPool remembers where you stopped. If the workout is on your Lock Screen, it will disappear. |
 | `deck.end.keep` | Keep going |
@@ -122,10 +124,10 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `deck.next` | Next |
 | `deck.next.startsAt %@` | starts at %@ |
 | `deck.next.summary` | Summary |
-| `deck.nextSet` | Next part |
+| `deck.nextSet` | Next set |
 | `deck.rest.none` | None |
-| `deck.resume.body %lld %lld %@` | You stopped at part %1$lld of %2$lld, %3$@. |
-| `deck.resume.body.unnamed %lld %lld` | You stopped at part %1$lld of %2$lld. |
+| `deck.resume.body %lld %lld %@` | You stopped at set %1$lld of %2$lld, %3$@. |
+| `deck.resume.body.unnamed %lld %lld` | You stopped at set %1$lld of %2$lld. |
 | `deck.resume.over` | Start over |
 | `deck.resume.resume` | Resume |
 | `deck.resume.title` | Pick up where you left off? |
@@ -150,8 +152,13 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `editor.duplicate` | Duplicate |
 | `editor.label` | Name |
 | `editor.label.placeholder` | Optional, e.g. Freestyle |
+| `editor.newSet.title` | Add a set |
 | `editor.reps` | How many sets |
 | `editor.rest` | Rest between sets |
+| `editor.set.distance` | Distance each |
+| `editor.set.rest` | Rest in between |
+| `editor.set.times` | How many times |
+| `editor.set.title` | Change set |
 | `editor.title` | Change sets |
 | `editor.unit` | Unit |
 
@@ -167,7 +174,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `error.pool.yards` | Enter a pool length from 5.5 yd to 109 yd. |
 | `error.reps` | Enter a whole number from 1 to 200. |
 | `error.rest` | Enter 0 to 600 seconds of rest. |
-| `error.rows` | A workout holds up to 50 parts. |
+| `error.rows` | A workout holds up to 50 sets. |
 | `error.seconds` | Enter 0 to 59 seconds. |
 | `error.start` | OddPool couldn’t start |
 | `error.time.short` | Enter a longer time for this distance. |
@@ -199,8 +206,8 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 
 | Key | Text |
 | --- | ---- |
-| `live.button.next` | Next part |
-| `live.intent.set` | Part |
+| `live.button.next` | Next set |
+| `live.intent.set` | Set |
 | `live.intent.workout` | Workout |
 
 ### number
@@ -292,7 +299,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `privacy.email.title` | If you email us |
 | `privacy.full` | Read the full policy |
 | `privacy.full.hint` | Opens the website |
-| `privacy.others.body` | After you start a workout, the current part can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its parts. None of these show pool names. |
+| `privacy.others.body` | After you start a workout, the current set can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its sets. None of these show pool names. |
 | `privacy.others.title` | What other people can see |
 | `privacy.phone.body` | Your workouts, pools, pool names and settings are stored on this phone. If you back it up, the backup may include them. Apple or your computer holds that backup, not us. |
 | `privacy.phone.title` | What stays on your iPhone |
@@ -365,7 +372,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `settings.footer %@` | OddPool %@. No accounts, no tracking, no ads. |
 | `settings.haptics` | Haptics |
 | `settings.live` | Show workout on Lock Screen |
-| `settings.live.footer` | After you tap Start workout, the current part appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. It stays when you lock your phone or switch apps, and goes when you finish or end the workout.<br><br>If you hide names, you’ll see “Part 2” instead. |
+| `settings.live.footer` | After you tap Start workout, the current set appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. It stays when you lock your phone or switch apps, and goes when you finish or end the workout.<br><br>If you hide names, you’ll see “Set 2” instead. |
 | `settings.live.footer.off` | Your workout won’t appear on the Lock Screen, in the Dynamic Island or on a paired Apple Watch. |
 | `settings.live.header` | Lock Screen |
 | `settings.live.hideNames` | Hide names |
@@ -406,6 +413,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `spoken.row.changed %@ %@` | was %1$@, now %2$@ |
 | `spoken.summary %@ %@ %@ %@ %@` | Planned, %1$@. You swim %2$@, %3$@, %4$@. You finish at %5$@. |
 | `spoken.times %lld %@` | %1$lld times %2$@ |
+| `spoken.times.changed %lld %lld` | %2$lld times instead of %1$lld |
 | `spoken.total %@` | %@ total |
 
 ### strategy
@@ -422,7 +430,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `strategy.notSelected` | Not selected |
 | `strategy.onlyFit` | The only fit |
 | `strategy.over %@` | %@ more |
-| `strategy.override` | This choice is only for these sets. |
+| `strategy.override` | This choice is only for this set. |
 | `strategy.repLonger %@` | %@ longer each |
 | `strategy.repShorter %@` | %@ shorter each |
 | `strategy.selected` | Selected |
@@ -435,8 +443,8 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | --- | ---- |
 | `summary.allPlanned` | Nothing was changed. |
 | `summary.changed` | What changed |
-| `summary.done %lld` | one: Workout done<br>other: All %lld parts done |
-| `summary.planned %lld` | one: %lld part<br>other: %lld parts |
+| `summary.done %lld` | one: Workout done<br>other: All %lld sets done |
+| `summary.planned %lld` | one: %lld set<br>other: %lld sets |
 | `summary.rest %@` | Total rest increases by %@. |
 | `summary.restLess %@` | Total rest decreases by %@. |
 | `summary.title` | Summary |
@@ -451,6 +459,12 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `tab.pace` | Pace |
 | `tab.saved` | Saved |
 
+### times
+
+| Key | Text |
+| --- | ---- |
+| `times.changed %lld %lld` | %1$lld × → %2$lld × |
+
 ### unit
 
 | Key | Text |
@@ -463,7 +477,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `unit.metre.name` | Metres |
 | `unit.metre.short` | m |
 | `unit.minute.short` | min |
-| `unit.part %lld` | one: %lld part<br>other: %lld parts |
+| `unit.part %lld` | one: %lld set<br>other: %lld sets |
 | `unit.second.long %lld` | one: %lld second<br>other: %lld seconds |
 | `unit.second.short %lld` | %lld s |
 | `unit.second.unit` | s |
@@ -486,7 +500,7 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | `walkthrough.sets.body` | Type what your plan says, like 8 × 50 m. |
 | `walkthrough.sets.title` | Enter your sets |
 | `walkthrough.skip` | Skip |
-| `walkthrough.start.body` | See one part at a time, here and on your Lock Screen. You can also save it or share it as a picture. |
+| `walkthrough.start.body` | See one set at a time, here and on your Lock Screen. You can also save it or share it as a picture. |
 | `walkthrough.start.title` | Start your workout |
 
 ### wall
@@ -507,8 +521,8 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 
 | Key | Text |
 | --- | ---- |
-| `warning.matchImpossible.body %@ %@ %@` | One length here is %1$@. To keep the distance, each set would have to be %2$@ to %3$@. |
-| `warning.matchImpossible.returnBody %@ %@ %@` | To finish where you start, each set has to be a multiple of %1$@. To keep the distance, it would have to be %2$@ to %3$@. |
+| `warning.matchImpossible.body %@ %@ %@` | One length here is %1$@. To keep the distance, you would have to swim %2$@ to %3$@ each time. |
+| `warning.matchImpossible.returnBody %@ %@ %@` | To finish where you start, you have to swim a multiple of %1$@ each time. To keep the distance, it would have to be %2$@ to %3$@. |
 | `warning.matchImpossible.returnTitle` | Why only one way |
 | `warning.matchImpossible.title` | Why only one way |
 
@@ -526,19 +540,19 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | --- | ---- |
 | `workout.confirm.rest %@` | Total rest increases by %@. |
 | `workout.confirm.review` | Review |
-| `workout.confirm.row %@ %lld %lld` | %1$@: %2$lld → %3$lld sets |
+| `workout.confirm.row %@ %lld %lld` | %1$@: %2$lld × → %3$lld × |
 | `workout.confirm.title` | This changes your sets |
 | `workout.deleted %@ %@ %@` | %1$@ deleted. %2$@ now ends at %3$@. |
 | `workout.deleted.noWallChange %@` | %@ deleted. |
-| `workout.empty.body` | Add the sets from your plan, one line at a time. |
-| `workout.empty.title` | No sets yet |
+| `workout.empty.body` | Add workouts from your plan, one set at a time. |
+| `workout.empty.title` | No workouts yet |
 | `workout.override.badge %@` | %@ here |
 | `workout.override.reset` | Use the workout’s choice |
 | `workout.reorder.hint` | Hold and drag to change the order. |
-| `workout.row.hint` | Opens these sets to change them |
+| `workout.row.hint` | Opens this set to change it |
 | `workout.row.matchCantFit` | Distance can’t be kept |
 | `workout.row.noRest` | no rest |
-| `workout.row.setNumber %lld` | Part %lld |
+| `workout.row.setNumber %lld` | Set %lld |
 | `workout.row.strategy` | What to keep |
 | `workout.row.was %@ %@` | Was %1$@ · %2$@ |
 | `workout.strategy` | What to keep |
@@ -555,25 +569,25 @@ Figures read sets × distance: "10 × 40 m", with "2 lengths each" beside them. 
 | Key | Text |
 | --- | ---- |
 | `live.button.done` | Done |
-| `live.button.next` | Next part |
+| `live.button.next` | Next set |
 | `live.done.body %lld %@` | one: %1$lld length in a %2$@ pool<br>other: %1$lld lengths in a %2$@ pool |
 | `live.done.footer` | Tap for summary. This disappears in 15 minutes. |
 | `live.done.title` | Workout done |
 | `live.each %@` | %@ each |
 | `live.endsAt.far` | Ends at Far |
 | `live.endsAt.start` | Ends at Start |
-| `live.intent.set` | Part |
+| `live.intent.set` | Set |
 | `live.intent.workout` | Workout |
-| `live.lastSet` | Last part |
+| `live.lastSet` | Last set |
 | `live.next %@` | Next: %@ |
 | `live.progress %lld %lld` | %1$lld of %2$lld lengths done |
 | `live.rest %lld` | %lld s rest |
 | `live.rest.none` | no rest |
-| `live.set %lld %lld` | Part %1$lld/%2$lld |
-| `live.spoken.compact %lld %lld` | OddPool, part %1$lld of %2$lld |
+| `live.set %lld %lld` | Set %1$lld/%2$lld |
+| `live.spoken.compact %lld %lld` | OddPool, set %1$lld of %2$lld |
 | `live.spoken.endsAt.far` | Ends at the far wall. |
 | `live.spoken.endsAt.start` | Ends at the start wall. |
-| `live.spoken.set %lld %lld` | Part %1$lld of %2$lld |
+| `live.spoken.set %lld %lld` | Set %1$lld of %2$lld |
 | `live.spoken.times %lld %@` | %1$lld times %2$@ |
 
 ### pool

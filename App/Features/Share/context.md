@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| ShareCard.swift | The words on each page; at most 9 parts a page, split between them; no page number on a single page |
+| ShareCard.swift | The words on each page; at most 9 sets a page, split between them; no page number on a single page |
 | ShareCardMetrics.swift | Sizes of the drawn page |
 | ShareCardView.swift | The page itself, always light |
 | ShareCardRenderer.swift | Page → 1080 px wide opaque PNG in a temporary folder, and its clean-up |

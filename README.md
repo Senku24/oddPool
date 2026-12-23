@@ -11,7 +11,7 @@ Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https
 ## What it does
 
 - **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to the number of sets, the distance or the rest is shown.
-- **Start workout:** one part at a time in large type, with the lane drawn and the wall you finish at. It also shows on the Lock Screen and in the Dynamic Island.
+- **Start workout:** one set at a time in large type, with the lane drawn and the wall you finish at. It also shows on the Lock Screen and in the Dynamic Island.
 - **Pace:** time per 100 and per length of your pool.
 - **Save, pin and share:** saved plans, Home and Lock Screen widgets, a Live Activity, and a picture of the workout to send.
 - **Private:** no accounts, ads, tracking or network calls, and no permissions asked. No third-party code.

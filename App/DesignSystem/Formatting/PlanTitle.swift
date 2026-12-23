@@ -2,15 +2,15 @@ import OddPoolCore
 
 /// Default names for saved plans; the swimmer can rename any of them.
 enum PlanTitle {
-    /// "Free · 8 × 50 m" or "5 parts · 1,200 m".
+    /// "Free · 8 × 50 m" or "5 sets · 1,200 m".
     static func suggested(rows: [WorkoutRow], pool: Pool, text: DistanceText) -> String {
         if rows.count == 1, let row = rows.first {
             let figure = figure(row.set, text: text)
             return row.label.map { "\($0) · \(figure)" } ?? figure
         }
-        let parts = String(localized: "unit.part \(rows.count)")
+        let sets = String(localized: "unit.part \(rows.count)")
         let total = rows.reduce(Distance.zero) { sum, row in (try? sum.adding(row.set.totalDistance)) ?? sum }
-        return "\(parts) · \(text.short(total, in: rows.sharedUnit ?? pool.unit))"
+        return "\(sets) · \(text.short(total, in: rows.sharedUnit ?? pool.unit))"
     }
 
     /// "8 × 50 m".

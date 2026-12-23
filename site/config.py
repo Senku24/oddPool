@@ -17,3 +17,6 @@ CONTACT_EMAIL = "nixonpaul.dev@gmail.com"
 
 # Public: the person named as responsible in the privacy policy.
 PUBLISHER = "Nixon Paul"
+
+# Vercel Web Analytics (ADR 0011). Vercel serves this file from our own address, so it is missing in a local build.
+ANALYTICS_SCRIPT = "/_vercel/insights/script.js"

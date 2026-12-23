@@ -2,9 +2,11 @@
 
 **Address:** `https://oddpool.paulnixon.in`, a subdomain of the owner's domain. **Status:** live since 2026-12-22. Steps 1 to 4 are done; step 5 waits for the App Store.
 
-**Last published:** 2026-12-23, with the owner's yes. The live pages match the repository and use the words of ADR 0009. Publishing again needs a new yes.
+**Last published:** 2026-12-23, with the owner's yes. The live pages match the repository, use the words of ADR 0010 and count visits (ADR 0011). Publishing again needs a new yes.
 
-**To update it:** build and check as in step 1, copy `site/dist` to an empty folder outside the repo, then there run `vercel link --project oddpool --yes`, delete the `.env.local` it creates, and run `vercel deploy --prod`.
+**To update it:** build and check as in step 1. In an empty folder outside the repo, put `site/vercel.json` and the contents of `site/dist` in a subfolder named `public`. There run `vercel link --project oddpool --yes`, delete the `.env.local` it creates, and run `vercel deploy --prod`.
+
+`site/vercel.json` gives Vercel a build step that does nothing. Without it Vercel publishes the files at once, skips adding the visit counter, and `/_vercel/insights/script.js` answers 404. Check that address after each publish.
 
 App Store Connect asks for two addresses:
 

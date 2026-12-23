@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Deck, full screen: one part at a time, then the summary (app.md §04, design.md §8).
+/// Deck, full screen: one set at a time, then the summary (app.md §04, design.md §8).
 struct DeckScreen: View {
     let app: AppModel
     /// Passed in rather than read from the model, so the last card stays while Deck closes.

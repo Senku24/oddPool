@@ -45,6 +45,17 @@
         }
       }
     },
+    "action.addWorkout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add workouts"
+          }
+        }
+      }
+    },
     "action.cancel": {
       "extractionState": "manual",
       "localizations": {
@@ -182,7 +193,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sets"
+            "value": "Swim"
           }
         }
       }
@@ -204,7 +215,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part"
+            "value": "Set"
           }
         }
       }
@@ -273,13 +284,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld part changed"
+                  "value": "%lld set changed"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld parts changed"
+                  "value": "%lld sets changed"
                 }
               }
             }
@@ -480,7 +491,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous part"
+            "value": "Previous set"
           }
         }
       }
@@ -524,7 +535,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part %1$lld of %2$lld"
+            "value": "Set %1$lld of %2$lld"
           }
         }
       }
@@ -546,7 +557,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to last part"
+            "value": "Back to last set"
           }
         }
       }
@@ -678,7 +689,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next part"
+            "value": "Next set"
           }
         }
       }
@@ -700,7 +711,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You stopped at part %1$lld of %2$lld, %3$@."
+            "value": "You stopped at set %1$lld of %2$lld, %3$@."
           }
         }
       }
@@ -711,7 +722,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You stopped at part %1$lld of %2$lld."
+            "value": "You stopped at set %1$lld of %2$lld."
           }
         }
       }
@@ -870,6 +881,17 @@
         }
       }
     },
+    "editor.newSet.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a set"
+          }
+        }
+      }
+    },
     "editor.reps": {
       "extractionState": "manual",
       "localizations": {
@@ -888,6 +910,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rest between sets"
+          }
+        }
+      }
+    },
+    "editor.set.distance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distance each"
+          }
+        }
+      }
+    },
+    "editor.set.rest": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rest in between"
+          }
+        }
+      }
+    },
+    "editor.set.times": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many times"
+          }
+        }
+      }
+    },
+    "editor.set.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change set"
           }
         }
       }
@@ -1008,7 +1074,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A workout holds up to 50 parts."
+            "value": "A workout holds up to 50 sets."
           }
         }
       }
@@ -1140,7 +1206,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next part"
+            "value": "Next set"
           }
         }
       }
@@ -1151,7 +1217,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part"
+            "value": "Set"
           }
         }
       }
@@ -1833,7 +1899,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you start a workout, the current part can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its parts. None of these show pool names."
+            "value": "After you start a workout, the current set can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its sets. None of these show pool names."
           }
         }
       }
@@ -2416,7 +2482,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you tap Start workout, the current part appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. It stays when you lock your phone or switch apps, and goes when you finish or end the workout.\n\nIf you hide names, you’ll see “Part 2” instead."
+            "value": "After you tap Start workout, the current set appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. It stays when you lock your phone or switch apps, and goes when you finish or end the workout.\n\nIf you hide names, you’ll see “Set 2” instead."
           }
         }
       }
@@ -2750,6 +2816,17 @@
         }
       }
     },
+    "spoken.times.changed %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld times instead of %1$lld"
+          }
+        }
+      }
+    },
     "spoken.total %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2889,7 +2966,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This choice is only for these sets."
+            "value": "This choice is only for this set."
           }
         }
       }
@@ -2986,7 +3063,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "All %lld parts done"
+                  "value": "All %lld sets done"
                 }
               }
             }
@@ -3003,13 +3080,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld part"
+                  "value": "%lld set"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld parts"
+                  "value": "%lld sets"
                 }
               }
             }
@@ -3098,6 +3175,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved"
+          }
+        }
+      }
+    },
+    "times.changed %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld × → %2$lld ×"
           }
         }
       }
@@ -3235,13 +3323,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld part"
+                  "value": "%lld set"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld parts"
+                  "value": "%lld sets"
                 }
               }
             }
@@ -3454,7 +3542,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See one part at a time, here and on your Lock Screen. You can also save it or share it as a picture."
+            "value": "See one set at a time, here and on your Lock Screen. You can also save it or share it as a picture."
           }
         }
       }
@@ -3575,7 +3663,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One length here is %1$@. To keep the distance, each set would have to be %2$@ to %3$@."
+            "value": "One length here is %1$@. To keep the distance, you would have to swim %2$@ to %3$@ each time."
           }
         }
       }
@@ -3586,7 +3674,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To finish where you start, each set has to be a multiple of %1$@. To keep the distance, it would have to be %2$@ to %3$@."
+            "value": "To finish where you start, you have to swim a multiple of %1$@ each time. To keep the distance, it would have to be %2$@ to %3$@."
           }
         }
       }
@@ -3674,7 +3762,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@: %2$lld → %3$lld sets"
+            "value": "%1$@: %2$lld × → %3$lld ×"
           }
         }
       }
@@ -3718,7 +3806,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add the sets from your plan, one line at a time."
+            "value": "Add workouts from your plan, one set at a time."
           }
         }
       }
@@ -3729,7 +3817,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No sets yet"
+            "value": "No workouts yet"
           }
         }
       }
@@ -3773,7 +3861,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens these sets to change them"
+            "value": "Opens this set to change it"
           }
         }
       }
@@ -3806,7 +3894,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part %lld"
+            "value": "Set %lld"
           }
         }
       }

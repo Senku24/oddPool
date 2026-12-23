@@ -17,6 +17,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "site"))
+import config  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 TITLE_LENGTH = range(30, 61)
 DESCRIPTION_LENGTH = range(70, 161)
@@ -50,6 +53,7 @@ class Page(HTMLParser):
         self.lang, self.meta, self.canonical = None, {}, None
         self.titles, self.headings, self.ids, self.links = [], [], [], []
         self.fetches, self.images, self.json_ld, self.problems = [], [], [], []
+        self.analytics = 0
         self.answers, self.faq, self.styles = [], [], []
         self.text, self.attribute_text = [], []
         self.stack, self.capture = [], []
@@ -83,8 +87,10 @@ class Page(HTMLParser):
             self.problems.append("a link uses ping, which sends a request")
         if tag == "img":
             self.images.append(a)
-        if tag == "script" and a.get("type") != "application/ld+json":
-            self.problems.append("has a script; pages must work without any")
+        if tag == "script" and a.get("src") == config.ANALYTICS_SCRIPT and "defer" in a:
+            self.analytics += 1
+        elif tag == "script" and a.get("type") != "application/ld+json":
+            self.problems.append("has a script other than the visit counter; pages must work without any")
         if any(key.startswith("on") for key in a):
             self.problems.append(f"<{tag}> has an inline script handler")
         if "style" in a:
@@ -95,7 +101,7 @@ class Page(HTMLParser):
         self.stack.append((tag, classes, a.get("id")))
         in_faq = any(entry[2] == "questions" for entry in self.stack)
         wanted = (tag in ("title", "h1", "h2", "h3", "h4", "h5", "h6", "style") or "answer" in classes
-                  or (tag == "script") or (in_faq and tag == "p"))
+                  or a.get("type") == "application/ld+json" or (in_faq and tag == "p"))
         if wanted:
             self.capture.append((len(self.stack), tag, classes, in_faq, []))
 
@@ -232,8 +238,12 @@ class Checker:
                 self.fail(page.name, f"broken link {href}")
             elif parts.fragment and (name not in self.pages or unquote(parts.fragment) not in self.pages[name].ids):
                 self.fail(page.name, f"link {href} points to a part of the page that is not there")
+        if page.analytics != 1:
+            self.fail(page.name, f"loads the visit counter {page.analytics} times, wanted once")
         for reference in page.fetches:
-            self.check_fetch(page.name, reference)
+            # Vercel serves the counter itself, so it is not in the folder.
+            if reference != config.ANALYTICS_SCRIPT:
+                self.check_fetch(page.name, reference)
         for style in page.styles:
             self.check_css(page.name, style)
         inbound = [p.name for p in self.pages.values() if p is not page and

@@ -53,7 +53,7 @@ struct ConvertModelTests {
         }
         #expect(copy(0).detail == "No rest" && copy(0).figure.figure == "200\u{00A0}m" && copy(0).figure.badges.isEmpty)
         #expect(copy(1).detail == "Was 8 × 50\u{00A0}m · 15 s rest" && copy(1).figure.figure == "10 × 40\u{00A0}m")
-        #expect(copy(1).figure.badges == ["2 more sets", "10\u{00A0}m shorter each", "30 s more rest"])
+        #expect(copy(1).figure.badges == ["8 × → 10 ×", "10\u{00A0}m shorter each", "30 s more rest"])
         #expect(copy(3).figure.lengthsEach == "1 length each" && copy(3).finishWall == .far)
         model.setStrategy(.keepReps)
         let keep = try #require(model.summary)

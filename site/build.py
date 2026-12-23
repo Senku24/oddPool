@@ -263,7 +263,7 @@ def app_data(stage):
         "featureList": [
             "Converts swim sets to whole lengths of any pool from 5 m to 100 m",
             "Keep the number of sets or keep the total distance",
-            "Shows the wall each part of the workout ends at",
+            "Shows the wall each set of the workout ends at",
             "Works in metres and yards",
             "Shares the converted workout as a picture",
         ],
@@ -355,6 +355,7 @@ def render(page, stage, pages):
         '<link rel="icon" href="icon.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="icon-512.png">',
         '<link rel="stylesheet" href="style.css">',
+        f'<script defer src="{config.ANALYTICS_SCRIPT}"></script>',
     ]
     if stage == "draft":
         head.insert(3, '<meta name="robots" content="noindex">')
@@ -423,7 +424,7 @@ def llms(stage, pages):
 - A length is one crossing of the pool, wall to wall. The walls are called Start and Far.
 - 8 × 50 m is 8 sets of 50 m. Keep the 8 sets, and each one gets a little shorter or longer. Or keep the 400 m, and the number of sets changes to stay near the total.
 - Example: 8 × 50 m in a 20 m pool becomes 8 × 40 m (320 m, 80 m less) if you keep the sets, or 10 × 40 m (400 m) if you keep the distance.
-- From Start, an even number of lengths ends back at Start and an odd number ends at Far. In a workout, each part begins at the wall where the last one ended.
+- From Start, an even number of lengths ends back at Start and an odd number ends at Far. In a workout, each set begins at the wall where the last one ended.
 - No accounts, ads, tracking or network calls. The app collects no data.
 - OddPool converts distances. It does not coach or claim an equal training effect.
 

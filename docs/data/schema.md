@@ -144,7 +144,7 @@ No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited d
 | `oddpool.haptics` | Bool, default true | Play haptics |
 | `oddpool.reducedEffects` | Bool, default false | Calmer animations, no halftone |
 | `showsWorkoutOnLockScreen` | Bool, default true | Workout Live Activity |
-| `hidesSetNamesOnLockScreen` | Bool, default false | "Part 2" instead of the name |
+| `hidesSetNamesOnLockScreen` | Bool, default false | "Set 2" instead of the name |
 
 ## Erase all data
 

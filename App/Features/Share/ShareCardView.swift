@@ -93,7 +93,7 @@ struct ShareCardView: View {
     }
 }
 
-/// One part: name and its "was" flag, sets and lengths, total and finish, rest.
+/// One set: name and its "was" flag, figure and lengths, total and finish, rest.
 private struct ShareCardRow: View {
     let row: ShareCard.Row
 

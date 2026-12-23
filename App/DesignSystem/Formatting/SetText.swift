@@ -1,8 +1,8 @@
 import OddPoolCore
 
-/// Words about one part of a workout, shared by Convert, Deck, Share and the Live Activity.
+/// Words about one set of a workout, shared by Convert, Deck, Share and the Live Activity.
 enum SetText {
-    /// The name, or "Part 2".
+    /// The name, or "Set 2".
     static func name(_ label: String?, position: Int) -> String {
         label ?? String(localized: "workout.row.setNumber \(position)")
     }
@@ -14,7 +14,7 @@ enum SetText {
         return String(localized: "convert.rest \(duration)")
     }
 
-    /// The rest in `reps` sets: it comes between them only, so a single one has none (app.md §05).
+    /// The rest in `reps` swims: it comes between them only, so a single one has none (app.md §05).
     /// The typed rest is kept for editing.
     static func restBetween(reps: Int, seconds: Int) -> Int { reps > 1 ? seconds : 0 }
 
@@ -53,9 +53,15 @@ enum SetText {
             ? String(localized: "strategy.repShorter \(amount)") : String(localized: "strategy.repLonger \(amount)")
     }
 
-    /// "2 more sets" / "1 fewer set".
+    /// "2 more sets" / "1 fewer set", for Quick, where 8 × 50 m is 8 sets.
     static func repChange(_ change: Int) -> String {
         change > 0 ? String(localized: "unit.extraRep \(change)") : String(localized: "unit.fewerRep \(-change)")
+    }
+
+    /// "8 × → 10 ×", or "10 times instead of 8", for a workout, where 8 × 50 m is one set (ADR 0010).
+    static func timesChange(from: Int, to: Int, isSpoken: Bool) -> String {
+        isSpoken
+            ? String(localized: "spoken.times.changed \(from) \(to)") : String(localized: "times.changed \(from) \(to)")
     }
 
     /// "30 s more rest" / "15 s less rest", or `nil` when the total rest is the same.

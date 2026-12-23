@@ -1,8 +1,8 @@
 import OddPoolCore
 import SwiftUI
 
-/// Both ways to fit one part of the workout, as a radio choice. Picking the one the workout does not use
-/// overrides this part only (design.md §8).
+/// Both ways to fit one set of the workout, as a radio choice. Picking the one the workout does not use
+/// overrides this set only (design.md §8).
 struct SetStrategySection: View {
     /// `nil` while a field is invalid; the results then wait for it.
     let set: SourceSet?

@@ -10,7 +10,7 @@ enum SampleWorkout {
     /// 8 × 50 m, 15 s rest.
     static func set() throws(ValidationError) -> SourceSet { try set(reps: 8, metres: 50, rest: 15) }
 
-    /// 1,200 m in five parts.
+    /// 1,200 m in five sets.
     static func demoRows() throws(ValidationError) -> [WorkoutRow] {
         [
             WorkoutRow(label: "Warm-up", set: try set(reps: 1, metres: 200, rest: 0)),
@@ -36,7 +36,7 @@ extension ConvertDraft {
             workout: Workout(rows: [], strategy: .keepReps), isEdited: false)
     }
 
-    /// This draft with the five parts in Workout mode, keeping the distance.
+    /// This draft with the five sets in Workout mode, keeping the distance.
     func loadingDemo() throws(ValidationError) -> ConvertDraft {
         var draft = self
         draft.mode = .workout
@@ -47,6 +47,6 @@ extension ConvertDraft {
 }
 
 extension AppModel {
-    /// Puts the five parts on screen.
+    /// Puts the five sets on screen.
     func loadDemo() throws { convert.replace(with: try convert.draft.loadingDemo()) }
 }

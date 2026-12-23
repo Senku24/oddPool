@@ -1,10 +1,10 @@
 import OddPoolCore
 
-/// What the editor says about one way to fit the sets being edited.
+/// What the editor says about one way to fit the set being edited.
 struct SetStrategyCopy: Equatable {
-    /// "Keep 400 m", or the choice's name when it does not fit.
+    /// "Keep sets", "Keep 400 m", or the choice's name when it does not fit.
     let title: String
-    /// "10 × 40 m · 2 lengths each · 400 m total · 2 more sets", or that the distance does not fit.
+    /// "10 × 40 m · 2 lengths each · 400 m total · 8 × → 10 ×", or that the distance does not fit.
     let shown: String
     let spoken: String
 
@@ -25,12 +25,12 @@ struct SetStrategyCopy: Equatable {
             spoken = "\(title). \(shown)"
             return
         }
-        let copy = StrategyCopy(converted: converted, pool: pool, startingAt: startWall, text: text)
+        let copy = StrategyCopy(converted: converted, pool: pool, startingAt: startWall, isInWorkout: true, text: text)
         let total = String(localized: "strategy.total \(copy.total)")
         // A single swim's distance is its total.
         shown = ([copy.figure, copy.lengthsEach] + (converted.reps == 1 ? [] : [total]) + copy.badges)
             .joined(separator: " · ")
-        title = copy.title
+        title = strategy == .keepReps ? StrategyCopy.title(for: strategy) : copy.title
         spoken = copy.spokenSummary
     }
 }

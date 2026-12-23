@@ -104,12 +104,12 @@ Use number 5 only after the widget works on your iPhone. From April 2027 Apple a
 
 ## Hands-on checks before the upload
 
-On the iPhone, with a build made after P10-13 (older 1.0.0 builds have other screens):
+On the iPhone, with a build made after P10-14 (older 1.0.0 builds have other screens):
 1. Settings, Email support opens a new email.
 2. The rope ticks under your finger when you pull it, and cards and buttons give a light tap.
 3. After Start workout, the screen stays on for longer than your auto-lock time.
 4. Deck turns sideways with rotation lock off.
-5. After Start workout, the Lock Screen and Dynamic Island show the part, easy to read in light and dark. Next part works from the Lock Screen.
+5. After Start workout, the Lock Screen and Dynamic Island show the set, easy to read in light and dark. Next set works from the Lock Screen.
 6. Pin a plan in Saved. The Home Screen and Lock Screen widgets show the pinned plan and open it.
 7. VoiceOver: go through the walkthrough, enter 8 × 50 m, pick a pool and what to keep, Save, then Start workout.
 8. Deck is readable in bright light.

@@ -18,7 +18,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next part"
+            "value": "Next set"
           }
         }
       }
@@ -107,7 +107,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part"
+            "value": "Set"
           }
         }
       }
@@ -129,7 +129,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last part"
+            "value": "Last set"
           }
         }
       }
@@ -184,7 +184,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part %1$lld/%2$lld"
+            "value": "Set %1$lld/%2$lld"
           }
         }
       }
@@ -195,7 +195,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "OddPool, part %1$lld of %2$lld"
+            "value": "OddPool, set %1$lld of %2$lld"
           }
         }
       }
@@ -228,7 +228,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Part %1$lld of %2$lld"
+            "value": "Set %1$lld of %2$lld"
           }
         }
       }

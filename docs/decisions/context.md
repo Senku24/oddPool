@@ -18,7 +18,9 @@
 | 0006-lap-in-hidden-keywords.md | "lap" is allowed in the hidden App Store keyword field only (deviation D6) |
 | 0007-swim-and-share-first.md | Swim and Share are the main buttons, "Start workout" starts Deck and the Live Activity, results lead with lengths in the pool's unit (deviation D7) |
 | 0008-sets-not-reps.md | "Rep" is not shown anywhere (deviation D8). Its words for set and swim are replaced by 0009 |
-| 0009-first-screen-and-plain-words.md | Your sets, your pool, what to keep; "Start workout" starts at once; walkthrough, direct share, no sample; "set" and "part" (deviation D9) |
+| 0009-first-screen-and-plain-words.md | Your sets, your pool, what to keep; "Start workout" starts at once; walkthrough, direct share, no sample; "set" and "part" (deviation D9). "Part" is replaced by 0010 |
+| 0010-workout-made-of-sets.md | A line of a workout is a set; "Add workouts", "No workouts yet"; figures for a changed count (deviation D10) |
+| 0011-website-visit-counter.md | Vercel Web Analytics on the website only, never in the app |
 
 ## Rules for this folder
 - File name: NNNN-kebab-title.md, never renumber.

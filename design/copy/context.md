@@ -15,7 +15,7 @@
 ## Rules for this folder
 - Use 'length', never 'lap'.
 - Walls are 'Start' and 'Far'.
-- "Set", "part" and the names of the choices follow ADR 0009.
+- "Set" follows ADR 0010, and the names of the choices follow ADR 0009.
 - Change a text in the String Catalog, then run `python3 scripts/copy-deck.py`. Never edit the tables by hand.
 
 ## Depends on / used by

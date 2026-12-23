@@ -10,8 +10,9 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| config.py | The only place for the base URL, App Store link, contact address and publisher. The App Store link is still a placeholder |
+| config.py | The only place for the base URL, App Store link, contact address, publisher and visit counter. The App Store link is still a placeholder |
 | build.py | Builds `dist/`: page frame, tables, lane drawings, structured data, sitemap, robots.txt, llms.txt |
+| vercel.json | Vercel settings, copied beside the built site when publishing. Its empty build step is what turns the visit counter on (docs/release/website-launch.md) |
 | pages/ | The text of each page |
 | assets/ | Stylesheet, share image and icon |
 | numbers.json | Every conversion in the tables, written by the app's engine. Never edit by hand |
@@ -36,7 +37,7 @@ Do this if the conversion engine or the tables change.
 4. Compare the numbers in the text of `pages/` with the new tables. Only the tables update by themselves.
 
 ## Rules for this folder
-- No JavaScript, cookies, trackers, outside files or web fonts.
+- No JavaScript except the visit counter of ADR 0011. No cookies, outside files or web fonts. The app itself has no analytics.
 - Say only what `app.md` says and the shipping app does. No ratings, reviews or awards.
 - Never work a conversion out by hand.
 - No hidden text, keyword lists or keywords meta tag. Search engines treat them as spam.

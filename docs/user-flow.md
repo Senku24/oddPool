@@ -8,7 +8,7 @@ How a swimmer moves through OddPool, from the first launch to the pool and back.
 
 "My workout was written for another pool. What do I swim here, and at which wall do I finish?"
 
-**Words:** 8 × 50 m is 8 **sets**. One line of a workout is a **part**. One wall to wall crossing is a **length**.
+**Words:** One line of a workout is a **set**. In Quick, 8 × 50 m is 8 **sets**. One wall to wall crossing is a **length**.
 
 ## The map
 
@@ -17,9 +17,9 @@ flowchart TD
   Launch([Open the app]) --> Walk[Walkthrough<br>first time only, 4 steps]
   Walk --> Quick[Convert: Quick<br>your sets, your pool, what to keep]
   Launch --> Quick
-  Quick <-- swipe or tap --> Workout[Convert: Workout<br>up to 50 parts]
+  Quick <-- swipe or tap --> Workout[Convert: Workout<br>up to 50 sets]
   Quick -- Add sets --> Workout
-  Quick -- Start workout --> Deck[One part at a time]
+  Quick -- Start workout --> Deck[One set at a time]
   Workout -- Start workout --> Deck
   Quick -- Save --> Saved[Saved]
   Workout -- Save --> Saved
@@ -59,25 +59,25 @@ Every card is a button and gives a light tap.
 | The distance cannot be kept | One card, "The only fit", and one line that says why. It waits for a tap |
 
 - **Always finish where I start** uses only even numbers of lengths.
-- The bottom bar is always there: **Add sets** and **Save** on the left, **Start workout** on the right.
+- The bottom bar is always there: **Add sets** (**Add workouts** in Workout) and **Save** on the left, **Start workout** on the right.
 
-## 3. Workout: several parts
+## 3. Workout: several sets
 
-1. Tap **Add sets**, tap **Workout**, or swipe sideways. What was entered in Quick comes along.
-2. Add the parts of the plan one by one. Each starts at the wall where the one before ends.
+1. Tap **Add sets** in Quick, tap **Workout**, or swipe sideways. What was entered in Quick comes along.
+2. An empty workout says "No workouts yet". Tap **Add workouts** and enter the plan one set at a time. Each starts at the wall where the one before ends.
 3. The totals stay on top: planned, you swim, difference, finish.
-4. Choose what to keep for the whole workout, "Keep sets" or "Keep distance". Tap a part to change it, or to choose differently for that part only.
-5. Hold a part to drag it. Delete is inside the part, and offers Undo.
+4. Choose what to keep for the whole workout, "Keep sets" or "Keep distance". Tap a set to change it, or to choose differently for that set only.
+5. Hold a set to drag it. Delete is inside the set, and offers Undo.
 
 **Clear all sets** is at the end of the list. It keeps the pool and offers Undo.
 
 ## 4. Swim it
 
-1. Tap **Start workout**. Part 1 opens full screen. From now on the screen stays on, the place is remembered, and the part shows on the Lock Screen and in the Dynamic Island.
-2. Each part shows its figure in large type, the lengths, the rest, the total, the wall to finish at, and what comes before and next. A changed part says what it was: "Was 8 × 50 m".
-3. Tap **Next part** after each one, in the app or on the Lock Screen. **Previous part** goes back.
-4. On the last part tap **Finish workout**. The Summary shows the totals and what changed from the plan.
-5. Finished too early? **Back to last part**.
+1. Tap **Start workout**. Set 1 opens full screen. From now on the screen stays on, the place is remembered, and the set shows on the Lock Screen and in the Dynamic Island.
+2. Each set shows its figure in large type, the lengths, the rest, the total, the wall to finish at, and what comes before and next. A changed set says what it was: "Was 8 × 50 m".
+3. Tap **Next set** after each one, in the app or on the Lock Screen. **Previous set** goes back.
+4. On the last set tap **Finish workout**. The Summary shows the totals and what changed from the plan.
+5. Finished too early? **Back to last set**.
 
 **Stopping early:** the X asks "End workout?". OddPool keeps the place. Next time it asks "Pick up where you left off?", with Resume or Start over.
 
@@ -109,7 +109,7 @@ Saving is never needed to start or to share.
 
 ## 7. Share
 
-Tap **Share** in Convert, Saved or the Summary. The iPhone's share sheet opens at once with the picture. The picture itself says what changed from the plan. Long workouts take several pages. Pool names are never in it. The workout's name and the names of its parts are.
+Tap **Share** in Convert, Saved or the Summary. The iPhone's share sheet opens at once with the picture. The picture itself says what changed from the plan. Long workouts take several pages. Pool names are never in it. The workout's name and the names of its sets are.
 
 ## 8. Pace
 
@@ -131,16 +131,16 @@ Enter a distance and a time. The result is the pace per 100 and per length of th
 | What was entered would be replaced | It is replaced, with Undo |
 | Saving fails | "Couldn't save. Your changes are still here." and Try again |
 | A saved file is damaged | It is kept unchanged. Saved offers Try again and Share file |
-| The app closes mid-workout | It opens on the same part, or offers to pick up there |
+| The app closes mid-workout | It opens on the same set, or offers to pick up there |
 | The Lock Screen is turned off in Settings | The workout works the same without it |
 
 ## 11. For everyone
 
-- **VoiceOver:** every control has a name, the lane is described in words, and parts can be moved without dragging.
+- **VoiceOver:** every control has a name, the lane is described in words, and sets can be moved without dragging.
 - **Large text:** cards stack and the buttons scroll with the page.
 - **Reduce Motion:** the lane goes straight to its end, and screens change without sliding.
 - **Color is never the only sign:** changed numbers also have a box, and walls have names and arrows.
 
 ## Where people may still get stuck
 
-**Typing a long workout.** Eight parts take about 50 taps. Pasting the coach's message would remove most of them. This is the owner's decision (`plan.md`, P10-09).
+**Typing a long workout.** Eight sets take about 50 taps. Pasting the coach's message would remove most of them. This is the owner's decision (`plan.md`, P10-09).

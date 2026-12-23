@@ -13,7 +13,7 @@
 | ConvertScreen.swift | Share, the Quick / Workout switch, Settings, the sideways swipe, the bottom bar and the sheets |
 | ConvertModel.swift | Both modes plus the shared pool and finish setting; turns into the draft and back |
 | ConvertDraft+Replacing.swift | An empty draft, an empty workout, and a copy of a plan |
-| ConvertBottomBar.swift | Add sets, Save and Start workout |
+| ConvertBottomBar.swift | Add sets (Add workouts in Workout), Save and Start workout |
 | ConvertSheet.swift | Which sheet is open |
 | QuickScreen.swift | Quick mode: the two cards, then what to keep |
 | QuickConvertModel.swift | State: sets, choice, result, and whether anything was entered yet |
@@ -26,12 +26,12 @@
 | ReturnToggleRow.swift | Always finish where I start |
 | WorkoutScreen.swift, WorkoutEmptyView.swift | Workout list and its empty state |
 | WorkoutModel.swift | Rows, default choice, converted summary |
-| SetOutline.swift | A part as Deck counts it, to notice when a place in Deck no longer fits |
-| WorkoutRowCell.swift, WorkoutRowCopy.swift | One part and its words |
+| SetOutline.swift | A set as Deck counts it, to notice when a place in Deck no longer fits |
+| WorkoutRowCell.swift, WorkoutRowCopy.swift | One set and its words |
 | WorkoutSlot.swift | Row identity for the list, renewed after each drop |
 | WorkoutStrategyMenu.swift | What to keep, for the whole workout |
 | SetEditor.swift, SetDraft.swift | "Change sets" sheet, and its validation |
-| SetEditorContext.swift, SetStrategySection.swift, SetStrategyCopy.swift | In a workout: both results from the wall the part starts at, their words, and this part's own choice |
+| SetEditorContext.swift, SetStrategySection.swift, SetStrategyCopy.swift | In a workout: both results from the wall the set starts at, their words, and this set's own choice |
 
 ## Rules for this folder
 - Figures read sets × distance with the lengths beside them. What is swum is in the pool's unit; the plan and every difference from it stay in the plan's unit.

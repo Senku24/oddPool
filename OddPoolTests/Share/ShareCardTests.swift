@@ -38,7 +38,7 @@ struct ShareCardTests {
                 "ends at Start", "ends at Start", "ends at Start", "ends at Far", "ends at Start",
             ])
         #expect(page.rows.map(\.rest) == ["—", "15 s", "20 s", "30 s", "—"])
-        #expect(page.totals?.planned == "Planned 1,200\u{00A0}m · 2 parts changed")
+        #expect(page.totals?.planned == "Planned 1,200\u{00A0}m · 2 sets changed")
     }
 
     @Test("Save Image is left out and the app asks for no Photos permission")

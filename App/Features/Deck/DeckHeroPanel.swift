@@ -79,7 +79,7 @@ struct DeckHeroPanel: View {
     }
 }
 
-/// Deck's lane: one set from the wall this part starts at.
+/// Deck's lane: one set from the wall it starts at.
 struct DeckLanePanel: View {
     let copy: DeckCardCopy
 

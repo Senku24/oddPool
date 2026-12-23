@@ -173,10 +173,10 @@ FOR ANY POOL
 • Turn on Always finish where I start, and you never end up across the pool.
 
 FOR A WHOLE WORKOUT
-• Add up to 50 parts, such as 8 × 50 m with 15 s rest.
+• Add up to 50 sets, such as 8 × 50 m with 15 s rest.
 • See the total, the difference from the plan and the wall you end at.
 • Save workouts and copy them for another pool.
-• Tap Start workout to see one part at a time in large type, in the app, on your Lock Screen and in the Dynamic Island.
+• Tap Start workout to see one set at a time in large type, in the app, on your Lock Screen and in the Dynamic Island.
 • Share the workout as a picture. Nobody else needs the app.
 
 ON YOUR HOME SCREEN AND LOCK SCREEN
@@ -237,13 +237,13 @@ A QUICK LOOK (about one minute)
 5. Tap "Save". The plan is now in the Saved tab.
 
 A WHOLE WORKOUT
-6. In the Convert tab, tap "Add sets" to add another line, for example 4 x 100 m. Tap "Start workout" to see one part at a time in large type, then "Next part" to move on.
+6. In the Convert tab, tap "Workout", then "Add workouts" to add another set, for example 4 x 100 m. Tap "Start workout" to see one set at a time in large type, then "Next set" to move on.
 
 WIDGETS
 7. In the Saved tab, tap "..." on a plan, then "Pin plan". If a message lists changed sets, tap "Pin plan" again. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
 
 LIVE ACTIVITY
-8. After "Start workout" in step 6, the current part also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next part". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
+8. After "Start workout" in step 6, the current set also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next set". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
 
 GOOD TO KNOW
 - OddPool converts distances. It does not coach, give health advice, or claim that a converted workout trains you in the same way.

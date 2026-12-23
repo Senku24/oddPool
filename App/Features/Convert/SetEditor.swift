@@ -64,20 +64,28 @@ struct SetEditor: View {
         }
     }
 
+    /// In a workout 8 × 50 m is one set, so its fields do not call the 8 sets (ADR 0010).
+    private var isInWorkout: Bool {
+        if case .workout = context { true } else { false }
+    }
+
     /// Comic panels on the form's own background, with room for their shadows.
     private var numbers: some View {
         Section {
             Group {
-                field(.reps, title: "editor.reps", scale: .reps, text: $draft.repsText)
+                field(
+                    .reps, title: isInWorkout ? "editor.set.times" : "editor.reps", scale: .reps, text: $draft.repsText)
                 VStack(spacing: Space.gutter) {
                     field(
-                        .distancePerRep, title: "editor.distance", unit: DistanceText.shortUnit(draft.unit),
+                        .distancePerRep, title: isInWorkout ? "editor.set.distance" : "editor.distance",
+                        unit: DistanceText.shortUnit(draft.unit),
                         scale: .swimDistance(draft.unit), keyboard: .decimalPad, text: $draft.distanceText)
                     UnitPicker(title: "editor.unit", unit: $draft.unit)
                         .onChange(of: draft.unit) { errors[.distancePerRep] = nil }
                 }
                 field(
-                    .rest, title: "editor.rest", unit: String(localized: "unit.second.unit"), scale: .restSeconds,
+                    .rest, title: isInWorkout ? "editor.set.rest" : "editor.rest",
+                    unit: String(localized: "unit.second.unit"), scale: .restSeconds,
                     text: $draft.restText)
             }
             .listRowBackground(Color.clear)

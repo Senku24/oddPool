@@ -48,7 +48,8 @@ struct SummaryCopy: Equatable {
     private static func badges(_ set: PlanSet, text: DistanceText, isSpoken: Bool = false) -> [String] {
         let repChange = set.reps - set.source.reps
         return [
-            repChange == 0 ? nil : SetText.repChange(repChange),
+            repChange == 0
+                ? nil : SetText.timesChange(from: set.source.reps, to: set.reps, isSpoken: isSpoken),
             SetText.repDistanceChange(
                 from: set.source.distancePerRep, to: set.distancePerRep, unit: set.source.unit, text: text,
                 isSpoken: isSpoken),

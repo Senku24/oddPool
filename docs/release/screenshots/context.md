@@ -1,7 +1,7 @@
 # docs/release/screenshots — context
 
 **Purpose:** The App Store screenshots, made from the real app.
-**Status:** 1 to 4 taken again on 2026-12-23 with the screens of P10-13; number 5 still matches the widget and waits for the widget check on a real iPhone
+**Status:** 1 to 4 taken on 2026-12-23 with the screens of P10-13, then 3 and 4 again with the words of ADR 0010; number 5 still matches the widget and waits for the widget check on a real iPhone
 **Owner phase:** P10-04 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.

@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// One part of the workout: what was written, what to swim, and every change (design.md §5).
+/// One set of the workout: what was written, what to swim, and every change (design.md §5).
 struct WorkoutRowCell: View {
     let copy: WorkoutRowCopy
 

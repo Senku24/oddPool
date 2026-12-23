@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// Workout mode: the pool, what to keep, the totals that stay on screen, and the parts.
+/// Workout mode: the pool, what to keep, the totals that stay on screen, and the sets.
 /// A list, so hold-to-drag reordering is the system's own.
 struct WorkoutScreen: View {
     let app: AppModel

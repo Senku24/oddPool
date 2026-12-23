@@ -34,10 +34,11 @@ struct StrategyCopy: Equatable {
     ///   - pool: The pool it was converted for. What is swum shows in its unit; comparisons with the plan
     ///     stay in the plan's unit.
     ///   - startWall: The wall the set begins at: the previous set's finish wall.
+    ///   - isInWorkout: The figure is one set of a workout, so its count is not called sets (ADR 0010).
     ///   - heading: Replaces the title, for a result that needed no choice.
     init(
-        converted: ConvertedSet, pool: Pool, startingAt startWall: Wall = .start, heading: String? = nil,
-        text: DistanceText
+        converted: ConvertedSet, pool: Pool, startingAt startWall: Wall = .start, isInWorkout: Bool = false,
+        heading: String? = nil, text: DistanceText
     ) {
         let source = converted.source
         let isOneSwim = converted.reps == 1
@@ -55,11 +56,12 @@ struct StrategyCopy: Equatable {
         lengthsEach = Self.lengthsEach(converted, pool: pool, text: text)
         finishWall = converted.finishWall(startingAt: startWall)
         total = text.short(converted.actualDistance, in: pool.unit)
-        badges = Self.changes(converted, text: text, isSpoken: false)
+        badges = Self.changes(converted, isInWorkout: isInWorkout, text: text, isSpoken: false)
         let spokenTitle = heading ?? Self.title(of: converted) { text.spoken($0, in: $1) }
-        spokenSummary = Self.spoken(converted, title: spokenTitle, pool: pool, finishWall: finishWall, text: text)
+        spokenSummary = Self.spoken(
+            converted, title: spokenTitle, pool: pool, finishWall: finishWall, isInWorkout: isInWorkout, text: text)
         let swim = Self.spokenFigure(converted, pool: pool, text: text)
-        let count = repsChanged ? SetText.repChange(converted.reps - source.reps) : nil
+        let count = Self.countChange(converted, isInWorkout: isInWorkout, isSpoken: true)
         announcement = "\(spokenTitle). \([swim, count].compactMap { $0 }.joined(separator: ", "))."
     }
 
@@ -107,21 +109,24 @@ struct StrategyCopy: Equatable {
     }
 
     private static func spoken(
-        _ converted: ConvertedSet, title: String, pool: Pool, finishWall: Wall, text: DistanceText
+        _ converted: ConvertedSet, title: String, pool: Pool, finishWall: Wall, isInWorkout: Bool,
+        text: DistanceText
     ) -> String {
         let swim = spokenSwim(converted, pool: pool, text: text)
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(finishWall))")
         let total = String(localized: "spoken.total \(text.spoken(converted.actualDistance, in: pool.unit))")
         let rest = SetText.spokenRest(
             seconds: SetText.restBetween(reps: converted.reps, seconds: converted.source.restSeconds))
-        let changes = changes(converted, text: text, isSpoken: true)
+        let changes = changes(converted, isInWorkout: isInWorkout, text: text, isSpoken: true)
         return "\(title). \(swim), \(rest), \(ends). \(total)."
             + (changes.isEmpty ? "" : " \(changes.joined(separator: ", ")).")
     }
 
     /// "80 m less, over 10%", "2 more sets", "10 m shorter each", "30 s more rest". Long units when
     /// `isSpoken`. A change of more than 10% of the planned distance is always called out (app.md §04).
-    static func changes(_ converted: ConvertedSet, text: DistanceText, isSpoken: Bool) -> [String] {
+    static func changes(
+        _ converted: ConvertedSet, isInWorkout: Bool, text: DistanceText, isSpoken: Bool
+    ) -> [String] {
         let source = converted.source
         let repChange = converted.reps - source.reps
         // One swim before and after: its own change is the total's.
@@ -130,7 +135,7 @@ struct StrategyCopy: Equatable {
         return [
             converted.warnings.contains(.largeChange)
                 ? total.map { String(localized: "badge.over10 \($0)") } : total,
-            repChange == 0 ? nil : SetText.repChange(repChange),
+            countChange(converted, isInWorkout: isInWorkout, isSpoken: isSpoken),
             isOneSwim
                 ? nil
                 : SetText.repDistanceChange(
@@ -138,5 +143,14 @@ struct StrategyCopy: Equatable {
                     isSpoken: isSpoken),
             SetText.restChange(seconds: repChange * source.restSeconds, isSpoken: isSpoken),
         ].compactMap { $0 }
+    }
+
+    /// "2 more sets", or "8 × → 10 ×" in a workout. `nil` when the count is the planned one.
+    private static func countChange(_ converted: ConvertedSet, isInWorkout: Bool, isSpoken: Bool) -> String? {
+        let planned = converted.source.reps
+        guard converted.reps != planned else { return nil }
+        return isInWorkout
+            ? SetText.timesChange(from: planned, to: converted.reps, isSpoken: isSpoken)
+            : SetText.repChange(converted.reps - planned)
     }
 }

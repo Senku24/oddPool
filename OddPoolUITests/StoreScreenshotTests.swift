@@ -25,7 +25,7 @@ final class StoreScreenshotTests: XCTestCase {
         take("03-walls")
 
         start.tap()
-        let next = app.buttons["Next part"]
+        let next = app.buttons["Next set"]
         XCTAssertTrue(next.waitForExistence(timeout: 5))
         XCUIDevice.shared.appearance = .dark
         defer { XCUIDevice.shared.appearance = .light }

@@ -28,7 +28,7 @@
 - Imports only OddPoolCore and the shared files listed in scripts/gen-xcodeproj.py.
 - The small view lives in App/DesignSystem/PinnedPlan, because the app previews it.
 - Numbers shrink or words drop when space is short. A number is never truncated.
-- Read-only: never writes data. The Next part button runs in the app's process.
+- Read-only: never writes data. The Next set button runs in the app's process.
 - Single timeline entry, .never policy; app triggers reloads.
 - containerBackground, rendering modes, widgetAccentable, VoiceOver labels.
 - Own PrivacyInfo.xcprivacy.

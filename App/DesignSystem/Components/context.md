@@ -17,7 +17,7 @@
 | ChipButtonStyle.swift | Small pill button |
 | CardHeader.swift | A card's title with what a tap does ("Change") |
 | SidewaysSwipe.swift | A sideways swipe over a whole screen that leaves scrolling and card taps alone |
-| StepProgressBar.swift | One segment per part or step: Deck and the walkthrough |
+| StepProgressBar.swift | One segment per set or step: Deck and the walkthrough |
 | PoolChip.swift, PoolChipButton.swift | Yellow pool pill, and the same as a button |
 | EmptyPanel.swift | Empty state: art, title, text, action |
 | NoticePanel.swift | Warning or information panel with actions |

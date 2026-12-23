@@ -13,7 +13,7 @@
 | Convert/ | Quick and Workout: enter sets, pick a pool, choose what to keep |
 | Pools/ | Pool picker/editor sheet |
 | Saved/ | Pinned + recent plans |
-| Deck/ | A started workout, one part at a time, and its summary |
+| Deck/ | A started workout, one set at a time, and its summary |
 | Share/ | Draws the picture and opens the system share sheet |
 | Pace/ | Pace calculator |
 | Settings/ | Preferences, erase data, links |

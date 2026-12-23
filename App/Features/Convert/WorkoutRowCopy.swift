@@ -1,16 +1,16 @@
 import OddPoolCore
 
-/// The words on one part of the workout. Every changed one says so, even when the changes cancel out in
+/// The words on one set of the workout. Every changed one says so, even when the changes cancel out in
 /// the total (app.md §04).
 struct WorkoutRowCopy: Equatable {
-    /// The name, or "Part 2".
+    /// The name, or "Set 2".
     let title: String
     /// "Was 8 × 50 m · 15 s rest", or the rest alone when nothing changed.
     let detail: String
     /// The figure, its lengths and every change.
     let figure: StrategyCopy
     let finishWall: Wall
-    /// "Keep sets here" when this part overrides the workout, and "Distance won’t fit" when the
+    /// "Keep sets here" when this set overrides the workout, and "Distance won’t fit" when the
     /// workout's choice did not work for it.
     let overrideBadge: String?
     let spokenSummary: String
@@ -19,7 +19,8 @@ struct WorkoutRowCopy: Equatable {
         let converted = result.converted
         let source = row.set
         title = SetText.name(row.label, position: position)
-        figure = StrategyCopy(converted: converted, pool: pool, startingAt: result.startWall, text: text)
+        figure = StrategyCopy(
+            converted: converted, pool: pool, startingAt: result.startWall, isInWorkout: true, text: text)
         // The rest as planned, so a single planned set has none.
         let seconds = SetText.restBetween(reps: source.reps, seconds: source.restSeconds)
         let rest = SetText.rest(seconds: seconds)
@@ -45,7 +46,7 @@ struct WorkoutRowCopy: Equatable {
     }
 
     private static func spokenChanges(_ converted: ConvertedSet, text: DistanceText) -> String {
-        let changes = StrategyCopy.changes(converted, text: text, isSpoken: true)
+        let changes = StrategyCopy.changes(converted, isInWorkout: true, text: text, isSpoken: true)
         return changes.isEmpty ? "" : ", \(changes.joined(separator: ", "))"
     }
 }

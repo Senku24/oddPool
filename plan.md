@@ -541,6 +541,7 @@ Notes:
 | P10-11 ✅ Simulator, iPhone pass open | Red team, 2026-12-23: five problems found and fixed with regression tests (`docs/red-team.md`) |
 | P10-12 ✅ Simulator, iPhone pass open | All text reviewed by GPT-6.3 Astra and rewritten; sets and swims instead of reps (owner request 2026-12-23, ADR 0008) |
 | P10-13 ✅ Simulator, iPhone pass open | First screen, words and flow redone after the owner's own test (2026-12-23, ADR 0009) |
+| P10-14 ✅ Simulator, iPhone pass open | A line of a workout is a set; "Add workouts" and "No workouts yet" (owner request 2026-12-23, ADR 0010). The website counts visits, the app does not (ADR 0011) |
 
 **P10-08 notes (2026-12-22)**
 - Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
@@ -645,6 +646,7 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D7 | Swim and Share lead on Convert, the Live Activity waits for "Start workout", results lead with lengths in the pool's unit | Owner approved 2026-12-22 after a usability review. ADR 0007 |
 | D8 | Text never says reps | Owner request 2026-12-23: the app gives sets and tracks no single repetition. ADR 0008 |
 | D9 | "Keep 8 sets" and "Keep 400 m" replace Keep reps and Match distance; a walkthrough; no sample workout; Share without a question; one tap starts the workout | Owner request 2026-12-23 after using the app. ADR 0009 |
+| D10 | A line of a workout is a "set", the Workout screen says "Add workouts" and "No workouts yet" | Owner request 2026-12-23. ADR 0010 |
 
 ---
 

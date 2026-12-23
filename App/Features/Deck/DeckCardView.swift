@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One part of the workout with its progress and the two 56 pt buttons, in portrait or landscape.
+/// One set of the workout with its progress and the two 56 pt buttons, in portrait or landscape.
 struct DeckCardView: View {
     let app: AppModel
     let session: DeckSession

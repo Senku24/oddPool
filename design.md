@@ -36,7 +36,7 @@
 3. **Nothing changes silently.** Any change to the number of sets, the distance of each or the total rest is shown where it happens, in the summary, in the shared picture and in a confirm before Pin.
 4. **Comic outside, clean inside.** Halftone, stickers and tilt live at the edges. Numbers sit on flat Paper, Water or Night, level and tabular.
 5. **Native chrome.** The tab bar, navigation bars, sheets, alerts, menus, switches and the share sheet are stock iOS, so Liquid Glass and accessibility work as Apple ships them. The comic style lives inside content.
-6. **Words of the pool.** "Length" means one wall-to-wall crossing, never "lap". The walls are **Start** and **Far**. **Set** is each of the 8 in 8 × 50 m, a **part** is one line of the workout; "rep" is not used (ADR 0009).
+6. **Words of the pool.** "Length" means one wall-to-wall crossing, never "lap". The walls are **Start** and **Far**. A **set** is one line of a workout. In Quick, where there is one line only, each of the 8 in 8 × 50 m is a set too. "Rep" and "part" are not used (ADR 0010).
 
 ---
 
@@ -83,7 +83,7 @@ The Swift `Palette` exposes these names only. Features never use brand hexes dir
 | `changed` | punch (ink text, 1.5 pt ink stroke) | same | same, plus shape cue (§12) |
 | `tabInactive` | ink 55% | paper 60% | 100% text |
 
-**One colour, one job.** Cap keeps or confirms (Next part, Done). Go starts the workout (Start workout). Water is what is selected, and the lane. Punch is a changed value to check. Red was considered for that button and rejected: Punch badges sit right above the button and mean "check this".
+**One colour, one job.** Cap keeps or confirms (Next set, Done). Go starts the workout (Start workout). Water is what is selected, and the lane. Punch is a changed value to check. Red was considered for that button and rejected: Punch badges sit right above the button and mean "check this".
 
 Fills of Water, Cap, Go and Punch always carry Ink text and an Ink outline in both modes.
 
@@ -103,7 +103,7 @@ Font: **SF Pro Rounded** (`.fontDesign(.rounded)`). Digits are always tabular (`
 
 | Style | Size (default) | Weight | Text style it scales with | Use |
 | ----- | -------------- | ------ | ------------------------- | --- |
-| `hero` | 56 pt (48–64) | Heavy | `.largeTitle` | The figure of a part in Deck, widget numeral |
+| `hero` | 56 pt (48–64) | Heavy | `.largeTitle` | The figure of a set in Deck, widget numeral |
 | `panelHero` | 36 pt | Heavy | `.title` | The figures on Your sets and Your pool |
 | `cardFigure` | 28 pt | Heavy | `.title` | The figure on a choice card |
 | `heading` | 22 pt | Bold | `.title2` | Screen and card headings |
@@ -155,7 +155,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 | **Sticker** | Paper or Cap, Ink 2 pt stroke, −4°, 12 pt black caps | — | Read as text ("Pinned") |
 | **Badge** | Punch pill, Ink 1.5 pt stroke, 13 pt bold Ink | Change ("80 m less", "2 more sets", "30 s more rest") · Over 10% in the same badge ("80 m less, over 10%") · Constraint ("Distance can't be kept") | Read in full. Always words, so it never relies on colour (§12.3) |
 | **Stamp** | Cap, Ink outline, −7°, UPPERCASE | SAVED (Save, about 1.4 s then fades) · PINNED (Pin) · DONE (Deck) | Announced ("Saved", "Pinned"). Reduce Motion: static check mark |
-| **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Go (green: Start workout) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Start workout", "Next part"). A light tap when it goes down (§10) |
+| **Button** | 56 pt high, 14 pt corner, 4 pt shadow, 17 pt heavy label, optional leading icon | Primary (Cap) · Go (green: Start workout) · Secondary (surface) · Destructive (native alert role only) · Pressed · Disabled | Label names the action ("Start workout", "Next set"). A light tap when it goes down (§10) |
 | **Row cell** (Workout) | Name, lengths, what it was and the rest at the left; the figure and finish wall at the right; badges below | Default · Changed · Over 10% · Error (Punch field) · Reordering · Deleted (Undo toast) | One element per row, with a custom action "Show alternatives" |
 | **Summary bar** | At the top of Workout: planned, you swim, difference, finish wall, all with units: actual in the pool's, planned and difference in the plan's | Positive · negative · zero difference | "Planned, 1,200 metres. You swim 1,200 metres, matches the planned distance, 60 lengths. You finish at the start wall" |
 | **NumberField** | Every number the swimmer enters. `panelHero` number with its unit over a ruler drawn as a lane rope on Water: a float per step, larger ones numbered, a Cap float in the middle under Flip, walls at both ends | Set · Blank (paper float in the middle, prompt in the field) · Being pulled (Flip pushes off, facing the new number) · Between two floats (a typed 33.3) · Error (Punch). Pull, flick or tap a float, or tap the number to type any allowed value. A typed value changes only when the ruler is pulled half a step or more | The number is a text field; the ruler is a separate adjustable control with the same name and a spoken value ("150 metres") |
@@ -170,7 +170,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 - **Tabs (native `TabView`):** Convert, Saved, Pace. Settings is a toolbar gear that opens a sheet.
 - **No visible top bar (owner, 2026-12-22):** only the controls show (the Quick / Workout toggle, the gear, a title), on the page itself. The Saved and Pace titles are the first line of the page and scroll with it. Scrolled content goes under plain paper that repeats the page's halftone corner. Nothing blurs, fades or tints there. This holds on every screen and sheet with comic content; the generated mockups still draw the older fade.
 - **Convert** has a native segmented control, Quick / Workout, in the toolbar, with Share at its left and Settings at its right. A sideways swipe moves between the two, in either direction. Quick → Workout keeps the input and the choice.
-- **Convert's bottom bar:** Add sets and Save share the left half, Start workout has the right half. Save and Start workout are off until there is a result. At accessibility sizes they stack and scroll with the page. Clear all sets is at the end of the workout list.
+- **Convert's bottom bar:** Add sets (Add workouts in Workout) and Save share the left half, Start workout has the right half. Save and Start workout are off until there is a result. At accessibility sizes they stack and scroll with the page. Clear all sets is at the end of the workout list.
 - **Sheets:** Pools, Settings, the set editor, pin done, the iPhone's share sheet. **Full screen:** Deck, the walkthrough. **Alerts:** confirms only.
 - **Canvas sizes designed:** 375 × 667 (SE), 393 × 852, 440 × 956 (Pro Max), plus Deck landscape at 852 × 393.
 - **Quick, top to bottom:** Your sets, Your pool with the lane, What do you want to keep?, the bottom bar. Each fact stands once on the screen.
@@ -184,7 +184,7 @@ The source is `design/components/components-sheet.svg`. Each component has a Swi
 - **Puzzled** is only for empty and warning states, never for errors in workout instructions.
 - **What the lane says:** one line. Before a pick, what is wrong ("50 m stops mid-pool"). After it, where everything finishes ("You finish at the start wall"). It draws the first set.
 - **Long routes** (more than 3 lengths) draw the first two turns, a count pill ("57 lengths") and the final length. The end arrow always matches the labelled scope.
-- **Walls carry across parts.** A part starts where the previous one ended; Start is always drawn on the left.
+- **Walls carry across sets.** A set starts where the previous one ended; Start is always drawn on the left.
 - **Lane labels:** the wall labels sit clear of the walls and corners, and the title sits above the walls (round 9 and 10 fixes).
 
 ---
@@ -197,12 +197,12 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 | ------ | --------------- | ----- | --------- |
 | **Walkthrough** | four steps | built, not drawn | Enter your sets, Pick your pool, Choose what to keep, Start your workout. A picture made of the app's own parts, a heading and one or two sentences. Next, Back, swipe, and Skip on every step. Shows once; Settings has "How OddPool works". It saves nothing |
 | **Convert · Quick** | empty, choose what to keep, either choice picked, fits the pool, mid-pool, 17.5 m finish setting off and on, 33⅓ m, distance can't be kept, invalid input | 375 / 393 / 440 | Starts empty, with an invitation in Your sets. Nothing is pre-selected while there is a choice: Start workout, Share and Save stay disabled until the swimmer picks. A fit, or two equal answers, is selected by itself. When the distance can't be kept, one card and one line that says why |
-| **Convert · Workout** | empty, one part, 5-part demo, part with both results, error, reorder, a choice for one part, delete + Undo, summary (+ / − / 0) | 393 (fixture at 375 / 440) | Clear all sets keeps the pool and offers Undo. A chip beside the pool chip sets what to keep for the workout ("Keep sets", "Keep distance"). A part's sheet shows both as a radio choice; picking the other one is for that part only. Each part shows every change in badges |
+| **Convert · Workout** | empty, one set, 5-set demo, set with both results, error, reorder, a choice for one set, delete + Undo, summary (+ / − / 0) | 393 (fixture at 375 / 440) | Clear all sets keeps the pool and offers Undo. A chip beside the pool chip sets what to keep for the workout ("Keep sets", "Keep distance"). A set's sheet shows both as a radio choice; picking the other one is for that set only. Each set shows every change in badges |
 | **Pools sheet** | presets (20 m, 25 m, 50 m, 25 yd), custom, 33 / 33.3 / 33⅓ m compare, decimal comma, named pool, delete, invalid | 393 | The length is a NumberField, 5–100 m in whole steps; 33⅓ has its shortcut and decimals are typed. Typing 33.3 shows all three side by side with a 33⅓ m chip. Deleting a pool never changes saved workouts |
 | **Saved** | empty ("Enter my sets"), pinned + recents, row menu, rename, duplicate, copy for another pool, delete confirm, recovery banner, deep-link fallback | 375 / 393 / 440 | Pinned plan is a Water card with a PINNED sticker and a Start workout button. Pinning is here only. Actions are in a "…" button on each plan and in the same long-press menu; no swipe-to-delete. When a plan swims a different distance than planned, both are named: "Swim 1,120 m", "Planned 1,200 m". Copies get a name of their own |
 | **Pin** | replace confirm, done sheet with stamp and Add widget hint | 375 / 393 / 440 | A changed number of sets is confirmed first ("This changes your sets"), then "Replace your pinned plan?" if another plan is pinned. The done sheet shows the three widget steps on the first pin; later pins show "How to add the widget" |
-| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One part per card: "Part 2 of 5" and progress, name, a "Was 8 × 50 m" badge or "As planned", the figure with its lengths, facts (rest, total, finish at), lane, Previous / Next. Buttons "Previous part" / "Next part" / "Finish workout", 56 pt. Start workout on Convert starts it at once. Opened from Saved or a widget it is a look, with one green Start workout button. On its side on a small phone, the next part stands where the lane does not fit |
-| **Summary** | totals and what changed, after Finish workout | 375 / 393 / 440 | Done card shows the pool and "Back to last part" |
+| **Deck** | first, middle, last, resume, landscape, large text | 375 / 393 / 440, 852 landscape | One set per card: "Set 2 of 5" and progress, name, a "Was 8 × 50 m" badge or "As planned", the figure with its lengths, facts (rest, total, finish at), lane, Previous / Next. Buttons "Previous set" / "Next set" / "Finish workout", 56 pt. Start workout on Convert starts it at once. Opened from Saved or a widget it is a look, with one green Start workout button. On its side on a small phone, the next set stands where the lane does not fit |
+| **Summary** | totals and what changed, after Finish workout | 375 / 393 / 440 | Done card shows the pool and "Back to last set" |
 | **Share** | system share sheet | 375 / 393 / 440 | Opens at once, with no question and no preview of ours. The picture says what changed (§15). It never shows notes or pool names |
 | **Pace** | empty, valid (400 m in 8:00 → 2:00 / 100 m, 0:24 / 20 m), invalid | 375 / 393 / 440 | Distance, minutes and seconds are NumberFields. The result updates as they change; a wrong value fills its own field and shows no result. The pool chip changes the pool for this pace only, and a pool picked here stays when Convert's changes. Fields stack at accessibility sizes. Footer: "An estimate only. It never changes the rest in your plan." |
 | **Settings** | list, erase confirm | 375 / 393 / 440 | Default units, Haptics, Reduced effects, Show workout on Lock Screen, Hide names, How OddPool works, Privacy, Email support, Erase all data. Changes apply at once, so there is only Done. Privacy opens inside the app; it ends with a link to the full policy on the website. Email support opens a new email and never shows the address; with no mail app it offers the support page. After Erase the app is as on first launch; if something could not be deleted it says so |
@@ -210,13 +210,13 @@ Each row has light and dark files at the sizes shown. File names follow `<screen
 
 **Cross-screen behaviours (prototype round 10, extended in Phase 7):**
 - **Draft safety:** "Edit a copy" and Clear all sets replace what was entered, and a toast offers Undo for 6 s.
-- **Start workout:** until it is tapped, nothing is on the Lock Screen, the parts stay put and Close asks nothing.
-- **Deck resume:** End workout remembers the part. Start workout then asks "Pick up where you left off?" with Start over / Resume, and both start at once. The place is forgotten when an earlier part changed.
+- **Start workout:** until it is tapped, nothing is on the Lock Screen, the sets stay put and Close asks nothing.
+- **Deck resume:** End workout remembers the set. Start workout then asks "Pick up where you left off?" with Start over / Resume, and both start at once. The place is forgotten when an earlier set changed.
 - **Screen on:** the display stays on while a started workout shows a set, not on the Summary.
 - **First-run hints:** see §12.4.
 - **Links:** one that is broken, or names a workout that is gone, opens Saved with "That plan isn't here anymore". Deck opens over an editor, and the typed text is still there afterwards.
-- **Summary before swimming:** Lock Screen widgets open the Summary as "5 parts", with Share and Start workout.
-- **Finish is undoable:** "Back to last part" on the Done card returns to the last part and restarts the Live Activity.
+- **Summary before swimming:** Lock Screen widgets open the Summary as "5 sets", with Share and Start workout.
+- **Finish is undoable:** "Back to last set" on the Done card returns to the last set and restarts the Live Activity.
 
 ---
 
@@ -232,7 +232,7 @@ Source: `design/motion/motion.json`, `motion-sheet.svg`, and the lane and stamp 
 | `stamp` | Save, pin, Done | 220 ms critically damped spring, 1.3× → 1×, settles at −7° | `.spring(duration: 0.22, bounce: 0)` | Static check mark, same haptic |
 | `hint` | A hint becomes due | 180 ms ease-out fade | `.easeOut(duration: 0.18)` + `.opacity` | Instant |
 | `screenSlide` | Quick ↔ Workout, walkthrough steps | 300 ms snappy slide in the direction of travel | `.snappy(duration: 0.3)` + `.move(edge:)` | Instant |
-| `deckNext` | Next / Previous part | 180 ms ease-in-out slide in the direction of travel | `.easeInOut(duration: 0.18)` + `.move(edge:)` | Cross-fade 180 ms |
+| `deckNext` | Next / Previous set | 180 ms ease-in-out slide in the direction of travel | `.easeInOut(duration: 0.18)` + `.move(edge:)` | Cross-fade 180 ms |
 | `liveActivity` | Set changes | 180–600 ms system transitions | `.contentTransition(.numericText())` | Values swap in place; nothing animates on Always-On |
 
 Rules (all motion):
@@ -262,7 +262,7 @@ Rules (all motion):
 - Sentence case. No exclamation marks, no em dashes, no jokes in errors or workout instructions.
 - Errors say what is wrong and the allowed range in one line, without blame.
 - Changes are always stated: number of sets, distance of each and rest. No coaching or claims of equal training effect.
-- **Set** is each of the 8 in 8 × 50 m, **part** is one line of the workout, **length** is one crossing. The choices name what is kept: **Keep 8 sets**, **Keep 400 m** (ADR 0009).
+- **Set** is one line of a workout, **length** is one crossing. The choices name what is kept: **Keep 8 sets**, **Keep 400 m** (ADR 0009). Inside a workout a changed count is written in figures, "8 × → 10 ×" (ADR 0010).
 
 ---
 
@@ -281,7 +281,7 @@ Rules (all motion):
 ### 12.2 Large text (AX3 and up), from `design/screens/large-text/`
 
 - Side-by-side panels become one column, and the screen scrolls.
-- Deck facts become label / value rows. Deck buttons stay pinned at the bottom; "Previous part" shortens to "Previous".
+- Deck facts become label / value rows. Deck buttons stay pinned at the bottom; "Previous set" shortens to "Previous".
 - Hero numerals grow to about 1.25× only.
 
 ### 12.3 Increase Contrast and Differentiate Without Color, from `design/screens/a11y/`
@@ -329,10 +329,10 @@ The source is `design/widgets/`; rules follow app.md §07 and Apple_Guidelines.m
 
 The source is `design/live-activity/`; the rules are in ADR 0004 and Apple_Guidelines.md §6A.
 
-- **Presentations:** compact (goggles · `2/5`), minimal (part number), expanded (name, figure, lengths each with rest, ends at, next, one button), Lock Screen (the same on OddPool surfaces). The Lock Screen card paints its own background, so its text always fits it.
+- **Presentations:** compact (goggles · `2/5`), minimal (set number), expanded (name, figure, lengths each with rest, ends at, next, one button), Lock Screen (the same on OddPool surfaces). The Lock Screen card paints its own background, so its text always fits it.
 - The island background is always black. Only the Lock Screen view uses Paper / Night.
-- **Content:** the part's name (or "Part 2" when Hide names is on), its figure, lengths each **and rest on every part**, finish wall, next part, "30 of 60 lengths done" (finished parts only). No timers, pace, pool names or notes.
-- **One button:** "Next part" ("Done" on the last one), via `LiveActivityIntent`.
+- **Content:** the set's name (or "Set 2" when Hide names is on), its figure, lengths each **and rest on every set**, finish wall, next set, "30 of 60 lengths done" (finished sets only). No timers, pace, pool names or notes.
+- **One button:** "Next set" ("Done" on the last one), via `LiveActivityIntent`.
 - **Lifecycle:**
   - It starts on "Start workout" and survives locking the phone or switching apps.
   - Done shows "Workout done: N lengths in a 20 m pool" for 15 minutes.
@@ -346,8 +346,8 @@ The source is `design/live-activity/`; the rules are in ADR 0004 and Apple_Guide
 The source is `design/export/`.
 
 - 360 pt wide, rendered at 3× (1080 px). Always light Paper / Ink, even in dark mode. Opaque.
-- **Contents:** pool size, the parts in order (figure, lengths, rest, total, "ends at"), totals, "was …" on changed parts, "Planned X · N parts changed", page numbers when there is more than one page, a small OddPool signature.
-- Pages split between parts (9 per page); the totals go on the last page.
+- **Contents:** pool size, the sets in order (figure, lengths, rest, total, "ends at"), totals, "was …" on changed sets, "Planned X · N sets changed", page numbers when there is more than one page, a small OddPool signature.
+- Pages split between sets (9 per page); the totals go on the last page.
 - Notes and pool names are never on it.
 
 ---
@@ -393,7 +393,7 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 | 7 | Pin replacing a plan | Always ask first | Round 4 (owner) |
 | 8 | Tinted widgets and Lock Screen | Goggles motif | Round 6 (owner) |
 | 9 | Hide names on the Lock Screen | Off by default | Round 10 |
-| 10 | Deck button | "Previous part" | Round 10, 2026-12-23 |
+| 10 | Deck button | "Previous set" | Round 10, 2026-12-23 |
 | 11 | Recovery when Saved can't be read | Keep the file, show a banner with Try again / Share file, start a fresh list | Round 4 |
 
 **Build rules carried into Phase 6 (not visual):** end orphaned Live Activities on launch and set `staleDate` (P6-05).
@@ -411,6 +411,7 @@ These were open in review rounds. v1.0 records the current choice; the owner can
 | Version | Date | Change |
 | ------- | ---- | ------ |
 | 1.7 | 2026-12-23 | Owner request after using the app (ADR 0009): the first screen as three questions with cards that are buttons, "Keep 8 sets" / "Keep 400 m", "set" and "part", Add sets / Save / Start workout at the bottom, sideways swipe, light taps, walkthrough, direct share, no sample (§3, §5–§8, §10–§12, §14, §15, §18). The Lock Screen card paints its own background. The mockups still show the older screens |
+| 1.8 | 2026-12-23 | Owner request (ADR 0010): a line of a workout is a set, not a part. "No workouts yet", "Add workouts", and figures for a changed count inside a workout |
 | 1.6 | 2026-12-23 | Owner request: sets and swims instead of reps, and all text rewritten after a review (ADR 0008, §1, §5, §7, §8, §11). "lengths" goes under the big numbers when a panel is too narrow, so no number is cut. The mockups still show the older words |
 | 1.5 | 2026-12-22 | Usability review, approved by the owner (ADR 0007): Swim and Share are Convert's main buttons, Save and New workout in a "…" menu, Pin in Saved, "Start workout" in Deck, lengths first with the pool's unit, equal answers selected by themselves (§2, §5, §6, §8, §12.4, §14). The mockups still show the older buttons and figures |
 | 1.4 | 2026-12-22 | Phase 9: spoken errors and long units everywhere, readable form notes, disabled primary buttons readable in dark mode (§12.1). On a small phone on its side, Deck shows what comes next where the lane does not fit (§8) |
