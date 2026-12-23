@@ -1,6 +1,6 @@
 # App Store Connect: what to enter (P10-01, P10-04, P10-05, P10-06)
 
-**Date:** 2026-12-23. **Status:** ready to enter. Nothing has been entered or uploaded.
+**Date:** 2026-12-24. **Status:** build 1.0.0 (1) uploaded. The owner has filled in App Information, App Privacy, Pricing and App Compliance. Not submitted for review.
 
 The store text is in `store-metadata.md`. This page has everything else, in the order App Store Connect needs it. Apple's pages were read on 2026-12-22.
 
@@ -8,14 +8,14 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 
 | # | Step | Who | Ready |
 | - | ---- | --- | ----- |
-| 1 | Create the app record: iOS, name "OddPool: Swim Converter", primary language English (U.K.), bundle ID `in.paulnixon.oddpool`, SKU `oddpool`. **This is what tells us if the name is free** | Owner | Yes |
+| 1 | Create the app record: iOS, name "OddPool: Swim Converter", primary language English (U.K.), bundle ID `in.paulnixon.oddpool`, SKU `oddpool`. **This is what tells us if the name is free** | Owner | Done 2026-12-24 |
 | 2 | Finish the hands-on checks on the iPhone (list below) | Owner | Yes |
-| 3 | Say yes to the TestFlight upload | Owner | Waiting |
-| 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Yes |
+| 3 | Say yes to the TestFlight upload | Owner | Done 2026-12-24 |
+| 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Uploaded 2026-12-24. Xcode's own privacy report not made; the table below was checked instead |
 | 5 | Run the five-swimmer test (`swimmer-test.md`) with TestFlight | Owner | Yes |
 | 6 | Enter the store text, screenshots and the answers on this page. Pictures 1 to 4 were taken again on 2026-12-23 | Owner, or agent if asked | Yes, except picture 5, which waits for the widget check on a real iPhone |
 | 7 | Enter the review contact, with a phone number | Owner | Phone number needed |
-| 8 | Price: free. Availability: all countries, or your choice | Owner | Yes |
+| 8 | Price: free. Availability: all countries, or your choice | Owner | Done 2026-12-24 |
 | 9 | Submit for review | Owner says so | Waiting |
 | 10 | On sale: put the App Store link on the website (`website-launch.md`) | Agent | Waiting |
 
@@ -23,7 +23,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 
 | Field | Value |
 | ----- | ----- |
-| Version, build | 1.0.0, 1. A second upload of 1.0.0 needs build 2 (`Configs/Base.xcconfig`) |
+| Version, build | 1.0.0, 1, uploaded. The next upload of 1.0.0 needs build 2 (`Configs/Base.xcconfig`) |
 | Copyright | `2026 Nixon Paul`. Apple adds the © |
 | Privacy Policy URL | `https://oddpool.paulnixon.in/privacy.html` |
 | Support URL | `https://oddpool.paulnixon.in/support.html` |
@@ -102,7 +102,7 @@ Upload five for each size, in number order, from `screenshots/`:
 
 Use number 5 only after the widget works on your iPhone. From April 2027 Apple also asks for iPhone Duo pictures for apps built like ours. Submitting before then avoids that for the first version.
 
-## Hands-on checks before the upload
+## Hands-on checks before you submit
 
 On the iPhone, with a build made after P10-14 (older 1.0.0 builds have other screens):
 1. Settings, Email support opens a new email.
@@ -116,4 +116,4 @@ On the iPhone, with a build made after P10-14 (older 1.0.0 builds have other scr
 
 ## The archive
 
-Built on 2026-12-23 with Xcode 27.2 from commit b18c5e9: version 1.0.0, build 1, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, a privacy manifest in the app and in the widgets, no warnings from our code. It is in Xcode, Window, Organizer. If the app changes before the upload, archive again. It is signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.
+Built on 2026-12-23 with Xcode 27.2 from commit b18c5e9: version 1.0.0, build 1, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, a privacy manifest in the app and in the widgets, no warnings from our code. It is in Xcode, Window, Organizer. If the app changes before the upload, archive again. Uploaded on 2026-12-24 with `xcodebuild -exportArchive` (method `app-store-connect`, destination `upload`, automatic signing). Apple accepted it with no warnings in the log. No distribution certificate was added to this Mac.

@@ -533,7 +533,7 @@ Notes:
 | P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability (known when the owner creates the app record), App Store link |
 | P10-04 (pictures 1 to 4 taken again on 2026-12-23) | Screenshots (5 frames, two sizes, from the real app), accessibility nutrition labels, age rating questionnaire. Number 5 is used only after the widget check on a real iPhone; VoiceOver and Voice Control labels only after someone has used the app that way |
 | P10-05 ✅ | Review notes with sample steps (`docs/release/store-metadata.md`) |
-| P10-06 | Archive + TestFlight upload **only after owner approval**. Archive of 1.0.0 (1) ready since 2026-12-23 (`docs/release/app-store-connect.md`). Not uploaded, and Apple's validation has not been run |
+| P10-06 ✅ | Archive + TestFlight upload **only after owner approval**. 1.0.0 (1) uploaded 2026-12-24 with the owner's yes; Apple accepted it for processing (`docs/release/app-store-connect.md`) |
 | P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first. Script and results sheet ready in `docs/release/swimmer-test.md`; not run |
 | P10-08 ✅ Simulator, iPhone pass open | Usability review, batch 1 (owner approved 2026-12-22, ADR 0007) |
 | P10-09 owner decides | Usability review, batch 2: paste a whole workout, check it line by line, anything unread is flagged. `app.md` §09 calls this "future only after feedback", so it needs the owner's yes. First collect 20 to 30 real coach messages |
