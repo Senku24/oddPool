@@ -1,6 +1,6 @@
 # App Store Connect: what to enter (P10-01, P10-04, P10-05, P10-06)
 
-**Date:** 2026-12-23. **Status:** ready to enter, except pictures 1 to 4. Nothing has been entered or uploaded.
+**Date:** 2026-12-23. **Status:** ready to enter. Nothing has been entered or uploaded.
 
 The store text is in `store-metadata.md`. This page has everything else, in the order App Store Connect needs it. Apple's pages were read on 2026-12-22.
 
@@ -13,7 +13,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | 3 | Say yes to the TestFlight upload | Owner | Waiting |
 | 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Yes |
 | 5 | Run the five-swimmer test (`swimmer-test.md`) with TestFlight | Owner | Yes |
-| 6 | Enter the store text, screenshots and the answers on this page. **First take pictures 1 to 4 again:** they still show the older screens (ADR 0009) | Owner, or agent if asked | Text and website yes, pictures no |
+| 6 | Enter the store text, screenshots and the answers on this page. Pictures 1 to 4 were taken again on 2026-12-23 | Owner, or agent if asked | Yes, except picture 5, which waits for the widget check on a real iPhone |
 | 7 | Enter the review contact, with a phone number | Owner | Phone number needed |
 | 8 | Price: free. Availability: all countries, or your choice | Owner | Yes |
 | 9 | Submit for review | Owner says so | Waiting |
@@ -96,7 +96,7 @@ Paste the `review-notes` block from `store-metadata.md`. It fits Apple's 4,000-b
 
 ## Screenshots
 
-**Pictures 1 to 4 must be taken again first** (`scripts/store-screenshots.sh`, about ten minutes of heavy work for the Mac). Then upload five for each size, in number order, from `screenshots/`:
+Upload five for each size, in number order, from `screenshots/`:
 - `large-…` for the 6.9-inch iPhone.
 - `medium-…` for the 6.3-inch iPhone.
 

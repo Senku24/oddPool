@@ -1,7 +1,7 @@
 # docs/release/screenshots — context
 
 **Purpose:** The App Store screenshots, made from the real app.
-**Status:** 1 to 4 show the screens from before P10-08 and P10-13 and must be taken again; number 5 waits for the widget check on a real iPhone
+**Status:** 1 to 4 taken again on 2026-12-23 with the screens of P10-13; number 5 still matches the widget and waits for the widget check on a real iPhone
 **Owner phase:** P10-04 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -16,6 +16,7 @@
 
 ## Rules for this folder
 - Do not edit the pictures by hand. `scripts/store-screenshots.sh` makes 1 to 4 and puts all five in their frames.
+- Lighter for the Mac than the script, and how the pictures of 2026-12-23 were taken: one Simulator at a time, launch an existing Debug build with `ODDPOOL_TEST_STORAGE` pointing to a folder with the `draft.json` of StoreScreenshotTests, tap through the same steps, `xcrun simctl io <device> screenshot`, then `scripts/store-frames.swift`. The script itself has not been run since its test was rewritten for P10-13.
 - Take them again after any change to Convert, Deck, the widget or the captions.
 - Number 5 is taken by hand, because a test cannot add a widget. On the iPhone 18 Pro Max and iPhone 18 Pro Simulators:
   1. Enter a workout and tap Save. Then Saved, "…" on the plan, Pin plan, and confirm.

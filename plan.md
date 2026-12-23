@@ -531,7 +531,7 @@ Notes:
 | P10-01 ✅ | Privacy manifest audit vs shipping binary; App Privacy = "Data Not Collected". Checked on the 1.0.0 archive, 2026-12-22 (`docs/release/app-store-connect.md`) |
 | P10-02 ✅ | Support page + privacy policy page (static, no tracking). Drafted 2026-12-22 in `site/`, with a home page and four guides for search and AI assistants. Contact, publisher and AI training decided 2026-12-22; policy checked against Apple's pages in `docs/release/privacy-check.md`. Live at `https://oddpool.paulnixon.in` since 2026-12-22 (`docs/release/website-launch.md`). Privacy in the app links to the full policy. Settings has an "Email support" button and shows no address (owner request) |
 | P10-03 | Store metadata: "OddPool: Swim Converter" / "Adapt sets to any pool length" (verify availability, ≤ 30 chars). Drafted 2026-12-22 in `docs/release/store-metadata.md`; category and keywords decided. Open: name availability (known when the owner creates the app record), App Store link |
-| P10-04 (pictures 1 to 4 to retake after P10-08) | Screenshots (5 frames, two sizes, from the real app), accessibility nutrition labels, age rating questionnaire. Number 5 is used only after the widget check on a real iPhone; VoiceOver and Voice Control labels only after someone has used the app that way |
+| P10-04 (pictures 1 to 4 taken again on 2026-12-23) | Screenshots (5 frames, two sizes, from the real app), accessibility nutrition labels, age rating questionnaire. Number 5 is used only after the widget check on a real iPhone; VoiceOver and Voice Control labels only after someone has used the app that way |
 | P10-05 ✅ | Review notes with sample steps (`docs/release/store-metadata.md`) |
 | P10-06 | Archive + TestFlight upload **only after owner approval**. Rehearsed 2026-12-22: version 1.0.0 archives cleanly. Not uploaded, and Apple's validation has not been run |
 | P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first. Script and results sheet ready in `docs/release/swimmer-test.md`; not run |
@@ -568,7 +568,7 @@ Notes:
 
 **What is left (2026-12-23)**
 - Owner: the eight hands-on checks on a new iPhone build, the app record (this shows if the name is free), the EU trader answer, a phone number for App Review, the five-swimmer test, P10-09, and the yes for the TestFlight upload.
-- Then: App Store pictures 1 to 4 again with the new screens and words, archive from the final commit, privacy report, upload, store entries, and the App Store link on the website.
+- Then: archive from the final commit, privacy report, upload, store entries, and the App Store link on the website.
 - The flow of the whole app is written down in `docs/user-flow.md`.
 
 ---
