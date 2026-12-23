@@ -17,6 +17,7 @@
 | privacy-check.md | The privacy policy checked against Apple's pages clause by clause, what the code confirms, and what is still open |
 | website-launch.md | The website's address, and who does what to put it live |
 | seo-aeo.md | How people find OddPool in web search, AI assistants and the App Store: questions, checklist, order of work, measuring |
+| marketing-plan.md | How to get users, free options first: every option ranked, dates to April 2027, drafts, what to measure, owner decisions. A plan only; nothing is sent |
 
 ## Rules for this folder
 - Never publish or upload without owner authorization.
