@@ -107,7 +107,7 @@ Effort is the owner's time and is judgement.
 | ---- | -- |
 | 24 to 31 Dec | Send the nomination for 14 January. Start the swimmer test. Decide on the two app fixes. Read the rules of r/Swimming and r/triathlon |
 | 1 to 7 Jan | Finish the test. Put test fixes and the two app fixes in **one** new build. A new build means replacing the submitted version and another review |
-| 8 to 13 Jan | Check the live website. Prepare the release build of the site. Write your posts. List 30 coaches |
+| 8 to 13 Jan | Prepare the release build of the site. Write your posts. List 30 coaches |
 | **14 Jan** | Release. Check the store link works, then publish the site, then ask for ratings |
 | 15 to 21 Jan | r/Swimming post. Directories. Answer every comment |
 | 22 to 31 Jan | r/triathlon, masters forum, Slowtwitch. First ten coaches |
@@ -154,12 +154,12 @@ Send it only where a club publishes a contact address, one at a time. One follow
 
 ## Website fixes
 
-The built site scored 106 of 127 in the AEOTester audit on 2026-12-23. All seven pages pass our own check. Crawler access, sitemap and `llms.txt` are fine. Worth fixing, in order:
+The built site scored 106 of 127 in the AEOTester audit on 2026-12-23. All seven pages pass our own check. The live site serves the same 16 files, and answers GPTBot, ClaudeBot and Googlebot. The sitemap and `llms.txt` are fine. Worth fixing, in order:
 
 1. A short "Who made this" section with your name and why, linked from each guide. The audit found no author details.
 2. `Article` and `Organization` structured data with real published and updated dates.
 3. Twitter card tags, so shared links show a picture.
-4. A 404 page.
+4. A designed 404 page. A wrong address now gives plain text.
 5. **Reconsider the "lap" rule.** U.S. Masters Swimming titles its own article [How Many Laps Make a Mile](https://www.usms.org/fitness-and-training/articles-and-videos/articles/how-many-laps-make-a-mile-in-swimming). One visible sentence would do: "Many swimmers say lap. Here, one length is one end to the other." It is honest, and answers the words people use. Owner decides.
 
 ## Measuring
@@ -194,7 +194,6 @@ Look weekly for the first month, then monthly. There is no baseline, so no downl
 
 - The rules of r/Swimming, r/triathlon, Slowtwitch and the masters forum. Reddit's rules page could not be read.
 - That a nomination can be sent while the app is in review.
-- The live website, which this session could not open. The checks above ran on a local build.
-- Website visits. Vercel's analytics tool found no OddPool project in the connected account. Check the dashboard.
+- Website visits. The visit counter script loads on the live site, but Vercel's tool found no OddPool project in the connected account, so the numbers were not read. Check the dashboard.
 - Real App Store rank. Apple's search API gives results in its own order.
 - Directory prices and rules, which come from one guide dated 5 November 2026.
