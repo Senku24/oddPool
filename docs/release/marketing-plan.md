@@ -1,14 +1,14 @@
 # Getting users: the marketing plan
 
-**Date:** 2026-12-24. **Status:** plan only. Nothing has been posted, sent, submitted or published.
+**Date:** 2026-12-24. **Status:** release on approval, decided by the owner. The rest is a plan. Nothing has been posted, sent, submitted or published.
 
 Covers how to get people to install OddPool, free options first. App Store text is in `store-metadata.md`. The search plan is in `seo-aeo.md`, and this file does not repeat it.
 
 ## The short version
 
-1. **Do not release on the day Apple approves it.** Release on **Thursday 14 January 2027** and use the three weeks well. Reason: Apple wants two to three weeks' notice to consider featuring an app, and the swimmer test has not been run.
-2. **Run the five-swimmer test first** (`swimmer-test.md`). It is the cheapest marketing step here. Marketing an app that people misread only spends your few chances.
-3. **Fix two leaks in the app** (owner decides). The shared picture does not say where to get OddPool, and the app never asks for a rating.
+1. **Release on approval, quietly** (owner decided 2026-12-24). Being on sale is not the launch. Hold the public posts until the swimmer test has passed and 1.0.1 is out, because each community gives you about one first post.
+2. **Run the five-swimmer test now** (`swimmer-test.md`). It is the cheapest marketing step here. Marketing an app that people misread only spends your few chances.
+3. **Fix two leaks in 1.0.1** (owner decides). The shared picture does not say where to get OddPool, and the app never asks for a rating.
 4. **Work two channels only:** the App Store itself, and swimmers' own questions on Reddit and forums. Coaches come third, by hand.
 5. **Biggest later bet:** a free converter on the website. It also reaches Android and desktop users, and people can link to it.
 
@@ -52,12 +52,14 @@ Effort is the owner's time and is judgement.
 | Option | Why | Effort |
 | ------ | --- | ------ |
 | Five-swimmer test | Your own rule: four or five must pass. Asking again a week later is the only retention signal before launch | A few hours |
-| [Featuring nomination](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring) in App Store Connect | Free, and the only item here that can reach many people at once. Unlikely, but cheap. Draft below | 30 minutes |
+| [Featuring nomination](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring) in App Store Connect | Free, and the only item here that can reach many people at once. Unlikely, but cheap. Apple asks for two to three weeks' notice, so for 1.0 it is a long shot. The better try is 1.1 | 30 minutes |
 | Web address on the shared picture | Every picture sent to a club chat shows "OddPool" and no way to find it | Small app change |
 | Ask for a rating after Finish workout | No converter found has more than 2 US ratings. Apple's own prompt needs no tracking and shows at most three times a year | Small app change |
 | Answer open threads now, without a link | Helps people, and gives your account a history before launch | 1 hour a week |
 
-### At launch
+### At the public launch, once 1.0.1 is out
+
+The website row comes earlier: do it on the day the app goes on sale.
 
 | Option | Why | Effort |
 | ------ | --- | ------ |
@@ -99,27 +101,32 @@ Effort is the owner's time and is judgement.
 | Daily TikTok or Instagram | Steady work for a rare problem. One 15-second screen recording to reuse in posts is enough |
 | Paid launch sites and backlink badges | They charge for listings or links, not swimmers |
 | Bought, swapped or rewarded ratings | Against Apple's rules, and can remove the app |
-| Pre-order | Little use without an audience. The nomination does the same waiting job |
+| Pre-order | Little use without an audience, and the app goes on sale on approval |
 
 ## Dates
 
+Apple's review time is not known, so the first steps follow events and not dates.
+
 | When | Do |
 | ---- | -- |
-| 24 to 31 Dec | Send the nomination for 14 January. Start the swimmer test. Decide on the two app fixes. Read the rules of r/Swimming and r/triathlon |
-| 1 to 7 Jan | Finish the test. Put test fixes and the two app fixes in **one** new build. A new build means replacing the submitted version and another review |
-| 8 to 13 Jan | Prepare the release build of the site. Write your posts. List 30 coaches |
-| **14 Jan** | Release. Check the store link works, then publish the site, then ask for ratings |
-| 15 to 21 Jan | r/Swimming post. Directories. Answer every comment |
-| 22 to 31 Jan | r/triathlon, masters forum, Slowtwitch. First ten coaches |
+| Now | Start the swimmer test. Optional: send the App Launch nomination. Decide on the two app fixes. Read the rules of r/Swimming and r/triathlon |
+| **Approval day** | Tap release in App Store Connect (release is manual). When the store page opens, set `APP_STORE_URL`, build the site with `--release` and publish it. Then Search Console and Bing |
+| The same week | Give the link to testers and swimming friends, and ask for honest ratings in one country. No public posts yet |
+| By mid-January | 1.0.1: fixes from the test, the web address on the shared picture, the rating prompt |
+| **1.0.1 out and test passed** | The public launch: r/Swimming post and directories. Answer every comment |
+| The week after | r/triathlon, masters forum, Slowtwitch. First ten coaches |
 | February | Media, pool directories, r/iosapps. New store name in 1.1 (below) |
+| Three weeks before 1.1 | Nominate it as App Enhancements, if it has something new that swimmers can see |
 | 14 Feb | First review of the numbers |
 | 14 April | Second review: continue, change or stop |
 
-**If the test fails** (three or fewer pass), move the launch. **If you would rather release on approval,** you gain the first half of January, but lose most of the nomination's notice and launch untested. I advise against it.
+**If the test fails** (three or fewer pass), the app can stay on sale, but do not post until it is fixed and tested again.
+
+**If 1.0.1 slips past 20 January** and the test has passed, post anyway. January's extra swimmers are worth more than the two fixes.
 
 ## Drafts
 
-### Featuring nomination (type: App Launch)
+### Featuring nomination
 
 > OddPool solves a small problem swimmers meet every day: the plan is written for a 50 m pool, and theirs is 20 m. Enter a set, choose the pool, and it gives whole lengths and shows which wall you finish at. It then leads you through the workout in large type, on the Lock Screen and in the Dynamic Island. It is free, works offline, needs no account and collects no data.
 
@@ -185,10 +192,11 @@ Look weekly for the first month, then monthly. There is no baseline, so no downl
 
 ## Owner decides
 
-1. Release on 14 January, or on approval?
-2. The two app fixes in 1.0, or in 1.0.1? I would put them in 1.0, because the first users are the ones most likely to rate and share.
-3. Web converter: yes only after the February numbers.
-4. One visible "lap" sentence on the website?
+1. The two app fixes in 1.0.1: web address on the shared picture, and the rating prompt? I would do both.
+2. Web converter: yes only after the February numbers.
+3. One visible "lap" sentence on the website?
+
+Decided 2026-12-24: release on approval.
 
 ## Not verified
 

@@ -542,7 +542,7 @@ Notes:
 | P10-12 ✅ Simulator, iPhone pass open | All text reviewed by GPT-6.3 Astra and rewritten; sets and swims instead of reps (owner request 2026-12-23, ADR 0008) |
 | P10-13 ✅ Simulator, iPhone pass open | First screen, words and flow redone after the owner's own test (2026-12-23, ADR 0009) |
 | P10-14 ✅ Simulator, iPhone pass open | A line of a workout is a set; "Add workouts" and "No workouts yet" (owner request 2026-12-23, ADR 0010). The website counts visits, the app does not (ADR 0011) |
-| P10-15 plan written, owner decides | Marketing and user acquisition plan, free options first (owner request 2026-12-24): `docs/release/marketing-plan.md`. Open: release date, web address on the shared picture, rating prompt, web converter |
+| P10-15 plan written, owner decides | Marketing and user acquisition plan, free options first (owner request 2026-12-24): `docs/release/marketing-plan.md`. Release on approval, decided 2026-12-24. Open: web address on the shared picture, rating prompt (both for 1.0.1), web converter |
 
 **P10-08 notes (2026-12-22)**
 - Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
