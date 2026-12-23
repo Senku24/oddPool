@@ -9,5 +9,6 @@ struct PanelButtonStyle: ButtonStyle {
             .foregroundStyle(isSelected ? Palette.onFill : Palette.text)
             .contentShape(.rect)
             .comicSurface(fill: isSelected ? Palette.selected : Palette.surface, isPressed: configuration.isPressed)
+            .pressFeedback(isPressed: configuration.isPressed)
     }
 }

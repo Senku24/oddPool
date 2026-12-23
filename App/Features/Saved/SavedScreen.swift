@@ -70,7 +70,7 @@ struct SavedScreen: View {
                 .buttonStyle(PanelButtonStyle(isSelected: true))
                 .overlay(alignment: .topTrailing) { moreButton(for: pinned, color: Palette.onFill) }
                 .accessibilityElement(children: .contain)
-            Button("action.swim") { app.deck.open(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
+            Button("deck.start") { app.deck.begin(pinned) }.buttonStyle(ComicButtonStyle(kind: .go))
         }
         if !app.library.recentPlans.isEmpty {
             heading("saved.recent")
@@ -89,7 +89,7 @@ struct SavedScreen: View {
     @ViewBuilder private var empty: some View {
         if app.unopenedLibraryFile == nil {
             EmptyPanel(pose: .idle, title: "saved.empty.title", message: "saved.empty.body") {
-                Button("saved.empty.action", action: app.loadDemo).buttonStyle(ComicButtonStyle())
+                Button("saved.empty.action") { app.selectedTab = .convert }.buttonStyle(ComicButtonStyle())
             }
         } else {
             EmptyPanel(pose: .puzzled, title: "saved.recovery.empty.title", message: "saved.recovery.empty.body") {}
@@ -131,7 +131,7 @@ struct SavedScreen: View {
     }
 
     @ViewBuilder private func actions(for plan: SavedPlan) -> some View {
-        item("action.swim", "rectangle.portrait.on.rectangle.portrait") { app.deck.open(plan) }
+        item("deck.start", "play") { app.deck.begin(plan) }
         Divider()
         item("saved.menu.rename", "pencil") {
             newTitle = plan.title

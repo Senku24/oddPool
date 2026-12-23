@@ -1,14 +1,11 @@
 import OddPoolCore
 import SwiftUI
 
-/// The strategy area under the lane (design.md §8): one result when there is nothing to choose; or both
-/// strategies side by side, before and after the pick, with what the picked one changes underneath.
-struct StrategySection<Hint: View>: View {
+/// How to swim the set in this pool (design.md §8): two cards to pick from, or the only fit.
+struct StrategySection: View {
     let model: QuickConvertModel
     let result: QuickConvertResult
     let text: DistanceText
-    /// Goes under both strategies, so they stay side by side for comparing.
-    @ViewBuilder let hint: Hint
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -16,33 +13,18 @@ struct StrategySection<Hint: View>: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.gutter) {
-            if offersBoth {
-                pair
-                if let selected = model.selected {
-                    StrategyChangesPanel(copy: copy(selected))
-                    hint
-                } else {
-                    Text("convert.pick.hint")
-                        .oddFont(.callout)
-                        .foregroundStyle(Palette.textSecondary)
-                        .frame(maxWidth: .infinity)
+            if result.isSettled {
+                OnlyFitCard(copy: copy(result.keep, heading: result.settledHeading))
+                if result.matchUnavailable {
+                    MatchUnavailableNotice(
+                        set: model.set, pool: model.pool, returnAfterEachRep: model.returnAfterEachRep, text: text)
                 }
-            } else if let selected = model.selected {
-                SelectedStrategyPanel(copy: copy(selected, heading: result.settledHeading))
-                hint
             } else {
-                panel(.keepReps)
-            }
-            if result.matchUnavailable {
-                MatchUnavailableNotice(
-                    set: model.set, pool: model.pool, returnAfterEachRep: model.returnAfterEachRep, text: text)
+                Text("convert.pick.title").oddFont(.heading).foregroundStyle(Palette.text)
+                    .accessibilityAddTraits(.isHeader)
+                pair
             }
         }
-    }
-
-    /// Both can be picked and give different results.
-    private var offersBoth: Bool {
-        !result.fitsExactly && !result.matchUnavailable && !result.strategiesAgree
     }
 
     /// Stays in place when the pick changes, so the two can be compared by tapping back and forth.
@@ -51,18 +33,17 @@ struct StrategySection<Hint: View>: View {
             dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(spacing: Space.gutter)) : AnyLayout(HStackLayout(spacing: Space.gutter))
         return layout {
-            panel(.keepReps)
-            panel(.matchDistance)
+            card(.keepReps)
+            card(.matchDistance)
         }
         // Equal heights.
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    private func panel(_ strategy: Strategy) -> some View {
-        StrategySquarePanel(
-            copy: copy(result.converted(for: strategy)),
-            isSelected: offersBoth && model.choice == strategy
-        ) { choose(strategy) }
+    private func card(_ strategy: Strategy) -> some View {
+        StrategyCard(copy: copy(result.converted(for: strategy)), isSelected: model.choice == strategy) {
+            choose(strategy)
+        }
     }
 
     private func copy(_ converted: ConvertedSet, heading: String? = nil) -> StrategyCopy {

@@ -20,13 +20,6 @@ extension AppModel {
         toast = Toast(message: message, undo: before, draft: convert.draft)
     }
 
-    /// Loads the five-set demo into Workout mode.
-    func loadDemo() {
-        guard let draft = try? convert.draft.loadingDemo() else { return }
-        replaceDraft(with: draft, message: String(localized: "draft.loaded.sample"))
-        selectedTab = .convert
-    }
-
     /// Starts an empty workout in the same pool. The Quick set and saved plans stay.
     func newWorkout() {
         let hadSets = !convert.workout.rows.isEmpty

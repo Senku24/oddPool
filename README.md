@@ -2,7 +2,7 @@
 
 A free, offline iPhone app that turns a swim workout written for one pool into whole lengths of the pool you have, and tells you which wall you finish at.
 
-> The plan says 8 × 50 m. Your pool is 20 m, so every 50 ends mid-pool. OddPool gives you two ways to swim it: **8 × 40 m** (the same number of swims, 80 m short) or **10 × 40 m** (match the 400 m).
+> The plan says 8 × 50 m. Your pool is 20 m, so every 50 ends mid-pool. OddPool gives you two ways to swim it: **8 × 40 m** (keep your 8 sets, 80 m less) or **10 × 40 m** (keep your 400 m).
 
 Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https://oddpool.paulnixon.in/privacy.html) · [Support](https://oddpool.paulnixon.in/support.html)
 
@@ -10,8 +10,8 @@ Website: [oddpool.paulnixon.in](https://oddpool.paulnixon.in) · [Privacy](https
 
 ## What it does
 
-- **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to the number of swims, the distance or the rest is shown.
-- **Deck:** one set at a time in large type, with the lane drawn and the wall you end at.
+- **Convert:** one set or a whole workout, for any pool length in metres or yards. Every change to the number of sets, the distance or the rest is shown.
+- **Start workout:** one part at a time in large type, with the lane drawn and the wall you finish at. It also shows on the Lock Screen and in the Dynamic Island.
 - **Pace:** time per 100 and per length of your pool.
 - **Save, pin and share:** saved plans, Home and Lock Screen widgets, a Live Activity, and a picture of the workout to send.
 - **Private:** no accounts, ads, tracking or network calls, and no permissions asked. No third-party code.
@@ -62,7 +62,7 @@ Every folder has a `context.md`. Read it before working in that folder.
 │
 ├── App/                    iOS app target (OddPool)
 │   ├── Root/               @main, AppModel, TabView
-│   ├── Features/           Convert, Pools, Saved, Deck, Share, Pace, Settings
+│   ├── Features/           Convert, Pools, Saved, Deck, Share, Pace, Settings, Walkthrough
 │   ├── DesignSystem/       SwiftUI tokens, components, Flip, lane, motion
 │   ├── Persistence/        JSON store actor, draft, widget snapshot writer
 │   ├── Navigation/         Deep-link router (oddpool://)

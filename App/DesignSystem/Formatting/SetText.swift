@@ -1,8 +1,8 @@
 import OddPoolCore
 
-/// Words about one set shared by Convert, Deck, Share and the Live Activity.
+/// Words about one part of a workout, shared by Convert, Deck, Share and the Live Activity.
 enum SetText {
-    /// The label, or "Set 2".
+    /// The name, or "Part 2".
     static func name(_ label: String?, position: Int) -> String {
         label ?? String(localized: "workout.row.setNumber \(position)")
     }
@@ -14,7 +14,7 @@ enum SetText {
         return String(localized: "convert.rest \(duration)")
     }
 
-    /// The rest in a set of `reps`: rest comes between reps only, so one rep has none (app.md §05).
+    /// The rest in `reps` sets: it comes between them only, so a single one has none (app.md §05).
     /// The typed rest is kept for editing.
     static func restBetween(reps: Int, seconds: Int) -> Int { reps > 1 ? seconds : 0 }
 
@@ -26,24 +26,22 @@ enum SetText {
 
     static func spokenSeconds(_ seconds: Int) -> String { String(localized: "unit.second.long \(seconds)") }
 
-    /// Where each rep ends, for sets of more than one rep (design.md §7).
-    static func repDetail(reps: Int, lengthsPerRep: Int, startingAt start: Wall) -> String? {
-        guard reps > 1 else { return nil }
-        if lengthsPerRep.isMultiple(of: 2) {
-            return String(localized: "convert.line.everyRep \(WallText.name(start))")
-        }
-        return String(localized: "convert.line.alternate")
-    }
-
     /// "8 × 50 m".
     static func figure(reps: Int, distance: Distance, unit: LengthUnit, text: DistanceText) -> String {
         "\(reps.formatted(.number.locale(text.locale))) × \(text.short(distance, in: unit))"
     }
 
-    // MARK: Changes
+    // MARK: Changes. Long units when `isSpoken`.
 
-    /// "10 m shorter per swim", or `nil` when unchanged.
-    /// Long units when `isSpoken`.
+    /// "80 m less" / "40 m more", or `nil` when the total is the planned one.
+    static func totalChange(_ delta: Distance, unit: LengthUnit, text: DistanceText, isSpoken: Bool) -> String? {
+        guard delta != .zero, let magnitude = try? delta.magnitude else { return nil }
+        let amount = isSpoken ? text.spoken(magnitude, in: unit) : text.short(magnitude, in: unit)
+        return delta.ticks < 0
+            ? String(localized: "strategy.short \(amount)") : String(localized: "strategy.over \(amount)")
+    }
+
+    /// "10 m shorter each", or `nil` when unchanged.
     static func repDistanceChange(
         from: Distance, to: Distance, unit: LengthUnit, text: DistanceText, isSpoken: Bool = false
     ) -> String? {
@@ -55,35 +53,21 @@ enum SetText {
             ? String(localized: "strategy.repShorter \(amount)") : String(localized: "strategy.repLonger \(amount)")
     }
 
-    /// "2 more swims" / "1 fewer swim".
+    /// "2 more sets" / "1 fewer set".
     static func repChange(_ change: Int) -> String {
         change > 0 ? String(localized: "unit.extraRep \(change)") : String(localized: "unit.fewerRep \(-change)")
     }
 
-    /// "2 more rest breaks" / "1 fewer rest break".
-    static func breakChange(_ change: Int) -> String {
-        change > 0 ? String(localized: "unit.extraBreak \(change)") : String(localized: "unit.fewerBreak \(-change)")
+    /// "30 s more rest" / "15 s less rest", or `nil` when the total rest is the same.
+    static func restChange(seconds: Int, isSpoken: Bool = false) -> String? {
+        guard seconds != 0 else { return nil }
+        let amount =
+            isSpoken ? spokenSeconds(abs(seconds)) : String(localized: "unit.second.short \(abs(seconds))")
+        return seconds > 0 ? String(localized: "rest.more \(amount)") : String(localized: "rest.less \(amount)")
     }
 
-    // MARK: Changes, for VoiceOver
-
-    /// "80 metres short", "40 metres over" or "matches the plan".
+    /// "80 metres less in total", or "matches the plan".
     static func spokenDifference(_ delta: Distance, unit: LengthUnit, text: DistanceText) -> String {
-        guard delta != .zero, let magnitude = try? delta.magnitude else { return String(localized: "spoken.matches") }
-        let amount = text.spoken(magnitude, in: unit)
-        return delta.ticks < 0
-            ? String(localized: "spoken.short \(amount)") : String(localized: "spoken.over \(amount)")
-    }
-
-    /// "30 seconds more rest" / "15 seconds less rest".
-    static func spokenRestChange(seconds: Int) -> String {
-        let amount = spokenSeconds(abs(seconds))
-        return seconds > 0
-            ? String(localized: "spoken.moreRest \(amount)") : String(localized: "spoken.lessRest \(amount)")
-    }
-
-    /// "+30 s", with a true minus sign.
-    static func signedSeconds(_ seconds: Int) -> String {
-        (seconds < 0 ? DistanceFormatter.minusSign : "+") + String(localized: "unit.second.short \(abs(seconds))")
+        totalChange(delta, unit: unit, text: text, isSpoken: true) ?? String(localized: "spoken.matches")
     }
 }

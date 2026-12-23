@@ -5,12 +5,17 @@ struct RootView: View {
     @Bindable var app: AppModel
 
     @State private var isShowingSettings = false
+    @State private var shareRequest: SavedPlan?
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         // A container that stays put while its content is swapped, so the cover has a stable host.
         ZStack {
-            if app.isLoaded { tabs } else { ScreenBackground() }
+            if app.isLoaded { tabs.accessibilityHidden(app.isShowingWalkthrough) } else { ScreenBackground() }
+            if app.isShowingWalkthrough {
+                WalkthroughScreen(offersFirstSet: app.convert.quick.isBlank, onClose: app.closeWalkthrough)
+                    .transition(.opacity)
+            }
         }
         .tint(Palette.text)
         .overlay {
@@ -21,7 +26,7 @@ struct RootView: View {
                 .id(stamp)
             }
         }
-        .sheet(isPresented: $isShowingSettings) { SettingsScreen(app: app) }
+        .sheet(isPresented: $isShowingSettings, onDismiss: app.showDueWalkthrough) { SettingsScreen(app: app) }
         .sheet(item: Binding(get: { app.pinDone }, set: { if $0 == nil { app.closePinDone() } })) { done in
             PinDoneSheet(done: done, onClose: app.closePinDone)
         }
@@ -53,7 +58,10 @@ struct RootView: View {
             ConvertScreen(app: app, isShowingSettings: $isShowingSettings) {
                 PoolsSheet(
                     app: app, selection: app.convert.pool, note: "pools.recompute", onPick: app.convert.update(pool:))
+            } onShare: {
+                shareRequest = $0
             }
+            .shareFlow(request: $shareRequest)
             .tabItem { Label("tab.convert", systemImage: "arrow.left.arrow.right") }
             .tag(AppModel.Tab.convert)
             SavedScreen(app: app, isShowingSettings: $isShowingSettings)

@@ -21,14 +21,14 @@ struct OddPoolApp: App {
             if let app {
                 RootView(app: app)
             } else {
-                // Only reachable if the sample's literals left InputLimits; tests guard against it.
-                ContentUnavailableView("error.sample", systemImage: "exclamationmark.triangle")
+                // Only reachable if the blank draft's literals left InputLimits; every test builds it.
+                ContentUnavailableView("error.start", systemImage: "exclamationmark.triangle")
             }
         }
     }
 
     private static func makeModel() -> AppModel? {
-        guard let draft = try? ConvertDraft.sample() else { return nil }
+        guard let draft = try? ConvertDraft.blank() else { return nil }
         let storage = LaunchStorage.current
         let store = LibraryStore(directory: storage.directory)
         let preferences = PreferencesModel(defaults: storage.defaults)

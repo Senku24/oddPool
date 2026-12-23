@@ -1,8 +1,8 @@
 import OddPoolCore
 import SwiftUI
 
-/// Both results for one workout set as a radio choice. Picking the one the workout does not use
-/// overrides this set only (design.md §8).
+/// Both ways to fit one part of the workout, as a radio choice. Picking the one the workout does not use
+/// overrides this part only (design.md §8).
 struct SetStrategySection: View {
     /// `nil` while a field is invalid; the results then wait for it.
     let set: SourceSet?
@@ -39,8 +39,9 @@ struct SetStrategySection: View {
             Image(systemName: isSelected(strategy) ? "checkmark.circle.fill" : "circle")
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Space.rhythm / 2) {
-                Text(StrategyCopy.title(for: strategy)).oddFont(.bodyStrong)
-                if let result = result(for: strategy) {
+                let result = result(for: strategy)
+                Text(result?.title ?? StrategyCopy.title(for: strategy)).oddFont(.bodyStrong)
+                if let result {
                     Text(result.shown).oddFont(.callout).foregroundStyle(Palette.textSecondary)
                 }
             }

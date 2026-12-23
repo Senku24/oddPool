@@ -1,6 +1,6 @@
 # Settings — context
 
-**Purpose:** Default units, haptics, reduced effects, sample reset, privacy + support links, erase local data with confirmation.
+**Purpose:** Default units, haptics, reduced effects, the walkthrough again, privacy + support links, erase local data with confirmation.
 **Status:** stable
 **Owner phase:** P8-02 (see plan.md)
 
@@ -10,7 +10,7 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| SettingsScreen.swift | The sheet: units, feel, Lock Screen, hints, sample, about, erase |
+| SettingsScreen.swift | The sheet: units, touch and motion, Lock Screen, about (with How OddPool works), erase |
 | PrivacyScreen.swift | The short privacy policy, readable offline |
 | SupportRow.swift | Opens an email to support. Never shows the address; without a mail app it offers the support page |
 | Website.swift | Addresses of the privacy policy and the support page |

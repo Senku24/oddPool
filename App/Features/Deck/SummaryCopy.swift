@@ -47,12 +47,12 @@ struct SummaryCopy: Equatable {
     /// Long units when `isSpoken`.
     private static func badges(_ set: PlanSet, text: DistanceText, isSpoken: Bool = false) -> [String] {
         let repChange = set.reps - set.source.reps
-        let distance = SetText.repDistanceChange(
-            from: set.source.distancePerRep, to: set.distancePerRep, unit: set.source.unit, text: text,
-            isSpoken: isSpoken)
         return [
-            repChange == 0 ? nil : SetText.repChange(repChange), distance,
-            repChange != 0 && set.source.restSeconds > 0 ? SetText.breakChange(repChange) : nil,
+            repChange == 0 ? nil : SetText.repChange(repChange),
+            SetText.repDistanceChange(
+                from: set.source.distancePerRep, to: set.distancePerRep, unit: set.source.unit, text: text,
+                isSpoken: isSpoken),
+            SetText.restChange(seconds: repChange * set.source.restSeconds, isSpoken: isSpoken),
         ].compactMap { $0 }
     }
 }

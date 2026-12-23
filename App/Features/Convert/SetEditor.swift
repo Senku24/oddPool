@@ -1,7 +1,8 @@
 import OddPoolCore
 import SwiftUI
 
-/// Edits one set: label, reps, distance per rep and unit, rest and, in a workout, this set's strategy.
+/// Edits one line of a plan: how many sets, their distance and unit, the rest, a name and, in a workout,
+/// how to fit it.
 /// Errors appear under their field after a save attempt; the typed text stays (design.md §5).
 struct SetEditor: View {
     let title: LocalizedStringKey
@@ -33,12 +34,12 @@ struct SetEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                numbers
                 Section {
                     LabeledContent("editor.label") {
                         TextField("editor.label.placeholder", text: $draft.label).multilineTextAlignment(.trailing)
                     }
                 }
-                numbers
                 if case .workout(let pool, let strategy, let returns, let startWall) = context {
                     SetStrategySection(
                         set: draft.validate().set, pool: pool, workoutStrategy: strategy, returnAfterEachRep: returns,
@@ -47,6 +48,9 @@ struct SetEditor: View {
                 actions
             }
             .scrollDismissesKeyboard(.interactively)
+            .scrollContentBackground(.hidden)
+            .background { Palette.canvas.ignoresSafeArea() }
+            .paperTopBar(hasHalftone: false)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

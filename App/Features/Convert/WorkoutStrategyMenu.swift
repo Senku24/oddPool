@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// The chip beside the pool chip that sets the workout's strategy.
+/// The chip beside the pool chip: what to keep when a part does not fit the pool.
 struct WorkoutStrategyMenu: View {
     let strategy: Strategy
     let onSelect: (Strategy) -> Void

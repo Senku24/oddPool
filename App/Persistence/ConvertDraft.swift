@@ -15,16 +15,24 @@ struct ConvertDraft: Hashable, Codable, Sendable, VersionedFile {
         var row: WorkoutRow
         /// `nil` until the swimmer picks one.
         var choice: Strategy?
-        var isSample: Bool
+        /// True until the swimmer enters a set; `row` is then only a placeholder. Stored as `isSample`,
+        /// its name while a sample filled this place, so an untouched sample opens as blank.
+        var isBlank: Bool
         /// The plan this content was last saved as; cleared by any change.
         var savedPlanId: UUID?
+
+        private enum CodingKeys: String, CodingKey {
+            case row, choice, savedPlanId
+            case isBlank = "isSample"
+        }
     }
 
     struct Workout: Hashable, Codable, Sendable {
         /// 0–50 rows; empty is a valid draft.
         var rows: [WorkoutRow]
         var strategy: Strategy
-        var isSample: Bool
+        /// True only in files from versions that could load a sample workout; see `withoutSample()`.
+        var isSample = false
         var savedPlanId: UUID?
         /// The name of the plan this is a copy of; saving uses it.
         var title: String?

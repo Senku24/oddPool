@@ -16,7 +16,7 @@
 | LaneCanvas.swift | The drawing at one progress value |
 | LaneView.swift | Plays the 450–700 ms swim; a new result mid-swim jumps to the end state |
 | LaneMotion.swift | Easing and pose along the route |
-| LanePanel.swift | The lane in its panel, with title and notes |
+| LanePanel.swift | The lane in its panel, or bare inside another card |
 
 ## Rules for this folder
 - `Double`/`CGFloat` is for drawing only; distances stay in ticks.

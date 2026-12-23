@@ -39,12 +39,18 @@ final class DeckModel {
 
     // MARK: Opening and closing
 
-    /// Shows a workout's first set, asking first when it was left part-way. Nothing reaches the Lock
+    /// Shows a workout's first set without starting it, asking first when it was left part-way. Nothing reaches the Lock
     /// Screen before `start()`.
     func open(_ plan: SavedPlan) {
         session = DeckSession(plan: plan)
         resumeIndex = positions.index(for: plan.id, count: plan.confirmedResults.count)
         isStampShown = false
+    }
+
+    /// "Start workout" outside Deck: opens the workout and starts it. One left part-way asks first.
+    func begin(_ plan: SavedPlan) {
+        open(plan)
+        start()
     }
 
     /// "Start workout": from here the sets move, the screen stays on and the Live Activity shows.
@@ -54,17 +60,19 @@ final class DeckModel {
         updateActivity()
     }
 
-    /// Shows the set it was left on, ready to start.
+    /// Carries on from the set it was left on.
     func resume() {
         guard let resumeIndex, let plan = session?.plan else { return }
         self.resumeIndex = nil
         session = DeckSession(plan: plan, index: resumeIndex)
+        start()
     }
 
-    /// Forgets the old place and stays on the first set, ready to start.
+    /// Forgets the old place and starts from the first set.
     func startOver() {
         resumeIndex = nil
         storePosition()
+        start()
     }
 
     /// Opens a finished workout's summary, from its Lock Screen card.

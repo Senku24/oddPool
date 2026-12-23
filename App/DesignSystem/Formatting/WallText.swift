@@ -17,4 +17,12 @@ enum WallText {
         case .far: String(localized: "wall.far.spoken")
         }
     }
+
+    /// "You finish at the start wall": the one line a screen says about it.
+    static func finish(_ wall: Wall) -> String {
+        switch wall {
+        case .start: String(localized: "wall.finish.start")
+        case .far: String(localized: "wall.finish.far")
+        }
+    }
 }

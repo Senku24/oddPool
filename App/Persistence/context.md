@@ -15,7 +15,7 @@
 | DeckPositions.swift | What `deck-position.json` holds |
 | PlanSet.swift | One saved set as it will be swum, and a plan's totals |
 | WorkoutRow.swift | One set with an identity and label |
-| RepChange.swift | A row whose rep count changed, for the confirmation |
+| RepChange.swift | A row whose number of sets changed, for the question before a pin |
 | PlanStoring.swift | Protocol the app model uses; tests inject a fake |
 | LibraryStore.swift | The actor that reads and writes the three files, sets damaged ones aside and recovers them |
 | VersionedFile.swift, SchemaMigrator.swift | Schema version check and step-by-step migrations, declared by each file type; JSON coders |

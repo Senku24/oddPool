@@ -22,6 +22,22 @@ struct AppModelTests {
         try await AppFixtures.model(store: store ?? self.store, haptics: haptics, host: host)
     }
 
+    @Test("The first launch is empty, and an old untouched sample opens as empty too")
+    func startsEmpty() async throws {
+        let defaults = HintFixtures.defaults()
+        var old = try ConvertDraft.sample()
+        old.quick.isBlank = true
+        old.workout = ConvertDraft.Workout(
+            rows: try SampleWorkout.demoRows(), strategy: .matchDistance, isSample: true)
+        let app = try await AppFixtures.model(store: FakeStore(draft: .draft(old)), defaults: defaults)
+        #expect(app.convert.quick.isBlank && app.convert.workout.rows.isEmpty && !app.canSave)
+        #expect(app.workoutToSwim(text: text) == nil && app.isShowingWalkthrough)
+        app.closeWalkthrough(addingFirstSet: true)
+        #expect(!app.isShowingWalkthrough && app.wantsFirstSet)
+        let later = try await AppFixtures.model(defaults: defaults)
+        #expect(!later.isShowingWalkthrough, "It shows once")
+    }
+
     @Test("Saving needs a picked strategy, stores the plan and plays one haptic")
     func saveQuick() async throws {
         let app = try await model()
@@ -30,7 +46,7 @@ struct AppModelTests {
         app.convert.quick.choose(.matchDistance)
         app.savePlan(text: text)
         let plan = try #require(app.library.plans.first)
-        #expect(plan.title == "Sample workout")
+        #expect(plan.title == "Freestyle · 8 × 50\u{00A0}m")
         #expect(plan.confirmedResults.map(\.reps) == [10])
         #expect(app.currentPlan == plan)
         await app.finishWriting()
@@ -56,7 +72,7 @@ struct AppModelTests {
     @Test("Deleting a set names the wall that moved, and Undo restores the draft")
     func deleteRowUndo() async throws {
         let app = try await model()
-        app.loadDemo()
+        try app.loadDemo()
         let rows = app.convert.workout.rows
         app.deleteRow(rows[3].id)
         #expect(app.toast?.message == "Sprint deleted. Easy now ends at Far.")
@@ -87,7 +103,7 @@ struct AppModelTests {
     @Test("Copy for another pool converts the original rows and leaves the plan alone")
     func copyForPool() async throws {
         let app = try await model()
-        app.loadDemo()
+        try app.loadDemo()
         app.savePlan(text: text)
         let plan = app.library.plans[0]
         let pool = try Pool(length: .whole(25, .metres), unit: .metres)
@@ -102,7 +118,7 @@ struct AppModelTests {
     func unsavedDeck() async throws {
         let app = try await model()
         #expect(app.workoutToSwim(text: text) == nil, "Quick needs a picked strategy first")
-        app.loadDemo()
+        try app.loadDemo()
         let workout = try #require(app.workoutToSwim(text: text))
         app.deck.open(workout)
         app.deck.start()
@@ -132,7 +148,7 @@ struct AppModelTests {
     /// The demo, unsaved, left on its third set (index 2).
     private func leftOnThirdSet() async throws -> AppModel {
         let app = try await model()
-        app.loadDemo()
+        try app.loadDemo()
         app.draftChanged()
         app.deck.open(try #require(app.workoutToSwim(text: text)))
         app.deck.start()

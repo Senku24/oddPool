@@ -11,7 +11,8 @@
 | ---- | ---------- |
 | context.md | This file |
 | ConvertFixtures.swift | Shared pools, sets and en_GB text |
-| StrategyFigureTests.swift | The big numbers are never cut to "…" in a narrow panel |
+| SampleWorkout.swift | The app.md §03 demo workout, for tests only |
+| StrategyFigureTests.swift | The big numbers are never cut to "…" in a narrow card |
 | ConvertModelTests.swift | Mode switch, workout edits, totals, draft round trip |
 
 ## Rules for this folder

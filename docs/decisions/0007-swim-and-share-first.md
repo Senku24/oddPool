@@ -1,7 +1,7 @@
 # 0007 — Swim and Share first, and what a result leads with
 
 **Date:** 2026-12-22
-**Status:** accepted (owner). Changes when the Live Activity starts in ADR 0004.
+**Status:** accepted (owner); the button places and the "look first" step are replaced by ADR 0009. Changes when the Live Activity starts in ADR 0004.
 
 ## Context
 Three independent reviewers looked at the app as a swimmer at the pool would. They agreed on these problems:

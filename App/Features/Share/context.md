@@ -1,6 +1,6 @@
 # Share — context
 
-**Purpose:** Draws the workout as opaque PNG pages, previews them and opens the system share sheet.
+**Purpose:** Draws the workout as opaque PNG pages for the system share sheet.
 **Status:** in progress
 **Owner phase:** P6-03/04 (see plan.md)
 
@@ -10,17 +10,16 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| ShareCard.swift | The words on each page; at most 9 sets a page, split between sets |
+| ShareCard.swift | The words on each page; at most 9 parts a page, split between them; no page number on a single page |
 | ShareCardMetrics.swift | Sizes of the drawn page |
 | ShareCardView.swift | The page itself, always light |
 | ShareCardRenderer.swift | Page → 1080 px wide opaque PNG in a temporary folder, and its clean-up |
-| ShareSheet.swift, SharePreview.swift | Preview sheet with the Share image button |
 | ActivityView.swift | `UIActivityViewController` without Save Image (ADR 0003) |
 
 ## Rules for this folder
 - Never put pool names or notes on the image.
 - No Photos permission.
-- Ask about changed reps first: open this only through `App/Root/ShareFlow.swift`.
+- The picture itself says what changed, because nothing is asked before it (ADR 0009). Open this only through `App/Root/ShareFlow.swift`.
 - Delete the files when sharing ends and at launch.
 
 ## Depends on / used by

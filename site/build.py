@@ -99,7 +99,7 @@ def sets_table(caption, keys, pool, delta_key="delta"):
     for key in keys:
         both = NUMBERS["sets"][f"{key}@{pool}"]
         rows.append([both["match"]["source"], cell(both["keep"]), cell(both["match"])])
-    return table(caption, ["Written as", "Keep swim count", "Match distance"], rows)
+    return table(caption, ["Written as", "Keep your sets", "Keep your distance"], rows)
 
 
 def pools_table(caption, key, pools):
@@ -134,7 +134,7 @@ def three_pools_table(caption, keys):
 def sample_table():
     rows = [[f'{r["label"]} <small>{r["source"]}</small>', r["result"], r["totalLengths"], r["finishWall"]]
             for r in NUMBERS["sample"]["rows"]]
-    return table("A 1,200 m workout in a 20 m pool, matching the distance", ["Written as", "You swim", "Lengths", "Ends at"], rows)
+    return table("A 1,200 m workout in a 20 m pool, keeping the distance", ["Written as", "You swim", "Lengths", "Ends at"], rows)
 
 
 ALL_POOLS = ["17.5m", "20m", "25yd", "25m", "33m", "33third", "50m"]
@@ -262,7 +262,7 @@ def app_data(stage):
         "author": {"@type": "Person", "name": config.PUBLISHER},
         "featureList": [
             "Converts swim sets to whole lengths of any pool from 5 m to 100 m",
-            "Keep the number of swims or match the total distance",
+            "Keep the number of sets or keep the total distance",
             "Shows the wall each set ends at",
             "Works in metres and yards",
             "Shares the converted workout as a picture",
@@ -421,8 +421,8 @@ def llms(stage, pages):
 {status}
 
 - A length is one crossing of the pool, wall to wall. The walls are called Start and Far.
-- A set is one line of a workout, such as 8 × 50 m. Keep swim count keeps the 8 and changes how far each swim is. Match distance changes the number of swims to stay near the total.
-- Example: 8 × 50 m in a 20 m pool becomes 8 × 40 m (320 m, 80 m short) with Keep swim count, or 10 × 40 m (400 m) with Match distance.
+- 8 × 50 m is 8 sets of 50 m. Keep the 8 sets, and each one gets a little shorter or longer. Or keep the 400 m, and the number of sets changes to stay near the total.
+- Example: 8 × 50 m in a 20 m pool becomes 8 × 40 m (320 m, 80 m less) if you keep the sets, or 10 × 40 m (400 m) if you keep the distance.
 - An even number of lengths ends at Start. An odd number ends at Far.
 - No accounts, ads, tracking or network calls. The privacy label is Data Not Collected.
 - OddPool converts distances. It does not coach or claim an equal training effect.

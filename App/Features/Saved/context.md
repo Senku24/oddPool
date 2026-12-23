@@ -1,6 +1,6 @@
 # Saved — context
 
-**Purpose:** Pinned plan + recent workouts; rename, duplicate, delete with confirmation, edit a copy for another pool; empty state loads sample; recovery banner.
+**Purpose:** Pinned plan + recent workouts; rename, duplicate, delete with confirmation, edit a copy for another pool; empty state leads to Convert; recovery banner.
 **Status:** in progress
 **Owner phase:** P5-07, P6, P7-05 (see plan.md)
 
@@ -22,7 +22,7 @@
 ## Rules for this folder
 - Never silently overwrite a saved plan.
 - Pinning is offered here only.
-- A tap opens Deck; holding it, or its "…" button, opens the menu.
+- A tap opens Deck without starting it; holding it, or its "…" button, opens the menu.
 
 ## Depends on / used by
 - Depends on: App/DesignSystem, App/Persistence, App/Root/AppModel.swift, OddPoolCore

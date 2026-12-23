@@ -1,7 +1,7 @@
 # 0008 — Sets, not reps, and plainer words
 
 **Date:** 2026-12-23
-**Status:** accepted (owner asked for sets instead of reps; the exact words below await the owner's read-through)
+**Status:** accepted; the words for "set" and "swim" and the button names are replaced by ADR 0009
 
 ## Context
 The owner found the app's writing poor and asked for "sets" instead of "reps": the app gives a workout in sets and never tracks one repetition. OpenAI's GPT-6.3 Astra then reviewed every text in the app and its widgets and gave them 5 out of 10. Its main point was the same: OddPool moves through sets, but its biggest choice and the lane talked about reps, as if the app counted them.

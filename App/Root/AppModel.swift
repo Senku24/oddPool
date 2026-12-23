@@ -38,8 +38,12 @@ final class AppModel {
     var isConvertSheetOpen = false
     /// A link named a workout that is not here; Saved says so until the swimmer moves on.
     var isLinkMissing = false
-    /// The draft the walls hint appeared with.
-    var wallsHintDraft: ConvertDraft?
+    /// The first-time walkthrough is on screen.
+    var isShowingWalkthrough = false
+    /// The walkthrough shows once Settings has closed.
+    private(set) var isWalkthroughDue = false
+    /// The walkthrough ended with "Add my first set"; Convert then opens the editor.
+    var wantsFirstSet = false
     /// The workout on Convert when Deck's place in it was last checked.
     var checkedOutline: [SetOutline] = []
     var selectedTab = Tab.convert {
@@ -96,7 +100,7 @@ final class AppModel {
     private func readFiles() async {
         show(await store.loadLibrary())
         switch await store.loadDraft() {
-        case .draft(let draft): convert.replace(with: draft)
+        case .draft(let draft): convert.replace(with: draft.withoutSample())
         case .unreadable: toast = Toast(message: String(localized: "draft.unreadable"))
         case .none: break
         }
@@ -112,7 +116,6 @@ final class AppModel {
     func draftChanged() {
         if let toast, let expected = toast.draft, expected != convert.draft { self.toast = nil }
         guard isLoaded else { return }
-        retireConvertHints()
         forgetChangedDeckPosition()
         draftWrite?.cancel()
         draftWrite = Task {
@@ -171,16 +174,25 @@ final class AppModel {
         do { try await store.eraseAll() } catch { return false }
         await deck.erase()
         show(LibraryLoad(library: Library()))
-        if let sample = try? ConvertDraft.sample() { convert.replace(with: sample) }
-        (toast, stamp, pinDone, wallsHintDraft, announcement) = (nil, nil, nil, nil, nil)
+        if let blank = try? ConvertDraft.blank() { convert.replace(with: blank) }
+        (toast, stamp, pinDone, announcement) = (nil, nil, nil, nil)
         checkedOutline = convert.workout.outline
         (libraryWriteFailed, draftWriteFailed, isLinkMissing) = (false, false, false)
         selectedTab = .convert
         hints.erase()
         preferences.erase()
+        isWalkthroughDue = true
         widget.show(nil)
         await widget.finishWriting()
         return !widget.writeFailed
+    }
+
+    /// Settings › How OddPool works. Settings closes first: one sheet cannot open over another here.
+    func requestWalkthrough() { isWalkthroughDue = true }
+
+    func showDueWalkthrough() {
+        guard isWalkthroughDue else { return }
+        (isWalkthroughDue, isShowingWalkthrough) = (false, true)
     }
 
     private func show(_ load: LibraryLoad) {

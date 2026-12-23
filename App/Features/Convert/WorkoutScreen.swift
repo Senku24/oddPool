@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// Workout mode: pool and strategy chips, the summary that stays on screen, and the sets.
+/// Workout mode: the pool, what to keep, the totals that stay on screen, and the parts.
 /// A list, so hold-to-drag reordering is the system's own.
 struct WorkoutScreen: View {
     let app: AppModel
@@ -16,7 +16,7 @@ struct WorkoutScreen: View {
             ScrollView {
                 VStack(spacing: Space.margin) {
                     header.frame(maxWidth: .infinity, alignment: .leading)
-                    WorkoutEmptyView(onAdd: { sheet = .newSet }, onSample: app.loadDemo)
+                    WorkoutEmptyView { sheet = .newSet }
                 }
                 .padding(.horizontal, Space.margin)
             }
@@ -66,11 +66,6 @@ struct WorkoutScreen: View {
             FlowLayout(spacing: Space.gutter) {
                 PoolChipButton(pool: model.pool, text: text) { sheet = .pools }
                 WorkoutStrategyMenu(strategy: model.strategy) { model.setStrategy($0) }
-                if model.isSample {
-                    Sticker(text: String(localized: "convert.sample.sticker"))
-                        .accessibilityLabel(Text("convert.sample.spoken"))
-                        .frame(minHeight: Space.hit)
-                }
             }
             if let error = model.conversionError {
                 ConversionErrorNotice(error: error)
@@ -79,7 +74,6 @@ struct WorkoutScreen: View {
                     planned: summary.originalDistance, actual: summary.actualDistance, delta: summary.delta,
                     totalLengths: summary.totalLengths, finishWall: summary.finishWall,
                     plannedUnit: model.plannedUnit, poolUnit: model.pool.unit, text: text)
-                ConvertHintView(app: app, hint: .wallsExplained)
             }
         }
     }
@@ -109,14 +103,19 @@ struct WorkoutScreen: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: Space.gutter) {
-            AddSetButton(app: app, sheet: $sheet)
-            Text(model.rows.count == 1 ? "workout.oneRow.hint" : "workout.reorder.hint")
-                .oddFont(.callout)
-                .foregroundStyle(Palette.textSecondary)
-                .frame(maxWidth: .infinity)
+            if model.rows.count > 1 {
+                Text(model.isFull ? "error.rows" : "workout.reorder.hint")
+                    .oddFont(.callout)
+                    .foregroundStyle(Palette.textSecondary)
+                    .frame(maxWidth: .infinity)
+            }
             ReturnToggleRow(app: app)
             // Below this size the actions stay on screen, in ConvertScreen.
-            if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text) }
+            if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }
+            Button("action.newWorkout", systemImage: "arrow.counterclockwise", action: app.newWorkout)
+                .labelStyle(ComicLabelStyle())
+                .buttonStyle(ChipButtonStyle())
+                .frame(maxWidth: .infinity)
         }
     }
 }

@@ -537,9 +537,10 @@ Notes:
 | P10-07 | Five-swimmer comprehension test (`app.md` §02 success test); fix math/comprehension first. Script and results sheet ready in `docs/release/swimmer-test.md`; not run |
 | P10-08 ✅ Simulator, iPhone pass open | Usability review, batch 1 (owner approved 2026-12-22, ADR 0007) |
 | P10-09 owner decides | Usability review, batch 2: paste a whole workout, check it line by line, anything unread is flagged. `app.md` §09 calls this "future only after feedback", so it needs the owner's yes. First collect 20 to 30 real coach messages |
-| P10-10 owner decides | Usability review, batch 3: a simpler first screen (your pool, your set, the sample behind a button), plain number fields with Next, a single swim offered both ways (57 lengths to Far, 58 back to Start), Quick and Workout as one. Conflicts with the settled Quick/Workout toggle and the number ruler |
+| P10-10 mostly done in P10-13 | Usability review, batch 3. Done: a simpler first screen. Not done, owner decides: plain number fields with Next, a single swim offered both ways (57 lengths to Far, 58 back to Start), Quick and Workout as one |
 | P10-11 ✅ Simulator, iPhone pass open | Red team, 2026-12-23: five problems found and fixed with regression tests (`docs/red-team.md`) |
 | P10-12 ✅ Simulator, iPhone pass open | All text reviewed by GPT-6.3 Astra and rewritten; sets and swims instead of reps (owner request 2026-12-23, ADR 0008) |
+| P10-13 ✅ Simulator, iPhone pass open | First screen, words and flow redone after the owner's own test (2026-12-23, ADR 0009) |
 
 **P10-08 notes (2026-12-22)**
 - Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
@@ -556,8 +557,17 @@ Notes:
 - The live website still has the older words until it is published again.
 - Tests cut on 2026-12-23 at the owner's request, because long runs crashed the Mac: 201 app tests became 32, the interface tests are gone, and one light run in one Simulator takes about a minute. The 52 maths tests stay; they run in under a second without a Simulator. Two interface checks (largest text, first-run hint) were changed for the new wording but never run again before they were removed.
 
+**P10-13 notes (2026-12-23)**
+- First screen: "Your sets" and "Your pool" are cards you tap, then "What do you want to keep?". Every card and button gives a light tap. Add sets, Save and Start workout stay at the bottom. Swiping sideways moves between Quick and Workout.
+- "Set" is now each of the 8 in 8 × 50 m and "part" is one line of the workout. "Keep 8 sets" and "Keep 400 m" replace Keep swim count and Match distance. Text that said the same thing twice is gone.
+- Start workout starts at once. Share opens the iPhone's share sheet at once. A walkthrough of four steps opens the first time and can be replayed from Settings. The sample workout and the hint switches are gone.
+- Bug found while looking at it: the Lock Screen card had pale text on a yellow background in light mode with a dark wallpaper. The card now paints its own background.
+- Also fixed: card shadows cut off on the iPhone SE during a workout.
+- `design/copy/strings.md` now lists the texts straight from the app (`scripts/copy-deck.py`).
+- Looked at in light and dark, at normal and very large text, on the iPhone 18 Pro Simulator, and briefly on the iPhone SE Simulator. Haptics can only be felt on an iPhone.
+
 **What is left (2026-12-23)**
-- Owner: the eight hands-on checks on a new iPhone build, the app record (this shows if the name is free), the EU trader answer, a phone number for App Review, the five-swimmer test, P10-09 and P10-10, and the yes for the TestFlight upload.
+- Owner: the eight hands-on checks on a new iPhone build, the app record (this shows if the name is free), the EU trader answer, a phone number for App Review, the five-swimmer test, P10-09, the yes to publish the website again (its live pages have the older words), and the yes for the TestFlight upload.
 - Then: App Store pictures 1 to 4 again with the new screens and words, archive from the final commit, privacy report, upload, store entries, and the App Store link on the website.
 - The flow of the whole app is written down in `docs/user-flow.md`.
 
@@ -633,7 +643,8 @@ Small and large phones • landscape Deck • AX5 text • decimal-comma locale 
 | D5 | Yard input accepts two decimals only when exact in ticks (multiples of 0.05 yd); others are rejected, not rounded | 0.01 yd = 2,743.2 ticks, so app.md §05's "two decimals" and "integer ticks" conflict for yards. ADR 0005 |
 | D6 | "lap" is allowed in the hidden App Store keyword field, nowhere else | Owner request 2026-12-22: swimmers search for it. ADR 0006 |
 | D7 | Swim and Share lead on Convert, the Live Activity waits for "Start workout", results lead with lengths in the pool's unit | Owner approved 2026-12-22 after a usability review. ADR 0007 |
-| D8 | Text says sets and swims, never reps; "Keep reps" is "Keep swim count" | Owner request 2026-12-23: the app gives sets and tracks no single repetition. ADR 0008 |
+| D8 | Text never says reps | Owner request 2026-12-23: the app gives sets and tracks no single repetition. ADR 0008 |
+| D9 | "Keep 8 sets" and "Keep 400 m" replace Keep reps and Match distance; a walkthrough; no sample workout; Share without a question; one tap starts the workout | Owner request 2026-12-23 after using the app. ADR 0009 |
 
 ---
 

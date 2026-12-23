@@ -3,7 +3,7 @@ import Observation
 import OddPoolCore
 
 /// Quick mode: one set in one pool, both strategies side by side until the swimmer picks one
-/// (app.md §03, design.md §8). Nothing is preselected while there is a choice.
+/// (design.md §8). Nothing is preselected while there is a choice.
 ///
 /// Holds no haptics, store or clock: input and strategy changes never play feedback (P4-07).
 @MainActor
@@ -15,8 +15,8 @@ final class QuickConvertModel {
     var set: SourceSet { row.set }
     /// The saved plan holding exactly this content; cleared by any change.
     private(set) var savedPlanId: UUID?
-    /// True until the swimmer changes the sample set; drives the SAMPLE sticker.
-    private(set) var isSample: Bool
+    /// True until the swimmer enters a set. The row is then a placeholder that nothing shows or uses.
+    private(set) var isBlank: Bool
     private(set) var returnAfterEachRep = false
     /// The swimmer's pick, kept across input changes. `nil` on first load.
     private(set) var choice: Strategy?
@@ -27,42 +27,26 @@ final class QuickConvertModel {
     /// Changes whenever the displayed result changes, so the lane restarts or cancels its motion.
     private(set) var resultRevision = 0
 
-    init(pool: Pool, set: SourceSet, isSample: Bool = false) {
-        self.pool = pool
-        row = WorkoutRow(label: nil, set: set)
-        self.isSample = isSample
-        recompute()
-    }
-
     /// Restores a draft.
     init(pool: Pool, returnAfterEachRep: Bool, draft: ConvertDraft.Quick) {
         self.pool = pool
         self.returnAfterEachRep = returnAfterEachRep
         row = draft.row
         choice = draft.choice
-        isSample = draft.isSample
+        isBlank = draft.isBlank
         recompute()
         savedPlanId = draft.savedPlanId
     }
 
     var draft: ConvertDraft.Quick {
-        ConvertDraft.Quick(row: row, choice: choice, isSample: isSample, savedPlanId: savedPlanId)
-    }
-
-    /// The 8 × 50 m freestyle sample in a 20 m pool, 15 s rest (app.md §03).
-    /// - Throws: only if the sample's literals fall outside `InputLimits` (a programming error the
-    ///   tests catch); the screen then shows the error instead of a result.
-    static func sample() throws(ValidationError) -> QuickConvertModel {
-        QuickConvertModel(pool: try SampleWorkout.pool(), set: try SampleWorkout.set(), isSample: true)
+        ConvertDraft.Quick(row: row, choice: choice, isBlank: isBlank, savedPlanId: savedPlanId)
     }
 
     /// The result to show as chosen: the only one there is, or the swimmer's pick.
     var selected: ConvertedSet? {
-        guard let result else { return nil }
+        guard !isBlank, let result else { return nil }
         if result.isSettled { return result.keep }
         guard let choice else { return nil }
-        // Only Keep swim count is offered then.
-        if result.matchUnavailable { return result.keep }
         return result.converted(for: choice)
     }
 
@@ -82,9 +66,9 @@ final class QuickConvertModel {
     /// earlier version there.
     func update(set newSet: SourceSet, label: String? = nil) {
         let newRow = WorkoutRow(label: label, set: newSet)
-        guard newRow.set != row.set || newRow.label != row.label else { return }
+        guard isBlank || newRow.set != row.set || newRow.label != row.label else { return }
         row = newRow
-        isSample = false
+        isBlank = false
         recompute()
     }
 

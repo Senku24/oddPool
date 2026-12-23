@@ -18,9 +18,9 @@ enum ShareCardMetrics {
     static let rule: CGFloat = 1
     static let ruleOpacity = 0.2
     static let titleOpacity = 0.72
-    static let nameWidth: CGFloat = 104
-    static let distanceWidth: CGFloat = 74
-    static let restWidth: CGFloat = 60
+    static let nameWidth: CGFloat = 100
+    static let distanceWidth: CGFloat = 86
+    static let restWidth: CGFloat = 46
     static let flip: CGFloat = 26
 
     /// Every page of a card is as tall as its tallest page.

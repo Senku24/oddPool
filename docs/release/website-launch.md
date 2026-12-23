@@ -2,6 +2,8 @@
 
 **Address:** `https://oddpool.paulnixon.in`, a subdomain of the owner's domain. **Status:** live since 2026-12-22. Steps 1 to 4 are done; step 5 waits for the App Store.
 
+**The live pages are older than the repository.** The words and the privacy page changed on 2026-12-23 (ADR 0009). Publish again before App Review looks at them. This needs the owner's yes.
+
 **To update it:** build and check as in step 1, copy `site/dist` to an empty folder outside the repo, then there run `vercel link --project oddpool --yes`, delete the `.env.local` it creates, and run `vercel deploy --prod`.
 
 App Store Connect asks for two addresses:

@@ -8,7 +8,6 @@ struct SettingsScreen: View {
     @State private var isConfirmingErase = false
     @State private var isErasing = false
     @State private var hasEraseFailed = false
-    @State private var hasReplayedHints = false
     @Environment(\.dismiss) private var dismiss
 
     // `tint(nil)` keeps switches in the system's green (design.md §2.5).
@@ -34,16 +33,11 @@ struct SettingsScreen: View {
                     FormNote("settings.reduced.footer")
                 }
                 lockScreen
-                hints
                 Section {
-                    Button("settings.resetSample") {
-                        app.resetSample()
+                    Button("settings.walkthrough") {
+                        app.requestWalkthrough()
                         dismiss()
                     }
-                } footer: {
-                    FormNote("settings.resetSample.footer")
-                }
-                Section {
                     NavigationLink("settings.privacy") { PrivacyScreen() }
                     SupportRow()
                 } header: {
@@ -89,21 +83,6 @@ struct SettingsScreen: View {
             FormNote("settings.live.header")
         } footer: {
             FormNote(app.preferences.activity.isShown ? "settings.live.footer" : "settings.live.footer.off")
-        }
-    }
-
-    private var hints: some View {
-        Section {
-            Toggle("settings.hints", isOn: Binding(get: { app.hints.isEnabled }, set: { app.hints.setEnabled($0) }))
-                .tint(nil)
-            Button("settings.hints.replay") {
-                app.hints.replay()
-                hasReplayedHints = true
-                AccessibilityNotification.Announcement(String(localized: "settings.hints.replayed")).post()
-            }
-            .disabled(!app.hints.isEnabled || !app.hints.hasSeenAny)
-        } footer: {
-            FormNote(hasReplayedHints ? "settings.hints.replayed" : "settings.hints.footer")
         }
     }
 

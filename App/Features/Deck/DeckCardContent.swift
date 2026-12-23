@@ -50,15 +50,18 @@ struct DeckCardContent: View {
     }
 }
 
-/// "Changed from 4 × 25 m" with its badge, or "As planned".
+/// "Was 4 × 25 m" on a badge, or "As planned".
 struct DeckPlanLine: View {
     let copy: DeckCardCopy
 
     var body: some View {
-        FlowLayout {
-            Text(copy.plan).oddFont(.callout).foregroundStyle(Palette.textSecondary)
-                .frame(minHeight: Space.badgeHeight)
-            if copy.isChanged { Badge(text: String(localized: "deck.changed.badge")) }
+        Group {
+            if copy.isChanged {
+                Badge(text: copy.plan)
+            } else {
+                Text(copy.plan).oddFont(.callout).foregroundStyle(Palette.textSecondary)
+                    .frame(minHeight: Space.badgeHeight)
+            }
         }
         .accessibilityHidden(true)
     }

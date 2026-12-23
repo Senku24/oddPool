@@ -96,7 +96,7 @@ struct SummaryView: View {
 
     @ViewBuilder private var primary: some View {
         if session.isOverview {
-            Button("action.swim") { app.deck.open(plan) }.buttonStyle(ComicButtonStyle(kind: .go))
+            Button("deck.start") { app.deck.begin(plan) }.buttonStyle(ComicButtonStyle(kind: .go))
         } else {
             Button("action.done", action: app.deck.close).buttonStyle(ComicButtonStyle())
         }

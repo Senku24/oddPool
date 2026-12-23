@@ -7,7 +7,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move set down"
+            "value": "Move down"
           }
         }
       }
@@ -18,7 +18,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move set up"
+            "value": "Move up"
           }
         }
       }
@@ -40,7 +40,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a set"
+            "value": "Add sets"
           }
         }
       }
@@ -52,6 +52,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        }
+      }
+    },
+    "action.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change"
           }
         }
       }
@@ -83,7 +94,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New workout"
+            "value": "Clear all sets"
           }
         }
       }
@@ -110,13 +121,13 @@
         }
       }
     },
-    "action.savePlan": {
+    "action.save": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save plan"
+            "value": "Save"
           }
         }
       }
@@ -132,35 +143,24 @@
         }
       }
     },
-    "action.swim": {
+    "action.saved.hint": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swim"
+            "value": "Opens Saved"
           }
         }
       }
     },
-    "badge.review": {
+    "badge.over10 %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change over 10%"
-          }
-        }
-      }
-    },
-    "badge.withRest %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ (%2$@)"
+            "value": "%@, over 10%%"
           }
         }
       }
@@ -171,7 +171,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distance"
+            "value": "Total"
           }
         }
       }
@@ -182,7 +182,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swims × lengths"
+            "value": "Sets"
           }
         }
       }
@@ -204,7 +204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set"
+            "value": "Part"
           }
         }
       }
@@ -237,7 +237,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "no sets changed"
+            "value": "nothing changed"
           }
         }
       }
@@ -273,13 +273,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld set changed"
+                  "value": "%lld part changed"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld sets changed"
+                  "value": "%lld parts changed"
                 }
               }
             }
@@ -320,13 +320,13 @@
         }
       }
     },
-    "convert.lane.acrossPool": {
+    "convert.lane.acrossPool %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One swim ends at Far"
+            "value": "%@ ends at the far wall"
           }
         }
       }
@@ -337,62 +337,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ends mid-pool"
-          }
-        }
-      }
-    },
-    "convert.lane.setEnds %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Set ends at %@"
-          }
-        }
-      }
-    },
-    "convert.lane.showingRep %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First of %lld swims"
-          }
-        }
-      }
-    },
-    "convert.line.alternate": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swims alternate walls"
-          }
-        }
-      }
-    },
-    "convert.line.everyRep %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each swim ends at %@"
-          }
-        }
-      }
-    },
-    "convert.menu": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More actions"
+            "value": "%@ stops mid-pool"
           }
         }
       }
@@ -430,13 +375,24 @@
         }
       }
     },
-    "convert.pick.hint": {
+    "convert.pick.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pick one to see where you finish."
+            "value": "What do you want to keep?"
+          }
+        }
+      }
+    },
+    "convert.pool.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your pool"
           }
         }
       }
@@ -463,46 +419,46 @@
         }
       }
     },
-    "convert.sample.spoken": {
+    "convert.sets.blank": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sample workout"
+            "value": "What does your plan say?"
           }
         }
       }
     },
-    "convert.sample.sticker": {
+    "convert.sets.example": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "SAMPLE"
+            "value": "For example, 8 × 50 m"
           }
         }
       }
     },
-    "convert.set.edit": {
+    "convert.sets.hint": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit"
+            "value": "Changes how many sets, their distance or the rest"
           }
         }
       }
     },
-    "convert.set.editHint": {
+    "convert.sets.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changes swims, distance or rest"
+            "value": "Your sets"
           }
         }
       }
@@ -524,7 +480,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Previous set"
+            "value": "Previous part"
           }
         }
       }
@@ -551,24 +507,13 @@
         }
       }
     },
-    "deck.changed.badge": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changed"
-          }
-        }
-      }
-    },
     "deck.changedFrom %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Changed from %@"
+            "value": "Was %@"
           }
         }
       }
@@ -579,7 +524,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set %1$lld of %2$lld"
+            "value": "Part %1$lld of %2$lld"
           }
         }
       }
@@ -601,7 +546,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back to last set"
+            "value": "Back to last part"
           }
         }
       }
@@ -623,7 +568,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "OddPool remembers your set. If the workout is on your Lock Screen, it will disappear."
+            "value": "OddPool remembers where you stopped. If the workout is on your Lock Screen, it will disappear."
           }
         }
       }
@@ -650,24 +595,13 @@
         }
       }
     },
-    "deck.fact.eachRep": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each swim"
-          }
-        }
-      }
-    },
     "deck.fact.endsAt": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ends at"
+            "value": "Finish at"
           }
         }
       }
@@ -694,79 +628,13 @@
         }
       }
     },
-    "deck.firstNote": {
+    "deck.finish": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check the workout before you start."
-          }
-        }
-      }
-    },
-    "deck.hero.eachRep.one": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "length per swim"
-          }
-        }
-      }
-    },
-    "deck.hero.eachRep.other": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "lengths per swim"
-          }
-        }
-      }
-    },
-    "deck.hero.oneSwim.one": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "length in one swim"
-          }
-        }
-      }
-    },
-    "deck.hero.oneSwim.other": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "lengths in one swim"
-          }
-        }
-      }
-    },
-    "deck.lane.showingRep %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First of %lld swims"
-          }
-        }
-      }
-    },
-    "deck.lane.startsAt %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Starts at %@"
+            "value": "Finish workout"
           }
         }
       }
@@ -799,7 +667,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Summary of the whole workout"
+            "value": "Summary"
           }
         }
       }
@@ -810,7 +678,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next set"
+            "value": "Next part"
           }
         }
       }
@@ -832,7 +700,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You stopped at set %1$lld of %2$lld, %3$@."
+            "value": "You stopped at part %1$lld of %2$lld, %3$@."
           }
         }
       }
@@ -843,7 +711,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You stopped at set %1$lld of %2$lld."
+            "value": "You stopped at part %1$lld of %2$lld."
           }
         }
       }
@@ -909,18 +777,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New workout ready."
-          }
-        }
-      }
-    },
-    "draft.loaded.sample": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sample loaded."
+            "value": "Workout cleared."
           }
         }
       }
@@ -931,7 +788,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ Your earlier draft was replaced."
+            "value": "%@ Undo brings the last one back."
           }
         }
       }
@@ -942,7 +799,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your earlier draft is back."
+            "value": "Your last workout is back."
           }
         }
       }
@@ -964,7 +821,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete set"
+            "value": "Delete"
           }
         }
       }
@@ -975,7 +832,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Distance per swim"
+            "value": "Distance of each set"
           }
         }
       }
@@ -986,7 +843,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Duplicate set"
+            "value": "Duplicate"
           }
         }
       }
@@ -997,7 +854,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set name"
+            "value": "Name"
           }
         }
       }
@@ -1008,7 +865,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "e.g. Freestyle"
+            "value": "Optional, e.g. Freestyle"
           }
         }
       }
@@ -1019,7 +876,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swims"
+            "value": "How many sets"
           }
         }
       }
@@ -1030,7 +887,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rest in seconds"
+            "value": "Rest between sets"
           }
         }
       }
@@ -1041,7 +898,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit set"
+            "value": "Change sets"
           }
         }
       }
@@ -1151,18 +1008,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A workout holds up to 50 sets."
-          }
-        }
-      }
-    },
-    "error.sample": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The sample couldn’t be loaded"
+            "value": "A workout holds up to 50 parts."
           }
         }
       }
@@ -1174,6 +1020,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter 0 to 59 seconds."
+          }
+        }
+      }
+    },
+    "error.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OddPool couldn’t start"
           }
         }
       }
@@ -1233,17 +1090,6 @@
         }
       }
     },
-    "hint.makeItYours": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap Edit or the pool to use your own."
-          }
-        }
-      }
-    },
     "hint.savedMenu": {
       "extractionState": "manual",
       "localizations": {
@@ -1251,17 +1097,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap … on a workout to rename, copy, pin or share it."
-          }
-        }
-      }
-    },
-    "hint.walls %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is where the workout starts. %2$@ is the opposite wall."
           }
         }
       }
@@ -1305,7 +1140,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next set"
+            "value": "Next part"
           }
         }
       }
@@ -1316,7 +1151,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set"
+            "value": "Part"
           }
         }
       }
@@ -1833,7 +1668,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When you change pools, OddPool converts the original sets again."
+            "value": "Change it any time. OddPool fits your original sets again."
           }
         }
       }
@@ -1866,7 +1701,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pool"
+            "value": "Your pool"
           }
         }
       }
@@ -1998,7 +1833,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you start a workout, your current set can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide set names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and set names. None of these show pool names."
+            "value": "After you start a workout, the current part can appear on the Lock Screen, in the Dynamic Island and on a paired Apple Watch. In Settings, you can turn this off or hide names. The widget shows totals without the pinned plan’s name. Shared pictures include the workout name and the names of its parts. None of these show pool names."
           }
         }
       }
@@ -2036,13 +1871,24 @@
         }
       }
     },
-    "return.on": {
+    "rest.less %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Each swim ends at the wall where it began."
+            "value": "%@ less rest"
+          }
+        }
+      }
+    },
+    "rest.more %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ more rest"
           }
         }
       }
@@ -2053,73 +1899,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Same wall each swim"
-          }
-        }
-      }
-    },
-    "sample.quick.label": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freestyle"
-          }
-        }
-      }
-    },
-    "sample.row.back": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Backstroke"
-          }
-        }
-      }
-    },
-    "sample.row.easy": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Easy"
-          }
-        }
-      }
-    },
-    "sample.row.free": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Freestyle"
-          }
-        }
-      }
-    },
-    "sample.row.sprint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sprint"
-          }
-        }
-      }
-    },
-    "sample.row.warmUp": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Warm-up"
+            "value": "Always finish where I start"
           }
         }
       }
@@ -2251,7 +2031,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try a 20 m pool"
+            "value": "Enter my sets"
           }
         }
       }
@@ -2262,7 +2042,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In Convert, tap … then Save plan. Saved workouts stay on this phone."
+            "value": "Tap Save under your sets and they’ll be here next time."
           }
         }
       }
@@ -2548,7 +2328,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deletes saved workouts, pools and the pinned plan, and resets settings and hints. Widgets go blank. This can’t be undone."
+            "value": "Deletes saved workouts, pools and the pinned plan, and resets settings. Widgets go blank. This can’t be undone."
           }
         }
       }
@@ -2619,50 +2399,6 @@
         }
       }
     },
-    "settings.hints": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show hints"
-          }
-        }
-      }
-    },
-    "settings.hints.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Short hints appear once, beside what they explain."
-          }
-        }
-      }
-    },
-    "settings.hints.replay": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show hints again"
-          }
-        }
-      }
-    },
-    "settings.hints.replayed": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hints will show again."
-          }
-        }
-      }
-    },
     "settings.live": {
       "extractionState": "manual",
       "localizations": {
@@ -2680,7 +2416,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you tap Start workout, your current set appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. The activity continues when you lock your phone or switch apps. It ends when you finish or end the workout.\n\nIf you hide set names, you’ll see a set number such as “Set 2”."
+            "value": "After you tap Start workout, the current part appears on the Lock Screen and in the Dynamic Island. It can also appear on a paired Apple Watch. It stays when you lock your phone or switch apps, and goes when you finish or end the workout.\n\nIf you hide names, you’ll see “Part 2” instead."
           }
         }
       }
@@ -2691,7 +2427,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your current set won’t appear on the Lock Screen, in the Dynamic Island or on a paired Apple Watch."
+            "value": "Your workout won’t appear on the Lock Screen, in the Dynamic Island or on a paired Apple Watch."
           }
         }
       }
@@ -2713,7 +2449,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide set names"
+            "value": "Hide names"
           }
         }
       }
@@ -2747,28 +2483,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calmer lane and stamp animations. OddPool also follows Reduce Motion in iOS."
-          }
-        }
-      }
-    },
-    "settings.resetSample": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Load sample workout"
-          }
-        }
-      }
-    },
-    "settings.resetSample.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Replaces your draft with the 8 × 50 m sample. You can undo it right after. Saved workouts won’t change."
           }
         }
       }
@@ -2871,35 +2585,13 @@
         }
       }
     },
-    "share.action": {
+    "settings.walkthrough": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share image"
-          }
-        }
-      }
-    },
-    "share.confirm.rest": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rest per break is unchanged."
-          }
-        }
-      }
-    },
-    "share.confirm.title": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share with changed swim counts?"
+            "value": "How OddPool works"
           }
         }
       }
@@ -2948,62 +2640,6 @@
         }
       }
     },
-    "share.pages %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld page · PNG image"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld pages · PNG images"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "share.preview %@ %@ %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Picture of %1$@: %2$@, %3$@, %4$@"
-          }
-        }
-      }
-    },
-    "share.private": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The image includes workout and set names. It leaves out notes and pool names."
-          }
-        }
-      }
-    },
-    "share.split": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "split between sets"
-          }
-        }
-      }
-    },
     "share.title": {
       "extractionState": "manual",
       "localizations": {
@@ -3026,17 +2662,6 @@
         }
       }
     },
-    "spoken.deck.reps %lld %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld swims of %2$@, %3$@ per swim"
-          }
-        }
-      }
-    },
     "spoken.endsAt %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3048,46 +2673,13 @@
         }
       }
     },
-    "spoken.lane.eachRep %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ per swim"
-          }
-        }
-      }
-    },
     "spoken.lane.midPool %@ %@ %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ ends in the middle of the pool, %2$@ into length %3$lld."
-          }
-        }
-      }
-    },
-    "spoken.lane.setEnds %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The set ends at %@"
-          }
-        }
-      }
-    },
-    "spoken.lessRest %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ less rest in total"
+            "value": "%1$@ stops in the middle of the pool, %2$@ into length %3$lld"
           }
         }
       }
@@ -3099,28 +2691,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "matches the planned distance"
-          }
-        }
-      }
-    },
-    "spoken.moreRest %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ more rest in total"
-          }
-        }
-      }
-    },
-    "spoken.over %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ over the planned distance"
           }
         }
       }
@@ -3158,35 +2728,13 @@
         }
       }
     },
-    "spoken.row.same %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, unchanged"
-          }
-        }
-      }
-    },
-    "spoken.short %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ short of the planned distance"
-          }
-        }
-      }
-    },
     "spoken.summary %@ %@ %@ %@ %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Planned distance, %1$@. Converted distance, %2$@. %3$@, %4$@. The workout ends at %5$@."
+            "value": "Planned, %1$@. You swim %2$@, %3$@, %4$@. You finish at %5$@."
           }
         }
       }
@@ -3213,35 +2761,36 @@
         }
       }
     },
-    "strategy.agree": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Same result either way"
-          }
-        }
-      }
-    },
-    "strategy.eachEquivalent %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ each (%2$@)"
-          }
-        }
-      }
-    },
     "strategy.exactFit": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Exact fit"
+            "value": "Fits your pool"
+          }
+        }
+      }
+    },
+    "strategy.keep.count %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Keep %lld set"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Keep %lld sets"
+                }
+              }
+            }
           }
         }
       }
@@ -3252,29 +2801,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep swim count"
-          }
-        }
-      }
-    },
-    "strategy.lengths.one": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "length"
-          }
-        }
-      }
-    },
-    "strategy.lengths.other": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "lengths"
+            "value": "Keep sets"
           }
         }
       }
@@ -3290,24 +2817,35 @@
         }
       }
     },
+    "strategy.match.exact %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep %@"
+          }
+        }
+      }
+    },
+    "strategy.match.near %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closest to %@"
+          }
+        }
+      }
+    },
     "strategy.match.title": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Match distance"
-          }
-        }
-      }
-    },
-    "strategy.matches": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total matches plan"
+            "value": "Keep distance"
           }
         }
       }
@@ -3323,13 +2861,24 @@
         }
       }
     },
+    "strategy.onlyFit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The only fit"
+          }
+        }
+      }
+    },
     "strategy.over %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ over"
+            "value": "%@ more"
           }
         }
       }
@@ -3340,7 +2889,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your choice here applies only to this set."
+            "value": "This choice is only for these sets."
           }
         }
       }
@@ -3351,7 +2900,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ longer per swim"
+            "value": "%@ longer each"
           }
         }
       }
@@ -3362,7 +2911,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ shorter per swim"
+            "value": "%@ shorter each"
           }
         }
       }
@@ -3384,7 +2933,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ short"
+            "value": "%@ less"
           }
         }
       }
@@ -3406,7 +2955,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No sets changed."
+            "value": "Nothing was changed."
           }
         }
       }
@@ -3431,13 +2980,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "The set is done"
+                  "value": "Workout done"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "All %lld sets done"
+                  "value": "All %lld parts done"
                 }
               }
             }
@@ -3454,13 +3003,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "1 set planned"
+                  "value": "%lld part"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld sets planned"
+                  "value": "%lld parts"
                 }
               }
             }
@@ -3553,29 +3102,6 @@
         }
       }
     },
-    "unit.extraBreak %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more rest break"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more rest breaks"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "unit.extraRep %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -3585,36 +3111,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld more swim"
+                  "value": "%lld more set"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld more swims"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "unit.fewerBreak %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer rest break"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer rest breaks"
+                  "value": "%lld more sets"
                 }
               }
             }
@@ -3631,13 +3134,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer swim"
+                  "value": "%lld fewer set"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld fewer swims"
+                  "value": "%lld fewer sets"
                 }
               }
             }
@@ -3723,6 +3226,29 @@
         }
       }
     },
+    "unit.part %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld part"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld parts"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "unit.second.long %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -3768,29 +3294,6 @@
         }
       }
     },
-    "unit.set %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld set"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld sets"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "unit.yard.long.one %@": {
       "extractionState": "manual",
       "localizations": {
@@ -3831,6 +3334,138 @@
           "stringUnit": {
             "state": "translated",
             "value": "yd"
+          }
+        }
+      }
+    },
+    "walkthrough.back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "walkthrough.finish": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter my sets"
+          }
+        }
+      }
+    },
+    "walkthrough.keep.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your 8 sets and swim a little less, or keep the 400 m with 2 more sets."
+          }
+        }
+      }
+    },
+    "walkthrough.keep.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose what to keep"
+          }
+        }
+      }
+    },
+    "walkthrough.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "walkthrough.pool.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a 20 m pool, 50 m stops in the middle. OddPool turns it into whole lengths."
+          }
+        }
+      }
+    },
+    "walkthrough.pool.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick your pool"
+          }
+        }
+      }
+    },
+    "walkthrough.sets.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type what your plan says, like 8 × 50 m."
+          }
+        }
+      }
+    },
+    "walkthrough.sets.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter your sets"
+          }
+        }
+      }
+    },
+    "walkthrough.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "walkthrough.start.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See one part at a time, here and on your Lock Screen. You can also save it or share it as a picture."
+          }
+        }
+      }
+    },
+    "walkthrough.start.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start your workout"
           }
         }
       }
@@ -3890,6 +3525,28 @@
         }
       }
     },
+    "wall.finish.far": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You finish at the far wall"
+          }
+        }
+      }
+    },
+    "wall.finish.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You finish at the start wall"
+          }
+        }
+      }
+    },
     "wall.start": {
       "extractionState": "manual",
       "localizations": {
@@ -3912,13 +3569,13 @@
         }
       }
     },
-    "warning.matchImpossible.body %@ %@ %@ %@": {
+    "warning.matchImpossible.body %@ %@ %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One length is %1$@, which is %2$@ times the planned swim. Match distance needs swims of %3$@ to %4$@. Only Keep swim count is available."
+            "value": "One length here is %1$@. To keep the distance, each set would have to be %2$@ to %3$@."
           }
         }
       }
@@ -3929,7 +3586,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With “Same wall each swim” on, each swim must be a multiple of %1$@. Match distance needs swims of %2$@ to %3$@. Only Keep swim count is available."
+            "value": "To finish where you start, each set has to be a multiple of %1$@. To keep the distance, it would have to be %2$@ to %3$@."
           }
         }
       }
@@ -3940,7 +3597,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Match distance can’t fit this set"
+            "value": "Why only one way"
           }
         }
       }
@@ -3951,7 +3608,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One length is too long for this set"
+            "value": "Why only one way"
           }
         }
       }
@@ -4017,7 +3674,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · Swims %2$lld → %3$lld"
+            "value": "%1$@: %2$lld → %3$lld sets"
           }
         }
       }
@@ -4028,7 +3685,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Swim counts changed"
+            "value": "This changes your sets"
           }
         }
       }
@@ -4055,24 +3712,13 @@
         }
       }
     },
-    "workout.empty.action": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try the sample"
-          }
-        }
-      }
-    },
     "workout.empty.body": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add a set or try the sample workout with five sets."
+            "value": "Add the sets from your plan, one line at a time."
           }
         }
       }
@@ -4088,24 +3734,13 @@
         }
       }
     },
-    "workout.oneRow.hint": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add more sets to build a workout."
-          }
-        }
-      }
-    },
     "workout.override.badge %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This set: %@"
+            "value": "%@ here"
           }
         }
       }
@@ -4116,7 +3751,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use workout setting"
+            "value": "Use the workout’s choice"
           }
         }
       }
@@ -4127,7 +3762,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Touch and hold a set, then drag it."
+            "value": "Hold and drag to change the order."
           }
         }
       }
@@ -4138,7 +3773,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edits this set and shows alternatives"
+            "value": "Opens these sets to change them"
           }
         }
       }
@@ -4149,7 +3784,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Can’t match: swim count kept"
+            "value": "Distance can’t be kept"
           }
         }
       }
@@ -4165,24 +3800,13 @@
         }
       }
     },
-    "workout.row.restDelta %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total rest %@"
-          }
-        }
-      }
-    },
     "workout.row.setNumber %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set %lld"
+            "value": "Part %lld"
           }
         }
       }
@@ -4193,18 +3817,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Strategy for this set"
-          }
-        }
-      }
-    },
-    "workout.row.unchanged %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unchanged · %@"
+            "value": "What to keep"
           }
         }
       }
@@ -4226,7 +3839,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Workout strategy"
+            "value": "What to keep"
           }
         }
       }
@@ -4237,7 +3850,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Converted"
+            "value": "You swim"
           }
         }
       }

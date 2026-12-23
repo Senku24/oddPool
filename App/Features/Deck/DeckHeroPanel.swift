@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// The big figure and its three facts on Water. Speaks for the whole card.
+/// The big figure and its facts on Water. Speaks for the whole card.
 struct DeckHeroPanel: View {
     let copy: DeckCardCopy
 
@@ -14,7 +14,7 @@ struct DeckHeroPanel: View {
                 figure.oddFont(.hero)
                 figure.oddFont(.panelHero)
             }
-            Text(copy.unitLine).oddFont(.heading)
+            Text(copy.lengths).oddFont(.heading)
             Rectangle().fill(Palette.onFill.opacity(0.3)).frame(height: 1)
             if dynamicTypeSize.isAccessibilitySize { factRows } else { factColumns }
         }
@@ -33,8 +33,8 @@ struct DeckHeroPanel: View {
                 ChangedValue(text: reps, isChanged: copy.repsChanged)
                 Text(verbatim: "×")
             }
-            // With more than one rep, the plan line and the facts tell of a changed distance.
-            ChangedValue(text: copy.lengths, isChanged: copy.lengthsChanged && copy.reps == nil)
+            ChangedValue(text: copy.distance, isChanged: copy.distanceChanged)
+            Text(copy.unit).oddFont(.heading)
         }
         .fixedSize()
     }
@@ -68,7 +68,7 @@ struct DeckHeroPanel: View {
     }
 
     @ViewBuilder private func value(_ fact: DeckCardCopy.Fact) -> some View {
-        if fact.id == .endsAt {
+        if fact.id == .finish {
             HStack(spacing: Space.rhythm / 2) {
                 Image(systemName: copy.finishWall == .start ? "arrow.left" : "arrow.right").imageScale(.small)
                 Text(fact.value)
@@ -79,15 +79,9 @@ struct DeckHeroPanel: View {
     }
 }
 
-/// Deck's lane: one rep from the wall this set starts at. Silent, because the hero says it all.
+/// Deck's lane: one set from the wall this part starts at.
 struct DeckLanePanel: View {
     let copy: DeckCardCopy
 
-    var body: some View {
-        LanePanel(
-            route: copy.lane, title: copy.laneTitle, note: copy.laneNote, detail: copy.laneDetail,
-            spokenLabel: copy.spoken
-        )
-        .accessibilityHidden(true)
-    }
+    var body: some View { LanePanel(route: copy.lane) }
 }

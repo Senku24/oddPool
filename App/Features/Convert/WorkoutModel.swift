@@ -11,8 +11,6 @@ final class WorkoutModel {
     private(set) var rows: [WorkoutRow]
     /// The workout's strategy; a row can override it.
     private(set) var strategy: Strategy
-    /// True while the rows are the untouched sample or demo.
-    private(set) var isSample: Bool
     /// The saved plan holding exactly this content; cleared by any change.
     private(set) var savedPlanId: UUID?
     /// The name of the plan these rows were copied from. Goes with the last row.
@@ -26,14 +24,13 @@ final class WorkoutModel {
         self.returnAfterEachRep = returnAfterEachRep
         rows = draft.rows
         strategy = draft.strategy
-        isSample = draft.isSample
         title = draft.title
         recompute()
         savedPlanId = draft.savedPlanId
     }
 
     var draft: ConvertDraft.Workout {
-        ConvertDraft.Workout(rows: rows, strategy: strategy, isSample: isSample, savedPlanId: savedPlanId, title: title)
+        ConvertDraft.Workout(rows: rows, strategy: strategy, savedPlanId: savedPlanId, title: title)
     }
 
     /// What Deck's place in the workout depends on, set by set.
@@ -101,7 +98,6 @@ final class WorkoutModel {
     func carry(_ row: WorkoutRow, strategy: Strategy) {
         rows = [row]
         self.strategy = strategy
-        isSample = false
         title = nil
         recompute()
     }
@@ -125,7 +121,6 @@ final class WorkoutModel {
     }
 
     private func contentChanged() {
-        isSample = false
         if rows.isEmpty { title = nil }
         recompute()
     }

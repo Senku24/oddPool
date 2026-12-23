@@ -32,8 +32,7 @@ struct DeckModelTests {
     @Test("Next walks every set, then Done shows the summary with one haptic and forgets the place")
     func walkThrough() async {
         let deck = await model()
-        deck.open(plan)
-        deck.start()
+        deck.begin(plan)
         for index in 1...4 {
             deck.next()
             #expect(deck.session?.index == index)
@@ -65,11 +64,10 @@ struct DeckModelTests {
         let relaunched = await model()
         relaunched.open(plan)
         #expect(relaunched.session?.index == 0 && relaunched.resumeIndex == 2)
+        let events = host.events
         relaunched.resume()
         #expect(relaunched.session?.index == 2 && relaunched.resumeIndex == nil)
-        #expect(relaunched.session?.isStarted == false)
-        let events = host.events
-        relaunched.start()
+        #expect(relaunched.session?.isStarted == true)
         await relaunched.finishWriting()
         #expect(host.events == events + [.show(set: 3)])
     }

@@ -1,9 +1,8 @@
-import Foundation
 import OddPoolCore
 import SwiftUI
 
-/// Why only Keep swim count is offered (design.md §8, strings.md §13): the pool's length does not allow a
-/// rep between half and 1.5 × the planned rep. Shown with the puzzled Flip.
+/// Why there is only one way (design.md §8): no number of whole lengths is between half and 1.5 × the
+/// planned distance of one set. Shown with the puzzled Flip.
 struct MatchUnavailableNotice: View {
     let set: SourceSet
     let pool: Pool
@@ -42,12 +41,6 @@ struct MatchUnavailableNotice: View {
             return String(localized: "warning.matchImpossible.returnBody \(step) \(low) \(high)")
         }
         let length = format(pool.length, pool.unit)
-        return String(localized: "warning.matchImpossible.body \(length) \(ratio) \(low) \(high)")
-    }
-
-    /// Pool length ÷ planned rep, to at most two decimals, computed in `Decimal` (never `Double`).
-    private var ratio: String {
-        let value = Decimal(pool.length.ticks) / Decimal(set.distancePerRep.ticks)
-        return value.formatted(.number.precision(.fractionLength(0...2)).locale(text.locale))
+        return String(localized: "warning.matchImpossible.body \(length) \(low) \(high)")
     }
 }

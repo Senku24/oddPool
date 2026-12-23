@@ -9,13 +9,13 @@ struct ShareCard: Equatable {
         let name: String
         /// "was 8 × 50 m" on a changed set.
         let was: String?
-        /// "10 × 2".
+        /// "10 × 40 m".
         let figure: String
+        /// "2 lengths each".
+        let lengths: String
+        let distance: String
         let finishWall: Wall
         let ends: String
-        let distance: String
-        /// "40 m each" for more than one rep.
-        let each: String?
         let rest: String
     }
 
@@ -31,7 +31,7 @@ struct ShareCard: Equatable {
         /// 1-based.
         let id: Int
         let rows: [Row]
-        let footer: String
+        let footer: String?
         /// "Continues on page 2" on every page but the last.
         let continues: String?
         /// On the last page only.
@@ -45,8 +45,6 @@ struct ShareCard: Equatable {
     let distance: String
     let lengths: String
     let pages: [Page]
-    /// VoiceOver's description of the picture.
-    let spoken: String
 
     init(plan: SavedPlan, text: DistanceText) {
         let unit = plan.pool.unit
@@ -54,10 +52,6 @@ struct ShareCard: Equatable {
         pool = String(localized: "pool.chip \(text.short(plan.pool.length, in: plan.pool.unit))")
         distance = text.short(plan.actualDistance, in: unit)
         lengths = String(localized: "unit.length \(plan.totalLengths)")
-        let spokenPool = String(localized: "pool.chip \(text.spoken(plan.pool.length, in: plan.pool.unit))")
-        spoken = String(
-            localized:
-                "share.preview \(plan.title) \(spokenPool) \(lengths) \(text.spoken(plan.actualDistance, in: unit))")
 
         let sets = plan.sets
         let changed = sets.count(where: \.isChanged)
@@ -76,7 +70,7 @@ struct ShareCard: Equatable {
             let isLast = index == count - 1
             return Page(
                 id: index + 1, rows: Array(rows[start..<min(start + Self.rowsPerPage, rows.count)]),
-                footer: String(localized: "card.page \(index + 1) \(count)"),
+                footer: count == 1 ? nil : String(localized: "card.page \(index + 1) \(count)"),
                 continues: isLast ? nil : String(localized: "card.continues \(index + 2)"),
                 totals: isLast ? totals : nil)
         }
@@ -84,17 +78,17 @@ struct ShareCard: Equatable {
 
     private static func row(_ set: PlanSet, text: DistanceText) -> Row {
         let unit = set.poolUnit
-        let locale = text.locale
+        let count = String(localized: "unit.length \(set.lengthsPerRep)")
         let rest = set.restSeconds
         return Row(
             id: set.position, name: SetText.name(set.label, position: set.position),
             was: set.isChanged ? String(localized: "card.was \(PlanTitle.figure(set.source, text: text))") : nil,
-            figure:
-                "\(set.reps.formatted(.number.locale(locale))) × \(set.lengthsPerRep.formatted(.number.locale(locale)))",
-            finishWall: set.finishWall, ends: String(localized: "card.ends \(WallText.name(set.finishWall))"),
-            distance: text.short(set.actual, in: unit),
-            each: set.reps > 1
-                ? String(localized: "strategy.lengthsEach \(text.short(set.distancePerRep, in: unit))") : nil,
+            figure: set.reps == 1
+                ? text.short(set.distancePerRep, in: unit)
+                : SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: unit, text: text),
+            lengths: set.reps == 1 ? count : String(localized: "strategy.lengthsEach \(count)"),
+            distance: text.short(set.actual, in: unit), finishWall: set.finishWall,
+            ends: String(localized: "card.ends \(WallText.name(set.finishWall))"),
             rest: rest > 0 ? String(localized: "unit.second.short \(rest)") : "—")
     }
 }

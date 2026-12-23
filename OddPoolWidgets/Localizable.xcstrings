@@ -18,7 +18,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Next set"
+            "value": "Next part"
           }
         }
       }
@@ -107,7 +107,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set"
+            "value": "Part"
           }
         }
       }
@@ -129,7 +129,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last set"
+            "value": "Last part"
           }
         }
       }
@@ -184,7 +184,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set %1$lld/%2$lld"
+            "value": "Part %1$lld/%2$lld"
           }
         }
       }
@@ -195,7 +195,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "OddPool, set %1$lld of %2$lld"
+            "value": "OddPool, part %1$lld of %2$lld"
           }
         }
       }
@@ -228,7 +228,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set %1$lld of %2$lld"
+            "value": "Part %1$lld of %2$lld"
           }
         }
       }
@@ -273,98 +273,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pool, %@"
-          }
-        }
-      }
-    },
-    "unit.extraBreak %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more rest break"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more rest breaks"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "unit.extraRep %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more swim"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld more swims"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "unit.fewerBreak %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer rest break"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer rest breaks"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "unit.fewerRep %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer swim"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld fewer swims"
-                }
-              }
-            }
           }
         }
       }
@@ -459,29 +367,6 @@
         }
       }
     },
-    "unit.set %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld set"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld sets"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "unit.yard.long.one %@": {
       "extractionState": "manual",
       "localizations": {
@@ -533,6 +418,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "the far wall"
+          }
+        }
+      }
+    },
+    "wall.finish.far": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You finish at the far wall"
+          }
+        }
+      }
+    },
+    "wall.finish.start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You finish at the start wall"
           }
         }
       }

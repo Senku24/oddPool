@@ -11,7 +11,7 @@
 | ---- | ---------- |
 | context.md | This file |
 | StoreScreenshotTests.swift | Takes App Store screenshots 1 to 4. Skipped unless scripts/store-screenshots.sh runs it |
-| TestStorage.swift | Storage of its own for one test, launch arguments, and shared steps (reveal, type, pick) |
+| TestStorage.swift | Storage of its own for one run, filled with a workout |
 
 ## Rules for this folder
 - In a scheme of its own, `OddPoolScreens`, so `scripts/test-app.sh` never runs it.

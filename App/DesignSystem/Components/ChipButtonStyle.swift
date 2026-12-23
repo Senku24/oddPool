@@ -13,5 +13,6 @@ struct ChipButtonStyle: ButtonStyle {
             .comicSurface(fill: fill, isPressed: configuration.isPressed, cornerRadius: Space.chipHeight / 2)
             .frame(minHeight: Space.hit)
             .contentShape(.rect)
+            .pressFeedback(isPressed: configuration.isPressed)
     }
 }

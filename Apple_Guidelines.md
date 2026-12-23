@@ -224,20 +224,20 @@ Sources, read 2026-12-21:
 | Topic | Decision |
 | ----- | -------- |
 | What it tracks | The current **Deck set**, one set at a time (app.md §04). No timers, no pace, no coaching |
-| Presentations | Compact: goggles + "2/5". Minimal: progress ring with the set number. Expanded and Lock Screen: set label, "10 × 40 m", "Set 2/5", lengths, end wall, mini lane, next set |
-| Button | One: "Next set" ("Done" on the last set) via `LiveActivityIntent`, which runs in the app's process. The app stays the only writer |
-| Start / end | Starts on "Start workout" in Deck if Settings → "Show workout on Lock Screen" is on (default on). Ends on Done or End workout with a 15 min "Workout done" summary |
+| Presentations | Compact: goggles + "2/5". Minimal: progress ring with the set number. Expanded and Lock Screen: name, "10 × 40 m", "Part 2/5", lengths, end wall, mini lane, next set |
+| Button | One: "Next part" ("Done" on the last) via `LiveActivityIntent`, which runs in the app's process. The app stays the only writer |
+| Start / end | Starts on "Start workout" if Settings → "Show workout on Lock Screen" is on (default on). Ends on Done or End workout with a 15 min "Workout done" summary |
 | Alerts | None. Updates are silent, so notch iPhones show it on the Lock Screen only |
-| Privacy | No pool names or notes. "Hide set names there" shows "Set 2" instead of labels |
+| Privacy | No pool names or notes. "Hide names" shows "Part 2" instead |
 | Info.plist | `NSSupportsLiveActivities = YES`. No `NSSupportsLiveActivitiesFrequentUpdates`, no push entitlement |
 | Permissions | None. Live Activities need no notification permission. People can also turn them off in iOS Settings → OddPool |
 | Motion | Set number rolls 200 ms, mini lane redraws 600 ms, labels cross-fade 180 ms; Reduce Motion swaps values |
-| Accessibility | One VoiceOver label per presentation: "Set 2 of 5, Free. 10 times 40 metres, 2 lengths each. Ends at the start wall." Button label "Next set". Text scales with Dynamic Type within Apple's size limits |
+| Accessibility | One VoiceOver label per presentation: "Part 2 of 5, Free. 10 times 40 metres, 2 lengths each. Ends at the start wall." Button label "Next part". Text scales with Dynamic Type within Apple's size limits |
 
 - [ ] Compact, minimal, expanded and Lock Screen views built and checked on a physical iPhone with a Dynamic Island **and** one without.
 - [ ] Limited-width minimal view (28 pt) checked with two Live Activities running.
 - [ ] StandBy and Night Mode checked; nothing animates on Always-On.
-- [ ] Next set from the Lock Screen advances Deck when the app is in the background; Done ends the activity. (Simulator: works, also with the app closed. Device check: P7-07.)
+- [ ] Next part from the Lock Screen advances Deck when the app is in the background; Done ends the activity. (Simulator: works, also with the app closed. Device check: P7-07.)
 - [ ] Turning the Settings toggle off ends any running activity.
 - [ ] No pool names or notes appear; hide-names setting verified.
 - [x] Info.plist has `NSSupportsLiveActivities` and no push or notification keys.

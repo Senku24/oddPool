@@ -4,7 +4,7 @@ import Testing
 
 @testable import OddPool
 
-/// The swim count and the lengths are what the swimmer acts on, so neither may become "…".
+/// The number of sets and their distance are what the swimmer acts on, so neither may become "…".
 @MainActor
 @Suite("Strategy figure")
 struct StrategyFigureTests {
@@ -24,7 +24,7 @@ struct StrategyFigureTests {
         }
     }
 
-    /// Match distance for swims of 50 m in a 20 m pool: 8 becomes 10, 9 becomes 11, 100 becomes 125, 104 becomes 130.
+    /// Keep distance for sets of 50 m in a 20 m pool: 8 becomes 10, 9 becomes 11, 100 becomes 125, 104 becomes 130.
     private func figure(swims: Int) throws -> StrategyFigure {
         let pool = try ConvertFixtures.pool(20)
         let converted = try ConversionEngine.convert(
@@ -32,7 +32,7 @@ struct StrategyFigureTests {
             options: ConversionOptions(strategy: .matchDistance, returnAfterEachRep: false))
         try #require(converted.reps == [8: 10, 9: 11, 100: 125, 104: 130][swims])
         let copy = StrategyCopy(converted: converted, pool: pool, text: ConvertFixtures.english)
-        return StrategyFigure(copy: copy, style: .panelHero)
+        return StrategyFigure(copy: copy, style: .cardFigure)
     }
 
     private func picture(swims: Int, width: Int) throws -> Data {

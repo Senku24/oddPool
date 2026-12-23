@@ -1,31 +1,41 @@
 import OddPoolCore
 import SwiftUI
 
-/// The Convert tab: Quick and Workout modes, with Swim and Share at the bottom.
+/// The Convert tab: Quick and Workout side by side, with Start workout, Add and Save at the bottom and
+/// Share at the top.
 struct ConvertScreen<PoolsSheet: View>: View {
     let app: AppModel
     @Binding var isShowingSettings: Bool
     /// The Pools sheet, supplied by the root so features do not import each other.
     @ViewBuilder let poolsSheet: () -> PoolsSheet
 
+    /// Opens the picture of a workout; supplied by the root, like the pools.
+    let onShare: (SavedPlan) -> Void
+
     @State private var sheet: ConvertSheet?
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.reducedEffects) private var reducedEffects
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NavigationStack {
-            Group {
+            ZStack {
                 switch convert.mode {
-                case .quick: QuickScreen(app: app, text: text, sheet: $sheet)
-                case .workout: WorkoutScreen(app: app, text: text, sheet: $sheet)
+                case .quick:
+                    QuickScreen(app: app, text: text, sheet: $sheet).transition(.move(edge: .leading))
+                case .workout:
+                    WorkoutScreen(app: app, text: text, sheet: $sheet).transition(.move(edge: .trailing))
                 }
             }
+            // Either way, because there are only two screens to go between.
+            .background { SidewaysSwipe { _ in show(convert.mode == .quick ? .workout : .quick) } }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: Space.rhythm) {
                     ToastHost(app: app)
                     // At accessibility text sizes the actions scroll with the content instead of covering it.
                     if !dynamicTypeSize.isAccessibilitySize {
-                        ConvertBottomBar(app: app, text: text)
+                        ConvertBottomBar(app: app, text: text, sheet: $sheet)
                     }
                 }
                 .padding(.horizontal, Space.margin)
@@ -38,7 +48,12 @@ struct ConvertScreen<PoolsSheet: View>: View {
             .navigationTitle("tab.convert")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { ConvertMenu(app: app, text: text) }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("share.title", systemImage: "square.and.arrow.up") {
+                        if let plan = app.workoutToSwim(text: text) { onShare(plan) }
+                    }
+                    .disabled(!app.canSave)
+                }
                 ToolbarItem(placement: .principal) { modePicker }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("settings.title", systemImage: "gearshape") { isShowingSettings = true }
@@ -46,14 +61,24 @@ struct ConvertScreen<PoolsSheet: View>: View {
             }
             .sheet(item: $sheet) { content($0).deckCover(app: app) }
             .onChange(of: sheet == nil) { _, isClosed in app.isConvertSheetOpen = !isClosed }
+            .onChange(of: app.wantsFirstSet, initial: true) { _, wantsFirstSet in
+                guard wantsFirstSet else { return }
+                app.wantsFirstSet = false
+                sheet = .quickSet
+            }
         }
     }
 
     private var convert: ConvertModel { app.convert }
     private var text: DistanceText { DistanceText(locale: locale) }
 
+    private func show(_ mode: ConvertDraft.Mode) {
+        let policy = MotionPolicy(reduceMotion: reduceMotion, reducedEffects: reducedEffects)
+        withAnimation(policy.animation(Motion.screenSlide)) { convert.setMode(mode) }
+    }
+
     private var modePicker: some View {
-        Picker("convert.mode", selection: Binding(get: { convert.mode }, set: { convert.setMode($0) })) {
+        Picker("convert.mode", selection: Binding(get: { convert.mode }, set: { show($0) })) {
             Text("convert.mode.quick").tag(ConvertDraft.Mode.quick)
             Text("convert.mode.workout").tag(ConvertDraft.Mode.workout)
         }
@@ -67,7 +92,11 @@ struct ConvertScreen<PoolsSheet: View>: View {
             poolsSheet()
         case .quickSet:
             SetEditor(
-                title: "editor.title", draft: SetDraft(row: convert.quick.row, locale: locale), context: .quick
+                title: convert.quick.isBlank ? "convert.sets.title" : "editor.title",
+                draft: convert.quick.isBlank
+                    ? SetDraft(newSetIn: app.preferences.defaultUnit, locale: locale)
+                    : SetDraft(row: convert.quick.row, locale: locale),
+                context: .quick
             ) { label, set in convert.updateQuick(set: set, label: label) }
         case .newSet:
             SetEditor(

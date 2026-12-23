@@ -12,7 +12,7 @@ struct PoolChipButton: View {
         Button(action: action) {
             PoolChip(title: String(localized: "pool.chip \(text.short(pool.length, in: pool.unit))"))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PlainPressStyle())
         .accessibilityLabel(Text("pool.chip.spoken \(text.spoken(pool.length, in: pool.unit))"))
         .accessibilityHint(Text(hint))
     }

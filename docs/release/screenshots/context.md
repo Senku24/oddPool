@@ -1,7 +1,7 @@
 # docs/release/screenshots — context
 
 **Purpose:** The App Store screenshots, made from the real app.
-**Status:** 1 to 4 show the screens from before P10-08 and must be taken again; number 5 waits for the widget check on a real iPhone
+**Status:** 1 to 4 show the screens from before P10-08 and P10-13 and must be taken again; number 5 waits for the widget check on a real iPhone
 **Owner phase:** P10-04 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
@@ -18,7 +18,7 @@
 - Do not edit the pictures by hand. `scripts/store-screenshots.sh` makes 1 to 4 and puts all five in their frames.
 - Take them again after any change to Convert, Deck, the widget or the captions.
 - Number 5 is taken by hand, because a test cannot add a widget. On the iPhone 18 Pro Max and iPhone 18 Pro Simulators:
-  1. Workout, Try the sample, "…", Save plan. Then Saved, "…" on the plan, Pin plan, and confirm.
+  1. Enter a workout and tap Save. Then Saved, "…" on the plan, Pin plan, and confirm.
   2. On the Home Screen page with OddPool, touch and hold, Edit, Add Widget, OddPool, Add Widget.
   3. Set the clock to 9:41 with `xcrun simctl status_bar`, as in the script.
   4. `xcrun simctl io <device> screenshot docs/release/screenshots/capture-<large|medium>-05-widgets.png`, then run the script.

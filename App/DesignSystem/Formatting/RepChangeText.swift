@@ -1,6 +1,6 @@
 import Foundation
 
-/// The "Swim counts changed" confirmation shown before pinning or exporting (app.md §04).
+/// The "This changes your sets" confirmation shown before pinning (app.md §04).
 enum RepChangeText {
     /// One line per changed set, then the rest that adds or removes.
     static func message(for changes: [RepChange], locale: Locale = .current) -> String {

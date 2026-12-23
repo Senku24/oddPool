@@ -83,7 +83,7 @@ struct ShareCardView: View {
 
     private var footer: some View {
         HStack {
-            Text(page.footer).font(ShareCardFont.column)
+            if let number = page.footer { Text(number).font(ShareCardFont.column) }
             Spacer()
             FlipView(pose: .idle).frame(width: Metrics.flip, height: Metrics.flip)
             Text("card.signature").font(ShareCardFont.signature)
@@ -93,7 +93,7 @@ struct ShareCardView: View {
     }
 }
 
-/// One set: label and its "was" flag, figure and finish, distance, rest.
+/// One part: name and its "was" flag, sets and lengths, total and finish, rest.
 private struct ShareCardRow: View {
     let row: ShareCard.Row
 
@@ -113,12 +113,12 @@ private struct ShareCardRow: View {
             .frame(width: ShareCardMetrics.nameWidth, alignment: .leading)
             VStack(alignment: .leading, spacing: 1) {
                 Text(row.figure).font(ShareCardFont.figure)
-                FinishLabel(wall: row.finishWall, text: row.ends).font(ShareCardFont.detail)
+                Text(row.lengths).font(ShareCardFont.detail)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             VStack(alignment: .trailing, spacing: 1) {
                 Text(row.distance).font(ShareCardFont.distance)
-                if let each = row.each { Text(each).font(ShareCardFont.detail) }
+                FinishLabel(wall: row.finishWall, text: row.ends).font(ShareCardFont.detail)
             }
             .frame(width: ShareCardMetrics.distanceWidth, alignment: .trailing)
             Text(row.rest).font(ShareCardFont.name)

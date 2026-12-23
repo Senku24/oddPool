@@ -15,6 +15,10 @@ struct WorkoutLockScreenView: View {
         .padding(.horizontal, Space.margin)
         .padding(.vertical, Space.gutter)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .frame(maxWidth: .infinity)
+        // Painted here, not left to the system's tint: the Lock Screen may show the card in dark while the
+        // tint is resolved in light, and the text would be lost on it.
+        .background(Palette.canvas)
     }
 
     private func swimming(_ set: WorkoutActivityAttributes.CurrentSet) -> some View {

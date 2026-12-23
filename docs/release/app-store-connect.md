@@ -1,6 +1,6 @@
 # App Store Connect: what to enter (P10-01, P10-04, P10-05, P10-06)
 
-**Date:** 2026-12-22. **Status:** ready to enter. Nothing has been entered or uploaded.
+**Date:** 2026-12-23. **Status:** ready to enter, except pictures 1 to 4. Nothing has been entered or uploaded.
 
 The store text is in `store-metadata.md`. This page has everything else, in the order App Store Connect needs it. Apple's pages were read on 2026-12-22.
 
@@ -13,7 +13,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 | 3 | Say yes to the TestFlight upload | Owner | Waiting |
 | 4 | Archive, look at the privacy report, upload | Agent, after step 3 | Yes |
 | 5 | Run the five-swimmer test (`swimmer-test.md`) with TestFlight | Owner | Yes |
-| 6 | Enter the store text, screenshots and the answers on this page | Owner, or agent if asked | Yes |
+| 6 | Enter the store text, screenshots and the answers on this page. **First take pictures 1 to 4 again and publish the website again:** both still show the older screens and words (ADR 0009) | Owner, or agent if asked | Text yes, pictures and website no |
 | 7 | Enter the review contact, with a phone number | Owner | Phone number needed |
 | 8 | Price: free. Availability: all countries, or your choice | Owner | Yes |
 | 9 | Submit for review | Owner says so | Waiting |
@@ -82,7 +82,7 @@ Voluntary for now. Apple says to claim a label only if people can do all the com
 | Larger Text | **Yes** | Apple's audit passes at the largest size on 23 stops (iPhone SE Simulator) |
 | Dark Interface | **Yes** | Every stop looked at in dark mode, on the small and large iPhone |
 | Sufficient Contrast | **Yes** | Every text pair is at least 6.5:1 (`design/tokens/contrast.md`). Increase Contrast looked at in dark mode |
-| Differentiate Without Color Alone | **Yes** | Converter, workout and Deck pictures looked at in greys: changed numbers keep a box, a matched total and the picked panel keep a tick, walls keep names and arrows |
+| Differentiate Without Color Alone | **Yes** | Converter, workout and Deck pictures looked at in greys (before ADR 0009; the same parts are used): changed numbers keep a box, a matched total and the picked panel keep a tick, walls keep names and arrows |
 | Reduced Motion | **Yes** | Screen recorded with the setting on: the lane goes straight to its end, with no swimming. All movement goes through the same switch (`MotionPolicy`) |
 | VoiceOver | **After you listen** | Apple's audit passes and every control has a spoken name, but nobody has used the app by ear |
 | Voice Control | **After you try it** | Not tried |
@@ -96,7 +96,7 @@ Paste the `review-notes` block from `store-metadata.md`. It fits Apple's 4,000-b
 
 ## Screenshots
 
-Upload five for each size, in number order, from `screenshots/`:
+**Pictures 1 to 4 must be taken again first** (`scripts/store-screenshots.sh`, about ten minutes of heavy work for the Mac). Then upload five for each size, in number order, from `screenshots/`:
 - `large-…` for the 6.9-inch iPhone.
 - `medium-…` for the 6.3-inch iPhone.
 
@@ -104,16 +104,16 @@ Use number 5 only after the widget works on your iPhone. From April 2027 Apple a
 
 ## Hands-on checks before the upload
 
-On the iPhone, with a build made after P10-08 and P10-11 (an older 1.0.0 build has other buttons):
+On the iPhone, with a build made after P10-13 (older 1.0.0 builds have other screens):
 1. Settings, Email support opens a new email.
-2. The rope ticks under your finger when you pull it.
-3. After Swim and Start workout, the screen stays on for longer than your auto-lock time.
+2. The rope ticks under your finger when you pull it, and cards and buttons give a light tap.
+3. After Start workout, the screen stays on for longer than your auto-lock time.
 4. Deck turns sideways with rotation lock off.
-5. After Start workout, the Lock Screen and Dynamic Island show the set. Next set works from the Lock Screen. Before it, nothing shows there.
+5. After Start workout, the Lock Screen and Dynamic Island show the part, easy to read in light and dark. Next part works from the Lock Screen.
 6. Pin a plan in Saved. The Home Screen and Lock Screen widgets show the pinned plan and open it.
-7. VoiceOver: convert the sample, save it from "…", then Swim and Start workout.
+7. VoiceOver: go through the walkthrough, enter 8 × 50 m, pick a pool and what to keep, Save, then Start workout.
 8. Deck is readable in bright light.
 
 ## The archive
 
-Built on 2026-12-22 with Xcode 27.2: version 1.0.0, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, no warnings from our code. That was before P10-08 and P10-11. It is a rehearsal and was not kept, because the uploaded one must come from the final commit. It was signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.
+Built on 2026-12-22 with Xcode 27.2: version 1.0.0, iOS 17.0 or later, iPhone only, 3.1 MB, signatures valid, no warnings from our code. That was before P10-08 to P10-13. It is a rehearsal and was not kept, because the uploaded one must come from the final commit. It was signed for development. The upload needs an Apple Distribution certificate, which Xcode makes in the owner's account at step 4, so Apple's own validation has **not** been run yet.

@@ -1,9 +1,8 @@
-/// The four once-only hints (design/onboarding/onboarding-plan.md §4). Raw values are stored; never rename them.
+/// What is shown once: the walkthrough and the two hints. Raw values are stored; never rename them.
+/// Phones can also hold `makeItYours` and `wallsExplained`, which the walkthrough replaced.
 enum Hint: String, CaseIterable, Sendable {
-    /// "That was the sample", after the first pick.
-    case makeItYours
-    /// What Start and Far mean, at the first Far finish.
-    case wallsExplained
+    /// The four first-time steps.
+    case walkthrough
     /// Hold a workout for its actions, on Saved.
     case savedMenu
     /// How to add the widget, after the first pin.

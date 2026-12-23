@@ -12,9 +12,9 @@ Five problems, all fixed with a regression test that failed first. No crash, no 
 | - | -------- | --------------- | --- |
 | 1 | High | **Lock Screen stuck on an old set.** A very long set name, such as a pasted paragraph, makes the Live Activity larger than ActivityKit's 4 KB limit. The test shows the size. The app ignores a refused start or update, so the card would be missing or old | Names on the Lock Screen are cut at 120 bytes with "…". The workout keeps the whole name |
 | 2 | Medium | **Done card shows another workout.** Swim an unsaved workout, change Convert, then tap the finished card on the Lock Screen: the Summary showed the changed totals as "done" | Deck keeps the workout as it was swum. If only the current draft is known, it opens as a plan, not as done |
-| 3 | Medium | **Picked pool lost without Undo.** Pick a pool or turn on Return, then load the sample: both went back, with no Undo | Both now count as the swimmer's own change |
+| 3 | Medium | **Picked pool lost without Undo.** Pick a pool or turn on Return, then load the sample (since removed): both went back, with no Undo | Both now count as the swimmer's own change |
 | 4 | Low | **Damaged file could show the wrong wall.** A saved plan whose finish wall did not match its lengths was accepted | Such a file is set aside unchanged, like any other damaged file |
-| 5 | High | **The swim count was cut to "…".** In the narrow Match distance panel, "10 × 2 lengths" lost its 10 on an iPhone SE, and counts of three digits were lost on every phone | "lengths" goes under the numbers when the line is too long |
+| 5 | High | **The swim count was cut to "…".** In the narrow panel then called Match distance, "10 × 2 lengths" lost its 10 on an iPhone SE, and counts of three digits were lost on every phone | "lengths" goes under the numbers when the line is too long |
 
 ## What was attacked
 

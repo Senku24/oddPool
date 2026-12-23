@@ -1,7 +1,7 @@
 import OddPoolCore
 import SwiftUI
 
-/// One set of the workout: what was written, what to swim, and every change (design.md §5).
+/// One part of the workout: what was written, what to swim, and every change (design.md §5).
 struct WorkoutRowCell: View {
     let copy: WorkoutRowCopy
 
@@ -22,10 +22,10 @@ struct WorkoutRowCell: View {
                     wall
                 }
             }
-            if !copy.badges.isEmpty || copy.overrideBadge != nil {
+            if !copy.figure.badges.isEmpty || copy.overrideBadge != nil {
                 FlowLayout(spacing: Space.rhythm) {
                     if let override = copy.overrideBadge { Badge(text: override, fill: Palette.action) }
-                    ForEach(copy.badges, id: \.self) { Badge(text: $0) }
+                    ForEach(copy.figure.badges, id: \.self) { Badge(text: $0) }
                 }
             }
         }
@@ -39,8 +39,8 @@ struct WorkoutRowCell: View {
         VStack(alignment: .leading, spacing: Space.rhythm / 4) {
             Text(copy.title).oddFont(.bodyStrong)
             Group {
+                Text(copy.figure.lengthsEach)
                 Text(copy.detail)
-                Text(copy.distance)
             }
             .oddFont(.caption)
             .foregroundStyle(Palette.textSecondary)

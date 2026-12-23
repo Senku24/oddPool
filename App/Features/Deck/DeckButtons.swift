@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Start workout at first; then Previous set and Next set (Done on the last one). 56 pt, always on screen.
+/// Start workout when it was only opened; then Previous and Next (Finish workout on the last one). 56 pt, always on screen.
 struct DeckButtons: View {
     let deck: DeckModel
     let session: DeckSession
@@ -35,6 +35,6 @@ struct DeckButtons: View {
 
     private var forwardTitle: LocalizedStringKey {
         guard session.isStarted else { return "deck.start" }
-        return session.isLast ? "action.done" : "deck.nextSet"
+        return session.isLast ? "deck.finish" : "deck.nextSet"
     }
 }

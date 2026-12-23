@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// One segment per set: done filled, current on Cap, the rest outlined. Decorative to VoiceOver;
-/// the card says "Set 4 of 5".
-struct DeckProgressBar: View {
+/// One segment per step: done filled, current on Cap, the rest outlined. Decorative to VoiceOver; the
+/// screen says "Part 4 of 5" or "Step 2 of 4".
+struct StepProgressBar: View {
     /// 0-based.
     let position: Int
     let count: Int

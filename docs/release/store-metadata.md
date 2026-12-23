@@ -159,25 +159,24 @@ Apple shows only the first sentence or two before "more", so the problem comes f
 ```store description max=4000 unit=characters
 Your workout says 8 × 50 m. Your pool is 20 m, so every 50 ends in the middle. OddPool turns the workout into whole lengths of the pool you have, and tells you which wall you finish at.
 
-TWO WAYS TO CHANGE A SET
-• Keep swim count keeps the number of swims. 8 × 50 m becomes 8 × 40 m, which is 320 m.
-• Match distance changes the number of swims to stay near the total. 8 × 50 m becomes 10 × 40 m, which is 400 m.
-You choose, set by set.
+YOU CHOOSE WHAT TO KEEP
+• Keep your 8 sets: 8 × 50 m becomes 8 × 40 m, which is 320 m.
+• Keep your 400 m: 8 × 50 m becomes 10 × 40 m, with 2 more sets.
 
 NOTHING CHANGES WITHOUT TELLING YOU
-OddPool shows every change to the number of swims, the distance and the rest. If a set moves by more than 10%, it asks you to look again.
+OddPool shows every change to the number of sets, the distance and the rest, and marks any total that moves by more than 10%.
 
 FOR ANY POOL
 • Hotel, gym or club: 20 m, 25 m, 50 m and 25 yd are ready to tap.
 • Type any other length from 5 m to 100 m.
 • 33 m, 33.3 m and 33⅓ m are treated as three different pools, because they are.
-• Turn on Same wall each swim to finish each swim where you started.
+• Turn on Always finish where I start, and you never end up across the pool.
 
 FOR A WHOLE WORKOUT
-• Add up to 50 sets, such as 8 × 50 m with 15 s rest.
+• Add up to 50 parts, such as 8 × 50 m with 15 s rest.
 • See the total, the difference from the plan and the wall you end at.
 • Save workouts and copy them for another pool.
-• Read one set at a time in large type before you swim.
+• Tap Start workout to see one part at a time in large type, in the app, on your Lock Screen and in the Dynamic Island.
 • Share the workout as a picture. Nobody else needs the app.
 
 ON YOUR HOME SCREEN AND LOCK SCREEN
@@ -189,7 +188,7 @@ Enter a distance and a time to see your pace per 100 m or 100 yd, and the time f
 PRIVATE AND OFFLINE
 No account, ads, subscriptions or tracking. OddPool works offline, and your workouts stay on your iPhone. You can erase everything in Settings.
 
-OddPool converts distances. It does not coach, and it does not claim that a converted set trains you in the same way. It uses fixed rest between swims, not send-off times.
+OddPool converts distances. It does not coach, and it does not claim that a converted set trains you in the same way. It uses fixed rest between sets, not send-off times.
 ```
 
 ### Check before you submit
@@ -209,14 +208,14 @@ Approved by the owner on 2026-12-22.
 
 ## Screenshot captions
 
-From `app.md` §09 (number 2 reworded by ADR 0008) and laid out in `design/store/`. The images must come from the real app.
+From `app.md` §09 (number 2 reworded by ADR 0009) and laid out in `design/store/`. The images must come from the real app.
 
 | # | Caption | Characters | Screen | Ready |
 | - | ------- | ---------: | ------ | ----- |
-| 1 | Your pool is 20 m. Now what? | 28 | Convert, 8 × 50 m in a 20 m pool | Yes |
-| 2 | Keep the count or match distance | 33 | Both strategy panels | Yes |
-| 3 | Know which wall you finish at | 29 | Lane result with the finish wall | Yes |
-| 4 | Read it from the deck | 21 | Deck | Yes |
+| 1 | Your pool is 20 m. Now what? | 28 | Quick, 8 × 50 m in a 20 m pool | To retake |
+| 2 | Keep your sets or your distance | 31 | Both choices, one picked | To retake |
+| 3 | Know which wall you finish at | 29 | Workout list with its finish walls | To retake |
+| 4 | Read it from the deck | 21 | A started workout | To retake |
 | 5 | Your plan on your Home Screen | 29 | Small widget | After the widget check on a real iPhone |
 
 Apple sets no limit for text inside a screenshot. The first one to three show in search results, so 1 to 3 carry the message.
@@ -228,26 +227,26 @@ Apple sets no limit for text inside a screenshot. The first one to three show in
 For App Review only. Nobody else sees them. The other answers for App Store Connect are in `app-store-connect.md`.
 
 ```store review-notes max=4000 unit=bytes
-OddPool changes a swim workout so that each swim ends at a wall of the pool you have. No sign-in, account or purchase is needed. The app works offline and asks for no permissions.
+OddPool changes a swim workout so that every set ends at a wall of the pool you have. No sign-in, account or purchase is needed. The app works offline and asks for no permissions.
 
 A QUICK LOOK (about one minute)
-1. Open the app. It starts on a sample: 8 x 50 m in a 20 m pool, where each 50 ends mid-pool.
-2. Tap "Match distance". The set becomes 10 x 40 m, and the picture shows where you finish.
-3. Tap "..." at the top left, then "Save plan".
-4. The plan is now in the Saved tab.
+1. Open the app. Four short steps explain it. Go through them or tap "Skip".
+2. Tap the card "Your sets". Enter 8 sets of 50 m with 15 s rest, then tap "Done".
+3. Tap the card "Your pool" and choose 20 m, then "Done". The picture shows that 50 m stops mid-pool.
+4. Under "What do you want to keep?", tap "Keep 400 m". You now swim 10 x 40 m, and the picture shows where you finish.
+5. Tap "Save". The plan is now in the Saved tab.
 
 A WHOLE WORKOUT
-5. In the Convert tab, tap "Workout" at the top, then "Try the sample".
-6. Tap "Swim" to read one set at a time in large type. Tap "Start workout", then "Next set" to move on.
+6. In the Convert tab, tap "Add sets" to add another line, for example 4 x 100 m. Tap "Start workout" to see one part at a time in large type, then "Next part" to move on.
 
 WIDGETS
-7. In the Saved tab, tap "..." on a plan, then "Pin plan". If a message lists the changed swim counts, tap "Pin plan" again. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
+7. In the Saved tab, tap "..." on a plan, then "Pin plan". If a message lists changed sets, tap "Pin plan" again. On the Home Screen, touch and hold, tap Edit, then Add Widget, and choose OddPool. The widget shows the pinned plan. There are Lock Screen widgets too.
 
 LIVE ACTIVITY
-8. After "Start workout" in step 6, the current set also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next set". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
+8. After "Start workout" in step 6, the current part also shows on the Lock Screen and in the Dynamic Island. It has one button, "Next part". It is updated on the iPhone only, without push notifications, and ends when the workout ends. It can be turned off in Settings.
 
 GOOD TO KNOW
-- OddPool converts distances. It does not coach, give health advice, or claim that a converted set trains you in the same way.
+- OddPool converts distances. It does not coach, give health advice, or claim that a converted workout trains you in the same way.
 - It does not use HealthKit, location, motion, the camera or the network. The links to the privacy policy and support page open in the browser.
 - "Erase all data" is in Settings, the gear at the top right.
 ```

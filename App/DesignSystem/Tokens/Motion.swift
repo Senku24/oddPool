@@ -6,6 +6,8 @@ enum Motion {
     static let press = Animation.easeOut(duration: 0.09)
     /// Picking or switching a strategy; numbers roll.
     static let strategyChange = Animation.snappy(duration: 0.2)
+    /// Quick and Workout slide past each other; also the walkthrough's steps.
+    static let screenSlide = Animation.snappy(duration: 0.3)
     /// Stamp drop, critically damped.
     static let stamp = Animation.spring(duration: 0.22, bounce: 0)
 

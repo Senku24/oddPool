@@ -7,23 +7,20 @@ extension AppModel {
     func shownWorkout(id: UUID, text: DistanceText) -> SavedPlan? {
         let rows: [WorkoutRow]
         let strategy: Strategy
-        let isSample: Bool
         var title: String?
         switch convert.mode {
         case .quick:
             guard convert.quick.canSave else { return nil }
             rows = [convert.quick.row]
             strategy = convert.quick.selected?.strategy ?? .keepReps
-            isSample = convert.quick.isSample
         case .workout:
             rows = convert.workout.rows
             strategy = convert.workout.strategy
-            isSample = convert.workout.isSample
             title = convert.workout.title
         }
         return try? SavedPlan(
             id: id,
-            title: title ?? PlanTitle.suggested(rows: rows, pool: convert.pool, isSample: isSample, text: text),
+            title: title ?? PlanTitle.suggested(rows: rows, pool: convert.pool, text: text),
             pool: convert.pool, rows: rows, strategy: strategy, returnAfterEachRep: convert.returnAfterEachRep,
             now: now())
     }
@@ -39,11 +36,10 @@ extension AppModel {
         library.plans.first { $0.id == id } ?? (id == unsavedId ? shownWorkout(id: id, text: DistanceText()) : nil)
     }
 
-    /// Opens what Convert shows in Deck, without saving it.
-    func openShownWorkout(text: DistanceText) {
+    /// "Start workout" on Convert: starts what it shows, without saving it.
+    func startShownWorkout(text: DistanceText) {
         guard let plan = workoutToSwim(text: text) else { return }
-        hints.markSeen(.makeItYours)
-        deck.open(plan)
+        deck.begin(plan)
     }
 
     /// The Lock Screen button. iOS may have to launch the app for it, so the files are read first.

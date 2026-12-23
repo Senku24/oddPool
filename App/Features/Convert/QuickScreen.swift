@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Quick mode: the set as written, the lane, both strategies and Same wall each swim.
+/// Quick mode: your sets, your pool, and how to swim them there. Each card is a button.
 struct QuickScreen: View {
     let app: AppModel
     let text: DistanceText
@@ -10,34 +10,28 @@ struct QuickScreen: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Space.gutter) {
+            VStack(alignment: .leading, spacing: Space.margin) {
                 if app.writeFailed { WriteFailedNotice(app: app) }
-                QuickHeaderView(
-                    model: model, text: text, onEdit: { sheet = .quickSet }, onPool: { sheet = .pools })
-                if let error = model.conversionError {
-                    ConversionErrorNotice(error: error)
-                } else {
-                    if let lane = QuickLaneContent(model: model, text: text) {
-                        LanePanel(
-                            route: lane.route, title: lane.title, note: lane.note, detail: lane.detail,
-                            marker: lane.marker, spokenLabel: lane.spokenLabel, animationID: model.resultRevision)
-                    }
-                    ConvertHintView(app: app, hint: .wallsExplained)
-                    if let result = model.result {
-                        StrategySection(model: model, result: result, text: text) {
-                            ConvertHintView(app: app, hint: .makeItYours)
-                        }
-                    }
-                }
-                ReturnToggleRow(app: app)
-                AddSetButton(app: app, sheet: $sheet)
+                SetCard(model: model, text: text) { sheet = .quickSet }
+                PoolCard(model: model, text: text) { sheet = .pools }
+                if !model.isBlank { answer }
                 // Below this size the actions stay on screen, in ConvertScreen.
-                if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text) }
+                if dynamicTypeSize.isAccessibilitySize { ConvertBottomBar(app: app, text: text, sheet: $sheet) }
             }
             .padding(.horizontal, Space.margin)
+            // Room for the cards' shadow under the last one.
             .padding(.bottom, Space.margin)
         }
     }
 
     private var model: QuickConvertModel { app.convert.quick }
+
+    @ViewBuilder private var answer: some View {
+        if let error = model.conversionError {
+            ConversionErrorNotice(error: error)
+        } else if let result = model.result {
+            StrategySection(model: model, result: result, text: text)
+        }
+        ReturnToggleRow(app: app)
+    }
 }

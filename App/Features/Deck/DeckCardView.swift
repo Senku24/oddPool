@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One set with its progress and the two 56 pt buttons, in portrait or landscape.
+/// One part of the workout with its progress and the two 56 pt buttons, in portrait or landscape.
 struct DeckCardView: View {
     let app: AppModel
     let session: DeckSession
@@ -14,7 +14,7 @@ struct DeckCardView: View {
 
     var body: some View {
         VStack(spacing: Space.gutter) {
-            DeckProgressBar(position: session.index, count: session.sets.count)
+            StepProgressBar(position: session.index, count: session.sets.count)
             if isLandscape { landscape } else { portrait }
         }
         .padding(.horizontal, Space.margin)
@@ -37,11 +37,14 @@ struct DeckCardView: View {
                 ViewThatFits(in: .vertical) {
                     DeckCardContent(app: app, copy: copy, showsBefore: true)
                     DeckCardContent(app: app, copy: copy, showsBefore: false)
-                    ScrollView { DeckCardContent(app: app, copy: copy, showsBefore: true) }
-                        .scrollBounceBehavior(.basedOnSize)
+                    // As wide as the screen, so the cards keep their shadow.
+                    ScrollView {
+                        DeckCardContent(app: app, copy: copy, showsBefore: true).padding(.horizontal, Space.margin)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    .padding(.horizontal, -Space.margin)
                 }
             }
-            if !session.isStarted { firstNote }
             DeckButtons(deck: app.deck, session: session)
         }
     }
@@ -74,18 +77,12 @@ struct DeckCardView: View {
             DeckPlanLine(copy: copy)
             DeckHeroPanel(copy: copy)
             nextLine
-            if !session.isStarted { firstNote }
         }
         .padding(.bottom, Space.shadow)
     }
 
     private var nextLine: some View {
         Text(copy.next.line).oddFont(.callout).foregroundStyle(Palette.textSecondary)
-    }
-
-    private var firstNote: some View {
-        Text("deck.firstNote").oddFont(.callout).foregroundStyle(Palette.textSecondary)
-            .multilineTextAlignment(.center)
     }
 
     /// Slides cards in the direction of travel; cross-fades with motion reduced (design.md §9).

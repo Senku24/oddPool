@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Type styles from design.md §3: SF Pro Rounded, tabular digits, scaling with Dynamic Type.
 enum OddFont: CaseIterable {
-    case deckHero, hero, title, panelHero, heading, body, bodyStrong, callout, caption, sticker
+    case deckHero, hero, title, panelHero, cardFigure, heading, body, bodyStrong, callout, caption, sticker
 
     /// Size at the default text size.
     var size: CGFloat {
@@ -11,6 +11,7 @@ enum OddFont: CaseIterable {
         case .hero: 56
         case .title: 34
         case .panelHero: 36
+        case .cardFigure: 28
         case .heading: 22
         case .body, .bodyStrong: 17
         case .callout: 15
@@ -22,7 +23,7 @@ enum OddFont: CaseIterable {
     var weight: Font.Weight {
         switch self {
         case .deckHero: .black
-        case .hero, .title, .panelHero: .heavy
+        case .hero, .title, .panelHero, .cardFigure: .heavy
         case .heading, .bodyStrong, .caption: .bold
         case .body: .medium
         case .callout: .semibold
@@ -34,7 +35,7 @@ enum OddFont: CaseIterable {
     var textStyle: Font.TextStyle {
         switch self {
         case .deckHero, .hero, .title: .largeTitle
-        case .panelHero: .title
+        case .panelHero, .cardFigure: .title
         case .heading: .title2
         case .body, .bodyStrong: .body
         case .callout: .callout
@@ -47,7 +48,7 @@ enum OddFont: CaseIterable {
     /// controls around them stay usable (design.md §3).
     var maximumScale: CGFloat? {
         switch self {
-        case .deckHero, .hero, .panelHero: 1.25
+        case .deckHero, .hero, .panelHero, .cardFigure: 1.25
         default: nil
         }
     }

@@ -13,24 +13,24 @@
 | OddPoolApp.swift | `@main` app entry; builds the store and app model, writes the draft on leaving the foreground |
 | AppModel.swift | Shared state: draft, library, saving, pinning, write failures, erasing everything |
 | AppModel+Library.swift | Renaming, duplicating, copying and deleting plans; custom pools |
-| AppModel+Draft.swift | Replacing the draft (sample, copy, new workout), with Undo |
+| AppModel+Draft.swift | Replacing the draft (a copy, or cleared), with Undo |
 | AppModel+Deck.swift | Which workout to open in Deck, and the Lock Screen button |
 | AppModel+Links.swift | What each link opens, and what happens when it leads nowhere. A done link shows the workout as it was swum |
-| AppModel+Settings.swift | Reset sample, and the Live Activity switches |
+| AppModel+Settings.swift | The Live Activity switches |
 | PreferencesModel.swift | The switches in Settings (`UserDefaults`) |
-| AppModel+Hints.swift | When each once-only hint is due and what retires it |
-| Hint.swift, HintCoordinator.swift | The four hints, and which were seen (`UserDefaults`) |
+| AppModel+Hints.swift | When the walkthrough and the two hints are due and what retires them |
+| Hint.swift, HintCoordinator.swift | What is shown once, and which was seen (`UserDefaults`) |
 | WidgetModel.swift | Keeps the widget's snapshot in step with the pinned plan |
 | LaunchStorage.swift | Where files go; Debug builds let UI tests ask for storage of their own (on an iPhone, inside the app) |
 | DeckCover.swift | Shows Deck full screen, over an open Convert sheet too |
 | PinDone.swift, PinDoneSheet.swift | The sheet after a pin: widget preview and how to add it |
 | DeckModel.swift, DeckSession.swift | Whether the workout was started, place in it, resume, saved position, keeping the screen on, Live Activity updates |
-| RootView.swift | Native TabView: Convert, Saved, Pace; stamp; Settings sheet; Deck cover; links |
-| ShareFlow.swift | Asks about changed reps, then shows the share preview |
+| RootView.swift | Native TabView: Convert, Saved, Pace; stamp; Settings sheet; Deck and walkthrough covers; links |
+| ShareFlow.swift | Draws the picture and opens the system share sheet at once |
 | DraftAutosave.swift | Watches the draft in its own view, so an edit does not redraw the tabs |
 | Toast.swift, ToastHost.swift | Message with optional Undo, and where it shows |
 | WriteFailedNotice.swift | “Couldn’t save” banner with Try again |
-| PinConfirmation.swift | Asks about changed reps, then about replacing the pinned plan |
+| PinConfirmation.swift | Asks about changed sets, then about replacing the pinned plan |
 
 ## Rules for this folder
 - Composition, wiring and shared state only; screen logic stays in its feature.

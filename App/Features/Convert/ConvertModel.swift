@@ -41,7 +41,7 @@ final class ConvertModel {
     }
 
     /// Switches mode. Quick → Workout keeps the swimmer's set (app.md §04) unless the workout already
-    /// has rows of its own. The untouched sample is not theirs, so it stays behind.
+    /// has rows of its own. A blank Quick stays behind.
     func setMode(_ newMode: ConvertDraft.Mode) {
         guard newMode != mode else { return }
         if newMode == .workout { carryQuickIfUnused() }
@@ -51,7 +51,7 @@ final class ConvertModel {
     /// "Add a set" in Quick mode: the swimmer's quick set joins the workout, ready for another.
     func addQuickSetToWorkout() {
         carryQuickIfUnused()
-        if !quick.isSample, !workout.rows.contains(where: { $0.id == quick.row.id }) {
+        if !quick.isBlank, !workout.rows.contains(where: { $0.id == quick.row.id }) {
             workout.append(quickRowForWorkout)
             isEdited = true
         }
@@ -102,7 +102,7 @@ final class ConvertModel {
     private var lastCarried: WorkoutRow?
 
     private func carryQuickIfUnused() {
-        guard workoutIsUnused, !quick.isSample else { return }
+        guard workoutIsUnused, !quick.isBlank else { return }
         workout.carry(quick.row, strategy: quick.choice ?? .keepReps)
         lastCarried = quick.row
     }

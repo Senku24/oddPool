@@ -1,8 +1,10 @@
 import OddPoolCore
 
-/// What the set editor says about one strategy for the set being edited.
+/// What the editor says about one way to fit the sets being edited.
 struct SetStrategyCopy: Equatable {
-    /// "10 × 2 lengths · 40 m each · 400 m · Total matches plan", or why Match distance is not available.
+    /// "Keep 400 m", or the choice's name when it does not fit.
+    let title: String
+    /// "10 × 40 m · 2 lengths each · 400 m total · 2 more sets", or that the distance does not fit.
     let shown: String
     let spoken: String
 
@@ -19,18 +21,16 @@ struct SetStrategyCopy: Equatable {
         else { return nil }
         if converted.usedFallback {
             shown = String(localized: "workout.row.matchCantFit")
-            spoken = "\(StrategyCopy.title(for: strategy)). \(shown)"
+            title = StrategyCopy.title(for: strategy)
+            spoken = "\(title). \(shown)"
             return
         }
         let copy = StrategyCopy(converted: converted, pool: pool, startingAt: startWall, text: text)
-        let outcome =
-            switch copy.difference {
-            case .matches: String(localized: "strategy.matches")
-            case .badge(let badge): badge
-            }
+        let total = String(localized: "strategy.total \(copy.total)")
         // A single swim's distance is its total.
-        let total = converted.reps == 1 ? nil : copy.total
-        shown = [copy.figure, copy.distanceEach, total, outcome].compactMap { $0 }.joined(separator: " · ")
+        shown = ([copy.figure, copy.lengthsEach] + (converted.reps == 1 ? [] : [total]) + copy.badges)
+            .joined(separator: " · ")
+        title = copy.title
         spoken = copy.spokenSummary
     }
 }

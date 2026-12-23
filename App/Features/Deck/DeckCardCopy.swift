@@ -3,39 +3,38 @@ import OddPoolCore
 /// Everything one Deck card says, as text: built once, tested without a view (design.md §8).
 struct DeckCardCopy: Equatable {
     struct Fact: Equatable, Identifiable {
-        enum Kind: Hashable { case distance, rest, endsAt }
+        enum Kind: Hashable { case rest, total, finish }
 
         let id: Kind
         let title: String
         let value: String
     }
 
-    /// "Before  Back · 4 × 5 lengths".
+    /// "Next  Backstroke · 4 × 100 m".
     struct Neighbour: Equatable {
         let title: String
         let text: String
-        /// The large-text line, "Next: Easy, 5 lengths".
+        /// The large-text line, "Next: Easy, 100 m".
         let line: String
     }
 
-    /// "Set 4 of 5".
+    /// "Part 4 of 5".
     let count: String
     let title: String
-    /// "Changed from 4 × 25 m", or "As planned".
+    /// "Was 4 × 25 m", or "As planned".
     let plan: String
     let isChanged: Bool
-    /// `nil` for a single swim, which shows only its lengths.
+    /// `nil` for a single swim, which shows only its distance.
     let reps: String?
     let repsChanged: Bool
+    let distance: String
+    let distanceChanged: Bool
+    let unit: String
+    /// "2 lengths each", or "10 lengths" for a single swim.
     let lengths: String
-    let lengthsChanged: Bool
-    let unitLine: String
     let facts: [Fact]
     let finishWall: Wall
     let lane: LaneRoute
-    let laneTitle: String
-    let laneNote: String
-    let laneDetail: String?
     let before: Neighbour?
     let next: Neighbour
     let spoken: String
@@ -52,56 +51,43 @@ struct DeckCardCopy: Equatable {
             : String(localized: "deck.asPlanned")
         reps = isOneSwim ? nil : set.reps.formatted(.number.locale(text.locale))
         repsChanged = set.repsChanged
-        lengths = set.lengthsPerRep.formatted(.number.locale(text.locale))
-        // A single swim has no reps figure to mark, so its lengths carry any change.
-        lengthsChanged = set.repDistanceChanged || (isOneSwim && set.repsChanged)
-        unitLine = Self.unitLine(isOneSwim: isOneSwim, lengths: set.lengthsPerRep)
+        distance = text.number(set.distancePerRep, in: set.poolUnit)
+        // A single swim has no count to mark, so its distance carries any change.
+        distanceChanged = set.repDistanceChanged || (isOneSwim && set.repsChanged)
+        unit = DistanceText.shortUnit(set.poolUnit)
+        lengths = Self.lengths(of: set)
         facts = Self.facts(for: set, text: text)
         finishWall = set.finishWall
         lane = LaneRoute(lengths: set.lengthsPerRep, startingAt: set.startWall)
-        let finish = WallText.name(set.finishWall)
-        laneTitle =
-            isOneSwim ? String(localized: "wall.endsAt \(finish)") : String(localized: "convert.lane.setEnds \(finish)")
-        laneNote =
-            isOneSwim
-            ? String(localized: "deck.lane.startsAt \(WallText.name(set.startWall))")
-            : String(localized: "deck.lane.showingRep \(set.reps)")
-        laneDetail = SetText.repDetail(
-            reps: set.reps, lengthsPerRep: set.lengthsPerRep, startingAt: set.startWall)
         before = session.previous.map { Self.neighbour($0, title: String(localized: "deck.before"), text: text) }
         next = Self.next(after: session, text: text)
-        spoken = Self.spoken(set, count: count, detail: laneDetail, text: text)
+        spoken = Self.spoken(set, count: count, text: text)
     }
 
-    /// The number is drawn separately, so singular and plural are separate strings.
-    private static func unitLine(isOneSwim: Bool, lengths: Int) -> String {
-        switch (isOneSwim, lengths == 1) {
-        case (true, true): String(localized: "deck.hero.oneSwim.one")
-        case (true, false): String(localized: "deck.hero.oneSwim.other")
-        case (false, true): String(localized: "deck.hero.eachRep.one")
-        case (false, false): String(localized: "deck.hero.eachRep.other")
-        }
+    private static func lengths(of set: PlanSet) -> String {
+        let count = String(localized: "unit.length \(set.lengthsPerRep)")
+        return set.reps == 1 ? count : String(localized: "strategy.lengthsEach \(count)")
     }
 
     private static func facts(for set: PlanSet, text: DistanceText) -> [Fact] {
-        let distance = text.short(set.distancePerRep, in: set.poolUnit)
-        let rest = set.restSeconds
-        return [
-            Fact(
-                id: .distance,
-                title: set.reps == 1 ? String(localized: "deck.fact.total") : String(localized: "deck.fact.eachRep"),
-                value: distance),
-            Fact(
-                id: .rest, title: String(localized: "deck.fact.rest"),
-                value: rest > 0 ? String(localized: "unit.second.short \(rest)") : String(localized: "deck.rest.none")),
-            Fact(id: .endsAt, title: String(localized: "deck.fact.endsAt"), value: WallText.name(set.finishWall)),
-        ]
+        let rest = Fact(
+            id: .rest, title: String(localized: "deck.fact.rest"),
+            value: set.restSeconds > 0
+                ? String(localized: "unit.second.short \(set.restSeconds)") : String(localized: "deck.rest.none"))
+        let total = Fact(
+            id: .total, title: String(localized: "deck.fact.total"), value: text.short(set.actual, in: set.poolUnit))
+        let finish = Fact(
+            id: .finish, title: String(localized: "deck.fact.endsAt"), value: WallText.name(set.finishWall))
+        // A single swim's distance is its total.
+        return set.reps == 1 ? [rest, finish] : [rest, total, finish]
     }
 
     private static func neighbour(_ set: PlanSet, title: String, text: DistanceText) -> Neighbour {
         let name = SetText.name(set.label, position: set.position)
-        let count = String(localized: "unit.length \(set.lengthsPerRep)")
-        let swim = set.reps == 1 ? count : "\(set.reps.formatted(.number.locale(text.locale))) × \(count)"
+        let swim =
+            set.reps == 1
+            ? text.short(set.distancePerRep, in: set.poolUnit)
+            : SetText.figure(reps: set.reps, distance: set.distancePerRep, unit: set.poolUnit, text: text)
         return Neighbour(title: title, text: "\(name) · \(swim)", line: "\(title): \(name), \(swim)")
     }
 
@@ -118,9 +104,9 @@ struct DeckCardCopy: Equatable {
         return Neighbour(title: title, text: "\(base.text) · \(start)", line: "\(base.line), \(start)")
     }
 
-    /// "Set 4 of 5, Sprint, changed from 4 times 25 metres. 5 swims of 1 length, 20 metres per swim,
-    /// 30 seconds rest. Swims alternate walls, ends at the far wall." (strings.md §13)
-    private static func spoken(_ set: PlanSet, count: String, detail: String?, text: DistanceText) -> String {
+    /// "Part 4 of 5, Sprint, changed from 4 times 25 metres. 5 times 20 metres, 1 length each, 30 seconds
+    /// rest, ends at the far wall." (strings.md §13)
+    private static func spoken(_ set: PlanSet, count: String, text: DistanceText) -> String {
         var heading = [count]
         if let label = set.label { heading.append(label) }
         if set.isChanged {
@@ -128,14 +114,10 @@ struct DeckCardCopy: Equatable {
             let from = String(localized: "spoken.times \(set.source.reps) \(planned)")
             heading.append(String(localized: "spoken.deck.changedFrom \(from)"))
         }
-        let lengths = String(localized: "unit.length \(set.lengthsPerRep)")
         let distance = text.spoken(set.distancePerRep, in: set.poolUnit)
-        let swim =
-            set.reps == 1
-            ? "\(lengths), \(distance)" : String(localized: "spoken.deck.reps \(set.reps) \(lengths) \(distance)")
-        let restText = SetText.spokenRest(seconds: set.restSeconds)
+        let swim = set.reps == 1 ? distance : String(localized: "spoken.times \(set.reps) \(distance)")
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(set.finishWall))")
-        let walls = [detail, ends].compactMap { $0 }.joined(separator: ", ")
-        return "\(heading.joined(separator: ", ")). \(swim), \(restText). \(walls)."
+        let facts = [swim, lengths(of: set), SetText.spokenRest(seconds: set.restSeconds), ends]
+        return "\(heading.joined(separator: ", ")). \(facts.joined(separator: ", "))."
     }
 }

@@ -1,35 +1,48 @@
 import SwiftUI
 
 extension View {
-    /// Shares the requested workout as a picture, first confirming changed reps (app.md §04).
+    /// Draws the picture of the requested workout and opens the system's share screen with it, nothing in
+    /// between. The picture itself marks every changed set (ADR 0009).
     func shareFlow(request: Binding<SavedPlan?>) -> some View { modifier(ShareFlow(request: request)) }
 }
 
 private struct ShareFlow: ViewModifier {
     @Binding var request: SavedPlan?
 
-    @State private var planToConfirm: SavedPlan?
-    @State private var planToShare: SavedPlan?
+    @State private var export: Export?
+    @State private var hasFailed = false
     @Environment(\.locale) private var locale
+
+    private struct Export: Identifiable {
+        let id = UUID()
+        let files: [URL]
+    }
 
     func body(content: Content) -> some View {
         content
             .onChange(of: request) { _, plan in
                 guard let plan else { return }
                 request = nil
-                if plan.repChanges.isEmpty { planToShare = plan } else { planToConfirm = plan }
+                share(plan)
             }
-            .alert("share.confirm.title", isPresented: isConfirming, presenting: planToConfirm) { plan in
-                Button("action.cancel", role: .cancel) {}
-                Button("share.title") { planToShare = plan }
-            } message: { plan in
-                let rest = String(localized: "share.confirm.rest")
-                Text("\(RepChangeText.message(for: plan.repChanges, locale: locale))\n\(rest)")
+            .sheet(item: $export, onDismiss: { ShareCardRenderer.cleanUp() }) { export in
+                ActivityView(files: export.files) { _ in self.export = nil }
+                    .presentationDetents([.medium, .large])
+                    .ignoresSafeArea()
             }
-            .sheet(item: $planToShare) { ShareSheet(plan: $0) }
+            .alert("share.failed.title", isPresented: $hasFailed) {
+                Button("action.close", role: .cancel) {}
+            } message: {
+                Text("share.failed.body")
+            }
     }
 
-    private var isConfirming: Binding<Bool> {
-        Binding(get: { planToConfirm != nil }, set: { if !$0 { planToConfirm = nil } })
+    private func share(_ plan: SavedPlan) {
+        let card = ShareCard(plan: plan, text: DistanceText(locale: locale))
+        guard let images = ShareCardRenderer.images(of: card), let files = try? ShareCardRenderer.write(images) else {
+            hasFailed = true
+            return
+        }
+        export = Export(files: files)
     }
 }

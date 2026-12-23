@@ -10,13 +10,14 @@
 | Path | What it is |
 | ---- | ---------- |
 | context.md | This file |
-| Convert/ | Quick + Workout modes, strategy panels, sticky summary |
+| Convert/ | Quick and Workout: enter sets, pick a pool, choose what to keep |
 | Pools/ | Pool picker/editor sheet |
 | Saved/ | Pinned + recent plans |
-| Deck/ | Full-screen card deck + summary |
-| Share/ | PNG export and preview |
+| Deck/ | A started workout, one part at a time, and its summary |
+| Share/ | Draws the picture and opens the system share sheet |
 | Pace/ | Pace calculator |
 | Settings/ | Preferences, erase data, links |
+| Walkthrough/ | The four first-time steps |
 
 ## Rules for this folder
 - A feature may import OddPoolCore, DesignSystem, Persistence protocols — never another feature.

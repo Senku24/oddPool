@@ -16,7 +16,7 @@
 | PinnedPlanEntry.swift / PinnedPlanProvider.swift | Single entry, `.never` policy; the sample is for the gallery only |
 | PinnedPlanEmptyView.swift | "No plan pinned", for each family |
 | WorkoutActivityWidget.swift | The Live Activity: Lock Screen and Dynamic Island |
-| WorkoutLockScreenView.swift | Lock Screen card, and the done card |
+| WorkoutLockScreenView.swift | Lock Screen card, and the done card. Paints its own background |
 | WorkoutExpandedView.swift | Expanded, compact and minimal island views |
 | WorkoutActivityParts.swift | Button and mini lane |
 | WorkoutActivityText.swift | The activity's words, visible and spoken |
@@ -28,7 +28,7 @@
 - Imports only OddPoolCore and the shared files listed in scripts/gen-xcodeproj.py.
 - The small view lives in App/DesignSystem/PinnedPlan, because the app previews it.
 - Numbers shrink or words drop when space is short. A number is never truncated.
-- Read-only: never writes data. The Next set button runs in the app's process.
+- Read-only: never writes data. The Next part button runs in the app's process.
 - Single timeline entry, .never policy; app triggers reloads.
 - containerBackground, rendering modes, widgetAccentable, VoiceOver labels.
 - Own PrivacyInfo.xcprivacy.

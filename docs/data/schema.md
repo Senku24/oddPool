@@ -93,6 +93,8 @@ so far, starting at Start.
 | `quick` | `row`, `choice?` (strategy picked), `isSample`, `savedPlanId?` |
 | `workout` | `rows` (0–50), `strategy`, `isSample`, `savedPlanId?`, `title?` (name of the plan this is a copy of) |
 
+`isSample` in `quick` means nothing was entered yet: the first screen is empty and `row` only holds a placeholder. The name is from when the app opened on a sample. A sample that an older version stored untouched therefore opens as empty. In `workout` it is always false now; an untouched stored sample opens as an empty list.
+
 `savedPlanId` is the plan this content was last saved as. Any change clears it, a change of pool included.
 
 Version 2 (2026-12-22) added `workout.title`. A version 1 draft opens unchanged, without a title.
@@ -132,21 +134,21 @@ While `library.json` cannot be opened, the last snapshot stays.
 
 | Key | Type | Meaning |
 | --- | ---- | ------- |
-| `oddpool.hints.enabled` | Bool, default true | Show hints |
-| `oddpool.hints.seen` | [String] | Hints already seen: `makeItYours`, `wallsExplained`, `savedMenu`, `widgetSteps`. Unknown names are kept |
+| `oddpool.hints.seen` | [String] | What was shown already: `walkthrough`, `savedMenu`, `widgetSteps`. Unknown names are kept, such as `makeItYours` and `wallsExplained` from older versions |
 
-No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited draft are already there, the phone was restored from a backup and all four count as seen. 
+No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited draft are already there, the phone was restored from a backup and all of them count as seen.
+
 | Key | Type | Meaning |
 | --- | ---- | ------- |
 | `oddpool.units` | `"m"` or `"yd"`, default `"m"` | Unit new pools, new workouts and Pace start in. Never converts anything stored |
 | `oddpool.haptics` | Bool, default true | Play haptics |
 | `oddpool.reducedEffects` | Bool, default false | Calmer animations, no halftone |
 | `showsWorkoutOnLockScreen` | Bool, default true | Workout Live Activity |
-| `hidesSetNamesOnLockScreen` | Bool, default false | "Set 2" instead of the label |
+| `hidesSetNamesOnLockScreen` | Bool, default false | "Part 2" instead of the name |
 
 ## Erase all data
 
-Settings › Erase all data deletes `library.*`, `draft.*` and `deck-position.*`, set-aside and recovered copies included, writes an empty widget snapshot, ends the Live Activity and removes every key above. If a file cannot be deleted, nothing is cleared from memory and the app says so. A new sample draft is written afterwards, as on a first launch.
+Settings › Erase all data deletes `library.*`, `draft.*` and `deck-position.*`, set-aside and recovered copies included, writes an empty widget snapshot, ends the Live Activity and removes every key above. If a file cannot be deleted, nothing is cleared from memory and the app says so. An empty draft is written afterwards and the walkthrough shows again, as on a first launch.
 
 ## Changing the schema
 

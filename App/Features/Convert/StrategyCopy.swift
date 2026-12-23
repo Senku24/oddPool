@@ -1,88 +1,69 @@
 import OddPoolCore
 
-/// Everything a strategy panel says about one converted set (strings.md §3, §14), so the views only
-/// lay text out. Every change to reps, rep distance and rest is stated (agents.md §3).
+/// Everything a result says about one converted set, so the views only lay text out. Every change to
+/// the number of sets, their distance and the rest is stated (agents.md §3).
 struct StrategyCopy: Equatable {
-    /// How the total compares with the plan.
-    enum Difference: Equatable {
-        case matches
-        /// "80 m short" / "40 m over".
-        case badge(String)
-    }
-
+    /// "Keep 8 sets", "Keep 400 m", or "Closest to 400 m" when whole lengths miss it.
     let title: String
-    /// `nil` for a single swim, which shows only its lengths.
+    /// `nil` for a single swim, which shows only its distance.
     let repsText: String?
     let repsChanged: Bool
-    /// Lengths in each rep: "2".
-    let lengthsText: String
-    let lengthsChanged: Bool
-    /// "lengths", or "length" for one.
-    let lengthsUnit: String
-    /// "10 × 2 lengths".
+    /// One set in the pool's unit: "40".
+    let distanceText: String
+    let distanceUnit: String
+    let distanceChanged: Bool
+    /// "10 × 40 m".
     let figure: String
-    /// One rep in the pool's unit: "40 m each". In another unit than the plan's, the plan's follows:
-    /// "100 yd each (91.44 m)".
-    let distanceEach: String
+    /// "2 lengths each", or "10 lengths" for a single swim. In another unit than the plan's, the plan's
+    /// follows: "4 lengths each (91.44 m)".
+    let lengthsEach: String
     /// Where the whole set finishes.
     let finishWall: Wall
-    /// The rest after each rep: "15 s rest" or "No rest".
-    let restText: String
     /// "320 m", in the pool's unit.
     let total: String
-    let difference: Difference
-    /// Every change, in display order.
+    /// Every change, in display order. Empty when nothing changed.
     let badges: [String]
-    /// The changed rep count in a compact panel: "2 more swims".
-    let compactBadge: String?
-    /// The changed total rest in a compact panel: "Total rest +30 s".
-    let restBadge: String?
     /// One sentence for VoiceOver.
     let spokenSummary: String
-    /// Announced when this strategy is picked: "Match distance. 10 times 2 lengths, 2 more swims."
+    /// Announced when this one is picked: "Keep 400 metres. 10 times 40 metres, 2 more sets."
     let announcement: String
+
+    var isChanged: Bool { repsChanged || distanceChanged }
 
     /// - Parameters:
     ///   - pool: The pool it was converted for. What is swum shows in its unit; comparisons with the plan
     ///     stay in the plan's unit.
     ///   - startWall: The wall the set begins at: the previous set's finish wall.
-    ///   - heading: Replaces the strategy's name, for a result that needed no choice.
+    ///   - heading: Replaces the title, for a result that needed no choice.
     init(
         converted: ConvertedSet, pool: Pool, startingAt startWall: Wall = .start, heading: String? = nil,
         text: DistanceText
     ) {
         let source = converted.source
         let isOneSwim = converted.reps == 1
-        title = heading ?? Self.title(for: converted.usedFallback ? .keepReps : converted.strategy)
-        let reps = isOneSwim ? nil : converted.reps.formatted(.number.locale(text.locale))
-        repsText = reps
+        title = heading ?? Self.title(of: converted) { text.short($0, in: $1) }
+        repsText = isOneSwim ? nil : converted.reps.formatted(.number.locale(text.locale))
         repsChanged = converted.reps != source.reps
-        lengthsText = converted.lengthsPerRep.formatted(.number.locale(text.locale))
-        // A single swim has no reps figure to mark, so its lengths carry any change.
-        lengthsChanged = converted.distancePerRep != source.distancePerRep || (isOneSwim && repsChanged)
-        lengthsUnit =
-            converted.lengthsPerRep == 1
-            ? String(localized: "strategy.lengths.one") : String(localized: "strategy.lengths.other")
-        figure = [reps, "\(lengthsText)\u{00A0}\(lengthsUnit)"].compactMap { $0 }.joined(separator: " × ")
-        distanceEach = Self.distanceEach(converted, pool: pool, text: text)
+        distanceText = text.number(converted.distancePerRep, in: pool.unit)
+        distanceUnit = DistanceText.shortUnit(pool.unit)
+        // A single swim has no count to mark, so its distance carries any change.
+        distanceChanged = converted.distancePerRep != source.distancePerRep || (isOneSwim && repsChanged)
+        figure =
+            isOneSwim
+            ? text.short(converted.distancePerRep, in: pool.unit)
+            : SetText.figure(reps: converted.reps, distance: converted.distancePerRep, unit: pool.unit, text: text)
+        lengthsEach = Self.lengthsEach(converted, pool: pool, text: text)
         finishWall = converted.finishWall(startingAt: startWall)
-        restText = SetText.rest(
-            seconds: SetText.restBetween(reps: converted.reps, seconds: source.restSeconds))
         total = text.short(converted.actualDistance, in: pool.unit)
-        difference = Self.difference(converted, text: text)
-        badges = Self.badges(converted, text: text)
-        let repChange = converted.reps - source.reps
-        compactBadge = repChange == 0 ? nil : SetText.repChange(repChange)
-        let restChange = repChange * source.restSeconds
-        restBadge =
-            restChange == 0 ? nil : String(localized: "workout.row.restDelta \(SetText.signedSeconds(restChange))")
-        spokenSummary = Self.spoken(converted, title: title, pool: pool, finishWall: finishWall, text: text)
-        let swim = Self.spokenLengths(converted)
-        announcement =
-            [title, [swim, compactBadge].compactMap { $0 }.joined(separator: ", ")]
-            .joined(separator: ". ") + "."
+        badges = Self.changes(converted, text: text, isSpoken: false)
+        let spokenTitle = heading ?? Self.title(of: converted) { text.spoken($0, in: $1) }
+        spokenSummary = Self.spoken(converted, title: spokenTitle, pool: pool, finishWall: finishWall, text: text)
+        let swim = Self.spokenFigure(converted, pool: pool, text: text)
+        let count = repsChanged ? SetText.repChange(converted.reps - source.reps) : nil
+        announcement = "\(spokenTitle). \([swim, count].compactMap { $0 }.joined(separator: ", "))."
     }
 
+    /// The choice by name, where there is no single result to count: "Keep sets" or "Keep distance".
     static func title(for strategy: Strategy) -> String {
         switch strategy {
         case .keepReps: String(localized: "strategy.keep.title")
@@ -90,64 +71,39 @@ struct StrategyCopy: Equatable {
         }
     }
 
-    private static func distanceEach(_ converted: ConvertedSet, pool: Pool, text: DistanceText) -> String {
-        let distance = text.short(converted.distancePerRep, in: pool.unit)
-        let isOneSwim = converted.reps == 1
-        guard converted.source.unit != pool.unit else {
-            return isOneSwim ? distance : String(localized: "strategy.lengthsEach \(distance)")
+    /// `format` writes a distance with short units on screen and long ones for VoiceOver.
+    private static func title(of converted: ConvertedSet, _ format: (Distance, LengthUnit) -> String) -> String {
+        let source = converted.source
+        guard converted.strategy == .matchDistance, !converted.usedFallback else {
+            return String(localized: "strategy.keep.count \(source.reps)")
         }
-        let equivalent = text.short(converted.distancePerRep, in: converted.source.unit)
-        return isOneSwim
-            ? "\(distance) (\(equivalent))" : String(localized: "strategy.eachEquivalent \(distance) \(equivalent)")
+        let planned = format(source.totalDistance, source.unit)
+        return converted.delta == .zero
+            ? String(localized: "strategy.match.exact \(planned)")
+            : String(localized: "strategy.match.near \(planned)")
     }
 
-    /// "10 times 2 lengths", or "10 lengths" for a single swim.
-    private static func spokenLengths(_ converted: ConvertedSet) -> String {
-        let lengths = String(localized: "unit.length \(converted.lengthsPerRep)")
-        return converted.reps == 1 ? lengths : String(localized: "spoken.times \(converted.reps) \(lengths)")
+    private static func lengthsEach(_ converted: ConvertedSet, pool: Pool, text: DistanceText) -> String {
+        let count = String(localized: "unit.length \(converted.lengthsPerRep)")
+        let lengths = converted.reps == 1 ? count : String(localized: "strategy.lengthsEach \(count)")
+        guard converted.source.unit != pool.unit else { return lengths }
+        return "\(lengths) (\(text.short(converted.distancePerRep, in: converted.source.unit)))"
     }
 
-    /// "10 times 2 lengths, 40 metres each", with the plan's unit too when it is another one.
-    static func spokenSwim(_ converted: ConvertedSet, pool: Pool, text: DistanceText) -> String {
+    /// "10 times 40 metres", or "200 metres" for a single swim.
+    private static func spokenFigure(_ converted: ConvertedSet, pool: Pool, text: DistanceText) -> String {
         let distance = text.spoken(converted.distancePerRep, in: pool.unit)
-        let each = converted.reps == 1 ? distance : String(localized: "strategy.lengthsEach \(distance)")
+        return converted.reps == 1 ? distance : String(localized: "spoken.times \(converted.reps) \(distance)")
+    }
+
+    /// "10 times 40 metres, 2 lengths each", with the plan's unit too when it is another one.
+    static func spokenSwim(_ converted: ConvertedSet, pool: Pool, text: DistanceText) -> String {
+        let count = String(localized: "unit.length \(converted.lengthsPerRep)")
+        let lengths = converted.reps == 1 ? count : String(localized: "strategy.lengthsEach \(count)")
         let equivalent =
             converted.source.unit == pool.unit ? nil : text.spoken(converted.distancePerRep, in: converted.source.unit)
-        return [spokenLengths(converted), each, equivalent].compactMap { $0 }.joined(separator: ", ")
-    }
-
-    private static func difference(_ converted: ConvertedSet, text: DistanceText) -> Difference {
-        let delta = converted.delta
-        guard delta != .zero, let magnitude = try? delta.magnitude else { return .matches }
-        let amount = text.short(magnitude, in: converted.source.unit)
-        return .badge(
-            delta.ticks < 0
-                ? String(localized: "strategy.short \(amount)") : String(localized: "strategy.over \(amount)"))
-    }
-
-    private static func badges(_ converted: ConvertedSet, text: DistanceText) -> [String] {
-        let source = converted.source
-        var badges: [String] = []
-        if let change = SetText.repDistanceChange(
-            from: source.distancePerRep, to: converted.distancePerRep, unit: source.unit, text: text)
-        {
-            badges.append(change)
-        }
-        let repChange = converted.reps - source.reps
-        if repChange != 0 {
-            badges.append(SetText.repChange(repChange))
-            badges.append(restChangeText(breaks: repChange, restSeconds: source.restSeconds))
-        }
-        if converted.warnings.contains(.largeChange) {
-            badges.append(String(localized: "badge.review"))
-        }
-        return badges
-    }
-
-    private static func restChangeText(breaks change: Int, restSeconds: Int) -> String {
-        let breaks = SetText.breakChange(change)
-        guard restSeconds > 0 else { return breaks }
-        return String(localized: "badge.withRest \(breaks) \(SetText.signedSeconds(change * restSeconds))")
+        return [spokenFigure(converted, pool: pool, text: text), lengths, equivalent].compactMap { $0 }
+            .joined(separator: ", ")
     }
 
     private static func spoken(
@@ -156,30 +112,31 @@ struct StrategyCopy: Equatable {
         let swim = spokenSwim(converted, pool: pool, text: text)
         let ends = String(localized: "spoken.endsAt \(WallText.spoken(finishWall))")
         let total = String(localized: "spoken.total \(text.spoken(converted.actualDistance, in: pool.unit))")
-        let outcome = SetText.spokenDifference(converted.delta, unit: converted.source.unit, text: text)
         let rest = SetText.spokenRest(
             seconds: SetText.restBetween(reps: converted.reps, seconds: converted.source.restSeconds))
-        let changes = spokenChanges(converted, text: text)
-        return "\(title). \(swim), \(rest), \(ends). \(total), \(outcome)."
+        let changes = changes(converted, text: text, isSpoken: true)
+        return "\(title). \(swim), \(rest), \(ends). \(total)."
             + (changes.isEmpty ? "" : " \(changes.joined(separator: ", ")).")
     }
 
-    /// The same changes as `badges`, with long units.
-    private static func spokenChanges(_ converted: ConvertedSet, text: DistanceText) -> [String] {
+    /// "80 m less, over 10%", "2 more sets", "10 m shorter each", "30 s more rest". Long units when
+    /// `isSpoken`. A change of more than 10% of the planned distance is always called out (app.md §04).
+    static func changes(_ converted: ConvertedSet, text: DistanceText, isSpoken: Bool) -> [String] {
         let source = converted.source
-        var changes = [
-            SetText.repDistanceChange(
-                from: source.distancePerRep, to: converted.distancePerRep, unit: source.unit, text: text,
-                isSpoken: true)
-        ].compactMap { $0 }
         let repChange = converted.reps - source.reps
-        if repChange != 0 {
-            changes += [SetText.repChange(repChange), SetText.breakChange(repChange)]
-            if source.restSeconds > 0 {
-                changes.append(SetText.spokenRestChange(seconds: repChange * source.restSeconds))
-            }
-        }
-        if converted.warnings.contains(.largeChange) { changes.append(String(localized: "badge.review")) }
-        return changes
+        // One swim before and after: its own change is the total's.
+        let isOneSwim = converted.reps == 1 && repChange == 0
+        let total = SetText.totalChange(converted.delta, unit: source.unit, text: text, isSpoken: isSpoken)
+        return [
+            converted.warnings.contains(.largeChange)
+                ? total.map { String(localized: "badge.over10 \($0)") } : total,
+            repChange == 0 ? nil : SetText.repChange(repChange),
+            isOneSwim
+                ? nil
+                : SetText.repDistanceChange(
+                    from: source.distancePerRep, to: converted.distancePerRep, unit: source.unit, text: text,
+                    isSpoken: isSpoken),
+            SetText.restChange(seconds: repChange * source.restSeconds, isSpoken: isSpoken),
+        ].compactMap { $0 }
     }
 }
