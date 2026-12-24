@@ -2,9 +2,7 @@
 
 **Address:** `https://oddpool.paulnixon.in`, a subdomain of the owner's domain. **Status:** live since 2026-12-22. Steps 1 to 4 are done; step 5 waits for the App Store.
 
-**Last published:** 2026-12-23, with the owner's yes. The live pages match the repository, use the words of ADR 0010 and count visits (ADR 0011). Publishing again needs a new yes.
-
-**Not published yet:** the redesign of P10-17 (app screenshots, pool picker, motion).
+**Last published:** 2026-12-24, with the owner's yes: the redesign of P10-17. All 26 live files match the build, and the visit counter answers. Publishing again needs a new yes.
 
 **To update it:** build and check as in step 1. In an empty folder outside the repo, put `site/vercel.json` and the contents of `site/dist` in a subfolder named `public`. There run `vercel link --project oddpool --yes`, delete the `.env.local` it creates, and run `vercel deploy --prod`.
 

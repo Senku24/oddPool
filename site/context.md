@@ -1,7 +1,7 @@
 # site — context
 
 **Purpose:** The OddPool website: home, four guides that answer swimmers' questions, support and privacy. Plain HTML and CSS, built by one Python script.
-**Status:** live, says "Coming to the App Store". The address is `oddpool.paulnixon.in`; steps in docs/release/website-launch.md. The App Store link is not set. The redesign of P10-17 is built and checked here but not published yet.
+**Status:** live, says "Coming to the App Store". The address is `oddpool.paulnixon.in`; steps in docs/release/website-launch.md. The App Store link is not set. The redesign of P10-17 is live since 2026-12-24.
 **Owner phase:** P10-02 (see plan.md)
 
 > Read `agents.md` first. Keep this file true: update it in the same commit as any change to this folder.
