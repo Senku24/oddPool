@@ -1,4 +1,5 @@
-/* Colours, spacing and outlines come from design/tokens/tokens.json. */
+/* Colours, spacing and outlines come from design/tokens/tokens.json.
+   build.py adds the pool picker's rules and the lane's motion to the end of this file. */
 :root {
   color-scheme: light dark;
   --ink: #101c34;
@@ -6,105 +7,376 @@
   --water: #56dff4;
   --cap: #ffda44;
   --punch: #ff795d;
+  --night: #081323;
+  --mist: #a9b8d6;
   --canvas: var(--paper);
   --surface: var(--paper);
   --text: var(--ink);
   --text-soft: #535a66;
   --outline: var(--ink);
   --shadow: var(--ink);
+  --foam: #daf2eb;
+  --dots: .55;
+  --line: 2.5px;
+  --round: 14px;
+  --drop: 4px;
+  --rope: 30px;
+  --body: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #081323;
+    --canvas: var(--night);
     --surface: #13233f;
     --text: var(--paper);
     --text-soft: #bfbcb5;
-    --outline: #a9b8d6;
+    --outline: var(--mist);
     --shadow: #000;
+    --foam: #13233f;
+    --dots: .22;
   }
 }
+@media (prefers-contrast: more) {
+  :root { --text-soft: var(--text); --line: 3.5px; --dots: 0; }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --outline: var(--paper); } }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--rope) + 1.25rem); }
 body {
   margin: 0;
   background: var(--canvas);
   color: var(--text);
-  font: 500 1.0625rem/1.55 ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  font: 500 1.0625rem/1.55 var(--body);
 }
-.wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
-main { display: block; padding-bottom: 3rem; }
-main > section, .prose { margin-top: 3rem; }
-p, ul, ol { max-width: 42rem; margin: 0 0 1rem; }
+.wrap { width: 100%; max-width: 74rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+main { display: block; }
+p, ul, ol { max-width: 40rem; margin: 0 0 1rem; }
 ul, ol { padding-left: 1.4rem; }
 li { margin-bottom: .4rem; }
+img { max-width: 100%; }
 
-h1, h2, h3 { line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 6.4vw, 3.4rem); font-weight: 900; margin: 0 0 1rem; }
-h2 { font-size: 1.625rem; font-weight: 800; margin: 0 0 .75rem; }
-h3 { font-size: 1.125rem; font-weight: 800; margin: 0 0 .35rem; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-synthesis: none; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 5rem); line-height: 1; font-weight: 900; letter-spacing: -.025em; margin-bottom: 1.25rem; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.75rem); line-height: 1.08; font-weight: 900; letter-spacing: -.02em; margin-bottom: 1rem; }
+h3 { font-size: 1.1875rem; line-height: 1.25; font-weight: 800; margin-bottom: .4rem; }
 p + h3 { margin-top: 1.75rem; }
 
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--canvas); padding: .75rem 1rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--canvas); padding: .75rem 1rem; z-index: 9; }
+.note { color: var(--text-soft); font-size: .9375rem; }
+.lead { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); }
 
 .draft {
   margin: 0; max-width: none; padding: .75rem 1rem;
   background: var(--punch); color: var(--ink); font-weight: 700;
 }
 
+/* Header. The lane rope under it stays, and Flip swims it as the page scrolls. */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; padding-block: .75rem; }
-.brand { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; font-size: 1.25rem; font-weight: 900; text-decoration: none; }
-.brand img { border-radius: 9px; border: 2px solid var(--outline); }
+.brand { display: inline-flex; align-items: center; gap: .65rem; min-height: 44px; font: 900 1.375rem/1 var(--display); font-synthesis: none; text-decoration: none; }
+.brand img { border-radius: 10px; border: 2px solid var(--outline); }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-.top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
-.crumbs { margin: 1rem 0; color: var(--text-soft); font-size: .9375rem; }
-.crumbs a { display: inline-block; padding-block: .7rem; }
+.top nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
 
-.hero { display: grid; gap: 2rem; align-items: center; }
-main > .hero { margin-top: 1.5rem; }
-.lead { font-size: 1.1875rem; }
-@media (min-width: 52rem) { .hero { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+.progress {
+  position: sticky; top: 0; z-index: 5; height: var(--rope); overflow-x: clip;
+  background: var(--water); border-block: var(--line) solid var(--ink);
+}
+.progress::before, .swum {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, var(--bead, var(--paper)) 3px, var(--ink) 3.6px 5px, transparent 5.6px) 0 50% / 22px 22px repeat-x;
+}
+.swum { --bead: var(--cap); clip-path: inset(0 100% 0 0); }
+.swimmer { display: none; position: absolute; inset: -8px 44px 0 0; }
+.swimmer img { display: block; }
 
-.button {
-  display: inline-flex; align-items: center; min-height: 52px; padding: .5rem 1.4rem;
-  background: var(--cap); color: var(--ink); font-weight: 800; text-decoration: none;
-  border: 2.5px solid var(--outline); border-radius: 14px; box-shadow: 4px 4px 0 var(--shadow);
+/* Buttons, chips, panels */
+.button, .soon {
+  display: inline-flex; align-items: center; min-height: 56px; padding: .5rem 1.5rem;
+  background: var(--cap); color: var(--ink); font-weight: 800; font-size: 1.125rem; text-decoration: none;
+  border: var(--line) solid var(--outline); border-radius: var(--round); box-shadow: var(--drop) var(--drop) 0 var(--shadow);
 }
 .button:hover { text-decoration: underline; }
 .button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
-.note { color: var(--text-soft); font-size: .9375rem; }
+.soon { min-height: 48px; border-radius: 99px; box-shadow: none; }
+.get { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-block: 1.5rem 0; }
 
+.chip {
+  display: inline-block; margin: 0; padding: .1rem .8rem; background: var(--cap); color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 99px; font-weight: 800;
+}
+.panel, .water-panel {
+  padding: 1.1rem 1.25rem; background: var(--surface); border: var(--line) solid var(--outline);
+  border-radius: var(--round); box-shadow: var(--drop) var(--drop) 0 var(--shadow);
+}
+.water-panel { background: var(--water); color: var(--ink); }
+
+/* The iPhone frame of the App Store pictures (design.md §17). The capture already has square corners. */
+.phone {
+  --bezel: clamp(5px, 2.2cqi, 9px);
+  width: min(100%, 21rem); padding: var(--bezel) var(--bezel) 0; background: var(--edge, var(--ink)); overflow: clip;
+  border-radius: 52px 52px 0 0; box-shadow: 6px 0 0 var(--ink);
+}
+.phone img { display: block; width: 100%; height: auto; border-radius: 45px 45px 0 0; }
+
+/* The lane */
+.lane { display: block; width: 100%; height: auto; margin-top: .75rem; overflow: visible; }
+.lane text { fill: var(--ink); font: 800 19px var(--body); }
+.wall { fill: var(--ink); }
+.beads { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.route, .ghost { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.route { stroke-dasharray: 1; }
+.ghost { stroke-width: 4; stroke-dasharray: .1 11; }
 figure { margin: 0; }
-figure svg { display: block; width: 100%; height: auto; }
-figcaption { margin-top: .6rem; color: var(--text-soft); font-size: .9375rem; }
-.lane-label { fill: var(--text); font: 800 20px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
-.lane-ink { fill: #101c34; font: 800 20px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+figcaption { margin-top: .9rem; color: var(--text-soft); font-size: .9375rem; }
 
-.panels { display: grid; gap: 1rem; margin: 1.25rem 0; }
-@media (min-width: 40rem) { .panels { grid-template-columns: 1fr 1fr; } }
-.panel { padding: 1.1rem 1.25rem; background: var(--surface); border: 2.5px solid var(--outline); border-radius: 14px; box-shadow: 4px 4px 0 var(--shadow); }
-.panel p { margin: 0 0 .35rem; }
-.panel p:last-child { margin: 0; }
-.big { font-size: 2.1rem; line-height: 1.2; font-weight: 900; font-variant-numeric: tabular-nums; }
+/* Home: the splash is the app icon, page-wide. Paper above, water below, a phone coming up through it. */
+.splash { position: relative; overflow: clip; isolation: isolate; }
+.splash::before, .page::before {
+  content: ""; position: absolute; z-index: -2; top: 0; right: 0; width: min(30rem, 62vw); aspect-ratio: 1;
+  background: url("halftone.svg") top right / contain no-repeat; opacity: var(--dots);
+}
+.splash > .wrap { display: grid; gap: 2.5rem; padding-top: clamp(2.25rem, 5vw, 4.5rem); }
+.splash-phone { --edge: var(--outline); position: relative; justify-self: center; width: min(72vw, 21rem); height: min(118vw, 31rem); }
+.widget {
+  position: absolute; left: -16%; top: 47%; width: 44%; height: auto; border-radius: 22%;
+  border: var(--line) solid var(--ink); box-shadow: var(--drop) var(--drop) 0 var(--ink);
+}
+.sea { position: absolute; inset: auto 0 0; height: 7.5rem; z-index: 1; pointer-events: none; }
+.sea::after { content: ""; position: absolute; inset: 58px 0 0; background: var(--water); border-bottom: var(--line) solid var(--ink); }
+.waves { position: absolute; left: -2%; top: 0; width: 104%; height: 60px; overflow: visible; z-index: 1; }
+.waves .fill { fill: var(--water); }
+.waves .line { fill: none; stroke: var(--ink); stroke-width: 4; vector-effect: non-scaling-stroke; }
+.waves.back { top: -22px; z-index: -1; }
+.waves.back .fill { fill: var(--foam); }
+.flip-peek { display: none; position: absolute; left: calc(50% - 11rem); top: -112px; }
 
+@media (min-width: 56rem) {
+  .splash > .wrap { grid-template-columns: minmax(0, 1fr) 24rem; gap: 3rem; min-height: min(44rem, calc(100svh - 7rem)); }
+  .splash-copy { padding-bottom: 15rem; }
+  .splash-phone { align-self: end; width: 22rem; height: 36rem; }
+  .splash-phone .phone { width: 22rem; }
+  .widget { left: -40%; top: 50%; width: 47%; }
+  .sea { height: 9.5rem; }
+  .flip-peek { display: block; }
+}
+
+.home > section, .home > .wrap { padding-block: clamp(3rem, 7vw, 5.5rem) 0; }
+.home > .splash { padding: 0; }
+.intro { max-width: 46rem; }
+
+/* The pool picker */
+.picker { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.picker fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.picker legend { padding: 0; margin-bottom: .75rem; font-weight: 800; font-size: 1.1875rem; }
+.picker input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pools { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pools legend { float: left; width: 100%; }
+.pools label { position: relative; }
+.pools span {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 .75rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--surface); border: var(--line) solid var(--outline); border-radius: 99px;
+}
+.pools input:checked + span { background: var(--water); color: var(--ink); box-shadow: 0 0 0 2px var(--outline); }
+.pools input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 4px; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cards legend { grid-column: 1 / -1; }
+.card {
+  position: relative; padding: 1rem clamp(.7rem, 2vw, 1.25rem) 1.1rem; background: var(--surface);
+  border: var(--line) solid var(--outline); border-radius: var(--round); box-shadow: var(--drop) var(--drop) 0 var(--shadow);
+}
+.card:has(:checked) { background: var(--water); color: var(--ink); }
+.card:has(:checked)::after {
+  content: ""; position: absolute; top: -11px; right: -9px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--ink) url("check.svg") center / 16px no-repeat; border: 2px solid var(--water);
+}
+.card:has(:focus-visible) { outline: 3px solid var(--text); outline-offset: 5px; }
+.card:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+.card-title { display: block; font-weight: 800; }
+.view > span { display: block; }
+.figure { margin: .35rem 0 .5rem; font: 900 clamp(1.4rem, 5.6vw, 2.5rem)/1.2 var(--display); font-synthesis: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figure small { font-size: .55em; }
+mark { padding: 0 .12em; background: var(--punch); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; }
+.badges { margin-top: .7rem; }
+.badges span {
+  display: table; margin-top: .4rem; padding: .1rem .65rem; background: var(--punch); color: var(--ink);
+  border: 1.5px solid var(--ink); border-radius: 13px; font-size: .875rem; line-height: 1.4; font-weight: 800;
+}
+.badges .fits { background: var(--paper); }
+.picker .water-panel { align-self: start; }
+.lane-note { margin: .75rem 0 0; font-size: 1.1875rem; font-weight: 800; }
+.lane-foot { margin: .25rem 0 0; font-size: .9375rem; }
+@media (min-width: 60rem) {
+  .picker { grid-template: "pools lane" auto "cards lane" 1fr / 1fr 1fr; gap: 2rem 3rem; }
+  .pools { grid-area: pools; }
+  .cards { grid-area: cards; align-content: start; }
+  .picker .water-panel { grid-area: lane; padding: 1.75rem 2rem; }
+}
+
+/* The comic strip: five frames in the colours and order of the App Store pictures. */
+.strip { list-style: none; max-width: 74rem; margin-block: 1.25rem 0; }
+.frame {
+  --edge: var(--ink); --fill: var(--paper); position: relative; display: grid; gap: 1.75rem; overflow: clip;
+  margin: 0 0 1.25rem; padding: 1.75rem 1.5rem 0; color: var(--ink); background: var(--fill);
+  border: var(--line) solid var(--outline); border-radius: var(--round); box-shadow: var(--drop) var(--drop) 0 var(--shadow);
+}
+.frame.water { --fill: var(--water); }
+.frame.cap { --fill: var(--cap); }
+.frame.night { --fill: var(--night); --edge: var(--mist); color: var(--paper); }
+.frame h3 { font-size: clamp(1.875rem, 4.6vw, 3.5rem); line-height: 1.03; font-weight: 900; letter-spacing: -.02em; margin-bottom: 1rem; }
+.frame-copy p { max-width: 27rem; }
+.frame .phone { justify-self: center; width: min(82%, 19rem); height: 24rem; }
+/* Progress as Deck shows it: one bar for each frame. */
+.step { --at: 1; position: relative; display: flex; align-items: center; gap: .9rem; font-weight: 800; font-size: .9375rem; }
+.step::before {
+  content: ""; flex: 0 0 9rem; height: 10px; border: 2px solid currentColor; border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), currentColor calc(20% - 2px) 20%),
+    linear-gradient(90deg, currentColor calc(var(--at) * 20%), transparent 0);
+}
+.frame:nth-child(2) .step { --at: 2; }
+.frame:nth-child(3) .step { --at: 3; }
+.frame:nth-child(4) .step { --at: 4; }
+.frame:nth-child(5) .step { --at: 5; }
+@media (min-width: 48rem) {
+  .frame { grid-template-columns: 1fr minmax(16rem, 21rem); gap: 3rem; padding: 3rem clamp(2rem, 6vw, 5.5rem) 0; }
+  .frame-copy { align-self: center; padding-bottom: 3rem; }
+  .frame .phone { width: 100%; height: 31rem; }
+}
+/* On a tall enough window the frames stack, so the phone seems to change its screen. */
+@media (min-width: 48rem) and (min-height: 43rem) {
+  .frame { position: sticky; top: calc(var(--rope) + 1.25rem + var(--i) * 10px); margin-bottom: 2.5rem; }
+  .frame:nth-child(1) { --i: 0; } .frame:nth-child(2) { --i: 1; } .frame:nth-child(3) { --i: 2; }
+  .frame:nth-child(4) { --i: 3; } .frame:nth-child(5) { --i: 4; }
+}
+
+.split { display: grid; gap: 1.25rem; }
+@media (min-width: 60rem) { .split { grid-template-columns: 5fr 7fr; gap: 4rem; } }
+
+.trio { display: grid; gap: 1.25rem; }
+.trio .panel p { margin: 0; }
+@media (min-width: 60rem) { .trio { grid-template-columns: repeat(3, 1fr); } }
+.shot { display: block; width: 100%; height: auto; aspect-ratio: 900 / 560; margin-bottom: 1.1rem; border: 2px solid var(--outline); border-radius: 10px; }
+.placeholder { display: grid; place-content: center; justify-items: center; gap: .4rem; padding: 1rem; border-style: dashed; text-align: center; font-size: .9375rem; }
+
+/* Tables */
 .scroll { overflow-x: auto; margin: 0 0 1rem; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 caption { text-align: left; font-weight: 800; padding-bottom: .5rem; }
-th, td { padding: .6rem .75rem .6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--outline); }
-thead th { border-bottom-width: 2.5px; font-size: .9375rem; }
+th, td { padding: .65rem .75rem .65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--outline); }
+thead th { border-bottom-width: var(--line); font-size: .9375rem; }
 tbody th { font-weight: 800; }
 td small, th small { display: block; color: var(--text-soft); font-size: .875rem; font-weight: 500; }
 @media (max-width: 30rem) { table { font-size: .9375rem; } th, td { padding-right: .5rem; } }
 
-.qa { margin-bottom: 1.5rem; }
-.qa p { margin: 0; }
-.links { padding: 0; list-style: none; }
-.links a { display: inline-block; padding-block: .6rem; font-weight: 700; }
+.wall-name { white-space: nowrap; }
 
-footer { border-top: 2.5px solid var(--outline); padding-block: 1.5rem 3rem; }
-footer ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; margin: 0 0 1rem; max-width: none; list-style: none; }
-footer li { margin: 0; }
-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+/* Guides as swimming lanes */
+.lanes { max-width: none; margin: 1rem 0 0; padding: 0; list-style: none; border-top: var(--line) solid var(--outline); }
+.lanes li { margin: 0; border-bottom: var(--line) solid var(--outline); }
+.lanes a {
+  position: relative; display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 1rem;
+  min-height: 5rem; padding: .75rem 3.75rem .75rem 0; font-weight: 700; font-size: 1.125rem; text-decoration: none;
+  background: linear-gradient(var(--water), var(--water)) no-repeat 0 / 0 100%;
+}
+.lanes a::after { content: ""; position: absolute; right: .25rem; top: calc(50% - 22px); width: 44px; height: 44px; background: url("flip-pushoff.svg") center / contain no-repeat; }
+.lanes .mark { font: 900 clamp(1.5rem, 4vw, 2.75rem)/1 var(--display); font-synthesis: none; letter-spacing: -.02em; }
+@media (min-width: 40rem) { .lanes a { grid-template-columns: 13rem 1fr; } }
+.lanes a:hover, .lanes a:focus-visible { background-size: 100% 100%; color: var(--ink); }
+
+/* Questions */
+.answers { display: grid; gap: 0 4rem; margin-top: 1.5rem; }
+@media (min-width: 52rem) { .answers { grid-template-columns: 1fr 1fr; } }
+.qa { margin-bottom: 1.75rem; }
+.qa p { margin: 0; }
+
+.app-panel {
+  display: grid; gap: 1.5rem; overflow: clip; padding: 1.75rem 1.5rem 0; background: var(--cap); color: var(--ink);
+  border: var(--line) solid var(--outline); border-radius: var(--round); box-shadow: var(--drop) var(--drop) 0 var(--shadow);
+}
+.app-panel .note { color: var(--ink); }
+.app-panel .button, .app-panel .soon { background: var(--paper); border-color: var(--ink); }
+.app-panel .button { box-shadow: var(--drop) var(--drop) 0 var(--ink); }
+.app-panel .phone { justify-self: center; width: min(76%, 17rem); height: 17rem; }
+@media (min-width: 48rem) {
+  .app-panel { grid-template-columns: 1fr 19rem; gap: 3rem; padding: 3rem clamp(2rem, 6vw, 5.5rem) 0; }
+  .app-panel > div:first-child { align-self: center; padding-bottom: 3rem; }
+  .app-panel .phone { width: 100%; height: 22rem; }
+}
+
+/* Guides, support and privacy */
+.page { position: relative; isolation: isolate; padding-inline: max(clamp(1rem, 4vw, 2.5rem), calc(50% - 34.5rem)); }
+.page::before { width: 16rem; right: 0; }
+.page h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.05; }
+.page h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.page > section, .prose { margin-top: 3.5rem; }
+.crumbs { padding-top: 1rem; color: var(--text-soft); font-size: .9375rem; }
+.crumbs a { display: inline-block; padding-block: .7rem; }
+.crumbs + section { margin-top: 1.25rem; }
+.hero { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 56rem) { .hero { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+
+/* Footer: the far wall */
+footer { margin-top: clamp(6rem, 12vw, 9rem); }
+.far-wall { position: relative; background: var(--water); color: var(--ink); overflow-x: clip; border-bottom: var(--line) solid var(--outline); }
+.far-wall::after {
+  content: ""; position: absolute; inset: -5.5rem 0 0 auto; z-index: 2; width: 18px;
+  background: var(--ink); border-left: 2px solid var(--outline); border-radius: 9px 0 0;
+}
+.far-wall .waves { top: -58px; left: 0; width: 100%; }
+.far-wall .wrap {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: none;
+  padding-block: 1.5rem 2.25rem; padding-left: max(clamp(1rem, 4vw, 2.5rem), calc(50% - 34.5rem)); padding-right: 22px;
+}
+.touch { margin: 0; font: 900 clamp(1.5rem, 4vw, 2.75rem)/1.1 var(--display); font-synthesis: none; letter-spacing: -.02em; }
+.flip-far { flex: none; width: clamp(84px, 14vw, 132px); height: auto; }
+.foot { padding-block: 1.75rem 3rem; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; padding: 0; margin: 0 0 1rem; max-width: none; list-style: none; }
+.foot li { margin: 0; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot .note { margin-bottom: .25rem; max-width: none; }
+
+/* Motion (design.md §9). Each movement plays once or follows the scroll. Nothing loops, and nothing hides text
+   while it waits. With Reduce Motion everything below is off and the page is already in its end state. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+
+  .route { animation: draw var(--swim, 600ms) linear backwards; }
+  .flip { animation-duration: var(--swim, 600ms); animation-timing-function: linear; animation-fill-mode: backwards; }
+  .hero .route, .hero .flip { animation-delay: 350ms; }
+
+  .splash-phone .phone { animation: surface 700ms cubic-bezier(.2, .8, .2, 1) backwards; }
+  .flip-peek { animation: surface 600ms 250ms cubic-bezier(.2, .8, .2, 1) backwards; }
+  .widget { animation: stamp 220ms 700ms ease-out backwards; }
+  @keyframes surface { from { transform: translateY(60%); } }
+  @keyframes stamp { from { transform: scale(1.3); opacity: 0; } }
+
+  .button, .card { transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+  .lanes a { transition: background-size 450ms cubic-bezier(.2, .8, .2, 1); }
+  .lanes a::after { transition: transform 450ms cubic-bezier(.2, .8, .2, 1); }
+  .lanes a:hover::after, .lanes a:focus-visible::after { transform: translateX(.5rem); }
+
+  @supports (animation-timeline: scroll()) {
+    .swimmer { display: block; animation: cross linear both; animation-timeline: scroll(root); }
+    .swum { animation: swum linear both; animation-timeline: scroll(root); }
+    .waves.back { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 40rem; }
+    .frame .phone, .app-panel .phone { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .flip-far { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    @keyframes cross { to { transform: translateX(100%); } }
+    @keyframes swum { to { clip-path: inset(0 0 0 0); } }
+    @keyframes drift { to { transform: translateX(2%); } }
+    @keyframes rise { from { transform: translateY(7rem); } }
+    @keyframes arrive { from { transform: translateX(-45vw); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:active, .card:active { transform: none; outline: 2px solid var(--outline); }
+}
+
+@media print { .progress, .phone, .sea, .far-wall { display: none; } }

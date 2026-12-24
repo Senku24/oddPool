@@ -51,6 +51,7 @@ func describe(_ set: ConvertedSet, start: Wall, finish: Wall, unit: LengthUnit) 
         "delta": text(set.delta, unit, signed: true),
         "deltaInMetres": text(set.delta, .metres, signed: true),
         "deltaInSourceUnit": text(set.delta, set.source.unit, signed: true),
+        "eachDelta": text(Distance(ticks: set.distancePerRep.ticks - set.source.distancePerRep.ticks), set.source.unit, signed: true),
         "exact": set.delta == .zero,
         "restChangeSeconds": restChange,
         "fallback": set.usedFallback,
@@ -101,6 +102,9 @@ for (reps, distance): (Int, Int64) in [(8, 50), (4, 25), (8, 25), (4, 100), (10,
 for (reps, distance): (Int, Int64) in [(10, 50), (4, 100), (10, 100), (3, 200)] {
     try add(reps, distance, .yards, ["25m"])
 }
+
+// The pool picker on the home page.
+try add(8, 50, .metres, ["17.5m", "25m", "25yd", "50m"])
 
 let sampleRows: [(String, Int, Int64, Int)] = [
     ("Warm-up", 1, 200, 0), ("Free", 8, 50, 15), ("Back", 4, 100, 20), ("Sprint", 4, 25, 30), ("Easy", 1, 100, 0),

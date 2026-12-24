@@ -17,7 +17,7 @@
 ## Rules for this folder
 - Do not edit the pictures by hand. `scripts/store-screenshots.sh` makes 1 to 4 and puts all five in their frames.
 - Lighter for the Mac than the script, and how the pictures of 2026-12-23 were taken: one Simulator at a time, launch an existing Debug build with `ODDPOOL_TEST_STORAGE` pointing to a folder with the `draft.json` of StoreScreenshotTests, tap through the same steps, `xcrun simctl io <device> screenshot`, then `scripts/store-frames.swift`. The script itself has not been run since its test was rewritten for P10-13.
-- Take them again after any change to Convert, Deck, the widget or the captions.
+- Take them again after any change to Convert, Deck, the widget or the captions. Then run `scripts/site-shots.sh`, so the website shows the same screens.
 - Number 5 is taken by hand, because a test cannot add a widget. On the iPhone 18 Pro Max and iPhone 18 Pro Simulators:
   1. Enter a workout and tap Save. Then Saved, "…" on the plan, Pin plan, and confirm.
   2. On the Home Screen page with OddPool, touch and hold, Edit, Add Widget, OddPool, Add Widget.
@@ -26,7 +26,7 @@
 
 ## Depends on / used by
 - Depends on: scripts/store-screenshots.sh, scripts/store-frames.swift, OddPoolUITests/StoreScreenshotTests.swift, design/store
-- Used by: docs/release/app-store-connect.md
+- Used by: docs/release/app-store-connect.md, scripts/site-shots.sh (the website pictures)
 
 ## Related docs
 - Apple_Guidelines.md §3, plan.md Phase 10

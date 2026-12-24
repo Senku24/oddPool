@@ -1,64 +1,124 @@
 <!--{"title": "OddPool: swim workout converter for any pool length",
 "description": "A free, offline iPhone app that turns a swim workout into whole lengths of the pool you have, and tells you which wall you finish at.",
-"crumb": "Home", "link": "OddPool home", "updated": "2026-12-23"}-->
-<section class="hero">
-<div>
+"crumb": "Home", "link": "OddPool home", "updated": "2026-12-24"}-->
+<section class="splash">
+<div class="wrap">
+<div class="splash-copy">
 <h1>Swim your workout in the pool you have</h1>
 <p class="lead">The plan says 50 m. Your pool is 20 m. OddPool is a free iPhone app that turns the plan into whole lengths of your pool, and tells you which wall you finish at.</p>
 {{get-app}}
 </div>
-{{lane:problem-20}}
+<div class="splash-phone">
+{{phone:hero}}
+<img class="widget" src="shots/widget.webp" alt="" width="400" height="400">
+</div>
+</div>
+<div class="sea" aria-hidden="true">
+{{waves:back}}
+<img class="flip-peek" src="flip-idle.svg" alt="" width="190" height="190">
+{{waves:front}}
+</div>
 </section>
 
-<section id="example">
-<h2>8 × 50 m in a 20 m pool</h2>
-<p>Two and a half lengths leaves you treading water in the middle. OddPool gives you two ways to swim it instead.</p>
-<div class="panels">
-<div class="panel">
-<h3>Keep 8 sets</h3>
-<p class="big">8 × 40 m</p>
-<p>2 lengths each, 320 m in all.</p>
-<p>80 m less than the plan. Your rest breaks stay the same.</p>
+<section id="example" class="wrap">
+<div class="intro">
+<h2>The plan says 8 × 50 m. Which pool is yours?</h2>
+<p>In a 20 m pool, 50 m is two and a half lengths, and that leaves you treading water in the middle. OddPool gives you two ways to swim it instead. Pick a pool and see both, with 15 s rest between sets.</p>
 </div>
-<div class="panel">
-<h3>Keep 400 m</h3>
-<p class="big">10 × 40 m</p>
-<p>2 lengths each, 400 m in all.</p>
-<p>2 more sets, so 2 more rest breaks. With 15 s rest, total rest goes up by 30 s.</p>
-</div>
-</div>
-<p>Either way, you finish where you started.</p>
+{{picker}}
 </section>
 
 <section id="how">
+<div class="wrap">
 <h2>How it works</h2>
-<ol>
-<li><strong>Enter your sets.</strong> Type what your plan says, like 8 × 50 m with 15 s rest. Add more for a whole workout.</li>
-<li><strong>Pick your pool.</strong> Tap 20 m, 25 m, 50 m or 25 yd, or enter any length from 5 m to 100 m.</li>
-<li><strong>Choose what to keep.</strong> Keep the number of sets, or keep the distance.</li>
-<li><strong>Start your workout.</strong> See one set at a time in large type, in the app and on your Lock Screen.</li>
+</div>
+<ol class="strip wrap">
+<li class="frame water">
+<div class="frame-copy">
+<p class="step"><span>1 of 5</span></p>
+<h3>Your pool is 20 m. Now what?</h3>
+<p>Type what your plan says, like 8 × 50 m with 15 s rest. Then tap 20 m, 25 m, 50 m or 25 yd, or enter any length from 5 m to 100 m.</p>
+</div>
+{{phone:pool}}
+</li>
+<li class="frame cap">
+<div class="frame-copy">
+<p class="step"><span>2 of 5</span></p>
+<h3>Keep your sets or your distance</h3>
+<p>Both answers stand side by side. Every change to the sets, the distance and the rest is marked, so you or your coach can decide.</p>
+</div>
+{{phone:strategies}}
+</li>
+<li class="frame paper">
+<div class="frame-copy">
+<p class="step"><span>3 of 5</span></p>
+<h3>Know which wall you finish at</h3>
+<p>Add more sets for a whole workout. Each one starts at the wall where the last one ended, so you know where to leave your towel.</p>
+</div>
+{{phone:walls}}
+</li>
+<li class="frame night">
+<div class="frame-copy">
+<p class="step"><span>4 of 5</span></p>
+<h3>Read it from the deck</h3>
+<p>Start your workout and see one set at a time in large type. Tap Next set when you are done.</p>
+</div>
+{{phone:deck}}
+</li>
+<li class="frame water">
+<div class="frame-copy">
+<p class="step"><span>5 of 5</span></p>
+<h3>Your plan on your Home Screen</h3>
+<p>Save a workout and pin it. The widget shows the pool, the lengths and the total, and a tap opens the plan.</p>
+</div>
+{{phone:widgets}}
+</li>
 </ol>
-<p>You can also save the workout, or share it as a picture.</p>
 </section>
 
-<section id="workout">
+<section id="workout" class="wrap split">
+<div>
 <h2>A whole workout, start to finish</h2>
 <p>Here is a 1,200 m session converted to a 20 m pool. It comes to 60 lengths and still 1,200 m. OddPool works out the wall at the end of each set, so it knows the sprints leave you across the pool and the easy swim brings you back.</p>
+</div>
 {{table:sample}}
 </section>
 
-<section id="limits">
+<section id="more" class="wrap">
+<h2>Also in the app</h2>
+<div class="trio">
+<div class="panel">
+{{shot:lock-screen}}
+<h3>On your Lock Screen</h3>
+<p>Once you start a workout, the current set stays on your Lock Screen, with a Next set button.</p>
+</div>
+<div class="panel">
+{{shot:share-picture}}
+<h3>Shared as a picture</h3>
+<p>Send the converted workout to your group. It lists every set, what changed and the totals. Nobody else needs the app.</p>
+</div>
+<div class="panel">
+{{shot:pace}}
+<h3>Your pace per length</h3>
+<p>400 m in 8 minutes is 2:00 per 100 m, or 24 seconds for each 20 m length. It is an estimate, and it never changes your rest.</p>
+</div>
+</div>
+</section>
+
+<section id="limits" class="wrap split">
 <h2>What it does not do</h2>
 <p>OddPool converts distances. It does not coach, and it does not say that a converted set trains you in the same way. It shows every change to the number of sets, the distance and the rest, so you or your coach can decide. It works with fixed rest, not send-off times.</p>
 </section>
 
-<section id="guides">
+<section id="guides" class="wrap">
 <h2>Guides</h2>
 {{guides}}
 </section>
 
 <section id="questions">
+<div class="wrap">
 <h2>Questions</h2>
+<div class="answers">
 <div class="qa">
 <h3>What is OddPool?</h3>
 <p>OddPool is an iPhone app for swimmers. It converts a workout written for one pool length into whole lengths of the pool you have, and shows which wall you finish at.</p>
@@ -83,4 +143,10 @@
 <h3>Does it count my lengths while I swim?</h3>
 <p>No. OddPool shows what to swim, and you tap Next set when you are done. It does not track you in the water.</p>
 </div>
+</div>
+</div>
 </section>
+
+<div class="wrap">
+{{app-panel}}
+</div>
