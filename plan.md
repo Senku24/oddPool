@@ -544,6 +544,7 @@ Notes:
 | P10-14 ✅ Simulator, iPhone pass open | A line of a workout is a set; "Add workouts" and "No workouts yet" (owner request 2026-12-23, ADR 0010). The website counts visits, the app does not (ADR 0011) |
 | P10-15 plan written, owner decides | Marketing and user acquisition plan, free options first (owner request 2026-12-24): `docs/release/marketing-plan.md`. Release on approval, decided 2026-12-24. Web address on the shared picture and rating prompt: P10-16. Open: web converter |
 | P10-16 ✅ builds and tests pass, hands-on check open | 1.0.1: web address on the shared picture, and the rating prompt after a workout finished on a later day (owner request 2026-12-24, ADR 0012). Built in Xcode on 2026-12-24: 36 app tests and 52 core tests pass. The picture and the rating window have not been looked at yet |
+| P10-17 built, not published | Website redesigned with real app screenshots, a pool picker and CSS-only motion (owner request 2026-12-24). Open: three pictures (Lock Screen, shared picture, Pace), a look in Safari, and the yes to publish |
 
 **P10-08 notes (2026-12-22)**
 - Three independent reviewers assessed the app as a swimmer at the pool. The owner approved the first batch of their suggestions.
