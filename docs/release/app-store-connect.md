@@ -21,7 +21,7 @@ The store text is in `store-metadata.md`. This page has everything else, in the 
 
 ## Next version: 1.0.1
 
-Written on 2026-12-24 (ADR 0012). Not built in Xcode yet, not uploaded. 1.0.0 must be on sale before App Store Connect accepts a new version.
+Written on 2026-12-24 (ADR 0012). Builds in Xcode and the app tests pass (2026-12-24). Steps 2 to 4 are open, and it is not uploaded. 1.0.0 must be on sale before App Store Connect accepts a new version.
 
 1. Run `scripts/test-app.sh`, then the app in Xcode.
 2. Share a workout with 5 sets and one with 14. The web address must fit on every page.

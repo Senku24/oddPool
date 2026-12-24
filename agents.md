@@ -71,7 +71,7 @@ Breaking any of these is a blocking defect.
 - **No silent behavior.** Never clamp invalid input, overwrite a saved plan, or lose data silently. Every change to reps, distance per rep or aggregate rest is disclosed.
 - **Vocabulary.** "Length" = one wall-to-wall crossing. Never use "lap", except in the hidden App Store keyword field (ADR 0006). Walls are "Start" and "Far". "Set" = one line of a workout, and in Quick each of the 8 in 8 × 50 m; inside a workout a changed count is written "8 × → 10 ×". Never "part", "rep" or "swim count" for these in text a person reads or hears (ADR 0010).
 - **Accessibility is a feature,** not polish: VoiceOver, Dynamic Type, Reduce Motion, Differentiate Without Color, Increase Contrast, 44 pt minimum targets (56 pt in Deck), 4.5:1 body contrast.
-- **No publishing.** Never upload to App Store Connect, send TestFlight invites, push, or open PRs unless the owner explicitly asks in that conversation.
+- **No publishing.** Never upload to App Store Connect, send TestFlight invites, publish the website, or open PRs unless the owner explicitly asks in that conversation. Pushing your branch and merging finished work to `main` is allowed (§11).
 
 ---
 
@@ -148,6 +148,10 @@ Follow `Apple_Guidelines.md`. Before any change that touches permissions, storag
 ## 11 / Git and change management
 
 - Work on a branch; never commit directly to `main`.
+- **Several sessions work here at once** (owner, 2026-12-24). `origin/main` is the one latest version. Each session has its own worktree and branch, and never edits another session's.
+  - Before you start, and again before you push: commit your work, `git fetch origin`, `git merge origin/main`. Fix conflicts by keeping both sides' intent.
+  - When a piece of work is finished and its checks pass: push your branch, then `git push origin HEAD:main`. That only fast-forwards. If it is refused, fetch and merge again. Never force-push.
+  - Unfinished work stays on the branch.
 - Commit message: `<TaskID>: <imperative summary>` e.g. `P3-04: add match-distance ranking`. End with the attribution line your harness requires.
 - Keep every commit building and tests green.
 - Never commit secrets, signing certificates, provisioning profiles, team IDs or `.env` files. Signing values live in untracked `Configs/Local.xcconfig`.
