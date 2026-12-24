@@ -145,6 +145,8 @@ No `oddpool.hints.seen` key means a first launch. If plans, pools or an edited d
 | `oddpool.reducedEffects` | Bool, default false | Calmer animations, no halftone |
 | `showsWorkoutOnLockScreen` | Bool, default true | Workout Live Activity |
 | `hidesSetNamesOnLockScreen` | Bool, default false | "Set 2" instead of the name |
+| `oddpool.rating.firstFinish` | Date | When the first workout was finished. A rating is asked for only from a later day (ADR 0012) |
+| `oddpool.rating.askedVersion` | String | App version that last asked for a rating |
 
 ## Erase all data
 

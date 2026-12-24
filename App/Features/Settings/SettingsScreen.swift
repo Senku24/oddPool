@@ -46,7 +46,7 @@ struct SettingsScreen: View {
                 Section {
                     Button("settings.erase", role: .destructive) { isConfirmingErase = true }.disabled(isErasing)
                 } footer: {
-                    FormNote("settings.footer \(Self.version)")
+                    FormNote("settings.footer \(AppVersion.current)")
                 }
             }
             .tint(Palette.text)  // A sheet starts from the system blue.
@@ -103,9 +103,5 @@ struct SettingsScreen: View {
             isErasing = false
             if isErased { dismiss() } else { hasEraseFailed = true }
         }
-    }
-
-    private static var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 }

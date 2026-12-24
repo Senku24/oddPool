@@ -86,7 +86,10 @@ struct ShareCardView: View {
             if let number = page.footer { Text(number).font(ShareCardFont.column) }
             Spacer()
             FlipView(pose: .idle).frame(width: Metrics.flip, height: Metrics.flip)
-            Text("card.signature").font(ShareCardFont.signature)
+            VStack(alignment: .leading, spacing: 0) {
+                Text("card.signature").font(ShareCardFont.signature)
+                Text(verbatim: Website.address).font(ShareCardFont.column)
+            }
         }
         .frame(height: Metrics.footerHeight)
         .overlay(alignment: .top) { rule }

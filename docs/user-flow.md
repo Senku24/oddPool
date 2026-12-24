@@ -76,7 +76,7 @@ Every card is a button and gives a light tap.
 1. Tap **Start workout**. Set 1 opens full screen. From now on the screen stays on, the place is remembered, and the set shows on the Lock Screen and in the Dynamic Island.
 2. Each set shows its figure in large type, the lengths, the rest, the total, the wall to finish at, and what comes before and next. A changed set says what it was: "Was 8 × 50 m".
 3. Tap **Next set** after each one, in the app or on the Lock Screen. **Previous set** goes back.
-4. On the last set tap **Finish workout**. The Summary shows the totals and what changed from the plan.
+4. On the last set tap **Finish workout**. The Summary shows the totals and what changed from the plan. On a later day than the first finished workout, iOS may then ask for a rating, once per version.
 5. Finished too early? **Back to last set**.
 
 **Stopping early:** the X asks "End workout?". OddPool keeps the place. Next time it asks "Pick up where you left off?", with Resume or Start over.

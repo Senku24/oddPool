@@ -21,18 +21,21 @@ final class DeckModel {
     private let activityHost: any WorkoutActivityHosting
     private let preferences: () -> WorkoutActivityPreferences
     private let text: DistanceText
+    private let onFinish: () -> Void
     private var lastWrite: Task<Void, Never>?
     private var lastActivityChange: Task<Void, Never>?
 
     init(
         store: any PlanStoring, haptics: any Haptics, activityHost: any WorkoutActivityHosting,
-        preferences: @escaping () -> WorkoutActivityPreferences, text: DistanceText = DistanceText()
+        preferences: @escaping () -> WorkoutActivityPreferences, text: DistanceText = DistanceText(),
+        onFinish: @escaping () -> Void = {}
     ) {
         self.store = store
         self.haptics = haptics
         self.activityHost = activityHost
         self.preferences = preferences
         self.text = text
+        self.onFinish = onFinish
     }
 
     func load() async { positions = await store.loadDeckPositions() }
@@ -108,6 +111,7 @@ final class DeckModel {
             finishedPlan = session?.plan
             isStampShown = true
             haptics.success()
+            onFinish()
         }
     }
 

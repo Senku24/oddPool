@@ -13,7 +13,6 @@
 | SettingsScreen.swift | The sheet: units, touch and motion, Lock Screen, about (with How OddPool works), erase |
 | PrivacyScreen.swift | The short privacy policy, readable offline |
 | SupportRow.swift | Opens an email to support. Never shows the address; without a mail app it offers the support page |
-| Website.swift | Addresses of the privacy policy and the support page |
 
 ## Rules for this folder
 - Privacy policy link is required in-app (Guideline 5.1.1). PrivacyScreen ends with the link to the full policy on the website.
@@ -21,7 +20,7 @@
 - Every change applies at once.
 
 ## Depends on / used by
-- Depends on: App/DesignSystem, App/Root (AppModel, PreferencesModel)
+- Depends on: App/DesignSystem, App/Root (AppModel, AppVersion, PreferencesModel, Website)
 - Used by: App/Root
 
 ## Related docs

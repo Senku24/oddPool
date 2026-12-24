@@ -1789,7 +1789,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apple can show us download totals and crash reports from people who share them with developers. You can turn off crash report sharing in your iPhone settings."
+            "value": "Apple can show us download totals, App Store ratings and reviews, and crash reports from people who share them with developers. You can turn off crash report sharing in your iPhone settings."
           }
         }
       }
@@ -1921,7 +1921,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your workouts, pools, pool names and settings are stored on this phone. If you back it up, the backup may include them. Apple or your computer holds that backup, not us."
+            "value": "Your workouts, pools, pool names and settings are stored on this phone. So is the day you first finished a workout, which decides when OddPool may ask for a rating. If you back up this phone, the backup may include all of it. Apple or your computer holds that backup, not us."
           }
         }
       }

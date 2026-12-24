@@ -56,7 +56,8 @@ Read on 2026-12-22, and the 1.0.0 archive checked the same day. Read these again
 | ------------------- | ----- |
 | Workouts, pools, draft and Deck position are files in the app's own storage | `App/Persistence/LibraryStore.swift`, `docs/data/schema.md` |
 | Damaged files are kept, and Erase all data deletes them too | `LibraryStore.swift`, `eraseAll` |
-| Erase all data also resets settings and hints, removes the widget file and ends the Lock Screen display | `App/Root/AppModel.swift`, `eraseAll`; `PreferencesModel.swift`; `HintCoordinator.swift` |
+| Erase all data also resets settings and hints, removes the widget file and ends the Lock Screen display | `App/Root/AppModel.swift`, `eraseAll`; `PreferencesModel.swift`; `HintCoordinator.swift`; `RatingPrompt.swift` |
+| From 1.0.1: the date of the first finished workout and the version that last asked for a rating stay in `UserDefaults` | `App/Root/RatingPrompt.swift` (added 2026-12-24; the 1.0.1 archive is not checked yet) |
 | Widget file holds plan ID, pool length, lengths, distance, finish wall and date. No workout name, notes or pool name | `WidgetSnapshot.swift` in OddPoolCore |
 | Lock Screen shows the pool length, current set and next set. No pool name or notes | `App/LiveActivity/WorkoutActivityAttributes.swift` |
 | The two Lock Screen switches exist and work as described | `App/Features/Settings/SettingsScreen.swift`, `WorkoutActivityContent.swift` |
